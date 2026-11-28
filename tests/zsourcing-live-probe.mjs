@@ -55,7 +55,6 @@ try {
       `http=${status} code=${json?.code ?? '-'} count=${products.length}`);
     // سطر واحد مدمج (حد GitHub: 10 annotations/job) — كل النتائج في سطر الشواهد.
     console.log(`[zsourcing-live] ① عينات: ${products.slice(0, 3).map((p) => `${p.offerId} | ${p.supplier ?? '?'} | ${p.priceCny ?? p.consignPrice ?? '?'} CNY`).join('  ·  ')}`);
-    console.log(`[zsourcing-live] ① مفاتيح العنصر الخام: ${products[0] ? Object.keys(products[0].raw ?? {}).slice(0, 14).join(',') : '-'}`);
     firstOfferId = products[0]?.offerId ?? null;
   }
 } catch (error) {
@@ -94,7 +93,11 @@ try {
         : 'view مفقود';
       ok('③ التفاصيل — رد حي بقبولية الأمر §6', Object.keys(detail).length > 0 && Boolean(view) && ((view?.gallery?.length ?? 0) > 0 || (view?.tiers?.length ?? 0) > 0),
         `http=${status} · ${present}`);
-      console.log(`[zsourcing-live] ③ مفاتيح detail.product: ${Object.keys(detail.product ?? {}).slice(0, 25).join(',')}`);
+      const product = detail.product ?? {};
+      const sku0 = Array.isArray(product.skuList) ? product.skuList[0] : product.skuList;
+      const img0 = Array.isArray(product.productImage) ? product.productImage[0] : product.productImage;
+      console.log(`[zsourcing-live] ③ مفاتيح product: ${Object.keys(product).slice(0, 25).join(',')}`);
+      console.log(`[zsourcing-live] ③ sku[0]=${JSON.stringify(sku0 ?? null).slice(0, 420)} | img0=${JSON.stringify(img0 ?? null).slice(0, 160)} | priceRanges=${JSON.stringify(product.priceRanges ?? null).slice(0, 160)}`);
     } else {
       ok('③ التفاصيل — سبب حقيقي بأكوادنا', typeof json?.code === 'string' && /^ZS_/.test(json.code), `http=${status} code=${json?.code ?? '-'}`);
     }
