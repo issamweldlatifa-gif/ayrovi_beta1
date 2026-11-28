@@ -36,24 +36,36 @@ jobs:
         env:
           ZS_LIVE_BASE_URL: ${{ inputs.base || 'https://ayrovi-beta1-moo8.onrender.com' }}
         run: |
-          set -o pipefail
-          node tests/zsourcing-live-probe.mjs 2>&1 | tee /tmp/probe.log
+          node tests/zsourcing-live-probe.mjs > /tmp/probe.log 2>&1
           code=$?
-          # الشواهد تصعد annotations (سقف 10) + تُكتب في المستودع دائماً —
-          # بيئة الوكيل تقرأ الملفات لا اللوجز الخام.
+          cat /tmp/probe.log
+          # الشواهد تصعد annotations (سقف 10) وتُكتب في المستودع — بيئة الوكيل
+          # تقرأ الملفات، واللوجز الخام محجوبة عنها بلا استثناء.
           grep '\[zsourcing-live\]' /tmp/probe.log | sed 's/::/──/g' | while IFS= read -r line; do
             echo "::notice title=ZS-live::${line#\[zsourcing-live\] }"
-          done
+          done || echo "::error title=ZS-evidence::لا شواهد في مخرجات الجامع"
           EVIDENCE="docs/design/zsourcing/LIVE-EVIDENCE.md"
           {
             echo ""
-            echo "## ${GITHUB_SHA::7} — ${GITHUB_RUN_ID}"
-            grep '\[zsourcing-live\]' /tmp/probe.log | sed 's/::/──/g'
-          } >> "$EVIDENCE" 2>/dev/null || true
+            echo "## ${GITHUB_SHA:0:7} — run ${GITHUB_RUN_ID} — exit=${code}"
+            cat /tmp/probe.log
+          } >> "$EVIDENCE"
           git config user.name "zayrovi-evidence-bot"
-          git config user.email "actions@zayrovi.com"
-          git add "$EVIDENCE" 2>/dev/null || true
-          git commit -m "ci(zsourcing): live evidence ${GITHUB_RUN_ID} (exit=${code})" --no-verify 2>/dev/null || true
-          git pull --rebase origin arena/e328c2d5-ayrovi-beta1 2>/dev/null || true
-          git push origin HEAD:arena/e328c2d5-ayrovi-beta1 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git add "$EVIDENCE"
+          if git diff --cached --quiet; then
+            echo "evidence unchanged"
+          else
+            git commit -m "ci(zsourcing): live evidence run ${GITHUB_RUN_ID} (exit=${code})"
+            git push origin HEAD:arena/e328c2d5-ayrovi-beta1 || {
+              echo "::error title=ZS-evidence::push فشل — fallback إلى contents API"
+              SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${EVIDENCE}?ref=arena/e328c2d5-ayrovi-beta1" --jq '.sha')
+              gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/${EVIDENCE}" \
+                -f message="ci(zsourcing): live evidence run ${GITHUB_RUN_ID}" \
+                -f branch="arena/e328c2d5-ayrovi-beta1" \
+                -f sha="$SHA" \
+                -f content="$(base64 -w0 "$EVIDENCE")" >/dev/null \
+                || echo "::error title=ZS-evidence::contents API فشل أيضاً"
+            }
+          fi
           exit $code
