@@ -119,6 +119,31 @@ export interface ZsourcingAddLine {
 
 export async function addZsourcingLine(input: ZsourcingAddLine): Promise<ZsourcingCartLine[]> {
   const lines = await readZsourcingCart();
+  /*
+   * دمج الأسطر المتطابقة (شكوى المالك 28/11: السلة تكرّر نفس المنتج): نفس
+   * offerId + variantLabel + color + size ⇒ سطر واحد تزيد كميته — سعر المزوّد
+   * الأحدث يُعتمد، والثقة تُعاد PENDING لأن السعر ربما تبدّل.
+   */
+  const sameIdentity = (line: ZsourcingCartLine): boolean =>
+    line.offerId === input.offerId
+    && line.variantLabel === input.variantLabel
+    && (line.color ?? null) === (input.color ?? null)
+    && (line.size ?? null) === (input.size ?? null);
+  const existing = lines.find(sameIdentity);
+  if (existing) {
+    const quantity = existing.quantity + input.quantity;
+    const next = lines.map((line) => (line === existing ? {
+      ...line,
+      quantity,
+      unitPriceCny: input.unitPriceCny,
+      lineTotalCny: input.unitPriceCny !== null ? Math.round(input.unitPriceCny * quantity * 100) / 100 : null,
+      verification: 'PENDING' as const,
+      verificationNote: '',
+      lastVerifiedAt: null,
+    } : line));
+    await writeJson(ZSOURCING_CART_KEY, next);
+    return next;
+  }
   const line: ZsourcingCartLine = {
     ...input,
     lineId: newLineId(),

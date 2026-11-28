@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z Sourcing — جولة 2: تجربة Alibaba الكاملة</title>
+<style>
+  *{box-sizing:border-box}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.045);opacity:1}}
+  @keyframes blink{0%,80%,100%{opacity:.15}40%{opacity:1}}
+  @keyframes slideup{from{transform:translateY(46px);opacity:.35}to{transform:translateY(0);opacity:1}}
+  @keyframes shimmer{from{left:-45%}to{left:115%}}
+  body{background:#eef1f5;font-family:-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic','Helvetica Neue',sans-serif;margin:0;padding:28px 16px 60px;color:#1a1d21}
+  .wrap{max-width:1240px;margin:0 auto}
+  .pagehead{background:#15181d;color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:26px}
+  .pagehead h1{margin:0 0 8px;font-size:23px}
+  .pagehead p{margin:0;color:#c9cdd4;font-size:14px;line-height:1.8}
+  .rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .rules span{background:#2a2e35;border:1px solid #3a3f47;color:#e8eaee;border-radius:999px;padding:5px 12px;font-size:12px}
+  .dir{background:#fff;border-radius:18px;padding:26px 28px;margin-bottom:30px;box-shadow:0 2px 12px rgba(10,15,30,.07)}
+  .dirhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .dirhead h2{margin:0;font-size:20px}
+  .letter{width:44px;height:44px;border-radius:12px;background:#FF6A00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:0 0 auto}
+  .fixes{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 20px}
+  .fixes li{font-size:13px;color:#4a5058;line-height:1.7;padding-right:18px;position:relative}
+  .fixes li:before{content:'✓';position:absolute;right:0;font-weight:800}
+  .phones{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+  .phcol{text-align:center}
+  .phlabel{font-size:13px;font-weight:700;color:#565d66;margin:12px 0 0}
+  .phsub{font-size:11.5px;color:#9aa1aa;margin:3px 0 0;max-width:330px}
+  .phone{width:330px;height:676px;border:9px solid #15181d;border-radius:32px;overflow:hidden;position:relative;background:#fff;flex:0 0 auto;text-align:left;direction:ltr;font-family:'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;font-size:12px;line-height:1.45}
+  .imgbox{background:#f2f3f5;position:relative;overflow:hidden}
+  .imgbox img{width:100%;height:100%;object-fit:cover;display:block}
+  .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #d6d9de;border-radius:999px;padding:5px 11px;font-size:11.5px;color:#333;background:#fff;white-space:nowrap}
+  .chipOn{border-color:#FF6A00;color:#FF6A00;font-weight:700}
+  .fb{width:34px;height:34px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .note{max-width:1240px;margin:0 auto;background:#f6f8fa;border:1px dashed #c9cfd6;border-radius:12px;padding:13px 16px;font-size:13px;color:#55606c;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="pagehead">
+  <h1>جولة 2 — تجربة Alibaba الكاملة المطبَّقة على Z Sourcing</h1>
+  <p>مبنية حرفياً على لقطاتك الجديدة: رحلة الكاميرا (Album + Historique) · أنيميشن «Recherche en cours» · نتائج مصفّاة ومرتبة · تفاصيل بثلاثة تبويبات (Aperçu / Détails / Autres produits) · معرض Photos/Vidéo · أيقونة البحث المشابه على الصور · بطاقة المورّد بمقاييسه · أقسام التوصيات الثلاثة.</p>
+  <div class="rules">
+    <span>هذا هو اتجاه A السابق موسَّعاً بكل رحلة الكاميرا والتبويبات</span>
+    <span>كل حقل يظهر فقط إن وفّره المزوّد — الغائب يُعلن غائباً</span>
+    <span>الفرز والفلاتر تعيد البحث فعلياً (بارامترات Nexscope الموثّقة)</span>
+    <span>بلا HTML خام — وصف نظيف + جدول مواصفات</span>
+    <span>أنيميشن خفيف: نبض صورة البحث، نقاط التحميل، انزلاق ورقة الألبوم</span>
+  </div>
+</div>
+
+<div class="dir">
+  <div class="dirhead">
+    <div class="letter">A+</div>
+    <h2>الرحلة الكاملة — 6 شاشات</h2>
+  </div>
+  <ul class="fixes">
+    <li>① ضغط أيقونة الكاميرا تفتح شاشة تصوير كاملة: فلاش/قلب الكاميرا/إطار مسح، زر بحث دائري، تبويب «Recherche / Demander à l'IA»، وورقة سفلية داكنة انزلاقية: Album + Historique de recherche مع شرائح (All/Screenshots/Pictures) وشبكة آخر الصور.</li>
+    <li>② بعد اختيار الصورة: شاشة سوداء بصورة مختارة تنبض بلطف + «Recherche en cours…» بنقاط متحركة + شريط تقدّم لامع + زر إلغاء X — نفس فيديو Alibaba.</li>
+    <li>③ نتائج البحث بالصورة: شبكة عمودين بنفس بطاقة Alibaba (سعر عريض، MOQ، سنوات·CN، ريشات/Retour facile، N vendus، سلة+)، شرائح فرز أعلى تعيد البحث فعلياً.</li>
+    <li>④ تفاصيل · Aperçu: معرض كبير بشارة «Photos 1/6 · Vidéo» + أزرار عائمة (♡ · بحث مشابه 🔍 · مقارنة) + شريط صور مصغّرة «Plus ›» + كتلة أسعار الشرائح (Tier pricing) + صف التخصيص.</li>
+    <li>⑤ تفاصيل · Détails: جدول مواصفات نظيف (article/valeur) + «À propos de cet article» نص منسّق بلا HTML + FAQ مطوي.</li>
+    <li>⑥ تفاصيل · Autres produits: بطاقة المورّد + «Présentation de l'entreprise» شبكة 6 مقاييس + ثلاثة أقسام توصيات أفقية (مشابهة من المورّد / الأكثر مبيعاً / أعجب عملاءنا).</li>
+  </ul>
+
+  <div class="phones">
+
+    <!-- S1: camera flow -->
+    <div class="phcol">
+      <div class="phone"><div class="screen" style="background:#101114">
+        <div style="position:absolute;inset:0"><img src="{{TOP3}}" style="width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.8)" alt=""></div>
+        <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;color:#fff">
+          <span style="font-size:20px;font-weight:300">✕</span>
+          <span style="display:flex;gap:18px;font-size:16px"><b style="opacity:.55">⚡</b><span>📷</span><span>⛶</span></span>
+        </div>
+        <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px">
+          <div style="width:76px;height:76px;border-radius:999px;border:5px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(0,0,0,.3)"><span style="width:56px;height:56px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;color:#222">🔍</span></div>
+          <div style="margin-top:16px;background:rgba(40,42,46,.92);border-radius:999px;padding:5px;display:flex">
+            <span style="background:#fff;color:#111;border-radius:999px;padding:8px 18px;font-weight:800;font-size:13px">Recherche</span>
+            <span style="color:#c9cdd4;padding:8px 14px;font-size:13px">Demander à l'IA</span>
+          </div>
+        </div>
+        <div style="position:relative;background:#17181c;border-radius:16px 16px 0 0;padding:14px 14px 12px;animation:slideup .55s ease-out both">
+          <div style="display:flex;align-items:baseline;gap:14px;color:#fff">
+            <span style="font-weight:800;font-size:15px;border-bottom:3px solid #fff;padding-bottom:4px">Album</span>
+            <span style="color:#8a9099;font-size:13.5px">Historique de recherche</span>
+            <span style="margin-left:auto;color:#fff">⌃</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:11px;overflow:hidden">
+            <span class="chip" style="background:#fff;color:#111;border-color:#fff;font-weight:700">All</span>
+            <span class="chip" style="background:transparent;color:#c9cdd4;border-color:#3a3f47">Screenshots</span>
+            <span class="chip" style="background:transparent;color:#c9cdd4;border-color:#3a3f47">Pictures</span>
+            <span class="chip" style="background:transparent;color:#c9cdd4;border-color:#3a3f47">Pins</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">
+            <div class="imgbox" style="height:72px;border-radius:8px"><img src="{{SSD1}}" alt=""></div>
+            <div class="imgbox" style="height:72px;border-radius:8px"><img src="{{USB1}}" alt=""></div>
+            <div class="imgbox" style="height:72px;border-radius:8px"><img src="{{GPS1}}" alt=""></div>
+            <div class="imgbox" style="height:72px;border-radius:8px"><img src="{{TOP1}}" alt=""></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="phlabel">① ضغط الكاميرا — شاشة الالتقاط</div>
+      <div class="phsub">ورقة الألبوم تنزلق من الأسفل (أنيميشن) — آخر لقطاتك جاهزة بضغطة واحدة</div>
+    </div>
+
+    <!-- S2: searching animation -->
+    <div class="phcol">
+      <div class="phone"><div class="screen" style="background:#000;align-items:center;justify-content:center">
+        <div class="imgbox" style="width:216px;height:160px;border-radius:12px;overflow:hidden;animation:pulse 1.8s ease-in-out infinite"><img src="{{SSD1}}" alt=""></div>
+        <div style="margin-top:26px;color:#fff;font-size:14.5px;display:flex;gap:2px">Recherche en cours
+          <span class="d" style="animation:blink 1.2s infinite">.</span><span class="d" style="animation:blink 1.2s .2s infinite">.</span><span class="d" style="animation:blink 1.2s .4s infinite">.</span>
+        </div>
+        <div style="position:relative;margin-top:14px;width:150px;height:3px;border-radius:99px;background:#2a2e35;overflow:hidden"><span style="position:absolute;top:0;width:40%;height:100%;border-radius:99px;background:linear-gradient(90deg,#FF6A00,#ffb27a);animation:shimmer 1.3s linear infinite"></span></div>
+        <div style="margin-top:44px;width:44px;height:44px;border-radius:999px;border:1.5px solid #6a7078;color:#c9cdd4;display:flex;align-items:center;justify-content:center;font-size:16px">✕</div>
+      </div></div>
+      <div class="phlabel">② «Recherche en cours» — أنيميشن الانتظار</div>
+      <div class="phsub">الصورة تنبض + نقاط متحركة + شريط لامع — والإلغاء متاح دائماً</div>
+    </div>
+
+    <!-- S3: image results -->
+    <div class="phcol">
+      <div class="phone"><div class="screen">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 8px">
+          <span style="font-size:20px;color:#333">‹</span>
+          <div style="flex:1;display:flex;align-items:center;gap:7px;border:1.6px solid #FF6A00;border-radius:999px;padding:6px 11px">
+            <img src="{{SSD1}}" style="width:20px;height:20px;border-radius:4px;object-fit:cover" alt="">
+            <span style="color:#444;font-size:12px">Résultats similaires</span>
+            <span style="margin-left:auto;font-size:14px">📷</span>
+          </div>
+          <span style="font-size:17px;position:relative">🛒<b style="position:absolute;top:-7px;right:-11px;background:#FF6A00;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px">3</b></span>
+        </div>
+        <div style="display:flex;gap:7px;padding:2px 12px 9px;overflow:hidden">
+          <span class="chip chipOn">Trier par ▾</span><span class="chip">Prix ↑</span><span class="chip">MOQ</span><span class="chip">Réachat</span>
+        </div>
+        <div style="flex:1;background:#f4f5f7;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow:hidden">
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)">
+            <div class="imgbox" style="height:118px"><img src="{{SSD1}}" alt=""></div>
+            <div style="padding:7px 8px 8px">
+              <div style="font-size:11.5px;color:#222;height:31px;overflow:hidden">Disque SSD portable USB Type-C 4TB disque dur externe</div>
+              <div style="font-weight:800;font-size:14.5px;margin-top:3px">4,52-18,41 ¥</div>
+              <div style="font-size:10.5px;color:#8a9099">Quantité min. : 1 pièce</div>
+              <div style="font-size:10.5px;color:#8a9099">2 ans · CN · <span style="color:#0a8f3c;font-weight:600">✓ 33% réachat</span> · 14 vendus</div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)">
+            <div class="imgbox" style="height:118px"><img src="{{USB1}}" alt=""></div>
+            <div style="padding:7px 8px 8px;position:relative">
+              <div style="font-size:11.5px;color:#222;height:31px;overflow:hidden">Clé USB multicolore 16GB lot de 10 avec étiquettes</div>
+              <span style="position:absolute;top:7px;right:8px;background:#e8f7ec;color:#0a8f3c;font-size:9px;font-weight:800;border-radius:4px;padding:1px 6px">SALE -10%</span>
+              <div style="font-weight:800;font-size:14.5px;margin-top:3px">0,83-1,39 ¥ <s style="font-size:10px;color:#b0b5bc;font-weight:400">0,92</s></div>
+              <div style="font-size:10.5px;color:#8a9099">Quantité min. : 500 pièces</div>
+              <div style="font-size:10.5px;color:#8a9099">8 ans · CN · ✓ verified · 2.1k vendus</div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)">
+            <div class="imgbox" style="height:118px"><img src="{{GPS1}}" alt=""></div>
+            <div style="padding:7px 8px 8px">
+              <div style="font-size:11.5px;color:#222;height:31px;overflow:hidden">Traceur GPS mini Bluetooth porte-clés anti-perdant</div>
+              <div style="font-weight:800;font-size:14.5px;margin-top:3px">2,41-4,20 ¥</div>
+              <div style="font-size:10.5px;color:#8a9099">Quantité min. : 10 pièces</div>
+              <div style="font-size:10.5px;color:#8a9099">1 an · CN · 🛒+</div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)">
+            <div class="imgbox" style="height:118px"><img src="{{TOP1}}" alt=""></div>
+            <div style="padding:7px 8px 8px">
+              <div style="font-size:11.5px;color:#222;height:31px;overflow:hidden">Haut d'entraînement sans couture manches longues femme</div>
+              <div style="font-weight:800;font-size:14.5px;margin-top:3px">5,74-6,72 ¥</div>
+              <div style="font-size:10.5px;color:#8a9099">Quantité min. : 50 pièces</div>
+              <div style="font-size:10.5px;color:#8a9099">9 ans · CN · 🛒+</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid #eee;font-size:11px;color:#8a9099"><span>84 résultats similaires · 3.8s</span><span style="color:#FF6A00;font-weight:700">Charger plus ▾</span></div>
+      </div></div>
+      <div class="phlabel">③ نتائج البحث بالصورة — مرتبة ومصفاة</div>
+      <div class="phsub">شرائح الفرز أعلى الشبكة تطلق بحثاً جديداً فعلياً (ليست مجرد حالة)</div>
+    </div>
+
+    <!-- S4: detail aperçu -->
+    <div class="phcol">
+      <div class="phone"><div class="screen">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 12px">
+          <span style="font-size:20px;color:#333">‹</span>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;border:1.6px solid #FF6A00;border-radius:999px;padding:7px 12px"><span style="color:#888">🔍</span><span style="color:#222;font-size:12.5px">top basic femme</span><span style="margin-left:auto;font-size:14px">📷</span></div>
+          <span style="font-size:17px;position:relative">🛒<b style="position:absolute;top:-7px;right:-11px;background:#FF6A00;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px">3</b></span>
+        </div>
+        <div style="display:flex;gap:24px;padding:2px 16px 0;font-size:13.5px;color:#8a9099;border-bottom:1px solid #eee">
+          <span style="color:#111;font-weight:800;border-bottom:2.5px solid #111;padding:6px 0 8px">Aperçu</span>
+          <span style="padding:6px 0 8px">Détails</span>
+          <span style="padding:6px 0 8px">Autres produits</span>
+        </div>
+        <div style="flex:1;overflow:hidden;background:#fafbfc">
+          <div class="imgbox" style="height:196px">
+            <img src="{{TOP1}}" alt="">
+            <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:3px 11px;font-size:10.5px">Photos 1/6 · <b>Vidéo</b></span>
+            <span style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:8px">
+              <span class="fb">♡</span><span class="fb" style="color:#FF6A00">🔍</span><span class="fb">⧉</span>
+            </span>
+          </div>
+          <div style="display:flex;gap:6px;padding:8px 12px 0;align-items:center">
+            <div class="imgbox" style="width:40px;height:40px;border-radius:6px;border:1.6px solid #FF6A00"><img src="{{TOP1}}" alt=""></div>
+            <div class="imgbox" style="width:40px;height:40px;border-radius:6px"><img src="{{TOP2}}" alt=""></div>
+            <div class="imgbox" style="width:40px;height:40px;border-radius:6px"><img src="{{USB1}}" alt=""></div>
+            <div class="imgbox" style="width:40px;height:40px;border-radius:6px"><img src="{{GPS1}}" alt=""></div>
+            <div class="imgbox" style="width:40px;height:40px;border-radius:6px"><img src="{{TOP3}}" alt=""></div>
+            <span style="font-size:12px;color:#FF6A00;font-weight:700;margin-left:4px">Plus ›</span>
+          </div>
+          <div style="padding:8px 14px 0;font-size:13.5px;font-weight:700;color:#1a1a1a;line-height:1.5">Hauts d'entraînement à manches longues sans couture respirants pour femmes</div>
+          <div style="padding:2px 14px 0;font-size:11px;color:#8a9099">便携式无缝瑜伽上衣 · الترجمة من المزوّد · Note : 4.6 ★ (19)</div>
+          <div style="display:flex;gap:10px;padding:8px 14px 0">
+            <div style="flex:1;background:#f2f3f5;border-radius:8px;padding:9px 12px">
+              <div style="font-size:17px;font-weight:800">6<span style="font-size:11px">.72</span>¥</div>
+              <div style="font-size:10.5px;color:#8a9099">Commande minimale : 50 pièces</div>
+            </div>
+            <div style="flex:1;background:#f2f3f5;border-radius:8px;padding:9px 12px">
+              <div style="font-size:17px;font-weight:800">6<span style="font-size:11px">.40</span>¥</div>
+              <div style="font-size:10.5px;color:#8a9099">100 – 199 pièces</div>
+            </div>
+          </div>
+          <div style="margin:8px 14px 0;border:1px solid #e3e6ea;border-radius:8px;padding:9px 12px;font-size:12px;color:#333">✂ <b>Personnalisation:</b> Design de logo/graphique <span style="float:right;color:#b0b5bc">›</span></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee;align-items:center">
+          <span style="font-size:17px">🛒</span>
+          <span style="flex:1;border:1.6px solid #FF6A00;color:#FF6A00;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Ajouter au panier</span>
+          <span style="flex:1;background:#FF6A00;color:#fff;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Envoyer demande</span>
+        </div>
+      </div></div>
+      <div class="phlabel">④ تفاصيل · Aperçu — المعرض وأزرار العائمة</div>
+      <div class="phsub">🔍 على الصورة = بحث مشابه · ⧉ مقارنة · شارة Video إن وُجد رابط فيديو لدى المزوّد</div>
+    </div>
+
+    <!-- S5: detail details tab -->
+    <div class="phcol">
+      <div class="phone"><div class="screen">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 12px">
+          <span style="font-size:20px;color:#333">‹</span>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;border:1.6px solid #FF6A00;border-radius:999px;padding:7px 12px"><span style="color:#888">🔍</span><span style="color:#222;font-size:12.5px">débardeurs pour fe…</span><span style="margin-left:auto;font-size:14px">📷</span></div>
+          <span style="font-size:17px;position:relative">🛒<b style="position:absolute;top:-7px;right:-11px;background:#FF6A00;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px">3</b></span>
+        </div>
+        <div style="display:flex;gap:24px;padding:2px 16px 0;font-size:13.5px;color:#8a9099;border-bottom:1px solid #eee">
+          <span style="padding:6px 0 8px">Aperçu</span>
+          <span style="color:#111;font-weight:800;border-bottom:2.5px solid #111;padding:6px 0 8px">Détails</span>
+          <span style="padding:6px 0 8px">Autres produits</span>
+        </div>
+        <div style="flex:1;overflow:hidden;background:#fff;padding:12px 14px">
+          <div style="border:1px solid #e3e6ea;border-radius:8px;overflow:hidden;font-size:11.5px">
+            <div style="display:flex;background:#f6f8fa;font-weight:700"><span style="flex:1;padding:7px 10px;color:#55606c">article</span><span style="flex:1;padding:7px 10px;color:#55606c;border-left:1px solid #e3e6ea">valeur</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Matériau</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Élasthanne / Polyester</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Style</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Chemises et hauts</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Lieu d'origine</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Chine</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Caractéristique</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Antibactérien, Respirant</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Col</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Col rond</span></div>
+            <div style="display:flex;border-top:1px solid #eef0f3"><span style="flex:1;padding:7px 10px;color:#8a9099">Longueur manches</span><span style="flex:1;padding:7px 10px;border-left:1px solid #eef0f3">Complet</span></div>
+          </div>
+          <div style="font-size:14px;font-weight:800;margin:14px 0 6px">À propos de cet article</div>
+          <div style="font-size:11.5px;color:#55606c;line-height:1.75">Tissu sans couture : 90 % nylon, 10 % élasthanne — léger, non transparent, respirant et évacuant l'humidité. Conception des trous pour les pouces maintenant les manches en place. Idéal pour le yoga, la course et la salle de sport… <span style="color:#FF6A00;font-weight:700">Voir plus</span></div>
+          <div style="margin-top:14px"><span style="background:#f2f3f5;border-radius:6px;padding:5px 12px;font-weight:800;font-size:12px">FAQ</span></div>
+          <div style="border-bottom:1px solid #eef0f3;padding:9px 2px;font-size:12px;font-weight:700">1. Qui sommes-nous ? <span style="float:right;color:#b0b5bc">›</span></div>
+          <div style="border-bottom:1px solid #eef0f3;padding:9px 2px;font-size:12px;font-weight:700">2. Comment garantissons-nous la qualité ? <span style="float:right;color:#b0b5bc">›</span></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee">
+          <span style="flex:1;border:1.6px solid #FF6A00;color:#FF6A00;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Ajouter au panier</span>
+          <span style="flex:1;background:#FF6A00;color:#fff;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Envoyer demande</span>
+        </div>
+      </div></div>
+      <div class="phlabel">⑤ تفاصيل · Détails — جدول مواصفات + نص نظيف</div>
+      <div class="phsub">بلا HTML خام: جدول مقطّع من attributes المزوّد + وصف نصّي مطوي بـ«Voir plus»</div>
+    </div>
+
+    <!-- S6: autres produits -->
+    <div class="phcol">
+      <div class="phone"><div class="screen">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 12px">
+          <span style="font-size:20px;color:#333">‹</span>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;border:1.6px solid #FF6A00;border-radius:999px;padding:7px 12px"><span style="color:#888">🔍</span><span style="color:#222;font-size:12.5px">débardeurs pour fe…</span><span style="margin-left:auto;font-size:14px">📷</span></div>
+          <span style="font-size:17px;position:relative">🛒<b style="position:absolute;top:-7px;right:-11px;background:#FF6A00;color:#fff;font-size:9px;border-radius:999px;padding:1px 5px">3</b></span>
+        </div>
+        <div style="display:flex;gap:24px;padding:2px 16px 0;font-size:13.5px;color:#8a9099;border-bottom:1px solid #eee">
+          <span style="padding:6px 0 8px">Aperçu</span>
+          <span style="padding:6px 0 8px">Détails</span>
+          <span style="color:#111;font-weight:800;border-bottom:2.5px solid #111;padding:6px 0 8px">Autres produits</span>
+        </div>
+        <div style="flex:1;overflow:hidden;background:#fafbfc">
+          <div style="background:#fff;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:42px;height:42px;border-radius:8px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;font-size:8px;color:#9aa0a8;font-weight:700">LOGO</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:800">Fournisseur : Shenzhen Yiriyifu Industrial…</div>
+                <div style="font-size:10.5px;color:#8a9099">Trading Company · ★4.6 · 2 ans · 📍 CN</div>
+              </div>
+              <span style="color:#b0b5bc">›</span>
+            </div>
+            <div style="font-size:12px;font-weight:800;margin-top:11px">Présentation de l'entreprise ⓘ</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 6px;margin-top:8px">
+              <div><div style="font-weight:800;font-size:14px">19</div><div style="font-size:9px;color:#8a9099">Principaux acheteurs servis</div></div>
+              <div><div style="font-weight:800;font-size:14px">$10K-$20K</div><div style="font-size:9px;color:#8a9099">Chiffre d'affaires en ligne</div></div>
+              <div><div style="font-weight:800;font-size:14px">≤10h</div><div style="font-size:9px;color:#8a9099">Temps de réponse</div></div>
+              <div><div style="font-weight:800;font-size:14px;color:#0a8f3c">98.9% <span style="background:#e8f7ec;font-size:8px;border-radius:3px;padding:0 4px">Élevé</span></div><div style="font-size:9px;color:#8a9099">Expédition dans les délais</div></div>
+              <div><div style="font-weight:800;font-size:14px">2 days <span style="background:#e8f7ec;color:#0a8f3c;font-size:8px;border-radius:3px;padding:0 4px">Rapide</span></div><div style="font-size:9px;color:#8a9099">Délai moyen d'expédition</div></div>
+              <div><div style="font-weight:800;font-size:14px">0.3%</div><div style="font-size:9px;color:#8a9099">Taux de litiges</div></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:11px">
+              <span style="flex:1;border:1px solid #d6d9de;border-radius:999px;padding:7px 0;text-align:center;font-size:11.5px;font-weight:700">Plus de produits</span>
+              <span style="flex:1;border:1px solid #d6d9de;border-radius:999px;padding:7px 0;text-align:center;font-size:11.5px;font-weight:700">Profil de l'entreprise</span>
+            </div>
+          </div>
+          <div style="padding:12px 14px 0">
+            <div style="font-size:13px;font-weight:800">Produits similaires de ce fournisseur <span style="float:right;color:#b0b5bc">›</span></div>
+            <div style="display:flex;gap:8px;margin-top:8px;overflow:hidden">
+              <div style="flex:0 0 108px">
+                <div class="imgbox" style="height:104px;border-radius:8px"><img src="{{TOP3}}" alt=""></div>
+                <div style="display:flex;gap:2px;margin-top:4px"><span style="width:8px;height:8px;border-radius:99px;background:#b9c6f2"></span><span style="width:8px;height:8px;border-radius:99px;background:#f2b9c6"></span><span style="width:8px;height:8px;border-radius:99px;background:#2b6cd4"></span><span style="font-size:9px;color:#55606c;margin-left:2px">7 couleurs</span></div>
+                <div style="font-weight:800;font-size:12px;margin-top:2px">5,46-5,56 ¥</div>
+              </div>
+              <div style="flex:0 0 108px">
+                <div class="imgbox" style="height:104px;border-radius:8px"><img src="{{TOP2}}" alt=""></div>
+                <div style="display:flex;gap:2px;margin-top:4px"><span style="width:8px;height:8px;border-radius:99px;background:#333"></span><span style="width:8px;height:8px;border-radius:99px;background:#f2b9c6"></span><span style="width:8px;height:8px;border-radius:99px;background:#111"></span><span style="font-size:9px;color:#55606c;margin-left:2px">9 couleurs</span></div>
+                <div style="font-weight:800;font-size:12px;margin-top:2px">9,06 ¥</div>
+              </div>
+              <div style="flex:0 0 108px">
+                <div class="imgbox" style="height:104px;border-radius:8px"><img src="{{TOP1}}" alt=""></div>
+                <div style="display:flex;gap:2px;margin-top:4px"><span style="width:8px;height:8px;border-radius:99px;background:#b9c6f2"></span><span style="width:8px;height:8px;border-radius:99px;background:#d4b9f2"></span><span style="font-size:9px;color:#55606c;margin-left:2px">4 couleurs</span></div>
+                <div style="font-weight:800;font-size:12px;margin-top:2px">6,31-6,97 ¥</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:12px 14px 4px">
+            <div style="font-size:13px;font-weight:800">Les meilleures ventes de cette boutique <span style="float:right;color:#b0b5bc">›</span></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <div style="flex:0 0 108px"><div class="imgbox" style="height:104px;border-radius:8px"><img src="{{USB2}}" alt=""></div><div style="font-weight:800;font-size:12px;margin-top:4px">0,50-4,52 ¥</div><div style="font-size:9.5px;color:#8a9099">30+ vues</div></div>
+              <div style="flex:0 0 108px"><div class="imgbox" style="height:104px;border-radius:8px"><img src="{{SSD2}}" alt=""></div><div style="font-weight:800;font-size:12px;margin-top:4px">5,44 ¥</div><div style="font-size:9.5px;color:#8a9099">200+ vues</div></div>
+              <div style="flex:0 0 108px"><div class="imgbox" style="height:104px;border-radius:8px"><img src="{{GPS2}}" alt=""></div><div style="font-weight:800;font-size:12px;margin-top:4px">2,41 ¥</div><div style="font-size:9.5px;color:#8a9099">10+ vues</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee">
+          <span style="flex:1;border:1.6px solid #FF6A00;color:#FF6A00;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Ajouter au panier</span>
+          <span style="flex:1;background:#FF6A00;color:#fff;border-radius:999px;padding:9px 0;text-align:center;font-weight:700;font-size:12.5px">Envoyer demande</span>
+        </div>
+      </div></div>
+      <div class="phlabel">⑥ تفاصيل · Autres produits — المورّد والتوصيات</div>
+      <div class="phsub">المقاييس تظهر فقط إن وفّرها المزوّد — الخانات الغائبة تُحذف ولا تُخترع</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="note">المتبقي على قرارك: هذه الجولة تحاكي Alibaba حرفياً (شبكة عمودين برتقالية). إن أردت خلط عناصر من الاتجاهين الآخرين السابقين (B قائمة الصفوف المكثّفة / C بطاقات Pinterest المستديرة) اكتب المزيج في خانة الإجابة الحرة — مثلاً: «A+ لكن البطاقات مستديرة مثل C» أو «A+ مع قائمة صفوف للنتائج». عند الاعتماد أنفّذ الرحلة كاملة: شاشة الكاميرا + الأنيميشن + التبويبات الثلاثة + الإصلاحات الوظيفية (فرز فعلي، ضغط صورة، دمج السلة، تنظيف HTML).</div>
+
+</div>
+</body>
+</html>

@@ -14,13 +14,17 @@ export interface ZsourcingTier { min: number; max: number | null; price: number 
 export interface ZsourcingVariantOption { label: string; image: string | null; price: number | null }
 export interface ZsourcingVariantGroup { name: string; options: ZsourcingVariantOption[] }
 export interface ZsourcingSupplierView { name: string | null; location: string | null; rating: string | null }
+export interface ZsourcingSpecAttr { name: string; value: string }
 export interface ZsourcingDetailView {
   offerId: string;
   title: string;
   /** ترجمة العنوان من المزوّد نفسه (subjectTrans — مرصودة حيّاً) — لا ترجمة عندنا. */
   titleTranslation: string | null;
+  /** وصف نصّي نظيف — وسوم HTML تُقلَع وصور الوصف تنضم للمعرض (شكوى المالك 28/11). */
   description: string | null;
   gallery: string[];
+  /** جدول المواصفات من حقول المزوّد (productAttributes المرصودة) — الغائب غائب. */
+  attributes: ZsourcingSpecAttr[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
   supplier: ZsourcingSupplierView;
@@ -124,11 +128,70 @@ function parseSkuList(value: unknown): { variants: ZsourcingVariantGroup[]; pric
   };
 }
 
+/*
+ * تنظيف وصف HTML الخام (شكوى المالك 28/11: «صفحات فيه آلاف الكلمات وصور
+ * غير مرتبة»): صور الوصف تُستخرَج إلى المعرض، والوسوم تُقلَع، والكيانات
+ * تُفكَّ، والطول يُقصّ عند 800 حرف — نصّ مقروء فقط، بلا اختراع محتوى.
+ */
+const DESC_MAX_CHARS = 800;
+const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ' };
+export function extractDescriptionImages(html: string): string[] {
+  const out: string[] = [];
+  const re = /<img[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html)) !== null) {
+    const url = match[1].trim();
+    if (HTTP_RE.test(url) && !out.includes(url)) out.push(url);
+    if (out.length >= 12) break; // سقف معقول لصور الوصف — الباقي زحام.
+  }
+  return out;
+}
+export function sanitizeDescription(html: string): string {
+  const text = html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (entity) => ENTITIES[entity] ?? entity)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+  if (!text) return '';
+  return text.length > DESC_MAX_CHARS ? `${text.slice(0, DESC_MAX_CHARS).trimEnd()}…` : text;
+}
+
+/* جدول المواصفات من حقول المزوّد المرصودة: productAttributes حيّاً، والمرشّحات
+ * الموثّقة تبقى احتياطاً — أشكال {name,value}|{attributeName,attributeValue}|{propName,propValue}. */
+export function extractSpecAttributes(product: Record<string, unknown>): ZsourcingSpecAttr[] {
+  const out: ZsourcingSpecAttr[] = [];
+  const seen = new Set<string>();
+  for (const key of ['productAttributes', 'attributes', 'props', 'propList']) {
+    const list = product[key];
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      const attr = asRecord(item);
+      if (!attr) continue;
+      const name = firstStr(attr.name, attr.attributeName, attr.propName, attr.attrName);
+      const value = firstStr(attr.value, attr.attributeValue, attr.propValue, attr.attrValue, attr.valueTrans);
+      if (!name || !value) continue;
+      const dedupeKey = `${name}=${value}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+      out.push({ name, value });
+      if (out.length >= 30) return out; // سقف جدول المواصفات — قراءة لا كتابة.
+    }
+  }
+  return out;
+}
+
 export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerId: string): ZSourcingDetailViewShape {
   const product = asRecord(detail.product) ?? detail;
   const gallery = collectImages(product.productImage);
   const sku = parseSkuList(product.skuList);
   const saleInfo = asRecord(product.saleInfo);
+  // الوصف الخام للمزوّد HTML غالباً — صوره للمعرض والنصّ نظيف مقصوص (شكوى المالك).
+  const rawDescription = firstStr(product.description) ?? '';
+  const descriptionImages = rawDescription ? extractDescriptionImages(rawDescription) : [];
+  const description = rawDescription ? sanitizeDescription(rawDescription) || null : null;
   // الشكل الحي المرصود (run 46171110725): الشرائح الرسمية للمزوّد في saleInfo.priceRanges
   // بصيغة {startQuantity, price} — وعند غيابها كلياً تُشتق من أسعار skuList المميزة
   // (حقول المزوّد نفسها). min=1 في الاشتقاق دلالة عرض مطابقة لـstartQuantity=1 المرصودة
@@ -149,8 +212,10 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
     offerId: firstStr(product.offerId) ?? offerId,
     title: firstStr(product.subject) ?? offerId,
     titleTranslation: firstStr(product.subjectTrans),
-    description: firstStr(product.description),
-    gallery: sku.images.reduce((all, image) => (all.includes(image) ? all : [...all, image]), gallery),
+    description,
+    gallery: sku.images
+      .reduce((all, image) => (all.includes(image) ? all : [...all, image]), [...gallery, ...descriptionImages]),
+    attributes: extractSpecAttributes(product),
     tiers,
     variants: sku.variants,
     supplier: {
@@ -175,6 +240,7 @@ export interface ZSourcingDetailViewShape {
   titleTranslation: string | null;
   description: string | null;
   gallery: string[];
+  attributes: ZsourcingSpecAttr[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
   supplier: ZsourcingSupplierView;

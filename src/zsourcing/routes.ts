@@ -73,27 +73,33 @@ export function createZSourcingRouter(): Router {
   router.post('/image', upload.single('image'), async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const file = req.file;
-    if (!file?.buffer?.length) {
+    // الموثّق بالتناوب: رابط عام يُقبل بلا رفع ملف (تشخيص الجامع) — وإلا الملف إلزامي.
+    const imageUrl = typeof body.imageUrl === 'string' && /^https?:\/\//i.test(body.imageUrl) ? body.imageUrl : '';
+    if (!imageUrl && !file?.buffer?.length) {
       return res.status(400).json({ success: false, code: 'ZS_IMAGE_EMPTY', error: 'صورة مطلوبة.' });
     }
     if (!nexscopeConfigured()) return res.status(503).json(NOT_CONFIGURED);
     let provider;
     try { provider = createNexscopeProvider(); } catch (error) { return failure(res, error); }
     try {
-      const normalized = await normalizeUploadedImage(file.buffer, file.mimetype);
-      /*
-       * الموثّق رسمياً: PNG/JPG/JPEG فقط — WEBP/GIF غير مدعومين. الرفض محلي
-       * ومجاني قبل أي نداء (نفس عقيدة S BASE: الرفض قبل الكلفة).
-       */
-      if (!/^image\/(png|jpe?g)$/i.test(normalized.mimeType)) {
-        return res.status(400).json({
-          success: false,
-          code: 'ZS_IMAGE_FORMAT_UNSUPPORTED',
-          error: 'Nexscope يقبل PNG/JPG/JPEG فقط — أعد التقاط الصورة أو حوّل صيغتها.',
-        });
+      let imageBase64: string | null = null;
+      if (file?.buffer?.length) {
+        const normalized = await normalizeUploadedImage(file.buffer, file.mimetype);
+        /*
+         * الموثّق رسمياً: PNG/JPG/JPEG فقط — WEBP/GIF غير مدعومين. الرفض محلي
+         * ومجاني قبل أي نداء (نفس عقيدة S BASE: الرفض قبل الكلفة).
+         */
+        if (!/^image\/(png|jpe?g)$/i.test(normalized.mimeType)) {
+          return res.status(400).json({
+            success: false,
+            code: 'ZS_IMAGE_FORMAT_UNSUPPORTED',
+            error: 'Nexscope يقبل PNG/JPG/JPEG فقط — أعد التقاط الصورة أو حوّل صيغتها.',
+          });
+        }
+        imageBase64 = normalized.buffer.toString('base64');
       }
       const result = await provider.searchByImage({
-        imageBase64: normalized.buffer.toString('base64'),
+        ...(imageUrl ? { imageUrl } : { imageBase64: imageBase64! }),
         ...(Number(body.page) > 0 ? { page: Number(body.page) } : {}),
       });
       return res.json({ success: true, data: result });

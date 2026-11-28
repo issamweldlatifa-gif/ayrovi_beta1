@@ -243,7 +243,9 @@ export function createNexscopeProvider(options: { apiKey?: string; now?: () => n
     async searchByImage(input) {
       const startedAt = now();
       const envelope = await postWithAdmissionGuard(apiKey, ENDPOINT_IMAGE_SEARCH, {
-        imageBase64: input.imageBase64, // نقي بلا بادئة — الموثّق.
+        // الموثّق: imageUrl | imageBase64 | imageId بالتناوب — يُرسل المتاح حصراً.
+        ...(input.imageBase64 ? { imageBase64: input.imageBase64 } : {}),
+        ...(input.imageUrl ? { imageUrl: input.imageUrl } : {}),
         page: input.page ?? 1,
         pageSize: Math.min(Math.max(input.pageSize ?? 20, 1), 50), // الموثّق: ≤50
       }, AbortSignal.timeout(nexscopeTimeoutMs()));

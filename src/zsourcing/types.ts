@@ -79,7 +79,7 @@ export interface ZSourcingProvider {
     moqEnd?: number;
   }): Promise<ZSourcingSearchResult>;
   /** بحث بالصورة — base64 نقي بلا بادئة (PNG/JPG/JPEG حصراً — WEBP/GIF غير مدعومين). */
-  searchByImage(input: { imageBase64: string; page?: number; pageSize?: number }): Promise<ZSourcingSearchResult>;
+  searchByImage(input: { imageBase64?: string; imageUrl?: string; page?: number; pageSize?: number }): Promise<ZSourcingSearchResult>;
   /** تفاصيل عرض واحد — offerId سلسلة نصية + عملة اختيارية. */
   getDetail(input: { offerId: string; currency?: string }): Promise<Record<string, unknown>>;
 }

@@ -54,8 +54,11 @@ export interface ZsourcingDetailView {
   offerId: string;
   title: string;
   titleTranslation: string | null;
+  /** وصف نظيف — الخادم قلّع وسوم HTML واستخرج صور الوصف إلى المعرض (28/11). */
   description: string | null;
   gallery: string[];
+  /** جدول المواصفات من حقول المزوّد (productAttributes) — الغائب غائب. */
+  attributes: { name: string; value: string }[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
   supplier: { name: string | null; location: string | null; rating: string | null };
@@ -99,6 +102,14 @@ export async function searchZsourcing(input: ZsourcingSearchInput, options?: Req
 
 export async function searchZsourcingImage(file: NativeUploadFile, options?: RequestOptions): Promise<ZsourcingSearchPayload> {
   return apiUploadFileData<ZsourcingSearchPayload>('/api/zsourcing/image', 'image', file, options);
+}
+
+/**
+ * بحث الصورة برابط عام (الموثّق بالتناوب: imageUrl|imageBase64|imageId) —
+ * يُستعمل لزر «بحث مشابه» على صور المعرض بلا رفع ملف جديد.
+ */
+export async function searchZsourcingImageUrl(imageUrl: string, options?: RequestOptions): Promise<ZsourcingSearchPayload> {
+  return apiSendData<ZsourcingSearchPayload>('POST', '/api/zsourcing/image', { body: { imageUrl }, ...options });
 }
 
 export async function fetchZsourcingItem(offerId: string, options?: RequestOptions): Promise<ZsourcingItemPayload> {

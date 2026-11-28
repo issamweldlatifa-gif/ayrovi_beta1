@@ -25,18 +25,21 @@ export function dedupeImages(urls: unknown[]): string[] {
   return out;
 }
 
-/** صور عنصر نتائج البحث — المفاتيح المرشّحة إذا وردت؛ غايبة ⇒ بلا صورة (بصدق). */
+/** صور عنصر نتائج البحث — المفاتيح المرشّحة إذا وردت؛ غايبة ⇒ بلا صورة (بصدق).
+ * imageUrl مفتاح موثّق رسمياً في نتائج المزوّد (بحث الكلمات والصورة معاً) — كان سبب «Image non fournie». */
 export function itemImages(item: ZsourcingItem): string[] {
   const raw = item.raw ?? {};
   return dedupeImages([
-    raw.image, raw.imgUrl, raw.thumbUrl, raw.picUrl, raw.productImage, raw.imageUri, raw.pic,
+    raw.imageUrl, raw.image, raw.imgUrl, raw.thumbUrl, raw.picUrl, raw.productImage, raw.imageUri, raw.pic,
   ]);
 }
 
 export interface ZsourcingCardVM {
   offerId: string;
-  /** كل ما يلي من الحقول **المستخرَجة فعلاً من المزوّد** — المرصودة حيّاً 28/11. */
+  /** العنوان الرئيسي: ترجمة المزوّد (subjectTrans) عند توفرها وإلا الصيني — ترجمة البطاقة مطلوبة من المالك. */
   title: string;
+  /** العنوان الصيني الأصلي — ثانوياً عند اختلافه عن الرئيسي. */
+  titleZh: string | null;
   description: string | null;
   descriptionFromProvider: boolean;
   gallery: string[];
@@ -51,6 +54,8 @@ export interface ZsourcingCardVM {
   estimatedSalesLabel: string | null;
   availableDate: string | null;
   shopUrl: string | null;
+  /** نسبة إعادة الشراء من المزوّد (حقول نتائج البحث الموثّقة). */
+  repurchaseLabel: string | null;
 }
 
 export function formatCny(price: number): string {
@@ -64,9 +69,14 @@ export function buildCardVM(item: ZsourcingItem): ZsourcingCardVM {
   const moq = item.moq ?? (item.quantityBegin !== null && item.quantityBegin !== undefined ? item.quantityBegin : null);
   const sold = item.salesOrderCount ?? item.salesQuantity;
   const estimated = item.estimatedSalesAmount;
+  const zhTitle = item.title ?? null;
+  // العنوان المترجم من المزوّد أولى (أمر المالك: «الترجمة مش موجودة») — والصيني ثانوياً.
+  const title = rawTrans ?? zhTitle ?? item.offerId;
+  const repurchase = typeof raw.repurchaseRate === 'string' && raw.repurchaseRate.trim() ? raw.repurchaseRate.trim() : item.repurchaseRate;
   return {
     offerId: item.offerId,
-    title: item.title ?? item.offerId,
+    title,
+    titleZh: zhTitle && zhTitle !== title ? zhTitle : null,
     description: rawTrans,
     descriptionFromProvider: rawTrans !== null,
     gallery: itemImages(item),
@@ -81,6 +91,7 @@ export function buildCardVM(item: ZsourcingItem): ZsourcingCardVM {
     estimatedSalesLabel: estimated !== null && estimated !== undefined ? formatCny(estimated) : null,
     availableDate: item.availableDate,
     shopUrl: item.shopUrl ?? (typeof raw.shopUrl === 'string' ? raw.shopUrl : null),
+    repurchaseLabel: repurchase ?? null,
   };
 }
 
@@ -142,4 +153,22 @@ export function selectedVariantState(
     if (option.price !== null && price === null) price = option.price;
   }
   return { image, price };
+}
+
+/**
+ * قلع وسوم HTML احتياطياً عند العرض (الخادم ينظّف أصلاً — هذا حزام أمان
+ * لعروض قديمة مخبأة): وسوم تُقلع وكيانات تُفك وطول يُقصّ عند 800 حرف.
+ */
+export function stripHtml(html: string, maxChars = 800): string {
+  const entities: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+  const text = html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => entities[entity] ?? entity)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+  if (!text) return '';
+  return text.length > maxChars ? `${text.slice(0, maxChars).trimEnd()}…` : text;
 }
