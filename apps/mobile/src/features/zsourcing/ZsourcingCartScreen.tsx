@@ -10,6 +10,7 @@ import { router } from 'expo-router';
 
 import { fetchZsourcingItem } from '@/api/zsourcing';
 import { AppScreen } from '@/design/layout';
+import { RADIUS } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText, Button } from '@/design/ui';
 import { useT } from '@/i18n';
@@ -108,7 +109,7 @@ export function ZsourcingCartScreen() {
             {t('zs.cart.lines', { count: line.quantity })} → {line.lineTotalCny !== null ? `¥${line.lineTotalCny}` : '—'}
             {line.verification === 'FRESH' ? ' ✓' : line.verification === 'UNAVAILABLE' ? ' ⚠' : line.verification === 'STALE' ? ' !' : ' ?'}
           </AppText>
-          {line.verificationNote ? <AppText variant="caption" color={theme.colors.danger}>{line.verificationNote}</AppText> : null}
+          {line.verificationNote ? <AppText variant="caption" style={{ color: theme.status.danger.fg }}>{line.verificationNote}</AppText> : null}
           <View style={styles.lineActions}>
             <Button testID={`zs-line-minus-${line.offerId}`} label="−" tone="quiet" onPress={() => void updateZsourcingLine(line.lineId, { quantity: line.quantity - 1 }).then(setLines)} />
             <Button testID={`zs-line-plus-${line.offerId}`} label="+" tone="quiet" onPress={() => void updateZsourcingLine(line.lineId, { quantity: line.quantity + 1 }).then(setLines)} />
@@ -132,7 +133,7 @@ export function ZsourcingCartScreen() {
 
       {requests.length > 0 ? (
         <>
-          <AppText variant="bodyStrong" style={{ marginTop: 18 }}>{t('zs.cart.requests')}</AppText>
+          <AppText variant="bodyStrong" style={{ marginTop: 16 }}>{t('zs.cart.requests')}</AppText>
           {requests.map((request) => (
             <View key={request.requestId} testID={`zs-request-${request.requestId}`} style={[styles.line, { borderColor: theme.colors.lineControl }]}>
               <AppText variant="caption">
@@ -152,7 +153,7 @@ export function ZsourcingCartScreen() {
         </>
       ) : null}
 
-      <AppText variant="caption" color={theme.colors.muted} style={{ marginTop: 16, marginBottom: 30 }}>
+      <AppText variant="caption" color={theme.colors.muted} style={{ marginTop: 16, marginBottom: 32 }}>
         {t('zs.cart.localNotice')}
       </AppText>
     </AppScreen>
@@ -161,6 +162,6 @@ export function ZsourcingCartScreen() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 4, marginBottom: 8 },
-  line: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 12, padding: 12, marginBottom: 10, gap: 4 },
+  line: { borderWidth: StyleSheet.hairlineWidth, borderRadius: RADIUS.md, padding: 12, marginBottom: 10, gap: 4 },
   lineActions: { flexDirection: 'row', gap: 8, marginTop: 6 },
 });

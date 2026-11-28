@@ -7,13 +7,16 @@ import { ActivityIndicator, Dimensions, ScrollView, StyleSheet, View } from 'rea
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { AppImage } from '@/design/appImage';
+import { RADIUS, veil } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText } from '@/design/ui';
 import { useT, type TranslationKey } from '@/i18n';
 
-export function SwipeGallery({ images, height, unavailableKey = 'zs.card.noImage' as TranslationKey }: {
+export function SwipeGallery({ images, height, label, unavailableKey = 'zs.card.noImage' as TranslationKey }: {
   images: string[];
   height: number;
+  /** اسم المنتج — الصورة تحمل ما تبيه، والغائبة تُعلن زخرفية بصدق. */
+  label?: string;
   /** رسالة الصورة الغائبة — غائبها غائب، ما ناخترعوش. */
   unavailableKey?: TranslationKey;
 }) {
@@ -25,7 +28,7 @@ export function SwipeGallery({ images, height, unavailableKey = 'zs.card.noImage
   if (images.length === 0) {
     return (
       <View testID="zs-gallery-empty" style={[styles.placeholder, { height, backgroundColor: theme.colors.elevatedSurface }]}>
-        <Ionicons name="image-outline" size={34} color={theme.colors.muted} />
+        <Ionicons name="image-outline" size={theme.iconSize.lg} color={theme.colors.muted} />
         <AppText variant="caption" color={theme.colors.muted}>{t(unavailableKey)}</AppText>
       </View>
     );
@@ -46,7 +49,12 @@ export function SwipeGallery({ images, height, unavailableKey = 'zs.card.noImage
       >
         {images.map((uri, position) => (
           <View key={`${uri}-${position}`} style={{ width, height }}>
-            <AppImage uri={uri} style={{ width, height }} recyclingKey={`zs-${uri.slice(-24)}-${position}`} />
+            <AppImage
+              uri={uri}
+              style={{ width, height }}
+              recyclingKey={`zs-${uri.slice(-24)}-${position}`}
+              {...(label ? { accessibilityLabel: label } : { decorative: true })}
+            />
             <ActivityIndicator style={styles.loader} size="small" color={theme.colors.muted} />
           </View>
         ))}
@@ -63,10 +71,10 @@ export function SwipeGallery({ images, height, unavailableKey = 'zs.card.noImage
 }
 
 const styles = StyleSheet.create({
-  placeholder: { alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12 },
+  placeholder: { alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: RADIUS.md },
   loader: { position: 'absolute', top: 6, right: 10 },
   badge: {
-    position: 'absolute', bottom: 8, right: 8, paddingHorizontal: 8, paddingVertical: 3,
-    borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.55)',
+    position: 'absolute', bottom: 8, right: 8, paddingHorizontal: 8, paddingVertical: 4,
+    borderRadius: RADIUS.sm, backgroundColor: veil(0.55),
   },
 });

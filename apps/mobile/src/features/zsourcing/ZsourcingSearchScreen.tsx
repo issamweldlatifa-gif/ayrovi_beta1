@@ -121,8 +121,8 @@ export function ZsourcingSearchScreen() {
     <AppScreen scroll>
       <View style={styles.header}>
         <AppText variant="h2">{t('zs.search.title')}</AppText>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/zsourcing/cart')} style={styles.cartBtn} testID="zs-open-cart">
-          <Ionicons name="file-tray-full-outline" size={22} color={theme.colors.ink} />
+        <Pressable accessibilityRole="button" accessibilityLabel={t('zs.cart.title')} onPress={() => router.push('/zsourcing/cart')} style={styles.cartBtn} testID="zs-open-cart">
+          <Ionicons name="file-tray-full-outline" size={theme.iconSize.md} color={theme.colors.ink} />
         </Pressable>
       </View>
 
@@ -141,8 +141,8 @@ export function ZsourcingSearchScreen() {
       </View>
 
       <View style={styles.imageRow}>
-        <Button testID="zs-pick-gallery" label={t('zs.search.pickGallery')} tone="quiet" leading={<Ionicons name="images-outline" size={16} />} onPress={() => void pickImage(false)} />
-        <Button testID="zs-pick-camera" label={t('zs.search.pickCamera')} tone="quiet" leading={<Ionicons name="camera-outline" size={16} />} onPress={() => void pickImage(true)} />
+        <Button testID="zs-pick-gallery" label={t('zs.search.pickGallery')} tone="quiet" leading={<Ionicons name="images-outline" size={theme.iconSize.sm} />} onPress={() => void pickImage(false)} />
+        <Button testID="zs-pick-camera" label={t('zs.search.pickCamera')} tone="quiet" leading={<Ionicons name="camera-outline" size={theme.iconSize.sm} />} onPress={() => void pickImage(true)} />
       </View>
 
       {photo ? (
@@ -173,7 +173,7 @@ export function ZsourcingSearchScreen() {
       ) : null}
 
       {failure ? (
-        <View testID="zs-failure" style={[styles.failure, { borderWidth: StyleSheet.hairlineWidth, borderColor: theme.colors.danger }]}>
+        <View testID="zs-failure" style={[styles.failure, { borderWidth: StyleSheet.hairlineWidth, borderColor: theme.status.danger.border }]}>
           <AppText variant="caption">{failureText(failure!)}</AppText>
         </View>
       ) : null}
@@ -211,12 +211,12 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 4 },
   cartBtn: { padding: 8, borderRadius: RADIUS.sm },
   searchRow: { flexDirection: 'row', gap: 10, alignItems: 'center', marginTop: 12 },
-  input: { flex: 1, borderWidth: StyleSheet.hairlineWidth, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  input: { flex: 1, borderWidth: StyleSheet.hairlineWidth, borderRadius: RADIUS.md, paddingHorizontal: 12, paddingVertical: 12 },
   imageRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
-  preview: { marginTop: 12, padding: 12, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
+  preview: { marginTop: 12, padding: 12, borderRadius: RADIUS.md, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
   sortRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth },
-  filters: { marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 10, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center' },
-  filterInput: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, minWidth: 120 },
-  failure: { marginTop: 10, padding: 10, borderRadius: 10 },
+  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: RADIUS.full, borderWidth: StyleSheet.hairlineWidth },
+  filters: { marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 10, borderRadius: RADIUS.md, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center' },
+  filterInput: { borderWidth: StyleSheet.hairlineWidth, borderRadius: RADIUS.sm, paddingHorizontal: 10, paddingVertical: 8, minWidth: 120 },
+  failure: { marginTop: 10, padding: 10, borderRadius: RADIUS.md },
 });

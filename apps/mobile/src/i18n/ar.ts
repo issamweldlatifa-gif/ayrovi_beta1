@@ -1678,6 +1678,8 @@ export const ar = {
   'zs.item.sectionVariants': 'الخيارات',
   'zs.item.sectionQuantity': 'الكمية',
   'zs.item.sectionSupplier': 'المورّد',
+  'zs.item.qtyDecrease': 'إنقاص الكمية',
+  'zs.item.qtyIncrease': 'زيادة الكمية',
   'zs.item.qtyHeader': 'الكمية',
   'zs.item.unitHeader': 'سعر الوحدة',
   'zs.item.providerTranslation': 'ترجمة المزوّد',

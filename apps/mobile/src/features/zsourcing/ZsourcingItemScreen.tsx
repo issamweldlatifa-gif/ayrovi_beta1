@@ -13,6 +13,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { fetchZsourcingItem } from '@/api/zsourcing';
 import { AppScreen } from '@/design/layout';
 import { LoadingBlock } from '@/design/states';
+import { RADIUS } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText, Button } from '@/design/ui';
 import { useT } from '@/i18n';
@@ -23,7 +24,7 @@ import { SwipeGallery } from './SwipeGallery';
 
 function SectionTitle({ label }: { label: string }) {
   const theme = useTheme();
-  return <AppText variant="bodyStrong" style={{ color: theme.colors.ink, marginTop: 14, marginBottom: 6 }}>{label}</AppText>;
+  return <AppText variant="bodyStrong" style={{ color: theme.colors.ink, marginTop: 16, marginBottom: 6 }}>{label}</AppText>;
 }
 
 export function ZsourcingItemScreen() {
@@ -72,6 +73,7 @@ export function ZsourcingItemScreen() {
     );
   }
 
+  const priceFallback = unitPrice !== null ? formatCny(unitPrice) : '—';
   const onAdd = async () => {
     const variantLabel = Object.entries(selection).map(([name, label]) => `${name}: ${label}`).join(' · ');
     await addZsourcingLine({
@@ -106,7 +108,7 @@ export function ZsourcingItemScreen() {
       {view.description ? <AppText variant="caption" color={theme.colors.muted}>{view.description}</AppText> : null}
       {view.categoryPath ? <AppText variant="caption">#{view.categoryPath}</AppText> : null}
       {view.cargoNumber ? <AppText variant="caption">SKU: {view.cargoNumber}</AppText> : null}
-      {view.soldOut ? <AppText variant="caption" style={{ color: theme.colors.danger }}>{t('zs.item.soldOut')}</AppText> : null}
+      {view.soldOut ? <AppText variant="caption" style={{ color: theme.status.danger.fg }}>{t('zs.item.soldOut')}</AppText> : null}
       {view.productUrl ? (
         <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(view.productUrl!)}>
           <AppText variant="caption" style={{ textDecorationLine: 'underline' }}>{t('zs.item.originalLink')} ↗</AppText>
@@ -166,16 +168,16 @@ export function ZsourcingItemScreen() {
       {/* 5 — Quantity */}
       <SectionTitle label={t('zs.item.sectionQuantity')} />
       <View style={styles.quantityRow}>
-        <Pressable testID="zs-qty-minus" accessibilityRole="button" onPress={() => setQuantity(Math.max(1, effectiveQuantity - 1))} style={styles.qtyBtn}>
-          <Ionicons name="remove" size={18} color={theme.colors.ink} />
+        <Pressable testID="zs-qty-minus" accessibilityRole="button" accessibilityLabel={t('zs.item.qtyDecrease')} onPress={() => setQuantity(Math.max(1, effectiveQuantity - 1))} style={styles.qtyBtn}>
+          <Ionicons name="remove-outline" size={theme.iconSize.sm} color={theme.colors.ink} />
         </Pressable>
         <AppText testID="zs-qty-value" variant="bodyStrong">{effectiveQuantity}</AppText>
-        <Pressable testID="zs-qty-plus" accessibilityRole="button" onPress={() => setQuantity(effectiveQuantity + 1)} style={styles.qtyBtn}>
-          <Ionicons name="add" size={18} color={theme.colors.ink} />
+        <Pressable testID="zs-qty-plus" accessibilityRole="button" accessibilityLabel={t('zs.item.qtyIncrease')} onPress={() => setQuantity(effectiveQuantity + 1)} style={styles.qtyBtn}>
+          <Ionicons name="add-outline" size={theme.iconSize.sm} color={theme.colors.ink} />
         </Pressable>
         <AppText variant="caption" color={theme.colors.muted}>MOQ: {moq ?? t('zs.item.unavailable')}</AppText>
       </View>
-      {belowMoq ? <AppText testID="zs-moq-warning" variant="caption" style={{ color: theme.colors.danger }}>{t('zs.item.moqWarning', { moq: String(moq) })}</AppText> : null}
+      {belowMoq ? <AppText testID="zs-moq-warning" variant="caption" style={{ color: theme.status.danger.fg }}>{t('zs.item.moqWarning', { moq: String(moq) })}</AppText> : null}
       <View style={styles.quantityRow}>
         <AppText variant="caption">{t('zs.item.unitHeader')}: {unitPrice !== null ? `¥${formatCny(unitPrice)}` : t('zs.item.unavailable')}</AppText>
         <AppText testID="zs-line-total" variant="bodyStrong">{t('zs.item.total')}: {total !== null ? `¥${formatCny(total)}` : t('zs.item.unavailable')} (CNY)</AppText>
@@ -189,18 +191,18 @@ export function ZsourcingItemScreen() {
       </AppText>
       {view.tradeScore ? <AppText variant="caption" color={theme.colors.muted}>tradeScore: {view.tradeScore}</AppText> : null}
 
-      <View style={{ marginTop: 18, marginBottom: 30 }}>
-        <Button testID="zs-item-add" label={added ? t('zs.item.addedCart', { qty: effectiveQuantity, price: unitPrice !== null ? formatCny(unitPrice) : '—' }) : t('zs.item.addCart')} tone="commerce" block onPress={() => void onAdd()} />
+      <View style={{ marginTop: 16, marginBottom: 32 }}>
+        <Button testID="zs-item-add" label={added ? t('zs.item.addedCart', { qty: effectiveQuantity, price: priceFallback }) : t('zs.item.addCart')} tone="commerce" block onPress={() => void onAdd()} />
       </View>
     </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  tierTable: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, overflow: 'hidden' },
+  tierTable: { borderWidth: StyleSheet.hairlineWidth, borderRadius: RADIUS.md, overflow: 'hidden' },
   tierRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 8 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
-  variantChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth },
-  quantityRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 6 },
-  qtyBtn: { width: 34, height: 34, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  variantChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: RADIUS.full, borderWidth: StyleSheet.hairlineWidth },
+  quantityRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 6 },
+  qtyBtn: { width: 34, height: 34, borderRadius: RADIUS.sm, alignItems: 'center', justifyContent: 'center' },
 });

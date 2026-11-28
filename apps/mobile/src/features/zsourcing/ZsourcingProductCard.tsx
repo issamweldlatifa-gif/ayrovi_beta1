@@ -9,6 +9,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { ZsourcingItem } from '@/api/zsourcing';
 import { useTheme } from '@/design/theme';
 import { AppText, Button } from '@/design/ui';
+import { RADIUS } from '@/design/tokens.mobile';
 import { useT, type TranslationKey } from '@/i18n';
 
 import { buildCardVM } from './model';
@@ -30,7 +31,7 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart }: {
 
   return (
     <View testID={`zs-card-${vm.offerId}`} style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.line }]}>
-      <SwipeGallery images={vm.gallery} height={200} />
+      <SwipeGallery images={vm.gallery} height={200} label={vm.title} />
       <View style={styles.body}>
         <AppText variant="bodyStrong" numberOfLines={2}>{vm.title}</AppText>
         {vm.description ? (
@@ -66,10 +67,10 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart }: {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, marginBottom: 14, overflow: 'hidden' },
+  card: { borderRadius: RADIUS.lg, borderWidth: StyleSheet.hairlineWidth, marginBottom: 16, overflow: 'hidden' },
   body: { padding: 12, gap: 4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
-  detailsBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 10, borderWidth: StyleSheet.hairlineWidth },
+  detailsBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: RADIUS.md, borderWidth: StyleSheet.hairlineWidth },
 });
 
 /** مساحة أسماء الترجمة المستعملة هنا (فحص نوعي). */

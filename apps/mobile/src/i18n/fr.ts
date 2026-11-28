@@ -1679,6 +1679,8 @@ export const fr = {
   'zs.item.sectionVariants': 'Variantes',
   'zs.item.sectionQuantity': 'Quantité',
   'zs.item.sectionSupplier': 'Fournisseur',
+  'zs.item.qtyDecrease': 'Diminuer la quantité',
+  'zs.item.qtyIncrease': 'Augmenter la quantité',
   'zs.item.qtyHeader': 'Quantité',
   'zs.item.unitHeader': 'Prix unitaire',
   'zs.item.providerTranslation': 'traduction du fournisseur',

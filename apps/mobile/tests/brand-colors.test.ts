@@ -473,6 +473,7 @@ describe('jaune réservé à l’achat, tout le reste à l’encre', () => {
       'src/features/product/ProductFiche.tsx': 1,       // ajouter au panier (fiche)
       'src/features/shopping/OfficialCartView.tsx': 1,  // Commander (panier)
       'src/features/social-commerce/LookSelectionSheet.tsx': 1, // confirmer l’ajout des articles du look
+      'src/features/zsourcing/ZsourcingItemScreen.tsx': 1, // أضف إلى سلة التوريد (أمر المالك 28/11)
     });
   });
 
