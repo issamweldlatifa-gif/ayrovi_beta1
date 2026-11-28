@@ -132,3 +132,5 @@ try {
 
 console.log(`[zsourcing-live] النتيجة: ${failures === 0 ? 'الشواهد الثلاثية سليمة ✓' : `${failures} فشل — العوائق موثّقة أعلاه بصدق`}`);
 process.exit(failures === 0 ? 0 : 1);
+
+// re-trigger: saleInfo.priceRanges tiers precedence deployed (6e97513)
