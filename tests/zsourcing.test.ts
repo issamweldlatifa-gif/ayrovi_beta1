@@ -299,6 +299,31 @@ describe('Z Sourcing — مُوحِّد التفاصيل', () => {
     expect(view.startingPrice).toBeNull();
     expect(view.supplier.name).toBeNull();
   });
+
+  test('الشكل الحي المرصود (run 46170606809): productImage كائن images + skuImageUrl + valueTrans + بلا priceRanges ⇒ شرائح من أسعار SKU', () => {
+    const live = { product: {
+      offerId: '1096109356989',
+      subject: '瑜伽垫',
+      productImage: { images: ['https://cbu01.alicdn.com/1.jpg', 'https://cbu01.alicdn.com/2.jpg'] },
+      priceRanges: null,
+      skuList: [
+        { specId: '5b0aec1b', price: '1.61', consignPrice: '1.61', amountOnSale: 22942, skuImageUrl: 'https://cbu01.alicdn.com/sku1.jpg', attributes: [{ attributeId: '1234', valueTrans: 'Pink - 1 pair pack' }] },
+        { specId: '7c1d22aa', price: '2.10', skuImageUrl: 'https://cbu01.alicdn.com/sku2.jpg', attributes: [{ attributeId: '1234', valueTrans: 'Black - 2 pair pack' }] },
+      ],
+      companyName: '义乌市彧劭电子商务商行',
+    } };
+    const view = normalizeZsourcingDetail(live as Record<string, unknown>, '1096109356989');
+    expect(view.gallery).toEqual([
+      'https://cbu01.alicdn.com/1.jpg',
+      'https://cbu01.alicdn.com/2.jpg',
+      'https://cbu01.alicdn.com/sku1.jpg',
+      'https://cbu01.alicdn.com/sku2.jpg',
+    ]);
+    expect(view.tiers).toEqual([{ min: 1, max: null, price: 1.61 }, { min: 1, max: null, price: 2.1 }]);
+    expect(view.variants).toHaveLength(1);
+    expect(view.variants[0].options.map((option) => option.label)).toEqual(['Pink - 1 pair pack', 'Black - 2 pair pack']);
+    expect(view.startingPrice).toBe(1.61);
+  });
 });
 
 /* ─── المرحلة 9: MCP لCLEAN فوق خدمات Z Sourcing (JSON-RPC 2.0) ─── */

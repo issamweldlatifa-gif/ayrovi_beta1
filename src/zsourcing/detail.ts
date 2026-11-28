@@ -66,6 +66,9 @@ export function collectImages(value: unknown): string[] {
       if (url && HTTP_RE.test(url) && !out.includes(url)) out.push(url);
     }
   };
+  // الشكل الحي المرصود (run 46170606809): productImage كائن { images: [url, …] } — لا مصفوفة نصوص.
+  const record = asRecord(value);
+  if (record && Array.isArray(record.images)) return collectImages(record.images);
   if (typeof value === 'string') push(value);
   else if (Array.isArray(value)) value.forEach(push);
   return out;
@@ -96,14 +99,16 @@ function parseSkuList(value: unknown): { variants: ZsourcingVariantGroup[]; pric
     if (!sku) continue;
     const price = firstNum(sku.price, (asRecord(sku.priceInfo) ?? {}).price, sku.consignPrice);
     if (price !== null) prices.push(price);
-    const image = firstStr(sku.skuImage, sku.image);
+    // المفتاح الحي المرصود: skuImageUrl (run 46170608809) — والمرشّحات الموثقة تبقى احتياطاً.
+    const image = firstStr(sku.skuImageUrl, sku.skuImage, sku.image);
     if (image && HTTP_RE.test(image) && !images.includes(image)) images.push(image);
     const attrs = Array.isArray(sku.specAttrs ?? sku.attributes) ? (sku.specAttrs ?? sku.attributes) as unknown[] : [];
     for (const attr of attrs) {
       const attrRecord = asRecord(attr);
       if (!attrRecord) continue;
-      const name = firstStr(attrRecord.specName, attrRecord.name, attrRecord.propertyName) ?? 'مواصفات';
-      const label = firstStr(attrRecord.value, attrRecord.valueName);
+      // الحي: attributeId + valueTrans (وattributeName عند توفره) — attributeId يحفظ تمايز المحاور بلا خلط.
+      const name = firstStr(attrRecord.attributeName, attrRecord.specName, attrRecord.name, attrRecord.propertyName, attrRecord.attributeId) ?? 'مواصفات';
+      const label = firstStr(attrRecord.valueTrans, attrRecord.value, attrRecord.valueName, attrRecord.attributeValue);
       if (!label) continue;
       if (!variants.has(name)) variants.set(name, new Map());
       const bucket = variants.get(name)!;
@@ -123,7 +128,13 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
   const product = asRecord(detail.product) ?? detail;
   const gallery = collectImages(product.productImage);
   const sku = parseSkuList(product.skuList);
-  const tiers = parseTiers(product.priceRanges ?? product.priceRangesList ?? product.quantityRanges);
+  const parsedTiers = parseTiers(product.priceRanges ?? product.priceRangesList ?? product.quantityRanges);
+  // الاستجابة الحية (run 46170606809): priceRanges=null — الشرائح تُشتق حينها من أسعار
+  // skuList المميزة (حقول المزوّد نفسها، مرتبة تصاعدياً). min=1 دلالة عرض: السعر المرصود
+  // ينطبق على الطلب عبر الـSKU، وحدّ الكمية البادئ غير معلن في هذه الاستجابة (غائب بصدق).
+  const tiers = parsedTiers.length
+    ? parsedTiers
+    : [...new Set(sku.prices)].sort((a, b) => a - b).slice(0, 8).map((price) => ({ min: 1, max: null, price }));
   const saleInfo = asRecord(product.saleInfo);
   const searchRow = asRecord(product);
   const startingPrice = tiers[0]?.price

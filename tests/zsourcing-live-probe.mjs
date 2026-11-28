@@ -97,7 +97,7 @@ try {
       const sku0 = Array.isArray(product.skuList) ? product.skuList[0] : product.skuList;
       const img0 = Array.isArray(product.productImage) ? product.productImage[0] : product.productImage;
       console.log(`[zsourcing-live] ③ مفاتيح product: ${Object.keys(product).slice(0, 25).join(',')}`);
-      console.log(`[zsourcing-live] ③ sku[0]=${JSON.stringify(sku0 ?? null).slice(0, 420)} | img0=${JSON.stringify(img0 ?? null).slice(0, 160)} | priceRanges=${JSON.stringify(product.priceRanges ?? null).slice(0, 160)}`);
+      console.log(`[zsourcing-live] ③ sku[0]=${JSON.stringify(sku0 ?? null).slice(0, 420)} | img0=${JSON.stringify(img0 ?? null).slice(0, 160)} | priceRanges=${JSON.stringify(product.priceRanges ?? null).slice(0, 160)} | saleInfo=${JSON.stringify(product.saleInfo ?? null).slice(0, 240)}`);
     } else {
       ok('③ التفاصيل — سبب حقيقي بأكوادنا', typeof json?.code === 'string' && /^ZS_/.test(json.code), `http=${status} code=${json?.code ?? '-'}`);
     }
