@@ -300,6 +300,22 @@ describe('Z Sourcing — مُوحِّد التفاصيل', () => {
     expect(view.supplier.name).toBeNull();
   });
 
+  test('الشكل الحي المرصود (run 46171110725): الشرائح الرسمية في saleInfo.priceRanges بصيغة startQuantity', () => {
+    const live = { product: {
+      offerId: '1096109356989',
+      subject: '瑜伽垫',
+      priceRanges: null,
+      saleInfo: { amountOnSale: 475985, priceRanges: [{ startQuantity: 1, price: '1.61' }, { startQuantity: 100, price: '1.42' }], unitInfo: { unit: '件', transUnit: 'Piece' } },
+      skuList: [{ specId: '5b0aec1b', price: '1.61', skuImageUrl: 'https://cbu01.alicdn.com/sku1.jpg', attributes: [{ attributeId: '1234', valueTrans: 'Pink - 1 pair pack' }] }],
+      companyName: '义乌市彧劭电子商务商行',
+    } };
+    const view = normalizeZsourcingDetail(live as Record<string, unknown>, '1096109356989');
+    expect(view.tiers).toEqual([{ min: 1, max: null, price: 1.61 }, { min: 100, max: null, price: 1.42 }]);
+    expect(view.startingPrice).toBe(1.61);
+    expect(view.variants[0].options[0].label).toBe('Pink - 1 pair pack');
+    expect(view.gallery).toContain('https://cbu01.alicdn.com/sku1.jpg');
+  });
+
   test('الشكل الحي المرصود (run 46170606809): productImage كائن images + skuImageUrl + valueTrans + بلا priceRanges ⇒ شرائح من أسعار SKU', () => {
     const live = { product: {
       offerId: '1096109356989',

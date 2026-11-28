@@ -128,14 +128,18 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
   const product = asRecord(detail.product) ?? detail;
   const gallery = collectImages(product.productImage);
   const sku = parseSkuList(product.skuList);
-  const parsedTiers = parseTiers(product.priceRanges ?? product.priceRangesList ?? product.quantityRanges);
-  // الاستجابة الحية (run 46170606809): priceRanges=null — الشرائح تُشتق حينها من أسعار
-  // skuList المميزة (حقول المزوّد نفسها، مرتبة تصاعدياً). min=1 دلالة عرض: السعر المرصود
-  // ينطبق على الطلب عبر الـSKU، وحدّ الكمية البادئ غير معلن في هذه الاستجابة (غائب بصدق).
-  const tiers = parsedTiers.length
-    ? parsedTiers
-    : [...new Set(sku.prices)].sort((a, b) => a - b).slice(0, 8).map((price) => ({ min: 1, max: null, price }));
   const saleInfo = asRecord(product.saleInfo);
+  // الشكل الحي المرصود (run 46171110725): الشرائح الرسمية للمزوّد في saleInfo.priceRanges
+  // بصيغة {startQuantity, price} — وعند غيابها كلياً تُشتق من أسعار skuList المميزة
+  // (حقول المزوّد نفسها). min=1 في الاشتقاق دلالة عرض مطابقة لـstartQuantity=1 المرصودة
+  // من المزوّد نفسه — لا حدّ كمية مُختلَع.
+  const directTiers = parseTiers(product.priceRanges ?? product.priceRangesList ?? product.quantityRanges);
+  const saleTiers = directTiers.length ? [] : parseTiers(saleInfo?.priceRanges);
+  const tiers = directTiers.length
+    ? directTiers
+    : saleTiers.length
+      ? saleTiers
+      : [...new Set(sku.prices)].sort((a, b) => a - b).slice(0, 8).map((price) => ({ min: 1, max: null, price }));
   const searchRow = asRecord(product);
   const startingPrice = tiers[0]?.price
     ?? (sku.prices.length ? Math.min(...sku.prices) : null)
