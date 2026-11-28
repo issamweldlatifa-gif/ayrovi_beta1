@@ -14,7 +14,9 @@ import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 
 import { normalizeUploadedImage } from '../services/imageValidation';
+import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
+import { translateQueryToZh } from './translation';
 
 function failure(res: Response, error: unknown): Response {
   const err = error instanceof ZSourcingError
@@ -48,12 +50,19 @@ export function createZSourcingRouter(): Router {
     try { provider = createNexscopeProvider(); } catch (error) { return failure(res, error); }
     try {
       /*
-       * الموثّق رسمياً: keyWord صيني مبسّط ≤50 حرفاً. من يمرّر zhQuery يستعمله
-       * مباشرة؛ من يمرّر query عادي يذهب كما هو الآن — وطبقة الترجمة zh
-       * (درس Soorce المؤكد) تُربط عند نقطة التوقف قبل إطلاق الواجهة.
+       * الموثّق رسمياً: keyWord صيني مبسّط ≤50 حرفاً. zhQuery صريح يُمرَّر كما
+       * هو؛ كلمة عادية تمرّ عبر طبقة الترجمة المستقلة (AI Core) — وبلا ترجمة
+       * متاحة رفض صادق: لا هدر credits خلف بحث نعرف أنه لن يعيد شيئاً.
        */
+      let effectiveZh = zhQuery;
+      let translated = false;
+      if (!effectiveZh) {
+        const translation = await translateQueryToZh(query);
+        effectiveZh = translation.zh;
+        translated = translation.translated;
+      }
       const result = await provider.searchByKeyword({
-        zhQuery: zhQuery || query,
+        zhQuery: effectiveZh,
         pageIndex: Number(body.pageIndex) > 0 ? Number(body.pageIndex) : 1,
         pageSize: Number(body.pageSize) > 0 ? Number(body.pageSize) : 20,
         ...(typeof body.sortField === 'string' && body.sortField.trim() ? { sortField: body.sortField.trim() } : {}),
@@ -61,7 +70,7 @@ export function createZSourcingRouter(): Router {
         ...(Number.isFinite(Number(body.priceStartCny)) && body.priceStartCny !== undefined ? { priceStartCny: Number(body.priceStartCny) } : {}),
         ...(Number.isFinite(Number(body.priceEndCny)) && body.priceEndCny !== undefined ? { priceEndCny: Number(body.priceEndCny) } : {}),
       });
-      return res.json({ success: true, data: result });
+      return res.json({ success: true, data: { ...result, zhQueryUsed: effectiveZh, translated } });
     } catch (error) { return failure(res, error); }
   });
 
@@ -110,7 +119,8 @@ export function createZSourcingRouter(): Router {
         offerId,
         ...(typeof body.currency === 'string' && body.currency.trim() ? { currency: body.currency.trim() } : {}),
       });
-      return res.json({ success: true, data: { offerId, detail } });
+      /* العرض الموحّد + المرور الخام معاً: الواجهة تستهلك view، والraw شفافية للتحقق. */
+      return res.json({ success: true, data: { offerId, detail, view: normalizeZsourcingDetail(detail, offerId) } });
     } catch (error) { return failure(res, error); }
   });
 

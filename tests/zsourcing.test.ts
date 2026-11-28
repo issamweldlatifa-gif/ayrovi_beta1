@@ -182,3 +182,121 @@ describe('Z Sourcing — طبقة Nexscope (موثّق رسمي، صفر شبك�
     expect(result.products[0]?.offerId).toBe('555000111222');
   });
 });
+
+/* ─── طبقة الترجمة zh (adapter مستقلّ فوق AI Core — أمر المالك §3) ─── */
+import { looksChinese, resetZsourcingTranslationCacheForTests, translateQueryToZh } from '../src/zsourcing/translation';
+import { normalizeZsourcingDetail } from '../src/zsourcing/detail';
+
+describe('Z Sourcing — طبقة الترجمة zh', () => {
+  test('كلمة صينية أصلاً ⇒ مرور مباشر بلا ترجمة وبلا كلفة', async () => {
+    const result = await translateQueryToZh('瑜伽垫');
+    expect(result.zh).toBe('瑜伽垫');
+    expect(result.translated).toBe(false);
+  });
+
+  test('looksChinese: الأغلبية صينية ⇒ صادق', () => {
+    expect(looksChinese('瑜伽垫')).toBe(true);
+    expect(looksChinese('women leather bags')).toBe(false);
+  });
+
+  test('بلا مفتاح AI على الخادم ⇒ رفض صادق ZS_TRANSLATION_UNAVAILABLE — لا تمرير كلمة غير صينية للمزوّد', async () => {
+    // vitest.config: OPENAI_API_KEY/ANTHROPIC_API_KEY = '' ⇒ AI Core غير مضبوط عمداً
+    let thrown: ZSourcingError | null = null;
+    try { await translateQueryToZh('women leather bags'); } catch (error) { thrown = error as ZSourcingError; }
+    expect(thrown?.code).toBe('ZS_TRANSLATION_UNAVAILABLE');
+    expect(thrown?.status).toBe(503);
+  });
+
+  test('المزوّد مضبوط ⇒ ترجمة تُنظَّف (سطر واحد، بلا اقتباسات) وتُخزَّن في الذاكرة', async () => {
+    resetZsourcingTranslationCacheForTests();
+    vi.resetModules();
+    vi.doMock('../src/ai-core/core', () => ({
+      getZayroviAiCore: () => ({
+        responses: () => ({
+          isConfigured: () => true,
+          complete: async () => ({ textBlocks: ['"女式真皮包"'] }),
+        }),
+      }),
+    }));
+    const { translateQueryToZh: translateFresh } = await import('../src/zsourcing/translation');
+    const first = await translateFresh('women leather bags');
+    expect(first.zh).toBe('女式真皮包');
+    expect(first.translated).toBe(true);
+    expect(first.cached).toBe(false);
+    const second = await translateFresh('women leather bags');
+    expect(second.cached).toBe(true);
+    vi.doUnmock('../src/ai-core/core');
+    vi.resetModules();
+    resetZsourcingTranslationCacheForTests();
+  });
+});
+
+/* ─── مُوحِّد التفاصيل (مفاتيح حية مرصودة + مرشّحات موثّقة لا مُختلعة) ─── */
+describe('Z Sourcing — مُوحِّد التفاصيل', () => {
+  const fixture = {
+    product: {
+      offerId: '802567162833',
+      subject: '瑜伽垫 加厚防滑',
+      subjectTrans: 'Thick non-slip yoga mat',
+      description: 'TPE material',
+      productImage: ['https://img.1688.com/a.jpg', 'https://img.1688.com/a.jpg', 'https://img.1688.com/b.jpg'],
+      priceRanges: [
+        { beginAmount: 2, endAmount: 9, price: 2.1 },
+        { beginAmount: 10, endAmount: 49, price: 1.85 },
+        { beginAmount: 100, price: 1.6 },
+      ],
+      skuList: [
+        { price: 2.1, skuImage: 'https://img.1688.com/purple.jpg', specAttrs: [{ specName: '颜色', value: '紫色' }, { specName: '厚度', value: '6mm' }] },
+        { price: 2.3, skuImage: 'https://img.1688.com/purple.jpg', specAttrs: [{ specName: '颜色', value: '紫色' }, { specName: '厚度', value: '8mm' }] },
+        { price: 2.0, specAttrs: [{ specName: '颜色', value: '蓝色' }, { specName: '厚度', value: '6mm' }] },
+      ],
+      companyName: '东阳市盛佑服饰有限公司',
+      tradeScore: '4.5',
+      soldOut: false,
+      topCategoryId: '26',
+      thirdCategoryId: '201592702',
+    },
+  };
+
+  test('الشرائح الحقيقية تُبنى كما وردت — بلا اختراع', () => {
+    const view = normalizeZsourcingDetail(fixture as Record<string, unknown>, '802567162833');
+    expect(view.tiers).toEqual([
+      { min: 2, max: 9, price: 2.1 },
+      { min: 10, max: 49, price: 1.85 },
+      { min: 100, max: null, price: 1.6 },
+    ]);
+    expect(view.startingPrice).toBe(2.1); // سعر الابتداء = أول شريحة (أقل كمية) — دلالة الجملة الصحيحة
+  });
+
+  test('المتغيرات من skuList تتجمع بمجموعات مع صورها وأسعارها — والتكرار في الصور ممنوع', () => {
+    const view = normalizeZsourcingDetail(fixture as Record<string, unknown>, '802567162833');
+    const colors = view.variants.find((group) => group.name === '颜色');
+    expect(colors?.options.map((option) => option.label)).toEqual(['紫色', '蓝色']);
+    expect(colors?.options[0].image).toBe('https://img.1688.com/purple.jpg');
+    const thickness = view.variants.find((group) => group.name === '厚度');
+    expect(thickness?.options.length).toBe(2);
+    expect(view.gallery).toEqual([
+      'https://img.1688.com/a.jpg',
+      'https://img.1688.com/b.jpg',
+      'https://img.1688.com/purple.jpg',
+    ]);
+  });
+
+  test('المورّد والتصنيف ورابط المنتج من المفاتيح الحية — والغائب يبقى غائباً بصدق', () => {
+    const view = normalizeZsourcingDetail(fixture as Record<string, unknown>, '802567162833');
+    expect(view.supplier.name).toBe('东阳市盛佑服饰有限公司');
+    expect(view.supplier.location).toBeNull();
+    expect(view.titleTranslation).toBe('Thick non-slip yoga mat');
+    expect(view.categoryPath).toBe('26 / 201592702');
+    expect(view.productUrl).toContain('detail.1688.com/offer/802567162833');
+    expect(view.soldOut).toBe(false);
+  });
+
+  test('تفاصيل بلا شرائح ولا sku ⇒ بداية صادقة فارغة — لا صفوف وهمية', () => {
+    const view = normalizeZsourcingDetail({ product: { offerId: '1', subject: 'x' } } as Record<string, unknown>, '1');
+    expect(view.tiers).toEqual([]);
+    expect(view.variants).toEqual([]);
+    expect(view.startingPrice).toBeNull();
+    expect(view.supplier.name).toBeNull();
+  });
+});

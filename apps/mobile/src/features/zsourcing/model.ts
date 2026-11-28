@@ -1,0 +1,145 @@
+/**
+ * Z Sourcing — منطق الواجهة النقي (بلا React — قابل للاختبار مباشرة).
+ * كل ما يُعرض هنا يأتي من بيانات المزوّد الموحّدة — الغائب يُعلَن غائباً
+ * («لا تخترع بيانات أو أسعاراً» — قاعدة الأمر 6).
+ */
+import type { ZsourcingDetailView, ZsourcingItem, ZsourcingTier } from '@/api/zsourcing';
+
+/** المرشّحات الموثّقة رسمياً حصراً (الأمر §4: لا فلاتر وهمية). */
+export type ZsourcingSort = 'relevance' | 'priceAsc' | 'priceDesc' | 'sales';
+
+export function sortToParams(sort: ZsourcingSort): { sortField?: 'price' | 'saleCount30d' | 'orderCount30d'; sortType?: 'asc' | 'desc' } {
+  if (sort === 'priceAsc') return { sortField: 'price', sortType: 'asc' };
+  if (sort === 'priceDesc') return { sortField: 'price', sortType: 'desc' };
+  if (sort === 'sales') return { sortField: 'saleCount30d', sortType: 'desc' };
+  return {};
+}
+
+export function dedupeImages(urls: unknown[]): string[] {
+  const out: string[] = [];
+  for (const url of urls) {
+    if (typeof url === 'string' && /^https?:\/\//i.test(url.trim()) && !out.includes(url.trim())) {
+      out.push(url.trim());
+    }
+  }
+  return out;
+}
+
+/** صور عنصر نتائج البحث — المفاتيح المرشّحة إذا وردت؛ غايبة ⇒ بلا صورة (بصدق). */
+export function itemImages(item: ZsourcingItem): string[] {
+  const raw = item.raw ?? {};
+  return dedupeImages([
+    raw.image, raw.imgUrl, raw.thumbUrl, raw.picUrl, raw.productImage, raw.imageUri, raw.pic,
+  ]);
+}
+
+export interface ZsourcingCardVM {
+  offerId: string;
+  /** كل ما يلي من الحقول **المستخرَجة فعلاً من المزوّد** — المرصودة حيّاً 28/11. */
+  title: string;
+  description: string | null;
+  descriptionFromProvider: boolean;
+  gallery: string[];
+  priceCny: number | null;
+  priceLabel: string | null;
+  moqLabel: string | null;
+  supplier: string | null;
+  productUrl: string | null;
+  soldCountLabel: string | null;
+  unit: string | null;
+  deliveryTime: string | null;
+  estimatedSalesLabel: string | null;
+  availableDate: string | null;
+  shopUrl: string | null;
+}
+
+export function formatCny(price: number): string {
+  return String(Math.round(price * 100) / 100);
+}
+
+export function buildCardVM(item: ZsourcingItem): ZsourcingCardVM {
+  const raw = item.raw ?? {};
+  const rawTrans = typeof raw.subjectTrans === 'string' && raw.subjectTrans.trim() ? raw.subjectTrans.trim() : null;
+  const price = item.priceCny ?? item.consignPrice;
+  const moq = item.moq ?? (item.quantityBegin !== null && item.quantityBegin !== undefined ? item.quantityBegin : null);
+  const sold = item.salesOrderCount ?? item.salesQuantity;
+  const estimated = item.estimatedSalesAmount;
+  return {
+    offerId: item.offerId,
+    title: item.title ?? item.offerId,
+    description: rawTrans,
+    descriptionFromProvider: rawTrans !== null,
+    gallery: itemImages(item),
+    priceCny: price,
+    priceLabel: price !== null ? `¥${formatCny(price)}` : null,
+    moqLabel: moq !== null && moq !== undefined && moq !== '' ? String(moq) : null,
+    supplier: item.supplier,
+    productUrl: item.productUrl ?? (typeof raw.asinUrl === 'string' ? raw.asinUrl : null),
+    soldCountLabel: sold !== null && sold !== undefined ? String(sold) : null,
+    unit: item.unit,
+    deliveryTime: item.deliveryTime,
+    estimatedSalesLabel: estimated !== null && estimated !== undefined ? formatCny(estimated) : null,
+    availableDate: item.availableDate,
+    shopUrl: item.shopUrl ?? (typeof raw.shopUrl === 'string' ? raw.shopUrl : null),
+  };
+}
+
+/** سعر الوحدة عند كمية معيّنة من الشرائح الحقيقية — بلا شريحة ⇒ fallback أو null. */
+export function unitPriceFor(quantity: number, tiers: ZsourcingTier[], fallbackPrice: number | null): number | null {
+  let matched: number | null = null;
+  for (const tier of [...tiers].sort((a, b) => a.min - b.min)) {
+    if (quantity >= tier.min && (tier.max === null || quantity <= tier.max)) {
+      matched = tier.price;
+      break;
+    }
+  }
+  if (matched !== null) return matched;
+  if (tiers.length === 0) return fallbackPrice;
+  // خارج كل الشرائح (أقل من أدنى شريحة مثلاً) ⇒ سعر أول شريحة (الجملة الابتدائية).
+  return [...tiers].sort((a, b) => a.min - b.min)[0]?.price ?? fallbackPrice;
+}
+
+export function moqFromView(view: ZsourcingDetailView): number | null {
+  const firstTier = [...view.tiers].sort((a, b) => a.min - b.min)[0];
+  return firstTier ? firstTier.min : null;
+}
+
+export function quantityWarning(quantity: number, moq: number | null): boolean {
+  return moq !== null && quantity < moq;
+}
+
+/** رسالة الفشل الصادقة — كود الخادم يُترجم بلغة المستخدم، والغريب يُعلَن بكوده. */
+export type ZsourcingFailure =
+  | { kind: 'notConfigured' }
+  | { kind: 'rateLimit' }
+  | { kind: 'translation' }
+  | { kind: 'imageFormat' }
+  | { kind: 'generic'; code: string };
+
+export function mapZsourcingFailure(error: unknown): ZsourcingFailure {
+  const record = typeof error === 'object' && error !== null ? error as Record<string, unknown> : {};
+  const code = typeof record.code === 'string' ? record.code : '';
+  if (code === 'ZS_NEXSCOPE_NOT_CONFIGURED') return { kind: 'notConfigured' };
+  if (code === 'ZS_NEXSCOPE_RATE_LIMIT') return { kind: 'rateLimit' };
+  if (code === 'ZS_TRANSLATION_UNAVAILABLE') return { kind: 'translation' };
+  if (code === 'ZS_IMAGE_FORMAT_UNSUPPORTED') return { kind: 'imageFormat' };
+  return { kind: 'generic', code: code || 'ZS_UNKNOWN' };
+}
+
+/** SKU المختار من مجموعات الخيارات — تحديث الصورة/السعر عندما توفر البيانات ذلك (الأمر §6). */
+export function selectedVariantState(
+  view: ZsourcingDetailView,
+  selection: Record<string, string>,
+): { image: string | null; price: number | null } {
+  let image: string | null = null;
+  let price: number | null = null;
+  for (const group of view.variants) {
+    const label = selection[group.name];
+    if (!label) continue;
+    const option = group.options.find((candidate) => candidate.label === label);
+    if (!option) continue;
+    if (option.image && !image) image = option.image;
+    if (option.price !== null && price === null) price = option.price;
+  }
+  return { image, price };
+}
