@@ -32,3 +32,14 @@
 [zsourcing-live] ✗ ⑤ بحث مترجم آلياً — فرنسي ⇒ صيني ⇒ منتجات حقيقية — http=503 zh= count=0 code=ZS_TRANSLATION_UNAVAILABLE
 [zsourcing-live] ✓ ④ الجاهزية تعلن حالة المسار القديم — configured=true legacyApifyDisabled=false
 [zsourcing-live] النتيجة: 2 فشل — العوائق موثّقة أعلاه بصدق
+
+## 6586b49 — run 46171878321 — exit=1
+[zsourcing-live] ✓ ① استجابة 200 + منتجات حقيقية — http=200 code=- count=10
+[zsourcing-live] ① عينات: 1096109356989 | 义乌市彧劭电子商务商行 | 1.61 CNY  ·  1068509265583 | 徐水区湘元缝纫制品厂 | 10.19 CNY  ·  802567162833 | 东阳市盛佑服饰有限公司 | 1.2 CNY
+[zsourcing-live] ✓ ② البحث بالصورة — نجاح أو سبب حقيقي بأكوادنا — http=200 code=- results=0
+[zsourcing-live] ✓ ③ التفاصيل — رد حي بقبولية الأمر §6 — http=200 · شرائح=1 · متغيرات=2 · صور=18 · مورّد=نعم
+[zsourcing-live] ③ مفاتيح product: errcode,skuList,subject,shippingInfo,companyName,description,sellerOpenId,type,isJxhy,thirdCategoryId,productImage,tradeScore,offerIdentities,createDate,invoiceInfo,topCategoryId,productAttributes,isSelect,soldOut,tags,productCargoNumber,subjectTrans,saleInfo,certificates,offerId
+[zsourcing-live] ③ sku[0]={"specId":"5b0aec1b9124842f28c0c07ad9cc4e11","consignPrice":"1.61","skuImageUrl":"https://cbu01.alicdn.com/img/ibank/O1CN015thAaCCXocJ3FPpA_!!2222978107387-0-cib.jpg","fenxiaoPriceInfo":{"offerPrice":"1.61"},"price":"1.61","amountOnSale":22942,"attributes":[{"attributeId":"1234","skuImageUrl":"https://cbu01.alicdn.com/img/ibank/O1CN015thAaCCXocJ3FPpA_!!2222978107387-0-cib.jpg","valueTrans":"Pink - 1 pair pack","attri | img0={"images":["https://cbu01.alicdn.com/img/ibank/O1CN01moMqlwEE9JC1chua_!!2222978107387-0-cib.jpg","https://cbu01.alicdn.com/img/ibank/O1CN01STQ5CaWjqgC2BxHU_!!22 | priceRanges=null | saleInfo={"amountOnSale":475985,"priceRanges":[{"startQuantity":1,"price":"1.61"}],"unitInfo":{"unit":"件","transUnit":"Piece"},"fenxiaoSaleInfo":{"startQuantity":1,"onePieceFreePostage":false},"quoteType":1}
+[zsourcing-live] ✗ ⑤ بحث مترجم آلياً — فرنسي ⇒ صيني ⇒ منتجات حقيقية — http=503 zh= count=0 code=ZS_TRANSLATION_UNAVAILABLE
+[zsourcing-live] ✓ ④ الجاهزية تعلن حالة المسار القديم — configured=true legacyApifyDisabled=false
+[zsourcing-live] النتيجة: 1 فشل — العوائق موثّقة أعلاه بصدق
