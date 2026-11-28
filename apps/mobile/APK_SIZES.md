@@ -1,14 +1,14 @@
 # Tailles d'APK — mesurées
 
-Dernière mesure : 2026-11-27 22:27 UTC
-Commit mesuré : `63cae83e37a08de5853768c6a9444d0579fea37d`
+Dernière mesure : 2026-11-28 17:30 UTC
+Commit mesuré : `86965e51660cb88f5a30d914c37dcef74945f3cd`
 
 Écrit automatiquement par `Mobile — APK Android (démo)`.
 Ne pas éditer à la main : réécrit à chaque build.
 
 | fichier | taille |
 |---|---|
-| app-release.apk | 89M |
+| app-release.apk | 90M |
 
 ## Profil du poids — app-release.apk
 
@@ -18,11 +18,11 @@ Ne pas éditer à la main : réécrit à chaque build.
 
 | famille | poids |
 |---|---|
-| TOTAL | 106.5 Mo |
+| TOTAL | 106.6 Mo |
 | lib/arm64-v8a | 37.3 Mo |
 | lib/armeabi-v7a | 25.0 Mo |
 | classes.dex | 23.0 Mo |
-| assets/ | 9.4 Mo |
+| assets/ | 9.5 Mo |
 | res/ | 9.2 Mo |
 | autre | 2.4 Mo |
 | META-INF/ | 0.1 Mo |
