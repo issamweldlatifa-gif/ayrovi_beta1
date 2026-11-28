@@ -87,8 +87,21 @@
 
 `tsc` (جذر+موبايل) ✓ نظيف · vitest **85/85** (zsourcing 20: ترجمة zh 4 + مُوحِّد التفاصيل 4 + adapter 12) · jest UI موبايل **12/12 zsourcing** (بنود البطاقة · بحث بشفافية · رفض صادق · شرائح حقيقية · تغيّر السعر بالخيار · تنبيه MOQ · إجمالي محسوب · دورة السلة الكاملة حتى PENDING_REVIEW) + **23/23 sbase** قائمة. ما لم يُختبر بعد حيّاً: فلو الواجهة على جهاز حقيقي (مرحلة 11 — اختبارات شاملة على منتجات 1688 حقيقية عبر CI probe).
 
-## المراحل 9–11 — المتبقية
+## المراحل 9–11 — **منفّذة (28/11)** + شواهد حية
 
-MCP/CLEAN (9 — مزوّد MCP رسمي موجود كما وثّقت المرحلة 1) · الربط مع S BASE/الخدمات المشتركة (10 — بعد قرار جدول الطلبات) · اختبارات شاملة حية (11).
+| الملف | المرحلة | المحتوى |
+|---|---|---|
+| `src/zsourcing/mcp.ts` | 9 | **نقطة MCP لCLEAN فوق خدماتنا**: JSON-RPC 2.0 على `POST /api/zsourcing/mcp` — `initialize` / `tools/list` / `tools/call`؛ أدوات `zsourcing_search` (أي لغة ⇒ ترجمة آلية) + `zsourcing_search_by_image` (base64 نقي) + `zsourcing_item_detail` (offerId `^\d{6,20}$`)؛ الرد `content[0].text` + `structuredContent` مقتطع (≤10 منتجات، بلا خام — اقتصاد سياق CLEAN)؛ أخطاء المزوّد ⇒ `isError:true` بأكواد `ZS_*`؛ `GET /api/zsourcing/mcp/health` يعلن `providerConfigured` بلا أسرار. CLEAN لا يرى Nexscope ولا المفتاح. 6 اختبارات |
+| `docs/design/zsourcing/SBASE-READINESS.md` | 10 | خريطة 8 خدمات مشتركة (اتصال/صلاحيات/مستخدمون/طلبات/سجلات/أخطاء/ملفات/إشعارات) ← الموجود ← عقد P2؛ جدولا `zsourcing_requests`/`zsourcing_request_lines` بانتظار قرار المالك؛ حدود: S BASE خدمات، Z Sourcing بحث/استخراج/سلة/طلبات، Nexscope عبر adapter، CLEAN عبر MCP |
+| `.github/workflows/zsourcing-live-probe.yml` | 11 | **جامع شواهد حي** على منتجات 1688 حقيقية من runner GitHub (الsandbox محجوب عن Nexscope/Render): ① بحث كلمات ② بحث صورة ③ تفاصيل بقبولية §6 ④ جاهزية sbase ⑤ بحث مترجم حي. الشواهد تُكتب آلياً في `LIVE-EVIDENCE.md` (git push + fallback contents API) وتصعد annotations |
 
-واجهة البحث (4) · Product Cards (5) · Product Details (6) · Sourcing Cart (7) · Sourcing Request DRAFT→PENDING_REVIEW (8) · MCP/CLEAN (9 — مزوّد MCP رسمي موجود؛ بديلنا: MCP server فوق خدمات Z Sourcing) · الربط مع S BASE/الخدمات المشتركة (10) · اختبارات شاملة على منتجات 1688 حقيقية (11).
+**جذر CI المُغلق (28/11):** GitHub يشغّل بلوكات `run` بـ`bash -e -o pipefail` — فحص صادق exit=1 كان يقتل البلوك قبل cat/annotations/evidence (`set +e` في أول البلوك). وقبلها `|| true` كانت تُخمد الدفع — أعيدت الكتابة بلا مسارات صامتة.
+
+**إصلاحات المُوحِّد المبنية على الشواهد الحية** (بيانات مرصودة لا افتراضات — runs 46170606809/46171110725):
+- `productImage` كائن `{images:[…]}` لا مصفوفة نصوص — `collectImages` يعالجه.
+- صور الـSKU بالمفتاح `skuImageUrl`؛ خصائص المتغيرات `attributes[].{attributeId, valueTrans}` — التجميع باسم المحور أو `attributeId` (بلا خلط محاور).
+- **الشرائح الرسمية للمزوّد في `saleInfo.priceRanges` بصيغة `{startQuantity, price}`** (startQuantity=1 مرصود من المزوّد نفسه يثبت دلالة min) — تراتب: priceRanges المباشر → saleInfo.priceRanges → أسعار sku المميزة.
+
+**نتيجة الجولة الحية (run 46171878321 — commit 6586b49):** ① ✓ (200، 10 منتجات حقيقية) · ② ✓ · **③ ✓ قبولية §6 حيّاً — شرائح=1 · متغيرات=2 · صور=18 · مورّد=نعم** · ④ ✓ · **⑤ ✗ حاجب بيئي معلن أدناه**. zsourcing suite **28/28** (أُضيف اختبارا الشكل الحي) · tsc نظيف.
+
+**حاجب ⑤ وحيد (قرار مالك):** الترجمة الآلية ترفض 503 `ZS_TRANSLATION_UNAVAILABLE` بصدق — الجذر بالكود: AI Core يوجّه `responses()` إلى **AnthropicAdapter حصراً** (`src/ai-core/core.ts` — OpenAI مرشّح غير مُوجَّه) و`isConfigured` = وجود `ANTHROPIC_API_KEY` (`src/ai-core/adapters/anthropic/AnthropicAdapter.ts:300`)، ومفاتيح Render المنصوبة NEXSCOPE+OPENAI فقط ⇒ NOT_CONFIGURED. الخياران: (أ) إضافة `ANTHROPIC_API_KEY` إلى Render env، أو (ب) إذن مالك بتغيير توجيه AI Core (fallback نحو المرشّح OpenAI) — (ب) تلمس نظاماً آخر فلا تُنفَّذ دون إذن.
