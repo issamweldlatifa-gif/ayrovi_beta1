@@ -36,6 +36,10 @@ jobs:
         env:
           ZS_LIVE_BASE_URL: ${{ inputs.base || 'https://ayrovi-beta1-moo8.onrender.com' }}
         run: |
+          # GitHub يشغّل هذا البلوك بـbash -e -o pipefail: أي فشل (مثلاً exit 1
+          # من فحص صادق) يقتل البلوك فوراً — فتضيع الشواهد كلها. نعطّل -e:
+          # الجامع يكمل حتى النهاية ويخرج بكوده الحقيقي.
+          set +e
           node tests/zsourcing-live-probe.mjs > /tmp/probe.log 2>&1
           code=$?
           cat /tmp/probe.log
