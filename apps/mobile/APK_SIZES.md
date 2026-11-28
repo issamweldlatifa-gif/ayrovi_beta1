@@ -1,14 +1,14 @@
 # Tailles d'APK — mesurées
 
-Dernière mesure : 2026-11-28 18:46 UTC
-Commit mesuré : `d917361aee7818b2b2f74213bcc67ae9303b932a`
+Dernière mesure : 2026-11-28 22:18 UTC
+Commit mesuré : `f331653e8c3ba177c090a601dcdf6d6de983ef64`
 
 Écrit automatiquement par `Mobile — APK Android (démo)`.
 Ne pas éditer à la main : réécrit à chaque build.
 
 | fichier | taille |
 |---|---|
-| app-release.apk | 89M |
+| app-release.apk | 90M |
 
 ## Profil du poids — app-release.apk
 
