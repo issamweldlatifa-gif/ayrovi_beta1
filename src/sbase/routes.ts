@@ -355,7 +355,7 @@ export function createSbaseRouter(options: SbaseRouterOptions = {}): Router {
       return res.status(503).json({
         success: false,
         code: 'SBASE_APIFY_DISABLED',
-        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. أزل SBASE_APIFY_DISABLED للرجوع.',
+        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. ضع SBASE_APIFY_ENABLED في env للرجوع الطارئ فقط.',
       });
     }
 
@@ -392,7 +392,7 @@ export function createSbaseRouter(options: SbaseRouterOptions = {}): Router {
       return res.status(503).json({
         success: false,
         code: 'SBASE_APIFY_DISABLED',
-        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. أزل SBASE_APIFY_DISABLED للرجوع.',
+        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. ضع SBASE_APIFY_ENABLED في env للرجوع الطارئ فقط.',
       });
     }
     const sourceId = typeof body.source === 'string' ? body.source.trim() : '';
@@ -473,7 +473,7 @@ export function createSbaseRouter(options: SbaseRouterOptions = {}): Router {
       return res.status(503).json({
         success: false,
         code: 'SBASE_APIFY_DISABLED',
-        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. أزل SBASE_APIFY_DISABLED للرجوع.',
+        error: 'مسار Apify القديم معطّل بأمر المالك — Z Sourcing (Nexscope) هو المسار النشط. ضع SBASE_APIFY_ENABLED في env للرجوع الطارئ فقط.',
       });
     }
     try {

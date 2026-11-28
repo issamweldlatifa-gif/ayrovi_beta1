@@ -112,7 +112,7 @@ export function quantityWarning(quantity: number, moq: number | null): boolean {
 export type ZsourcingFailure =
   | { kind: 'notConfigured' }
   | { kind: 'rateLimit' }
-  | { kind: 'translation' }
+  | { kind: 'queryTooLong' }
   | { kind: 'imageFormat' }
   | { kind: 'generic'; code: string };
 
@@ -121,7 +121,7 @@ export function mapZsourcingFailure(error: unknown): ZsourcingFailure {
   const code = typeof record.code === 'string' ? record.code : '';
   if (code === 'ZS_NEXSCOPE_NOT_CONFIGURED') return { kind: 'notConfigured' };
   if (code === 'ZS_NEXSCOPE_RATE_LIMIT') return { kind: 'rateLimit' };
-  if (code === 'ZS_TRANSLATION_UNAVAILABLE') return { kind: 'translation' };
+  if (code === 'ZS_QUERY_TOO_LONG') return { kind: 'queryTooLong' };
   if (code === 'ZS_IMAGE_FORMAT_UNSUPPORTED') return { kind: 'imageFormat' };
   return { kind: 'generic', code: code || 'ZS_UNKNOWN' };
 }

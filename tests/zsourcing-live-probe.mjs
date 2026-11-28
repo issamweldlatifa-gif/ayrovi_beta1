@@ -106,17 +106,22 @@ try {
   ok('③ التفاصيل — الخادم يستجيب', false, String(error?.message ?? error));
 }
 
-/** ⑤ البحث المترجم آلياً — «sacs à main en cuir pour femme» من أمر المالك (طبقة الترجمة على الخادم). */
+/** ⑤ بحث بكلمات غير صينية يمرّ كما هي — بلا ترجمة وبلا AI (تصحيح المالك 28/11). */
 await gap();
 try {
   const { status, json } = await postJson('/api/zsourcing/search', { query: 'sacs à main en cuir pour femme', pageIndex: 1, pageSize: 10 });
-  const translated = json?.data?.translated === true;
-  const zh = json?.data?.zhQueryUsed ?? '';
+  const zh = String(json?.data?.zhQueryUsed ?? '');
+  const isChinese = json?.data?.queryIsChinese;
   const count = Array.isArray(json?.data?.products) ? json.data.products.length : 0;
-  ok('⑤ بحث مترجم آلياً — فرنسي ⇒ صيني ⇒ منتجات حقيقية', status === 200 && translated && /^[\u4e00-\u9fff]/.test(zh) && count > 0,
-    `http=${status} zh=${zh} count=${count} code=${json?.code ?? '-'}`);
+  const code = json?.code ?? '-';
+  // القبولية على طبقتنا نحن: لا ترجمة ولا حجب — الكلمة تمر كما هي مع شفافيتها.
+  ok('⑤ بحث غير صيني يمر كما هو — بلا ترجمة بلا AI (تصحيح المالك)',
+    status === 200 && zh === 'sacs à main en cuir pour femme' && isChinese === false,
+    `http=${status} zh=${zh.slice(0, 30)} queryIsChinese=${isChinese}`);
+  // سلوك المزوّد مع غير الصينية: بيانات حية تُعلن كما هي — لا تُخمَّن ولا تُصحَّح.
+  console.log(`[zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=${count} code=${code} http=${status}`);
 } catch (error) {
-  ok('⑤ بحث مترجم آلياً — الخادم يستجيب', false, String(error?.message ?? error));
+  ok('⑤ بحث غير صيني — الخادم يستجيب', false, String(error?.message ?? error));
 }
 
 /** ④ عَلَم مسار Apify القديم — توثيق حالة المسار القديم (لا فشل: قرار تشغيلي للمالك). */
@@ -124,7 +129,7 @@ try {
   const res = await fetch(`${BASE}/api/sbase/health`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   const json = await res.json().catch(() => null);
   const data = json?.data ?? {};
-  ok('④ الجاهزية تعلن حالة المسار القديم', res.status === 200 && typeof data.legacyApifyDisabled === 'boolean' && data.configured === true,
+  ok('④ الجاهزية تعلن إلغاء المسار القديم كلياً (أمر المالك 28/11)', res.status === 200 && data.legacyApifyDisabled === true && data.configured === true,
     `configured=${data.configured} legacyApifyDisabled=${data.legacyApifyDisabled}`);
 } catch (error) {
   ok('④ الجاهزية sbase/health — الخادم يستجيب', false, String(error?.message ?? error));

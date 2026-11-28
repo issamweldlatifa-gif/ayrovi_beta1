@@ -17,7 +17,7 @@ import { normalizeUploadedImage } from '../services/imageValidation';
 import { createZsourcingMcpRouter } from './mcp';
 import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
-import { translateQueryToZh } from './translation';
+import { looksChinese, prepareSearchQuery } from './translation';
 
 function failure(res: Response, error: unknown): Response {
   const err = error instanceof ZSourcingError
@@ -51,19 +51,14 @@ export function createZSourcingRouter(): Router {
     try { provider = createNexscopeProvider(); } catch (error) { return failure(res, error); }
     try {
       /*
-       * الموثّق رسمياً: keyWord صيني مبسّط ≤50 حرفاً. zhQuery صريح يُمرَّر كما
-       * هو؛ كلمة عادية تمرّ عبر طبقة الترجمة المستقلة (AI Core) — وبلا ترجمة
-       * متاحة رفض صادق: لا هدر credits خلف بحث نعرف أنه لن يعيد شيئاً.
+       * تصحيح المالك 28/11: لا AI في البحث إطلاقاً — AI Core لمحادثة CLEAN حصراً.
+       * zhQuery الصريحة تُمرَّر كما هي؛ وكلمة المستعمل تمرّ كما هي (الموثّق:
+       * صينية ≤50 — وما زاد رفض صادق ZS_QUERY_TOO_LONG قبل كلفة المزوّد).
+       * سلوك المزوّد مع غير الصينية يُرصد حيّاً ولا يُخمَّن.
        */
-      let effectiveZh = zhQuery;
-      let translated = false;
-      if (!effectiveZh) {
-        const translation = await translateQueryToZh(query);
-        effectiveZh = translation.zh;
-        translated = translation.translated;
-      }
+      const prepared = prepareSearchQuery(query, zhQuery || undefined);
       const result = await provider.searchByKeyword({
-        zhQuery: effectiveZh,
+        zhQuery: prepared.effective,
         pageIndex: Number(body.pageIndex) > 0 ? Number(body.pageIndex) : 1,
         pageSize: Number(body.pageSize) > 0 ? Number(body.pageSize) : 20,
         ...(typeof body.sortField === 'string' && body.sortField.trim() ? { sortField: body.sortField.trim() } : {}),
@@ -71,7 +66,7 @@ export function createZSourcingRouter(): Router {
         ...(Number.isFinite(Number(body.priceStartCny)) && body.priceStartCny !== undefined ? { priceStartCny: Number(body.priceStartCny) } : {}),
         ...(Number.isFinite(Number(body.priceEndCny)) && body.priceEndCny !== undefined ? { priceEndCny: Number(body.priceEndCny) } : {}),
       });
-      return res.json({ success: true, data: { ...result, zhQueryUsed: effectiveZh, translated } });
+      return res.json({ success: true, data: { ...result, zhQueryUsed: prepared.effective, translated: false, queryIsChinese: looksChinese(prepared.effective) } });
     } catch (error) { return failure(res, error); }
   });
 

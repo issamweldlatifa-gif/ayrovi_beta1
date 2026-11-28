@@ -183,51 +183,33 @@ describe('Z Sourcing — طبقة Nexscope (موثّق رسمي، صفر شبك�
   });
 });
 
-/* ─── طبقة الترجمة zh (adapter مستقلّ فوق AI Core — أمر المالك §3) ─── */
-import { looksChinese, resetZsourcingTranslationCacheForTests, translateQueryToZh } from '../src/zsourcing/translation';
+/* ─── تحضير كلمة البحث (تصحيح المالك 28/11: لا AI في البحث — مرور مباشر للمزوّد) ─── */
+import { looksChinese, prepareSearchQuery, ZS_KEYWORD_MAX_LENGTH } from '../src/zsourcing/translation';
 import { normalizeZsourcingDetail } from '../src/zsourcing/detail';
 
-describe('Z Sourcing — طبقة الترجمة zh', () => {
-  test('كلمة صينية أصلاً ⇒ مرور مباشر بلا ترجمة وبلا كلفة', async () => {
-    const result = await translateQueryToZh('瑜伽垫');
-    expect(result.zh).toBe('瑜伽垫');
-    expect(result.translated).toBe(false);
+describe('Z Sourcing — تحضير كلمة البحث (بلا AI)', () => {
+  test('كلمة غير صينية تمرّ كما هي — بلا ترجمة وبلا نداء AI', () => {
+    const result = prepareSearchQuery('women leather bags');
+    expect(result.effective).toBe('women leather bags');
+    expect(result.source).toBe('as-is');
   });
 
-  test('looksChinese: الأغلبية صينية ⇒ صادق', () => {
+  test('zhQuery الصريحة لها الأولوية وتُمرَّر كما هي', () => {
+    const result = prepareSearchQuery('women leather bags', '真皮女包');
+    expect(result.effective).toBe('真皮女包');
+    expect(result.source).toBe('explicit-zh');
+  });
+
+  test('looksChinese: الأغلبية صينية ⇒ صادق (شفافية للواجهة لا قرار)', () => {
     expect(looksChinese('瑜伽垫')).toBe(true);
     expect(looksChinese('women leather bags')).toBe(false);
   });
 
-  test('بلا مفتاح AI على الخادم ⇒ رفض صادق ZS_TRANSLATION_UNAVAILABLE — لا تمرير كلمة غير صينية للمزوّد', async () => {
-    // vitest.config: OPENAI_API_KEY/ANTHROPIC_API_KEY = '' ⇒ AI Core غير مضبوط عمداً
+  test('ما زاد عن الموثّق (≤50) ⇒ رفض صادق ZS_QUERY_TOO_LONG قبل كلفة المزوّد — لا قصّ صامت', () => {
     let thrown: ZSourcingError | null = null;
-    try { await translateQueryToZh('women leather bags'); } catch (error) { thrown = error as ZSourcingError; }
-    expect(thrown?.code).toBe('ZS_TRANSLATION_UNAVAILABLE');
-    expect(thrown?.status).toBe(503);
-  });
-
-  test('المزوّد مضبوط ⇒ ترجمة تُنظَّف (سطر واحد، بلا اقتباسات) وتُخزَّن في الذاكرة', async () => {
-    resetZsourcingTranslationCacheForTests();
-    vi.resetModules();
-    vi.doMock('../src/ai-core/core', () => ({
-      getZayroviAiCore: () => ({
-        responses: () => ({
-          isConfigured: () => true,
-          complete: async () => ({ textBlocks: ['"女式真皮包"'] }),
-        }),
-      }),
-    }));
-    const { translateQueryToZh: translateFresh } = await import('../src/zsourcing/translation');
-    const first = await translateFresh('women leather bags');
-    expect(first.zh).toBe('女式真皮包');
-    expect(first.translated).toBe(true);
-    expect(first.cached).toBe(false);
-    const second = await translateFresh('women leather bags');
-    expect(second.cached).toBe(true);
-    vi.doUnmock('../src/ai-core/core');
-    vi.resetModules();
-    resetZsourcingTranslationCacheForTests();
+    try { prepareSearchQuery('a'.repeat(ZS_KEYWORD_MAX_LENGTH + 1)); } catch (error) { thrown = error as ZSourcingError; }
+    expect(thrown?.code).toBe('ZS_QUERY_TOO_LONG');
+    expect(thrown?.status).toBe(400);
   });
 });
 

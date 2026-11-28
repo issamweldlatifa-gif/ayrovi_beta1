@@ -29,8 +29,8 @@ import {
   TabLensIcon,
   TabProfileIcon,
   TabSonimIcon,
-  TabSbaseIcon,
   TabSocialIcon,
+  TabSourcingIcon,
 } from '@/design/TabNavIcons';
 import { useTheme } from '@/design/theme';
 import { TAB_BAR_SURFACE } from '@/design/tokens.mobile';
@@ -201,16 +201,16 @@ export default function TabsLayout() {
           ),
         }}
       />
-      {/* S Base — recherche marchande 1688 via Apify. Remplace l'ancien onglet
-          « Cartes cadeaux » : les cartes restent accessibles via le hub Profil
-          et par lien direct (`href: null` plus bas). */}
+      {/* Z Sourcing — أيقونته الخاصة الواضحة (أمر المالك 28/11): بحث/اكتشاف/
+          توريد عبر Nexscope — بديل تبويب «S Base» القديم (البحث عبر Apify
+          أُلغي كاملاً بأمر المالك؛ بلا أي أثر في الواجهة). */}
       <Tabs.Screen
-        name="sbase"
+        name="zsourcing"
         options={{
-          title: t('tabs.sbase'),
-          tabBarAccessibilityLabel: t('tabs.sbase'),
+          title: t('tabs.zsourcing'),
+          tabBarAccessibilityLabel: t('tabs.zsourcing'),
           tabBarIconStyle: standardIconSlot,
-          tabBarIcon: ({ color, focused }) => <TabSbaseIcon size={NAV_ICON_SIZE} color={color} focused={focused} />,
+          tabBarIcon: ({ color, focused }) => <TabSourcingIcon size={NAV_ICON_SIZE} color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen

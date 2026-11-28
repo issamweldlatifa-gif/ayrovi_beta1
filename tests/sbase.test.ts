@@ -630,293 +630,19 @@ describe('S Base — المسارات', () => {
     expect(calls).toHaveLength(0);
   });
 
-  test('طلب قصير ⇒ 400؛ قائمة فارغة ⇒ الاختيار الافتراضي', async () => {
-    stubApify(apifyFlow([searchRow]));
-    const short = await request(app()).post('/api/sbase/search').send({ q: 'a' }).expect(400);
-    expect(short.body.code).toBe('INVALID_QUERY');
-    const none = await request(app()).post('/api/sbase/search').send({ q: 'casque', sources: [] }).expect(200);
-    expect(none.body.data.groups.length).toBe(1);
-    expect(none.body.data.provider).toBe('apify');
-  });
 
-  test('البحث يمرّ من Apify: مجموعة واحدة بزمنها وكفتها المنشورة', async () => {
-    stubApify(apifyFlow([searchRow]));
-    const response = await request(app())
-      .post('/api/sbase/search')
-      .send({ q: 'coque', sources: ['1688'] })
-      .expect(200);
 
-    const groups = response.body.data.groups;
-    expect(groups).toHaveLength(1);
-    const group = groups[0];
-    expect(group).toMatchObject({ status: 'ok', count: 1, error: null, cached: false, async: true });
-    expect(group.costUsd).toBeCloseTo(0.02495, 5);
-    expect(group.items[0]).toMatchObject({
-      id: '1089329678023', amount: 15.5, currency: 'CNY', moq: '1',
-    });
-    // المتجر معروف من المجموعة نفسها (source.label) — الصورة وحدها تختم store.
-    expect(response.body.data.provider).toBe('apify');
-    expect(response.body.data.totalMs).toBeGreaterThanOrEqual(0);
-  });
 
-  test('مصدر ما رجّعش حتى صفّ: مجموعة `empty` صريحة (مش خطأ متخبّي)', async () => {
-    stubApify(apifyFlow([]));
-    const response = await request(app()).post('/api/sbase/search').send({ q: 'zzz introuvable', sources: ['1688'] }).expect(200);
-    expect(response.body.data.groups[0]).toMatchObject({ status: 'empty', count: 0, items: [] });
-  });
 
-  test('فشل المزوّد: المجموعة تحمل كوده الحقيقي، وما تتفورتش «لا نتائج»', async () => {
-    stubApify([() => new Response(JSON.stringify({ error: { type: 'unauthorized' } }), { status: 401 })]);
-    const response = await request(app()).post('/api/sbase/search').send({ q: 'coque', sources: ['1688'] }).expect(200);
-    expect(response.body.data.groups[0]).toMatchObject({
-      status: 'error', count: 0,
-      error: { code: 'APIFY_UNAUTHORIZED' },
-    });
-  });
 
-  test('الكاش يخدم نفس الطلب 10 دقائق — النداءات المدفوعة مرة واحدة', async () => {
-    const calls = stubApify(apifyFlow([searchRow]));
-    await request(app()).post('/api/sbase/search').send({ q: 'coque', sources: ['1688'] }).expect(200);
-    const second = await request(app()).post('/api/sbase/search').send({ q: 'coque', sources: ['1688'] }).expect(200);
-    expect(second.body.data.groups[0].cached).toBe(true);
-    // run + poll + dataset مرة واحدة فقط.
-    expect(calls).toHaveLength(3);
-  });
 
-  test('البطاقة عبر Apify: الوزن المعلن يغذّي الشحن في محرّك السعر', async () => {
-    stubApify(apifyFlow([detailRow]));
-    const response = await request(app()).post('/api/sbase/item').send({ source: '1688', id: '928596422357' }).expect(200);
-    const detail = response.body.data.detail;
-    expect(detail).toMatchObject({
-      amount: 4.5, currency: 'CNY', weightKg: 0.045, seller: '深圳市罗湖区洪星电子商行',
-    });
-    const estimate = response.body.data.detail.priceEstimate;
-    // 45 غرام = 0.045kg × 12 TND/kg = 0.54 TND شحن حقيقي، موش وزن تصنيف افتراضي.
-    expect(estimate.freightTND).toBeCloseTo(0.54, 3);
-    // البطاقة تحسب التوصيل المنزلي (السطر الوحيد في الشاشة).
-    expect(estimate.localDeliveryTND).toBe(7);
-    expect(response.body.data.costUsd).toBeCloseTo(0.00899, 5);
-  });
 
-  test('البطاقة بالرابط بلا معرّف: offerIds يقبل detail.1688.com (موثّق)', async () => {
-    stubApify(apifyFlow([{
-      offerId: '857511694718', title: 'Cable USB-C', priceCny: 1.2, currency: 'CNY',
-      url: 'https://detail.1688.com/offer/857511694718.html',
-    }]));
-    const response = await request(app())
-      .post('/api/sbase/item')
-      .send({ source: '1688', url: 'https://detail.1688.com/offer/857511694718.html' })
-      .expect(200);
-    expect(response.body.data.detail).toMatchObject({ title: 'Cable USB-C', amount: 1.2 });
-  });
 
-  test('مصدر غير معروف ⇒ 404 صريح، ومعرّف ناقص ⇒ 400، وبلا مفتاح ⇒ 503', async () => {
-    const unknown = await request(app()).post('/api/sbase/item').send({ source: 'alibaba', id: '100500' }).expect(404);
-    expect(unknown.body.code).toBe('UNKNOWN_SOURCE');
 
-    const missing = await request(app()).post('/api/sbase/item').send({ source: '1688', title: 'x' }).expect(400);
-    expect(missing.body.code).toBe('ITEM_ID_REQUIRED');
 
-    delete process.env.APIFY_TOKEN;
-    const noKey = await request(app()).post('/api/sbase/item').send({ source: '1688', id: '928596422357' }).expect(503);
-    expect(noKey.body.code).toBe('APIFY_NOT_CONFIGURED');
-  });
 
-  test('كل نتيجة بحث تحمل تقدير TND من محرّك السعر المنزلي', async () => {
-    stubApify(apifyFlow([searchRow]));
-    const response = await request(app())
-      .post('/api/sbase/search')
-      .send({ q: 'coque', sources: ['1688'] })
-      .expect(200);
 
-    const estimate = response.body.data.groups[0].items[0].priceEstimate;
-    expect(estimate).toMatchObject({ currency: 'CNY', amount: 15.5 });
-    expect(estimate.totalTND).toBeGreaterThan(estimate.productTND);
-    expect(estimate.productTND).toBeCloseTo(15.5 * 0.43 * 1.03, 1);
-    expect(estimate.rateTND).toBeCloseTo(0.4429, 3);
-    expect(estimate.pricingVersion).toBe(7);
-    // سطر النتائج ما يحسبش التوصيل المنزلي.
-    expect(estimate.localDeliveryTND).toBe(0);
-  });
 
-  test('بلا محرّك سعر: التقدير null — ما ناخترعوش تفا', async () => {
-    stubApify(apifyFlow([searchRow]));
-    const response = await request(app({ pricingRules: null }))
-      .post('/api/sbase/search')
-      .send({ q: 'coque', sources: ['1688'] })
-      .expect(200);
-    expect(response.body.data.groups[0].items[0].priceEstimate).toBeNull();
-  });
-
-  /** حالة AliExpress الموثّقة: run ينجح + dataset بصفوف المنتجات. */
-  const aliexpressFlow = (rows: unknown[]) => [
-    (url: string) => (url.includes('/v2/acts/piotrv1001~aliexpress-image-search-scraper/runs')
-      ? new Response(JSON.stringify({ data: { id: 'run_ae', status: 'READY', defaultDatasetId: 'ds_ae' } }), { status: 200 })
-      : null),
-    (url: string) => (url.includes('/v2/actor-runs/run_ae')
-      ? new Response(JSON.stringify({ data: { id: 'run_ae', status: 'SUCCEEDED', defaultDatasetId: 'ds_ae' } }), { status: 200 })
-      : null),
-    (url: string) => (url.includes('/v2/datasets/ds_ae/items') ? new Response(JSON.stringify(rows), { status: 200 }) : null),
-  ];
-
-  /** صفّ AliExpress الموثّق حرفياً على صفحة الـactor (مثال من run حقيقي، US/USD). */
-  const aliexpressRow = {
-    queryImage: 'https://example.com/photo.jpg',
-    rank: 1,
-    isBestMatch: true,
-    productId: '1005012800262062',
-    url: 'https://www.aliexpress.com/item/1005012800262062.html',
-    title: '10-100Pcs Artificial Strawberries Fake Plastic Fruit for Home Kitchen Garden Decoration',
-    image: 'https://ae-pic-a1.aliexpress-media.com/kf/Sbf5a5b9337a442c99336f7e29821977fx.jpg',
-    price: 1.09,
-    originalPrice: 5.14,
-    discountPercent: 78,
-    unitPrice: 0.11,
-    unitLabel: 'pc',
-    currency: 'USD',
-    isNewShopperPrice: true,
-    rating: 5,
-    sold: 78,
-    soldText: '78 sold',
-    launchedAt: '2026-07-23',
-    sellingPoints: ['$1.04 each, ≥ 2 pieces'],
-    isChoice: true,
-    shipTo: 'US',
-    scrapedAt: '2026-10-20T06:02:28.652Z',
-  };
-
-  test('الصورة تمرّ على 1688 وحدها: base64 بلا نشر ولا سَبر، ومجموعتها بكلفتها (قرار الهوية 27/11)', async () => {
-    const calls = stubApify([
-      (url, init) => {
-        if (!url.includes('topapi--image-search-1688-api.apify.actor/search')) return null;
-        expect(init?.method).toBe('POST');
-        const sent = JSON.parse(String(init?.body));
-        // الصورة تُرسل base64 خام — لا data URI، لا رابط photo/… عندنا.
-        expect(sent.imageBase64).toMatch(/^[A-Za-z0-9+/=]+$/);
-        expect(sent.maxResults).toBe(5);
-        expect(sent.excludeAds).toBe(true);
-        return new Response(JSON.stringify({
-          ok: true, count: 1,
-          items: [{
-            offerId: '927875250705', title: '手机壳', titleEn: 'Cross-border phone case',
-            detailUrl: 'https://detail.1688.com/offer/927875250705.html', image: 'https://cbu01.alicdn.com/m.jpg',
-            price: 7.5, currency: 'CNY', minOrderQuantity: 50, supplier: { companyName: '佛山三丰' },
-          }],
-          meta: { totalMatches: 12, nextOffset: 1 },
-        }), { status: 200 });
-      },
-    ]);
-
-    const response = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(200);
-
-    // نداء 1688 واحد (Server actor) — وخروج Ali: ما فماش أي نداء run/dataset إطلاقاً.
-    expect(calls.filter((call) => call.url.includes('topapi--image-search-1688-api'))).toHaveLength(1);
-    expect(calls.filter((call) => call.url.includes('/v2/acts/') || call.url.includes('/v2/actor-runs/'))).toHaveLength(0);
-    const data = response.body.data;
-    expect(data.provider).toBe('apify');
-    expect(data).toMatchObject({ mode: 'image', count: 1, stores: ['1688'] });
-    expect(data.groups).toHaveLength(1);
-    expect(data.groups[0]).toMatchObject({ source: { id: '1688' }, status: 'ok', count: 1, costUsd: 0.001, error: null });
-    expect(data.items[0]).toMatchObject({ store: '1688', title: 'Cross-border phone case', amount: 7.5, currency: 'CNY', moq: '50' });
-    // الفاتورة الكلية = 0.001 فقط — الرصيد يعيش 21 ضعفاً أطول للاستعلام.
-    expect(data.costUsd).toBeCloseTo(0.001, 5);
-    expect(data.photoExpiresAt).toBeUndefined();
-    expect(data.items[0].url).toBe('https://detail.1688.com/offer/927875250705.html');
-  });
-
-  test('التعمير التدريجي: ?stores=1688 يستجوب 1688 وحدها — AliExpress ما يُندَّىش أصلاً', async () => {
-    const calls = stubApify([
-      (url) => (url.includes('topapi--image-search-1688-api.apify.actor/search')
-        ? new Response(JSON.stringify({
-          ok: true, count: 1,
-          items: [{
-            offerId: '927875250705', title: '手机壳', titleEn: 'Cross-border phone case',
-            detailUrl: 'https://detail.1688.com/offer/927875250705.html', image: 'https://cbu01.alicdn.com/m.jpg',
-            price: 7.5, currency: 'CNY', minOrderQuantity: 50, supplier: { companyName: '佛山三丰' },
-          }],
-        }), { status: 200 })
-        : null),
-    ]);
-    const response = await request(app())
-      .post('/api/sbase/image?stores=1688')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(200);
-    // الـactor المستبعد ما تُفتحش ولا صفحة من عنده — حصر صارم لا تخفية.
-    expect(calls.filter((call) => call.url.includes('aliexpress'))).toHaveLength(0);
-    const data = response.body.data;
-    expect(data.groups).toHaveLength(1);
-    expect(data.groups[0]).toMatchObject({ source: { id: '1688' }, status: 'ok', count: 1, costUsd: 0.001 });
-    expect(data.stores).toEqual(['1688']);
-    expect(data.costUsd).toBeCloseTo(0.001, 5);
-  });
-
-  test('?stores باسم غريب ⇒ 400 SBASE_STORE_UNKNOWN بلا أي نداء مدفوع', async () => {
-    const calls = stubApify([
-      () => new Response(JSON.stringify({ ok: true, count: 0, items: [] }), { status: 200 }),
-    ]);
-    const response = await request(app())
-      .post('/api/sbase/image?stores=khayr')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(400);
-    expect(response.body.code).toBe('SBASE_STORE_UNKNOWN');
-    // الرفض المحلي قبل أي actor — صفر فاتورة.
-    expect(calls).toHaveLength(0);
-  });
-
-  test('فشل المزوّد لا يُتنكّر: المجموعة تحمل كودها الحقيقي والفشل غير مفوتر (مخزن وحيد)', async () => {
-    stubApify([
-      // 1688 تردّ 429 — المجموعة تقولها كما هي، والفاتورة صفر.
-      () => new Response(JSON.stringify({ error: { type: 'slow-down' } }), { status: 429 }),
-    ]);
-    const response = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(429);
-    // المخزن الوحيد فاشل ⇒ الخطأ الصادق كاملاً: 429 بكوده، والمجموعة تحمل
-    // الحقيقة (groups في الردّ)، والفاتورة صفر — ما يتخفّاش في «لا نتائج».
-    expect(response.body.code).toBe('SBASE_IMAGE_RATE_LIMITED');
-    const groups = response.body.groups as Array<{ source: { id: string }; status: string; count: number; costUsd: number }>;
-    expect(groups[0]).toMatchObject({
-      source: { id: '1688' }, status: 'error', count: 0, costUsd: 0,
-    });
-  });
-
-  test('الصورة: صفوف فشل AliExpress الموثّقة كل واحدة بمعناها (no_matches مجّانية · image_error مرفوضة · failed فشل)', async () => {
-    // no_matches = حالة عادية مجّانية: تردّ فارغة ما تمسّش كخطأ.
-    stubApify(aliexpressFlow([{ queryImage: 'q', status: 'no_matches', error: 'no matches after 3 uploads' }]));
-    const empty = await searchApifyAliexpressByImage('QUJDREVG', { pollIntervalMs: 1 });
-    expect(empty.data.items).toEqual([]);
-    expect(empty.async).toBe(true);
-
-    stubApify(aliexpressFlow([{ queryImage: 'q', status: 'image_error', error: 'unreadable image' }]));
-    await expect(searchApifyAliexpressByImage('QUJDREVG', { pollIntervalMs: 1 }))
-      .rejects.toMatchObject({ code: 'SBASE_IMAGE_STORE_REFUSED', status: 502 });
-
-    stubApify(aliexpressFlow([{ queryImage: 'q', status: 'failed', error: 'actor crashed' }]));
-    await expect(searchApifyAliexpressByImage('QUJDREVG', { pollIntervalMs: 1 }))
-      .rejects.toMatchObject({ code: 'APIFY_FAILED', status: 502 });
-  });
-
-  test('الصورة: 0 نتائج تُعرض «empty» — والفاتورة صفر (مجّاني، قرار الهوية: مخزن وحيد)', async () => {
-    stubApify([
-      (url) => (url.includes('topapi--image-search-1688-api.apify.actor/search')
-        ? new Response(JSON.stringify({
-          ok: true, count: 0, items: [], meta: { totalMatches: 0, nextOffset: null, charged: { match: 0 } },
-        }), { status: 200 })
-        : null),
-    ]);
-    const response = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(200);
-    const data = response.body.data;
-    expect(data).toMatchObject({ status: 'empty', count: 0, items: [], stores: [] });
-    expect(data.groups[0]).toMatchObject({ status: 'empty', count: 0, costUsd: 0 });
-    expect(data.costUsd).toBe(0);
-  });
 
   test('الصورة: بلا ملف ⇒ 400 صريح', async () => {
     const response = await request(app()).post('/api/sbase/image').expect(400);
@@ -927,46 +653,41 @@ describe('S Base — المسارات', () => {
    * 26/11/2026 — الشاشة كانت تعرض «فشل البحث / صورة غير صالحة» رغم أن الصورة
    * سليمة: العطب عند المزوّد. فشل المزوّد لا يُتنكّر أبداً في هيئة «صورة غالطة».
    */
-  test('الصورة: رفض المزوّد يحتفظ بمعناه الحقيقي (402 · 429 · timeout)', async () => {
-    stubApify([() => new Response(JSON.stringify({ error: { type: 'insufficient balance' } }), { status: 402 })]);
-    const balance = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(402);
-    expect(balance.body.code).toBe('SBASE_IMAGE_BALANCE');
-    expect(balance.body.providerCode).toBe('APIFY_BALANCE');
 
-    stubApify([() => new Response(JSON.stringify({ error: { type: 'slow-down' } }), { status: 429 })]);
-    const limited = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(429);
-    expect(limited.body.code).toBe('SBASE_IMAGE_RATE_LIMITED');
-
-    stubApify([() => { throw new DOMException('timeout', 'TimeoutError'); }]);
-    const slow = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(504);
-    expect(slow.body.code).toBe('SBASE_IMAGE_TIMEOUT');
-  });
-
-  test('الصورة: غلطة في طلبنا لا تُعرض «1688 ما قراش صورتك»', async () => {
-    // 26/11/2026 — شوهنا في حيّ: جسم طلب مشكّل غلط، والشاشة لومت الصورة.
-    stubApify([() => new Response(JSON.stringify({
-      error: { type: 'parameter validation failed: /maxResults: expected integer, but got string' },
-    }), { status: 400 })]);
-    const response = await request(app())
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' })
-      .expect(502);
-    expect(response.body.code).toBe('SBASE_IMAGE_REQUEST_INVALID');
-  });
 
   test('الصورة: صورة تعذّر فكّها فعلاً تبقى 400 SBASE_IMAGE_INVALID (الغلطة العميلية الوحيدة)', () => {
     const failure = sbaseImageFailureFrom(Object.assign(new Error('Format non supporté'), { code: 'INVALID_IMAGE' }));
     expect(failure.code).toBe('SBASE_IMAGE_INVALID');
     expect(failure.status).toBe(400);
+  });
+});
+
+/* ─── بوابة الإلغاء الكامل (أمر المالك 28/11: «تلغي نظام apify كاملاً دون أي أثر») ───
+ * المسار القديم معطّل **افتراضياً بلا أي env**: كل نداء يرفض 503 SBASE_APIFY_DISABLED
+ * قبل أي استهلاك، وreadiness يعلن ذلك. الرجوع الطارئ فقط: SBASE_APIFY_ENABLED. */
+describe('S Base — بوابة إلغاء Apify (الافتراضي الجديد)', () => {
+  test('البحث القديم يرفض 503 قبل أي استهلاك — Z Sourcing (Nexscope) هو المسار النشط', async () => {
+    const response = await request(app()).post('/api/sbase/search').send({ q: 'yoga mat' });
+    expect(response.status).toBe(503);
+    expect(response.body.code).toBe('SBASE_APIFY_DISABLED');
+    expect(response.body.error).toContain('SBASE_APIFY_ENABLED');
+  });
+
+  test('الصورة القديمة ترفض 503 — ولا نداء مدفوع ولا ملف مُستهلك', async () => {
+    const response = await request(app())
+      .post('/api/sbase/image')
+      .field('stores', '1688')
+      .attach('image', Buffer.from('%PNG-invalid'), { filename: 'x.png', contentType: 'image/png' });
+    expect(response.status).toBe(503);
+    expect(response.body.code).toBe('SBASE_APIFY_DISABLED');
+  });
+
+  test('بطاقة التفاصيل القديمة ترفض 503 — والreadiness يعلن legacyApifyDisabled=true', async () => {
+    const card = await request(app()).post('/api/sbase/item').send({ source: '1688', offerId: '802567162833' });
+    expect(card.status).toBe(503);
+    expect(card.body.code).toBe('SBASE_APIFY_DISABLED');
+    const health = await request(app()).get('/api/sbase/health');
+    expect(health.body.data.legacyApifyDisabled).toBe(true);
   });
 });
 
@@ -1001,30 +722,3 @@ describe('S Base — isolation', () => {
   });
 });
 
-describe('S Base — حارس الميزانية اليومية (P1-A(a) — D22 v1.1)', () => {
-  test('البحث: الحارس المحقون يرفض قبل أي نداء مدفوع — الكود الصادق يصل للمجموعة', async () => {
-    const calls = stubApify([]);
-    const instance = app({
-      checkBudget: () => { throw new SbaseError('SOURCE_BUDGET_EXCEEDED', 'سقف اليوم بلغ حدّه.', 503); },
-    });
-    const res = await request(instance).post('/api/sbase/search').send({ q: 'mini traceur' });
-    expect(res.status).toBe(200);
-    const group = res.body.data.groups[0];
-    expect(group.status).toBe('error');
-    expect(group.error.code).toBe('SOURCE_BUDGET_EXCEEDED');
-    expect(group.error.message).toContain('سقف');
-    expect(calls.length).toBe(0); // الحجز قبل الصرف: ما فماش حجز، ما فماش نداء.
-  });
-
-  test('الصورة: الرفض بكود القناة المستقل — لا يتلبس «مزوّد نازل» ولا «صورة غالطة»', async () => {
-    const instance = app({
-      checkBudget: () => { throw new SbaseError('SOURCE_BUDGET_EXCEEDED', 'سقف اليوم بلغ حدّه.', 503); },
-    });
-    const res = await request(instance)
-      .post('/api/sbase/image')
-      .attach('image', PHOTO, { filename: 'photo.png', contentType: 'image/png' });
-    expect(res.status).toBe(503);
-    expect(res.body.code).toBe('SBASE_IMAGE_BUDGET_EXCEEDED');
-    expect(res.body.providerCode).toBe('SOURCE_BUDGET_EXCEEDED');
-  });
-});

@@ -143,15 +143,17 @@ export function apifyImageActor(): string {
  * (الشكل الموثّق على صفحة الـactor).
  */
 /**
- * عَلَم مسار Apify القديم (أمر المالك 28/11 — المرحلة 2 من أمر Z Sourcing):
- * `SBASE_APIFY_DISABLED` truthy ⇒ كل نداءات Apify في sbase تُرفض **قبل أي
- * استهلاك** بكود صادق، والكود والإعدادات تبقى سليمة للرجوع والمقارنة
- * («ممنوع حذف Apify نهائياً في هذه المرحلة»). الافتراضي: المسار القديم نشط —
- * لا شيء يتغير حتى يقرر المالك قلب العلم عند إطلاق Z Sourcing/Nexscope.
+ * عَلَم مسار Apify القديم — **الإلغاء الكامل** (أمر المالك 28/11 مساءً:
+ * «تلغي نظام apify كاملاً دون أي أثر»). الانعكاس: المسار القديم **معطّل
+ * افتراضياً الآن** — لا نداء Apify يمر حتى لو نُسي env، صفر استهلاك رصيد.
+ * الكود والإعدادات تبقى سليمة للرجوع والمقارنة (قاعدة «حافظ على النسخ
+ * الاحتياطية» — العطل مصدر لا سلوك): `SBASE_APIFY_ENABLED` truthy فقط
+ * (مفتاح طوارئ صريح لا يُضبط على Render) يعيد تشغيل المسار القديم.
  */
 export function isApifyLegacyDisabled(): boolean {
-  const raw = (process.env.SBASE_APIFY_DISABLED ?? '').trim().toLowerCase();
-  return raw === '1' || raw === 'true' || raw === 'yes' || raw === 'on';
+  const raw = (process.env.SBASE_APIFY_ENABLED ?? '').trim().toLowerCase();
+  const enabled = raw === '1' || raw === 'true' || raw === 'yes' || raw === 'on';
+  return !enabled;
 }
 
 export function apifyImageEndpoint(): string {

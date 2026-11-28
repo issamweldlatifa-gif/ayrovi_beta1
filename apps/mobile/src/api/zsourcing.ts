@@ -39,9 +39,12 @@ export interface ZsourcingSearchPayload {
   pageInfo: { pageIndex: number; pageSize: number; hasMore: boolean | null };
   endpointCalled: string;
   durationMs: number;
-  /** كلمة البحث الصينية المستعملة فعلاً + هل ترجمت آلياً (شفافية الأمر §4). */
+  /** كلمة البحث المستعملة فعلاً (كما ممرّت للمزوّد) + شفافية الأمر §4. */
   zhQueryUsed?: string;
+  /** يبقى false دائماً — لا ترجمة عندنا (تصحيح المالك 28/11: لا AI في البحث). */
   translated?: boolean;
+  /** الكلمة الممرّرة صينية؟ — تلميح شفافية للواجهة (الموثّق: صينية ≤50). */
+  queryIsChinese?: boolean;
 }
 
 export interface ZsourcingTier { min: number; max: number | null; price: number | null }

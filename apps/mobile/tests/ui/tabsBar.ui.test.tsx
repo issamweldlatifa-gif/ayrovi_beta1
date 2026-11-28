@@ -122,13 +122,13 @@ describe('TabsLayout — barre inférieure pleine, affleurante en bas et famille
       'lens',
       'sonim',
       'aywebs',
-      'sbase',
+      'zsourcing',
       'account',
       'social',
       'gift-cards',
       'cart',
     ]);
-    for (const tabName of ['index', 'lens', 'sonim', 'aywebs', 'sbase', 'account']) {
+    for (const tabName of ['index', 'lens', 'sonim', 'aywebs', 'zsourcing', 'account']) {
       const entry = mockCapturedScreens.find((s) => s.name === tabName);
       const iconSlot = entry?.options.tabBarIconStyle as { width: number; height: number };
       expect(iconSlot.width).toBe(28);
@@ -138,7 +138,7 @@ describe('TabsLayout — barre inférieure pleine, affleurante en bas et famille
     expect(mockCapturedScreenOptions?.tabBarShowLabel).toBe(false);
     expect(mockCapturedScreens.find(s => s.name === 'social')?.options.href).toBeNull();
     expect(mockCapturedScreens.filter(s => s.options.href !== null)).toHaveLength(6);
-    for (const name of ['index', 'lens', 'sonim', 'aywebs', 'sbase', 'account']) {
+    for (const name of ['index', 'lens', 'sonim', 'aywebs', 'zsourcing', 'account']) {
       expect(mockCapturedScreens.find(s => s.name === name)?.options.tabBarAccessibilityLabel).toBeTruthy();
     }
     const aywebsEntry = mockCapturedScreens.find((s) => s.name === 'aywebs');

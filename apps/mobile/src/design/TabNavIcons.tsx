@@ -76,6 +76,19 @@ export function TabSbaseIcon({ size, focused }: TabNavIconProps) {
     </Svg>
   </TabGlyphFrame>;
 }
+/**
+ * Z Sourcing — صندوق التوريد (أيقونته الخاصة الواضحة، أمر المالك 28/11):
+ * مكعّب بخطّه العلوي — «بحث واكتشاف وتوريد». نفس الشبكة 24 ونفس السماكة.
+ */
+export function TabSourcingIcon({ size, focused }: TabNavIconProps) {
+  const { dim, ink } = useIcon(size);
+  return <TabGlyphFrame dim={dim} focused={focused} ink={ink}>
+    <Svg width={dim} height={dim} viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth={TAB_ICON_STROKE} strokeLinecap="round" strokeLinejoin="round">
+      <Path d="M3.5 8.3 12 4l8.5 4.3v7.4L12 20l-8.5-4.3Z" />
+      <Path d="M3.5 8.3 12 12.6l8.5-4.3M12 12.6V20" />
+    </Svg>
+  </TabGlyphFrame>;
+}
 export function TabLensIcon(props: TabNavIconProps) { return <StrokeGlyph {...props} kind="lens" />; }
 export function TabAyWebsIcon(props: TabNavIconProps) { return <StrokeGlyph {...props} kind="search" />; }
 export const TabAywebsPawIcon = TabAyWebsIcon;

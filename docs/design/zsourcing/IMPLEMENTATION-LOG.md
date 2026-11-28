@@ -105,3 +105,16 @@
 **نتيجة الجولة الحية (run 46171878321 — commit 6586b49):** ① ✓ (200، 10 منتجات حقيقية) · ② ✓ · **③ ✓ قبولية §6 حيّاً — شرائح=1 · متغيرات=2 · صور=18 · مورّد=نعم** · ④ ✓ · **⑤ ✗ حاجب بيئي معلن أدناه**. zsourcing suite **28/28** (أُضيف اختبارا الشكل الحي) · tsc نظيف.
 
 **حاجب ⑤ وحيد (قرار مالك):** الترجمة الآلية ترفض 503 `ZS_TRANSLATION_UNAVAILABLE` بصدق — الجذر بالكود: AI Core يوجّه `responses()` إلى **AnthropicAdapter حصراً** (`src/ai-core/core.ts` — OpenAI مرشّح غير مُوجَّه) و`isConfigured` = وجود `ANTHROPIC_API_KEY` (`src/ai-core/adapters/anthropic/AnthropicAdapter.ts:300`)، ومفاتيح Render المنصوبة NEXSCOPE+OPENAI فقط ⇒ NOT_CONFIGURED. الخياران: (أ) إضافة `ANTHROPIC_API_KEY` إلى Render env، أو (ب) إذن مالك بتغيير توجيه AI Core (fallback نحو المرشّح OpenAI) — (ب) تلمس نظاماً آخر فلا تُنفَّذ دون إذن.
+
+## إلغاء Apify كاملاً + أيقونة Z Sourcing الواضحة — **منفّذ (28/11 مساءً، أمر المالك)**
+
+**أمر المالك الجديد** («تلغي نظام apify كاملاً دون أي أثر وتحط نظام جديد في أيقونة نتاعو واضح») يعكس صراحة قاعدة «لا حذف Apify» السابقة — والقاعدة الأحدث هي الحاكمة.
+
+| النطاق | التنفيذ |
+|---|---|
+| الخادم | `isApifyLegacyDisabled` منعكس: **معطّل افتراضياً بلا أي env** — كل مسارات apify القديمة (search/item/image) ترفض 503 `SBASE_APIFY_DISABLED` قبل أي استهلاك؛ الرجوع الطارئ فقط بمفتاح صريح `SBASE_APIFY_ENABLED` (لا يُضبط على Render). الكود يبقى للرجوع والمقارنة (قاعدة النسخ الاحتياطية) |
+| الواجهة | تبويب **S Base القديم حذف كلياً بلا أي أثر**: `(tabs)/sbase.tsx` + `app/sbase/item.tsx` + `features/sbase/` (SbaseScreens 735 سطراً + ItemScreen + logic + Skeleton) + `api/sbase.ts` + مفاتيح i18n الميتة (`tabs.sbase` + 101×2 `sbase.*`) + اختبار واجهته |
+| الأيقونة | تبويب جديد `zsourcing` في نفس الخانة بأيقونة **صندوق التوريد** (`TabSourcingIcon` — نفس الشبكة 24/الخط 1.5) وlabel `tabs.zsourcing` (Sourcing / التوريد) — السلة زرها الواضح في رأس الشاشة (`zs-open-cart` → `/zsourcing/cart`) |
+| الجامع | ④ محدّث: يتوقع `legacyApifyDisabled=true` بعد النشر |
+| اختبار البوابة | describe جديد في `tests/sbase.test.ts`: المسارات الثلاثة القديمة ترفض 503 + readiness يعلن الإلغاء — 33 محفوظة للرجوع + 3 بوابة = 36 |
+| suites | zsourcing 28/28 · sbase 36/36 · موبايل vitest 1392/1395 (3 bridge env-only معروفة) · jest UI zsourcing 12/12 · tsc نظيفان |

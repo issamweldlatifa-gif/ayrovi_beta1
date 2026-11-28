@@ -17,7 +17,7 @@ import { Router, type Request, type Response } from 'express';
 import { normalizeUploadedImage } from '../services/imageValidation';
 import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
-import { translateQueryToZh } from './translation';
+import { prepareSearchQuery } from './translation';
 
 interface JsonRpcRequest { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: Record<string, unknown> }
 
@@ -32,11 +32,11 @@ function rpcError(id: unknown, code: number, message: string, data?: unknown) {
 const TOOLS = [
   {
     name: 'zsourcing_search',
-    description: 'يبحث منتجات الجملة الصينية (1688) بالكلمات — تترجم طبقة Z Sourcing الكلمة إلى الصينية المبسّطة آلياً وتُرجع المنتجات بأسعارها يوان وMOQ والمورّد.',
+    description: 'يبحث منتجات الجملة الصينية (1688) بالكلمات — كلمة البحث تُمرَّر كما هي إلى المزوّد بلا أي ترجمة (قرار المالك: لا AI في البحث). الموثّق: كلمة صينية مبسّطة ≤50 حرفاً؛ تُرجع المنتجات بأسعارها يوان وMOQ والمورّد.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'كلمة البحث بأي لغة (تُترجم آلياً) أو صينية مبسّطة' },
+        query: { type: 'string', description: 'كلمة البحث كما هي (الوثائق الرسمية للمزوّد: صينية مبسّطة ≤50)' },
         pageIndex: { type: 'integer', minimum: 1 },
         pageSize: { type: 'integer', minimum: 10, maximum: 100 },
         sortField: { type: 'string', enum: ['price', 'saleCount30d', 'orderCount30d'] },
@@ -76,9 +76,9 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
   if (name === 'zsourcing_search') {
     const query = typeof args.query === 'string' ? args.query.trim() : '';
     if (!query) throw new ZSourcingError('ZS_QUERY_EMPTY', 'كلمة البحث مطلوبة.', 400);
-    const translation = await translateQueryToZh(query);
+    const prepared = prepareSearchQuery(query);
     const result = await provider.searchByKeyword({
-      zhQuery: translation.zh,
+      zhQuery: prepared.effective,
       ...(Number(args.pageIndex) > 0 ? { pageIndex: Number(args.pageIndex) } : {}),
       ...(Number(args.pageSize) > 0 ? { pageSize: Number(args.pageSize) } : {}),
       ...(typeof args.sortField === 'string' && ['price', 'saleCount30d', 'orderCount30d'].includes(args.sortField) ? { sortField: args.sortField } : {}),
@@ -88,7 +88,7 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
     });
     // لCLEAN: ملخّص نصي + نموذج موحّد مقتطع (بلا raw الكامل — الاقتصاد في السياق).
     return {
-      summary: `${result.products.length} منتج · البحث المستعمل: «${translation.zh}»${translation.translated ? ' (مترجم آلياً)' : ''}`,
+      summary: `${result.products.length} منتج · البحث المستعمل: «${prepared.effective}»`,
       products: result.products.slice(0, 10).map((product) => ({
         offerId: product.offerId,
         title: product.title,

@@ -167,7 +167,7 @@ describe('Z Sourcing — المنطق النقي', () => {
 
   test('رسائل الأخطاء الصادقة — كود الخادم يُترجَم بلغة المستخدم', () => {
     expect(mapZsourcingFailure({ code: 'ZS_NEXSCOPE_NOT_CONFIGURED' })).toEqual({ kind: 'notConfigured' });
-    expect(mapZsourcingFailure({ code: 'ZS_TRANSLATION_UNAVAILABLE' })).toEqual({ kind: 'translation' });
+    expect(mapZsourcingFailure({ code: 'ZS_QUERY_TOO_LONG' })).toEqual({ kind: 'queryTooLong' });
     expect(mapZsourcingFailure({ code: 'ZS_NEXSCOPE_RATE_LIMIT' })).toEqual({ kind: 'rateLimit' });
     expect(mapZsourcingFailure({ code: 'ZS_WEIRD' })).toEqual({ kind: 'generic', code: 'ZS_WEIRD' });
   });
@@ -204,14 +204,15 @@ describe('Z Sourcing — بطاقة نتائج المنتج', () => {
 
 /* ─── البحث (أمر §4) ─── */
 describe('Z Sourcing — شاشة البحث', () => {
-  test('بحث بالكلمات: النتائج الحقيقية + حالة البحث بالشفافية (zh + هل ترجمت)', async () => {
+  test('بحث بالكلمات: النتائج الحقيقية + حالة البحث بالشفافية (الكلمة كما ممرّت + صينية؟)', async () => {
     const payload: ZsourcingSearchPayload = {
       products: [SEARCH_ITEM],
       pageInfo: { pageIndex: 1, pageSize: 20, hasMore: null },
       endpointCalled: 'dl/productSearch',
       durationMs: 431,
       zhQueryUsed: '瑜伽垫',
-      translated: true,
+      translated: false,
+      queryIsChinese: true,
     };
     mockedSearch.mockResolvedValueOnce(payload);
     render(<Providers><ZsourcingSearchScreen /></Providers>);
@@ -234,7 +235,7 @@ describe('Z Sourcing — شاشة البحث', () => {
   });
 
   test('لا نتائج إضافية ⇒ تُعلَن ولا زر وهمي', async () => {
-    mockedSearch.mockResolvedValueOnce({ products: [], pageInfo: { pageIndex: 1, pageSize: 20, hasMore: null }, endpointCalled: 'x', durationMs: 90, zhQueryUsed: '包', translated: false });
+    mockedSearch.mockResolvedValueOnce({ products: [], pageInfo: { pageIndex: 1, pageSize: 20, hasMore: null }, endpointCalled: 'x', durationMs: 90, zhQueryUsed: '包', translated: false, queryIsChinese: true });
     render(<Providers><ZsourcingSearchScreen /></Providers>);
     fireEvent.changeText(screen.getByTestId('zs-query'), '包');
     fireEvent.press(screen.getByTestId('zs-search'));

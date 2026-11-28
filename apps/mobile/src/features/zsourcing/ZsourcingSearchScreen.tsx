@@ -54,7 +54,7 @@ export function ZsourcingSearchScreen() {
   const [failure, setFailure] = useState<ReturnType<typeof mapZsourcingFailure> | null>(null);
   const [products, setProducts] = useState<ZsourcingItem[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
-  const [info, setInfo] = useState<{ count: number; durationMs: number; zh: string; translated: boolean } | null>(null);
+  const [info, setInfo] = useState<{ count: number; durationMs: number; zh: string; isChinese: boolean } | null>(null);
   const [noMore, setNoMore] = useState(false);
   const [addedOfferId, setAddedOfferId] = useState<string | null>(null);
 
@@ -87,7 +87,7 @@ export function ZsourcingSearchScreen() {
         count: list.length,
         durationMs: payload.durationMs,
         zh: payload.zhQueryUsed ?? query.trim(),
-        translated: payload.translated === true,
+        isChinese: payload.queryIsChinese !== false,
       });
     } catch (error) {
       setFailure(mapZsourcingFailure(error));
@@ -111,7 +111,7 @@ export function ZsourcingSearchScreen() {
     switch (value.kind) {
       case 'notConfigured': return t('zs.error.notConfigured');
       case 'rateLimit': return t('zs.error.rateLimit');
-      case 'translation': return t('zs.error.translation');
+      case 'queryTooLong': return t('zs.error.queryTooLong');
       case 'imageFormat': return t('zs.error.imageFormat');
       case 'generic': return t('zs.error.generic', { code: value.code });
     }
@@ -181,7 +181,7 @@ export function ZsourcingSearchScreen() {
       {info && !loading ? (
         <AppText testID="zs-status" variant="caption" color={theme.colors.muted}>
           {t('zs.search.status', { count: info.count, duration: info.durationMs, zh: info.zh })}
-          {info.translated ? ` ${t('zs.search.translated')}` : ''}
+          {!info.isChinese ? ` ${t('zs.search.notChinese')}` : ''}
         </AppText>
       ) : null}
 

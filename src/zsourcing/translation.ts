@@ -1,20 +1,18 @@
 /**
- * Z Sourcing — طبقة الترجمة إلى الصينية المبسّطة (وثائق Nexscope: keyWord صيني ≤50 حرفاً).
+ * Z Sourcing — تحضير كلمة البحث (تصحيح المالك 28/11: **لا AI في البحث إطلاقاً**).
  *
- * مبدأ المالك (D20 §7 + أمر Z Sourcing): لا استحواذ — الترجمة **adapter مستقلّ**
- * فوق AI Core (القدرات المشتركة)، وZ Sourcing يستهلكها لا يملكها.
- * المفتاح على الخادم حصراً؛ بلا مفتاح ⇒ رفض صادق — لا تمرير كلمات غير صينية
- * إلى Nexscope خلف كلفتها (درس الشواهد: البحث عن غير الصيني يهدر credits).
+ * AI Core لمحادثة CLEAN حصراً ولم يُفعَّل بعد — لا يُستهلك في البحث بالكلمات
+ * ولا بالصور. كلمة البحث تمرّ إلى المزوّد **كما هي**؛ zhQuery الصريحة لها
+ * الأولوية. الموثّق رسمياً: keyWord صيني مبسّط ≤50 حرفاً — وما زاد يُرفض
+ * بصدق قبل كلفة المزوّد. سلوك المزوّد مع غير الصينية يُرصد حيّاً بالجامع
+ * (LIVE-EVIDENCE.md) ويُعلن كما هو — لا تخمين ولا ترجمة عندنا.
  */
-import type { AiCompletionRequest } from '../ai-core/contracts';
-import { getZayroviAiCore } from '../ai-core/core';
-
 import { ZSourcingError } from './nexscope';
 
-const CACHE_MAX = 200;
-const cache = new Map<string, string>();
+/** الموثّق رسمياً من Nexscope: keyWord ≤50 حرفاً. */
+export const ZS_KEYWORD_MAX_LENGTH = 50;
 
-/** الأغلبية صينية؟ (لا نعيد ترجمة ما المزوّد يقبله أصلاً — صفر كلفة بلا داعٍ). */
+/** الأغلبية صينية؟ — شفافية للواجهة (تلميح المستعمل)، لا قرار ترجمة. */
 export function looksChinese(query: string): boolean {
   const trimmed = query.trim();
   if (!trimmed) return false;
@@ -22,72 +20,38 @@ export function looksChinese(query: string): boolean {
   return cjk * 2 >= trimmed.length;
 }
 
-const TRANSLATE_INSTRUCTIONS = [
-  'You translate retail search queries into Simplified Chinese for 1688 wholesale search.',
-  'Output ONLY the translation — one line, no quotes, no explanations, no pinyin.',
-  'Keep product nouns and material words (ex: leather bags → 女式真皮包). Never add words.',
-].join(' ');
-
-/** تنظيف مخرجات المزوّد: سطر واحد، بلا اقتباسات/ fences — ما عادش نؤمن مخرجات عشوائية. */
-function cleanTranslation(raw: string): string {
-  const line = raw
-    .split('\n')
-    .map((part) => part.trim())
-    .find((part) => part.length > 0) ?? '';
-  const stripped = line.replace(/^["'«`]+|["'»`]+$/g, '').replace(/^```(?:\w+)?|```$/g, '').trim();
-  return stripped.slice(0, 50); // الموثّق: keyWord ≤50 حرفاً
+export interface PreparedSearchQuery {
+  /** الكلمة التي تُرسل فعلاً إلى المزوّد — كما أدخلها المستعمل، بلا تحويل. */
+  effective: string;
+  /** مصدرها: صينية صريحة من المتصل (zhQuery) أو مرور مباشر للكلمة الأصلية. */
+  source: 'explicit-zh' | 'as-is';
 }
 
-export interface ZsourcingTranslation { zh: string; translated: boolean; cached: boolean }
-
-export async function translateQueryToZh(
-  query: string,
-  options: { timeoutMs?: number } = {},
-): Promise<ZsourcingTranslation> {
+/**
+ * التحضير الوحيد: صينية صريحة تُقدَّم، وإلا الكلمة تمر كما هي.
+ * ما زاد عن الموثّق (≤50) يُرفض بصدق قبل نداء المزوّد — لا هدر credits
+ * ولا كلمة مقتطعة لا يعرفها المستعمل.
+ */
+export function prepareSearchQuery(query: string, zhQuery?: string): PreparedSearchQuery {
+  const explicit = typeof zhQuery === 'string' ? zhQuery.trim() : '';
+  if (explicit) {
+    if (explicit.length > ZS_KEYWORD_MAX_LENGTH) {
+      throw new ZSourcingError(
+        'ZS_QUERY_TOO_LONG',
+        `zhQuery تتجاوز الموثّق (${ZS_KEYWORD_MAX_LENGTH} حرفاً) — أرسل صينية ≤${ZS_KEYWORD_MAX_LENGTH}.`,
+        400,
+      );
+    }
+    return { effective: explicit, source: 'explicit-zh' };
+  }
   const trimmed = query.trim();
-  if (looksChinese(trimmed)) return { zh: trimmed, translated: false, cached: false };
-
-  const cached = cache.get(trimmed);
-  if (cached) return { zh: cached, translated: true, cached: true };
-
-  const provider = getZayroviAiCore().responses();
-  if (!provider.isConfigured()) {
+  if (trimmed.length > ZS_KEYWORD_MAX_LENGTH) {
     throw new ZSourcingError(
-      'ZS_TRANSLATION_UNAVAILABLE',
-      'بحث الكلمات عند Nexscope يتطلّب صينية مبسّطة، وطبقة الترجمة غير مضبوطة على الخادم — استعمل بحث الصورة أو أدخل zhQuery صينياً.',
-      503,
+      'ZS_QUERY_TOO_LONG',
+      `كلمة البحث تتجاوز الموثّق (${ZS_KEYWORD_MAX_LENGTH} حرفاً) — ابحث بكلمة أقصر أو استعمل بحث الصورة.`,
+      400,
     );
   }
-
-  const request: AiCompletionRequest = {
-    workload: 'assistant',
-    modelClass: 'fast',
-    instructions: TRANSLATE_INSTRUCTIONS,
-    messages: [{ role: 'user', content: [{ type: 'text', text: trimmed.slice(0, 200) }] }],
-    maxOutputTokens: 80,
-    temperature: 0,
-  };
-  let raw = '';
-  try {
-    const result = await provider.complete(request, AbortSignal.timeout(options.timeoutMs ?? 12_000));
-    raw = result.textBlocks.join('');
-  } catch (error) {
-    throw new ZSourcingError('ZS_TRANSLATION_UNAVAILABLE', 'فشلت طبقة الترجمة — لم نمرّر كلمة غير مضمونة إلى المزوّد.', 503,
-      error instanceof Error ? error.name : null);
-  }
-  const zh = cleanTranslation(raw);
-  if (!zh) {
-    throw new ZSourcingError('ZS_TRANSLATION_UNAVAILABLE', 'الترجمة ردّت فارغة — لم نمرّر كلمة غير مضمونة إلى المزوّد.', 503);
-  }
-  if (cache.size >= CACHE_MAX) {
-    const oldest = cache.keys().next().value;
-    if (oldest !== undefined) cache.delete(oldest);
-  }
-  cache.set(trimmed, zh);
-  return { zh, translated: true, cached: false };
+  return { effective: trimmed, source: 'as-is' };
 }
 
-/** للاختبارات: تفريغ ذاكرة الترجمة (لا تأثير إنتاجياً). */
-export function resetZsourcingTranslationCacheForTests(): void {
-  cache.clear();
-}
