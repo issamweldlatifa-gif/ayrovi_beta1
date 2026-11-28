@@ -300,3 +300,74 @@ describe('Z Sourcing — مُوحِّد التفاصيل', () => {
     expect(view.supplier.name).toBeNull();
   });
 });
+
+/* ─── المرحلة 9: MCP لCLEAN فوق خدمات Z Sourcing (JSON-RPC 2.0) ─── */
+import request from 'supertest';
+import express from 'express';
+import { createZsourcingMcpRouter } from '../src/zsourcing/mcp';
+
+describe('Z Sourcing — طبقة أدوات MCP لCLEAN', () => {
+  function mcpApp() {
+    const instance = express();
+    instance.use(express.json());
+    instance.use('/api/zsourcing/mcp', createZsourcingMcpRouter());
+    return instance;
+  }
+
+  test('initialize: بروتوكول + إعلان قدرات الأدوات', async () => {
+    const res = await request(mcpApp()).post('/api/zsourcing/mcp').send({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+    expect(res.status).toBe(200);
+    expect(res.body.result.protocolVersion).toBe('2025-06-18');
+    expect(res.body.result.serverInfo.name).toBe('zayrovi-zsourcing');
+  });
+
+  test('tools/list: الأدوات الثلاث بمخططات موثّقة', async () => {
+    const res = await request(mcpApp()).post('/api/zsourcing/mcp').send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    const names = res.body.result.tools.map((tool: { name: string }) => tool.name);
+    expect(names).toEqual(['zsourcing_search', 'zsourcing_search_by_image', 'zsourcing_item_detail']);
+    expect(res.body.result.tools[0].inputSchema.required).toEqual(['query']);
+  });
+
+  test('tools/call zsourcing_search: نجاح بمحتوى منظّم بلا raw كامل (اقتصاد سياق CLEAN)', async () => {
+    stubFetch(() => envelopeOk({ products: [{ asin: '802567162833', company: 'مصنع', price: 1.2, quantityBegin: 2 }] }));
+    const res = await request(mcpApp()).post('/api/zsourcing/mcp').send({
+      jsonrpc: '2.0', id: 3, method: 'tools/call',
+      params: { name: 'zsourcing_search', arguments: { query: '瑜伽垫' } },
+    });
+    expect(res.body.result.isError).toBe(false);
+    const content = res.body.result.structuredContent;
+    expect(content.summary).toContain('منتج');
+    expect(content.products[0].offerId).toBe('802567162833');
+    expect(content.products[0].moq).toBe(2);
+    expect(JSON.parse(res.body.result.content[0].text).products).toHaveLength(1);
+  });
+
+  test('tools/call بخطأ المزوّد ⇒ isError=true بكودنا الصادق (CLEAN يفهم ولا يتوهّ)', async () => {
+    stubFetch(() => new Response(JSON.stringify({ code: 11209 }), { status: 200 }));
+    const res = await request(mcpApp()).post('/api/zsourcing/mcp').send({
+      jsonrpc: '2.0', id: 4, method: 'tools/call',
+      params: { name: 'zsourcing_search', arguments: { query: '包' } },
+    });
+    expect(res.body.result.isError).toBe(true);
+    expect(res.body.result.content[0].text).toContain('ZS_NEXSCOPE_AUTH');
+  });
+
+  test('أداة غير معروفة + طريقة غير معروفة ⇒ رفض صادق', async () => {
+    const unknownTool = await request(mcpApp()).post('/api/zsourcing/mcp').send({
+      jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'nope', arguments: {} },
+    });
+    expect(unknownTool.body.result.isError).toBe(true);
+    expect(unknownTool.body.result.content[0].text).toContain('ZS_TOOL_UNKNOWN');
+    const unknownMethod = await request(mcpApp()).post('/api/zsourcing/mcp').send({
+      jsonrpc: '2.0', id: 6, method: 'resources/list',
+    });
+    expect(unknownMethod.status).toBe(404);
+    expect(unknownMethod.body.error.code).toBe(-32601);
+  });
+
+  test('طلب بلا jsonrpc ⇒ 400 -32600', async () => {
+    const res = await request(mcpApp()).post('/api/zsourcing/mcp').send({ id: 7, method: 'tools/list' });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe(-32600);
+  });
+});

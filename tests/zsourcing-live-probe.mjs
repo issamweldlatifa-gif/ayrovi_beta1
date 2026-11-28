@@ -75,8 +75,8 @@ try {
   const json = await res.json().catch(() => null);
   const accepted = json?.success === true;
   const honestFailure = json && typeof json.code === 'string' && /^ZS_/.test(json.code);
-  ok('② البحث بالصورة — نجاح أو سبب حقيقي بأكوادنا', accepted || honestFailure, `http=${res.status} code=${json?.code ?? '-'}`);
-  console.log(`[zsourcing-live] ② نتائج الصورة: ${Array.isArray(json?.data?.products) ? json.data.products.length : 0}`);
+  ok('② البحث بالصورة — نجاح أو سبب حقيقي بأكوادنا', accepted || honestFailure,
+    `http=${res.status} code=${json?.code ?? '-'} results=${Array.isArray(json?.data?.products) ? json.data.products.length : 0}`);
 } catch (error) {
   ok('② البحث بالصورة — الخادم يستجيب', false, String(error?.message ?? error));
 }/** ③ التفاصيل بمعرّف من ① — تسجيل مفاتيح الاستجابة الحية لتقييد types.ts. */
@@ -88,15 +88,32 @@ try {
     const { status, json } = await postJson('/api/zsourcing/item', { offerId: firstOfferId });
     if (json?.success === true) {
       const detail = json?.data?.detail ?? {};
-      ok('③ التفاصيل — رد حي بمحتوى', Object.keys(detail).length > 0, `http=${status}`);
-      // سطر مدمج: مفاتيح التفاصيل الحية كلها (أساس تقييد types.ts).
-      console.log(`[zsourcing-live] ③ مفاتيح detail: ${Object.keys(detail).slice(0, 20).join(',')} | product: ${Object.keys(detail.product ?? {}).slice(0, 25).join(',')}`);
+      const view = json?.data?.view ?? null;
+      const present = view
+        ? `شرائح=${view.tiers?.length ?? 0} · متغيرات=${view.variants?.length ?? 0} · صور=${view.gallery?.length ?? 0} · مورّد=${view.supplier?.name ? 'نعم' : 'غائب'}`
+        : 'view مفقود';
+      ok('③ التفاصيل — رد حي بقبولية الأمر §6', Object.keys(detail).length > 0 && Boolean(view) && ((view?.gallery?.length ?? 0) > 0 || (view?.tiers?.length ?? 0) > 0),
+        `http=${status} · ${present}`);
+      console.log(`[zsourcing-live] ③ مفاتيح detail.product: ${Object.keys(detail.product ?? {}).slice(0, 25).join(',')}`);
     } else {
       ok('③ التفاصيل — سبب حقيقي بأكوادنا', typeof json?.code === 'string' && /^ZS_/.test(json.code), `http=${status} code=${json?.code ?? '-'}`);
     }
   }
 } catch (error) {
   ok('③ التفاصيل — الخادم يستجيب', false, String(error?.message ?? error));
+}
+
+/** ⑤ البحث المترجم آلياً — «sacs à main en cuir pour femme» من أمر المالك (طبقة الترجمة على الخادم). */
+await gap();
+try {
+  const { status, json } = await postJson('/api/zsourcing/search', { query: 'sacs à main en cuir pour femme', pageIndex: 1, pageSize: 10 });
+  const translated = json?.data?.translated === true;
+  const zh = json?.data?.zhQueryUsed ?? '';
+  const count = Array.isArray(json?.data?.products) ? json.data.products.length : 0;
+  ok('⑤ بحث مترجم آلياً — فرنسي ⇒ صيني ⇒ منتجات حقيقية', status === 200 && translated && /^[\u4e00-\u9fff]/.test(zh) && count > 0,
+    `http=${status} zh=${zh} count=${count} code=${json?.code ?? '-'}`);
+} catch (error) {
+  ok('⑤ بحث مترجم آلياً — الخادم يستجيب', false, String(error?.message ?? error));
 }
 
 /** ④ عَلَم مسار Apify القديم — توثيق حالة المسار القديم (لا فشل: قرار تشغيلي للمالك). */

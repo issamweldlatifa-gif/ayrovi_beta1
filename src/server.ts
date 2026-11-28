@@ -39,6 +39,7 @@ import { createAyWebsRouter } from './aywebs/routes';
 import { createSbaseRouter } from './sbase/routes';
 import { createSbaseBudgetGuard, readSbaseBudgetCapUsd } from './sbase/budget';
 import { createZSourcingRouter } from './zsourcing/routes';
+import { createZsourcingMcpRouter } from './zsourcing/mcp';
 import { ensureAyWebsSchema } from './aywebs/schema';
 import { ERP_MODULES } from './erp-core/modules';
 import { bootstrapErpCore } from './erp-core/bootstrap';
@@ -625,6 +626,9 @@ app.use('/api/sbase', createSbaseRouter({
 app.use('/api', createApiRouter(db, scraper, visionExtractor));
 
 app.use('/api/zsourcing', createZSourcingRouter());
+/* المرحلة 9 من أمر Z Sourcing: أدوات MCP لCLEAN فوق خدماتنا — JSON-RPC 2.0
+   على /api/zsourcing/mcp، والمفتاح يبقى على الخادم، والمزوّد قابل للتبديل. */
+app.use('/api/zsourcing/mcp', createZsourcingMcpRouter());
 
 /*
  * Diagnostic passerelle carte — LECTURE SEULE, SANS SECRET.

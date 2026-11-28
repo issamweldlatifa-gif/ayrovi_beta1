@@ -14,6 +14,7 @@ import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 
 import { normalizeUploadedImage } from '../services/imageValidation';
+import { createZsourcingMcpRouter } from './mcp';
 import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
 import { translateQueryToZh } from './translation';
@@ -126,3 +127,5 @@ export function createZSourcingRouter(): Router {
 
   return router;
 }
+
+export { createZsourcingMcpRouter };
