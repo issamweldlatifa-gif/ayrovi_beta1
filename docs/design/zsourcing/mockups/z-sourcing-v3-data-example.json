@@ -1,0 +1,101 @@
+{
+  "_doc": "عينة حقيقية من موحِّد Z Sourcing الفعلي (/api/zsourcing/search + /item) — القيم من لقطات المالك الحية 29/11 (منتج 平替AIR Tag، عروض 1688). الشكل واجهة searchProducts() في z-sourcing-v3.html تستهلكه مباشرة: استبدل runQuery بهذا الحقلMapping.",
+  "_mapping": {
+    "id": "offerId (نصّ رقمي — لا float)",
+    "title": "[zh, ar, fr] — ar غير مضمون من المزوّد: subjectTrans غالباً إنجليزي/فرنسي ⇒ fr يُملأ من subjectTrans، وar يبقى فارغاً إن غاب (غائب يُعلن غائباً — لا قاموس اختراع)",
+    "min": "priceCny",
+    "max": "raw.priceMax إن وُجد وإلا min",
+    "moq": "quantityBegin ?? moq",
+    "sold": "salesOrderCount ?? salesQuantity",
+    "supplier": "supplier",
+    "years": "raw.years ?? null — غائب في بحث الكلمات الحالي",
+    "verified": "raw.sellerIdentities (موثّقة في البحث بالصورة: super factory/powerful merchant/integrity member) — غائب ⇒ بلا شارة",
+    "delivery": "deliveryTime (ساعات موثّقة)",
+    "img": "raw.imageUrl أولى ثم المفاتيح الموثّقة — غائب ⇒ placeholder بنسبة معلومة",
+    "ratio": "من أبعاد الصورة الفعلية عند توفرها، وإلا نسبة المجموعة",
+    "repurchase": "repurchaseRate",
+    "estimatedSales": "estimatedSalesAmount",
+    "specs": "view.attributes [{name, value}] من productAttributes",
+    "tiers": "view.tiers [{min, max, price}] من saleInfo.priceRanges",
+    "variants": "view.variants [{name, options:[{label, image, price}]}]",
+    "reviews": "غير موجودة من المزوّد في حقولنا الموثّقة ⇒ القسم يعلن الغياب — لا REVS وهمية في الإنتاج"
+  },
+  "searchResult_realExample": {
+    "products": [
+      {
+        "offerId": "857361284652",
+        "title": "平替AIR Tag智能防丢器全球定位器行李箱汽车钱包防丢定位器寻物",
+        "productUrl": "https://detail.1688.com/offer/857361284652.html",
+        "priceCny": 14,
+        "consignPrice": null,
+        "currency": null,
+        "moq": "1",
+        "monthlySold": null,
+        "repurchaseRate": null,
+        "tradeScore": "5.0",
+        "supplier": "深圳诚霖科技有限公司",
+        "deliveryTime": "48",
+        "quantityBegin": 1,
+        "salesOrderCount": 7,
+        "estimatedSalesAmount": null,
+        "salesQuantity": null,
+        "unit": "件",
+        "levelName": null,
+        "availableDate": null,
+        "shopUrl": null,
+        "raw": {
+          "imageUrl": "https://cbu01.alicdn.com/img/ibank/airtag-hero.jpg",
+          "subjectTrans": "Flat for AIR Tag intelligent anti-loss device global locator luggage car wallet anti-loss locator to find objects",
+          "priceMax": 35.03,
+          "sellerIdentities": null,
+          "companyName": "深圳诚霖科技有限公司",
+          "companyAddress": "广东深圳"
+        }
+      }
+    ],
+    "pageInfo": { "pageIndex": 1, "pageSize": 20, "hasMore": null },
+    "endpointCalled": "dl/productSearch",
+    "durationMs": 948,
+    "zhQueryUsed": "Air tag",
+    "translated": false,
+    "queryIsChinese": false
+  },
+  "itemDetail_realExample": {
+    "view": {
+      "offerId": "857361284652",
+      "title": "平替AIR Tag智能防丢器全球定位器行李箱汽车钱包防丢定位器寻物",
+      "titleTranslation": "Flat for AIR Tag intelligent anti-loss device global locator luggage car wallet anti-loss locator to find objects",
+      "description": "منظّف من الخادم (sanitizeDescription) — بلا وسوم، ≤800 حرف",
+      "gallery": ["…21 صورة حية (شارة 1/21 في اللقطة)…"],
+      "attributes": [
+        { "name": "品牌", "value": "ANDAOKE" },
+        { "name": "型号", "value": "D01" },
+        { "name": "上市时间", "value": "2024" },
+        { "name": "电池容量", "value": "240mAh" },
+        { "name": "无线距离", "value": "10米开外提醒" },
+        { "name": "产品重量", "value": "10g" },
+        { "name": "产品尺寸", "value": "34×34×9mm" },
+        { "name": "材质", "value": "ABS+PC" }
+      ],
+      "tiers": [ { "min": 1, "max": null, "price": 14 } ],
+      "variants": [
+        { "name": "颜色", "options": [
+          { "label": "Aluminum alloy black", "image": null, "price": null },
+          { "label": "Aluminum alloy blue", "image": null, "price": null },
+          { "label": "Aluminum alloy pink", "image": null, "price": null },
+          { "label": "Aluminum alloy purple", "image": null, "price": null }
+        ] }
+      ],
+      "supplier": { "name": "深圳诚霖科技有限公司", "location": null, "rating": "5.0" },
+      "soldOut": false,
+      "tradeScore": "5.0",
+      "cargoNumber": null,
+      "categoryPath": "7 / 123650001",
+      "productUrl": "https://detail.1688.com/offer/857361284652.html",
+      "startingPrice": 14,
+      "saleInfoRaw": null,
+      "shippingRaw": null
+    }
+  },
+  "searchProducts_contract": "async function searchProducts(q, F, sort) ⇒ { results: [الحقول أعلاه], total: n } — runQuery الحالي يُستبدل بنداء /api/zsourcing/search والحقول تُساق بالـmapping أعلاه بلا أي حقل مُختلَع"
+}
