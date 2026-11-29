@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:ui": "jest --config jest.config.js",
+    "test:ui": "jest --config jest.config.js --forceExit",
     "copy:check": "vitest run tests/copy.test.ts",
     "release:preflight": "node scripts/release-preflight.mjs",
     "release:set-api-base": "node scripts/set-api-base.mjs",

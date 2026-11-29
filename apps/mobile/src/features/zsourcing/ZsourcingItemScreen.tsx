@@ -68,6 +68,9 @@ export function ZsourcingItemScreen() {
   const scrollRef = useRef<ScrollView | null>(null);
   const sectionY = useRef<Partial<Record<DetailSection, number>>>({});
   const scrollYRef = useRef(0);
+  /* تنظيف مؤقّتات الإشعارات عند التفكيك — لا مقابض مفتوحة بعد الاختبارات. */
+  const noteTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => { noteTimers.current.forEach((timer) => clearTimeout(timer)); }, []);
 
   /** Scrollspy: القسم النشط = آخر قسم مرّ أعلى شريط التبويبات (نموذج v3). */
   const handleScroll = useCallback((contentY: number, contentHeight: number, viewportHeight: number) => {
@@ -165,7 +168,7 @@ export function ZsourcingItemScreen() {
       unitPriceCny: unitPrice,
     });
     setAdded(true);
-    setTimeout(() => setAdded(false), 2500);
+    noteTimers.current.push(setTimeout(() => setAdded(false), 2500));
   };
 
   const onShare = async () => {
@@ -176,7 +179,7 @@ export function ZsourcingItemScreen() {
     try {
       await Share.share({ url: view.productUrl, message: view.productUrl });
       setShareNote(zsT('zs.item.shared'));
-      setTimeout(() => setShareNote(null), 2500);
+      noteTimers.current.push(setTimeout(() => setShareNote(null), 2500));
     } catch { /* ألغى المستخدم المشاركة — لا شيء يُعلَن. */ }
   };
 

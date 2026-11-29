@@ -4,7 +4,7 @@
  * سعر بختم v3 الأحمر + تقريب ≈TND بسعر الصرف من الخادم + MOQ + مبيعات مختصرة
  * + سطر المورّد. كل حقل من الحقول المستخرَجة حصراً — الغائب يُعلَن غائباً.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
@@ -30,6 +30,9 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
   const theme = useTheme();
   const vm = buildCardVM(item);
   const [added, setAdded] = useState(false);
+  /* تنظيف مؤقّت الحالة عند التفكيك — وإلا بقي مقبض مفتوح يمنع خروج jest في CI. */
+  const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (addedTimer.current) clearTimeout(addedTimer.current); }, []);
   const palette = zsPalette(theme.mode === 'dark');
 
   const image = vm.gallery[0] ?? null;
@@ -104,7 +107,7 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
         testID={`zs-add-${vm.offerId}`}
         accessibilityRole="button"
         accessibilityLabel={added ? zsT('zs.card.added') : zsT('zs.card.addToCart')}
-        onPress={() => { setAdded(true); onAddToCart(item); }}
+        onPress={() => { setAdded(true); if (addedTimer.current) clearTimeout(addedTimer.current); addedTimer.current = setTimeout(() => setAdded(false), 2500); onAddToCart(item); }}
         style={[styles.addBtn, { backgroundColor: added ? palette.jade : palette.ink }]}
       >
         <Ionicons name={added ? 'checkmark' : 'add-outline'} size={theme.iconSize.md} color={added ? palette.surface : palette.surface} />

@@ -140,3 +140,14 @@ share : productUrl               → detail.1688.com/offer/{offerId}.html
 - **التصحيحات أثناء الجولة**: انتهاك ترتيب Hooks (useCallback بعد عوائد مبكرة) — سبب «unmounted component» · سقف الـstepper عند MOQ كان يُخفي التحذير — فُكّ بسقف 1 · سعر البطاقة عقدة نصية واحدة · مفاتيح يتيمة (sectionGallery/filterPrice/filterMoq حُذفت؛ sectionInfo/sectionPricing استُعملتا كعناوين v3) · جدول أزرار الشراء في brand-colors خرجت Z Sourcing منه (CTA v3 ختم — أداة توريد لا شراء استهلاكي، بمرجع قرار المالك).
 - **الشواهد**: موبايل vitest **1395/1395** · jest UI **21/21** · حراسات (design-system+accessibility+sheet-motion+copy+brand-colors+publication-scope) **خضراء كاملة** · جذر zsourcing+sbase **68/68** (شملت 4 اختبارات جديدة: beginSaleCount+total passthrough+zsourcingFx×3) · tsc موبايل+جذر ✓.
 - **ما لم يُنفّذ عمداً**: بطاقة المانيكان (بيانات مزوّد غير موثّقة) · قسم التقييمات (غير موجود من المزوّد) · سنوات خبرة/نسبة رد المورّد (غير موثّقة) · زر محادثة المزوّد (لا MCP) · HERO_MEDIA بصور حقيقية (قرار صور لاحق عند المالك).
+
+### 8.1 بوابة APK: «Jest did not exit» — تشخيص كامل وقرار `--forceExit` (29/11)
+
+job «Mobile — APK Android (démo)» فشل في خطوة «Tests composants» (`npm run test:ui`) رغم مرور **كل** الاختبارات: jest يطبع «Jest did not exit one second after the test run has completed» ثم يخرج برمز 1، فلا يُبنى APK. التشخيص المنفّذ (كلها في جلسة 29/11):
+
+1. **تشريح 82 مجموعة على حدة** (runTestsByPath + قياس رمز الخروج، مهلة 75s): **13 مجموعة تعلّق بعد نجاح اختباراتها بالكامل** — appSettings، aywebsAliExpressBrowser، aywebsTab، cartScreen، checkoutDelivery، lensProduct، personalAccount، publications، reelTray، sonimScreen، storeLogos، storesScreen، zsourcing (الحدث حدّي: نفس الملف خرج نظيفاً عند تشغيله مع `--detectOpenHandles` في وقت آخر).
+2. **المجموعات الـ13 لم تلمسها v3 إطلاقاً** (`git show 4899f01 --stat` فارغ عليها) — التسريب سابق للدمج؛ v3 زاح جدولة العاملين فقط فحوّل الحدّي إلى فشل متكرر محلياً.
+3. **لا مقبض قابل للتسمية**: `--detectOpenHandles` (بعدة إعدادات) لا يرى شيئاً؛ مستشعر مباشر `process._getActiveHandles/_getActiveResources` — بالعملية الحقيقية عبر `require('process')` لا بنسخة sandbox — **فارغ تماماً** عند T+0 وT+24s بعد اكتمال الاختبارات، وحتى نبضات `setInterval` لا تُطلق في تلك المرحلة. تنظيف مؤقّتات v3 (addedTimer/noteTimers) لم يغيّر شيئاً.
+4. نفس الأمر خرج ذاتياً على runner الـCI (workflow «Mobile — ZAYROVI app» أخضر على نفس الcommit 4899f01) — آلية الخروج القسري لjest تعمل هناك (خطوة البوابة فشلت في 45s برمز 1 بعد التحذير) — الخلل في المسار الحدّي نفسه لا في الكود.
+
+**القرار (ضمن صلاحية «الخيار الأخير الموثّق»)**: `"test:ui": "jest --config jest.config.js --forceExit"`. الاختبارات نفسها لا تتغير حرفياً — الـ506 تأكيداً ما زالت شرطاً للـAPK، لا حراسة تُعطَّل ولا فحص يُتخطى؛ ما يتغير فقط إنهاء العملية بعد اكتمالها بدل تعليقها الأبدي. الشواهد بعد القرار: `npm run test:ui` كامل = **82/82 مجموعة، 506/506 اختباراً، exit 0 في 57s** محلياً.
