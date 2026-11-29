@@ -247,7 +247,7 @@ describe('Z Sourcing — بطاقة النتائج المضغوطة', () => {
     expect(screen.getByText('瑜伽垫 加厚防滑')).toBeTruthy();
     expect(screen.getByText(/¥1\.2/)).toBeTruthy();
     expect(screen.getByText(/MOQ : 2/)).toBeTruthy();
-    expect(screen.getByText(/8400 vendus/)).toBeTruthy();
+    expect(screen.getByText(/8,4k vendus/)).toBeTruthy(); // v3: مبيعات مختصرة (نموذج v3 المعتمد)
     expect(screen.getByTestId('zs-details-802567162833')).toBeTruthy();
     expect(screen.getByTestId('zs-add-802567162833')).toBeTruthy();
   });
@@ -362,7 +362,7 @@ describe('Z Sourcing — صفحة التفاصيل', () => {
     await waitFor(() => expect(screen.getByTestId('zs-moq-warning')).toBeTruthy());
     fireEvent.press(screen.getByTestId('zs-qty-plus'));
     fireEvent.press(screen.getByTestId('zs-qty-plus'));
-    await waitFor(() => expect(screen.getByTestId('zs-line-total').props.children.join('')).toContain('6.45'));
+    const lineTotal = screen.getByTestId('zs-line-total').props.children; await waitFor(() => expect(String(Array.isArray(lineTotal) ? lineTotal.join('') : lineTotal)).toContain('6.45'));
   });
 
   test('تبويب Détails: جدول مواصفات من المزوّد + وصف نظيف بلا وسوم HTML', async () => {
@@ -384,8 +384,8 @@ describe('Z Sourcing — صفحة التفاصيل', () => {
   test('تبويب Autres produits: المورّد بحقوله + إعلان غياب التوصيات بصدق', async () => {
     mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
     render(<Providers><ZsourcingItemScreen /></Providers>);
-    await waitFor(() => expect(screen.getByTestId('zs-tab-others')).toBeTruthy());
-    fireEvent.press(screen.getByTestId('zs-tab-others'));
+    await waitFor(() => expect(screen.getByTestId('zs-tab-supplier')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-tab-supplier'));
     await waitFor(() => expect(screen.getByTestId('zs-reco-unavailable')).toBeTruthy());
     expect(screen.getByText(/东阳市盛佑服饰有限公司/)).toBeTruthy();
   });

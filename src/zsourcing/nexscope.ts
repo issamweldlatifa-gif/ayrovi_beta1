@@ -166,11 +166,11 @@ function mapProduct(rawItem: unknown): ZSourcingProduct | null {
   };
 }
 
-function mapSearch(items: unknown[], endpointCalled: string, startedAt: number, pageInfo: { pageIndex: number; pageSize: number; hasMore: boolean | null }): ZSourcingSearchResult {
+function mapSearch(items: unknown[], endpointCalled: string, startedAt: number, pageInfo: { pageIndex: number; pageSize: number; hasMore: boolean | null }, total: number | null = null): ZSourcingSearchResult {
   const products = (Array.isArray(items) ? items : [])
     .map(mapProduct)
     .filter((product): product is ZSourcingProduct => product !== null);
-  return { products, pageInfo, endpointCalled, durationMs: Date.now() - startedAt };
+  return { products, pageInfo, endpointCalled, durationMs: Date.now() - startedAt, total };
 }
 
 /** اختيار بديهي لقائمة العناصر داخل data — يُثبَّت نهائياً على الاستجابة الحية عند نقطة التوقف. */
@@ -231,13 +231,15 @@ export function createNexscopeProvider(options: { apiKey?: string; now?: () => n
       if (input.priceEndCny !== undefined) body.endPrice = input.priceEndCny;
       if (input.moqStart !== undefined) body.beginStartQuantity = input.moqStart;
       if (input.moqEnd !== undefined) body.endStartQuantity = input.moqEnd;
+      if (input.saleCountMin !== undefined) body.beginSaleCount = input.saleCountMin;
       const envelope = await postWithAdmissionGuard(apiKey, ENDPOINT_KEYWORD_SEARCH, body, AbortSignal.timeout(nexscopeTimeoutMs()));
       const data = (typeof envelope.data === 'object' && envelope.data !== null ? envelope.data : {}) as Record<string, unknown>;
+      const totalRaw = Number(data.total);
       return mapSearch(pickProductList(data), 'dl/productSearch', startedAt, {
         pageIndex: Number(body.pageIndex),
         pageSize: Number(body.pageSize),
         hasMore: null, // يُثبَّت على الاستجابة الحية — لا تخمين صفحات.
-      });
+      }, Number.isFinite(totalRaw) ? totalRaw : null);
     },
 
     async searchByImage(input) {
@@ -253,7 +255,7 @@ export function createNexscopeProvider(options: { apiKey?: string; now?: () => n
         pageIndex: input.page ?? 1,
         pageSize: Math.min(Math.max(input.pageSize ?? 20, 1), 50),
         hasMore: null,
-      });
+      }, null);
     },
 
     async getDetail(input) {

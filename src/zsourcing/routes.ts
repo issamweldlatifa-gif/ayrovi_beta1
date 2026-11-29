@@ -13,8 +13,10 @@
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 
+import type { QatafoDatabase } from '../db/database';
 import { normalizeUploadedImage } from '../services/imageValidation';
 import { createZsourcingMcpRouter } from './mcp';
+import { zsourcingFx } from './fx';
 import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
 import { looksChinese, prepareSearchQuery } from './translation';
@@ -35,9 +37,11 @@ const NOT_CONFIGURED = {
   error: 'مفتاح Nexscope غير مضبوط على الخادم — Z Sourcing موقوف حتى يضبط المالك المفتاح في env.',
 };
 
-export function createZSourcingRouter(): Router {
+export function createZSourcingRouter(db: QatafoDatabase): Router {
   const router = Router();
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024, files: 1 } });
+  /* سعر الصرف المرجعي يُقرأ عند كل نداء — تحديث مزوّد الصرف الحي يظهر فوراً. */
+  const fx = () => zsourcingFx(db);
 
   router.post('/search', async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as Record<string, unknown>;
@@ -65,8 +69,13 @@ export function createZSourcingRouter(): Router {
         ...(body.sortType === 'asc' || body.sortType === 'desc' ? { sortType: body.sortType } : {}),
         ...(Number.isFinite(Number(body.priceStartCny)) && body.priceStartCny !== undefined ? { priceStartCny: Number(body.priceStartCny) } : {}),
         ...(Number.isFinite(Number(body.priceEndCny)) && body.priceEndCny !== undefined ? { priceEndCny: Number(body.priceEndCny) } : {}),
+        /* تصحيح جولة 29/11: moqStart/moqEnd كانا يسقطان هنا — فلتر MOQ الموثّق
+         * (beginStartQuantity/endStartQuantity) يُمرَّر الآن فعلياً. */
+        ...(Number.isFinite(Number(body.moqStart)) && body.moqStart !== undefined ? { moqStart: Number(body.moqStart) } : {}),
+        ...(Number.isFinite(Number(body.moqEnd)) && body.moqEnd !== undefined ? { moqEnd: Number(body.moqEnd) } : {}),
+        ...(Number.isFinite(Number(body.saleCountMin)) && body.saleCountMin !== undefined ? { saleCountMin: Number(body.saleCountMin) } : {}),
       });
-      return res.json({ success: true, data: { ...result, zhQueryUsed: prepared.effective, translated: false, queryIsChinese: looksChinese(prepared.effective) } });
+      return res.json({ success: true, data: { ...result, zhQueryUsed: prepared.effective, translated: false, queryIsChinese: looksChinese(prepared.effective), fx: fx() } });
     } catch (error) { return failure(res, error); }
   });
 
@@ -102,7 +111,7 @@ export function createZSourcingRouter(): Router {
         ...(imageUrl ? { imageUrl } : { imageBase64: imageBase64! }),
         ...(Number(body.page) > 0 ? { page: Number(body.page) } : {}),
       });
-      return res.json({ success: true, data: result });
+      return res.json({ success: true, data: { ...result, fx: fx() } });
     } catch (error) { return failure(res, error); }
   });
 
@@ -122,7 +131,7 @@ export function createZSourcingRouter(): Router {
         ...(typeof body.currency === 'string' && body.currency.trim() ? { currency: body.currency.trim() } : {}),
       });
       /* العرض الموحّد + المرور الخام معاً: الواجهة تستهلك view، والraw شفافية للتحقق. */
-      return res.json({ success: true, data: { offerId, detail, view: normalizeZsourcingDetail(detail, offerId) } });
+      return res.json({ success: true, data: { offerId, detail, view: normalizeZsourcingDetail(detail, offerId), fx: fx() } });
     } catch (error) { return failure(res, error); }
   });
 

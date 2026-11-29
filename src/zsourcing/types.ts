@@ -62,6 +62,23 @@ export interface ZSourcingSearchResult {
   /** ما استُدعي فعلاً — للشفافية والتشخيص. */
   endpointCalled: string;
   durationMs: number;
+  /**
+   * العدد الكلي الموثّق من المزوّد (`data.total` في ردّ بحث الكلمات والصورة
+   * معاً) — مرور صادق يخدم عدّاد الفلاتر الحي؛ غائب في الرد ⇒ null بلا تخمين.
+   */
+  total?: number | null;
+}
+
+/**
+ * سعر الصرف المرجعي للعرض التقريبي «≈ TND» — يُقرأ من pricing_config
+ * (`fx_extra_rates.CNY` من مزوّد الصرف الحي، قرار المالك 29/11: استعمال API
+ * الصرف الموجود). القيمة معدل السوق الخام بلا أي هامش: بطاقة التوريد أداة
+ * قراءة للمشتري وليست تسعيراً — الحواف التجارية تبقى في محرك calculatePrice.
+ */
+export interface ZSourcingFx {
+  tndPerCny: number | null;
+  source: 'pricing_config' | 'absent';
+  fetchedAt: string | null;
 }
 
 /** مزوّد بيانات Z Sourcing — واجهة تتغير بعدها الواجهات لا تتبدل (قاعدة المالك). */
@@ -77,6 +94,8 @@ export interface ZSourcingProvider {
     priceEndCny?: number;
     moqStart?: number;
     moqEnd?: number;
+    /** الموثّق: `beginSaleCount` — حدّ أدنى للمبيعات (عدّاد الفلاتر الحي). */
+    saleCountMin?: number;
   }): Promise<ZSourcingSearchResult>;
   /** بحث بالصورة — base64 نقي بلا بادئة (PNG/JPG/JPEG حصراً — WEBP/GIF غير مدعومين). */
   searchByImage(input: { imageBase64?: string; imageUrl?: string; page?: number; pageSize?: number }): Promise<ZSourcingSearchResult>;

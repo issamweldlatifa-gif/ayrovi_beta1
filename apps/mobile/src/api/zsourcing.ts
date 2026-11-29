@@ -36,6 +36,10 @@ export interface ZsourcingItem {
 
 export interface ZsourcingSearchPayload {
   products: ZsourcingItem[];
+  /** العدد الكلي الموثّق من المزوّد — العدّاد الحي لورقة الفلاتر (غائب ⇒ null). */
+  total?: number | null;
+  /** سعر الصرف المرجعي المرفق بالاستجابة من الخادم. */
+  fx?: ZsourcingFx;
   pageInfo: { pageIndex: number; pageSize: number; hasMore: boolean | null };
   endpointCalled: string;
   durationMs: number;
@@ -71,7 +75,10 @@ export interface ZsourcingDetailView {
   saleInfoRaw: Record<string, unknown> | null;
   shippingRaw: Record<string, unknown> | null;
 }
-export interface ZsourcingItemPayload { offerId: string; detail: Record<string, unknown>; view: ZsourcingDetailView }
+export interface ZsourcingItemPayload { offerId: string; detail: Record<string, unknown>; view: ZsourcingDetailView; fx?: ZsourcingFx }
+
+/** سعر الصرف المرجعي من الخادم (pricing_config عبر مزوّد الصرف الحي — قرار المالك 29/11). */
+export interface ZsourcingFx { tndPerCny: number | null; source: 'pricing_config' | 'absent'; fetchedAt: string | null }
 
 export interface ZsourcingSearchInput {
   query: string;
@@ -82,7 +89,10 @@ export interface ZsourcingSearchInput {
   sortType?: 'asc' | 'desc';
   priceStartCny?: number;
   priceEndCny?: number;
+  moqStart?: number;
   moqEnd?: number;
+  /** الموثّق beginSaleCount — حدّ أدنى للمبيعات (ورقة الفلاتر). */
+  saleCountMin?: number;
 }
 
 export async function searchZsourcing(input: ZsourcingSearchInput, options?: RequestOptions): Promise<ZsourcingSearchPayload> {

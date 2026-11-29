@@ -54,6 +54,7 @@ const TOKEN_FILES = new Set([
   'src/features/reels/reelViewerStyle.ts', // Measured palette and type, scoped to the fullscreen Reel.
   // User-approved independent Publication theme; guarded by publication-visual-scope tests.
   'src/features/publications/publicationTokens.ts',
+  'src/features/zsourcing/zsTheme.ts', // identité v3 approuvée par le propriétaire (29/11) : palette indigo/seal claire et sombre mesurée depuis le prototype z-sourcing-v3.html.
   'src/design/tokens.generated.ts', // généré depuis brand.json + identity.json
   'src/design/tokens.mobile.ts', // jetons propres au natif
 ]);
@@ -232,7 +233,8 @@ describe('Design System — aucune valeur en dur là où un jeton existe', () =>
       'src/features/product/ProductFiche.tsx', // grande fiche : photo FIXE derrière la feuille qui monte, en-tête et barre d'achat posés dessus (planche mockup-sticky)
       'src/features/zsourcing/SwipeGallery.tsx', // Z Sourcing (28/11) : compteur n/N et indicateur de chargement posés SUR l'image de la galerie
       'src/features/zsourcing/ZsourcingProductCard.tsx', // Z Sourcing A+ (28/11) : compteur d'images et bouton Panier posés SUR la vignette carrée (même motif que PromotionCard)
-      'src/features/zsourcing/ZsourcingItemScreen.tsx', // Z Sourcing A+ (28/11) : bouton « recherche similaire » posé SUR le média de la galerie (même motif que LensProductView)
+      'src/features/zsourcing/ZsourcingItemScreen.tsx', // Z Sourcing A+ (28/11) : bouton « recherche similaire » posé SUR le média de la galerie (même motif que LensProductView) ; v3 (29/11) : barre d'onglets soulignée et barre d'actions fixe en bas (dhead/dbar du prototype approuvé)
+      'src/features/zsourcing/ZsourcingSearchScreen.tsx', // Z Sourcing v3 (29/11) : orbes décoratifs et calques du héros posés SUR le dégradé (même motif que HomeCover), code-barres heroEdge par-dessus
     ]);
     const offenders: string[] = [];
     for (const rel of FILES) {

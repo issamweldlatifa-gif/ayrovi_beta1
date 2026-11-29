@@ -127,3 +127,16 @@ share : productUrl               → detail.1688.com/offer/{offerId}.html
 ## 7. شواهد
 - النموذج المؤرشف: `docs/design/zsourcing/mockups/z-sourcing-v3.html` · عينة البيانات الحقيقية وعقد searchProducts: `docs/design/zsourcing/mockups/z-sourcing-v3-data-example.json`.
 - فحص ساكن كامل (syntax ✓، مواضع كل ميزة بالأسطر) تمّ 29/11 — النموذج لم يُجرَّب بمتصفح من طرف مالكه؛ تفاوت الارتفاعات (نسب 0.66–1.12) حكم الوكيل عليه: معتدل لطيف، سقف موصى به للصور الحقيقية 0.62–1.15.
+
+---
+
+## 8. الحالة: منفّذ (جولة 29/11 — هوية v3 كاملة)
+
+قرارات المالك الصادرة بالاستبيان 29/11: **(أ) هوية v3 كاملة** · **(ب) Similaires بحث فئة حي (كريدت)** · **(ج) عدّاد الفلاتر حي (كريدت)** · **(د) سعر الصرف من API الصرف الموجود** (`pricing_config.fx_extra_rates.CNY` عبر `src/services/fxRates.ts` — معدل السوق الخام بلا هامش).
+
+المنفّذ فعلاً:
+- **الخادم**: `src/zsourcing/fx.ts` (zsourcingFx بقراءة حيّة عند كل نداء + sanities) · fx مرفق لاستجابات search/image/item · `saleCountMin→beginSaleCount` موثّق · `total` مرور صادق للعدّاد الحي · **تصحيح ثغرة موثّق: moqStart/moqEnd كانا يسقطان في routes ولا يصلان المزوّد**.
+- **الموبايل**: `zsTheme.ts` (هوية v3 فاتح/داكن — amber أُسقط بحراسة الألوان؛ الأورب هربت opacity إلى رمز) · `zsT` (فرنسية حصراً — قرار اللغة) · بطاقة v3 (نسبة حرة Masonry + شارة sellerIdentities + سعر ختم + ≈TND + مبيعات مختصرة + سطر مورّد) · شاشة بحث v3 (هيرو LinearGradient+سيغايها SVG+مشاهد متبدّلة 4.5s بتوقف AppState وreduce-motion + حافة منحنية + Masonry عمودين بالعمود الأقصر + سكيليتون بنسب + AppSheet فلاتر بعدّاد حي debounce 500ms + شرائح مفعّلة قابلة للحذف) · تفاصيل v3 (Scrollspy 4 أقسام sticky + شرائح حقيقية + سعّادّة ×5 عند MOQ≥10 مع سقف 1 وتحذير MOQ صادق + dbar ثابت إضافة/مشاركة + Similaires بحث حي بإطلاق صريح + غياب التوصيات يُعلَن).
+- **التصحيحات أثناء الجولة**: انتهاك ترتيب Hooks (useCallback بعد عوائد مبكرة) — سبب «unmounted component» · سقف الـstepper عند MOQ كان يُخفي التحذير — فُكّ بسقف 1 · سعر البطاقة عقدة نصية واحدة · مفاتيح يتيمة (sectionGallery/filterPrice/filterMoq حُذفت؛ sectionInfo/sectionPricing استُعملتا كعناوين v3) · جدول أزرار الشراء في brand-colors خرجت Z Sourcing منه (CTA v3 ختم — أداة توريد لا شراء استهلاكي، بمرجع قرار المالك).
+- **الشواهد**: موبايل vitest **1395/1395** · jest UI **21/21** · حراسات (design-system+accessibility+sheet-motion+copy+brand-colors+publication-scope) **خضراء كاملة** · جذر zsourcing+sbase **68/68** (شملت 4 اختبارات جديدة: beginSaleCount+total passthrough+zsourcingFx×3) · tsc موبايل+جذر ✓.
+- **ما لم يُنفّذ عمداً**: بطاقة المانيكان (بيانات مزوّد غير موثّقة) · قسم التقييمات (غير موجود من المزوّد) · سنوات خبرة/نسبة رد المورّد (غير موثّقة) · زر محادثة المزوّد (لا MCP) · HERO_MEDIA بصور حقيقية (قرار صور لاحق عند المالك).

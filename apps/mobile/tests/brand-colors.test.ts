@@ -473,7 +473,9 @@ describe('jaune réservé à l’achat, tout le reste à l’encre', () => {
       'src/features/product/ProductFiche.tsx': 1,       // ajouter au panier (fiche)
       'src/features/shopping/OfficialCartView.tsx': 1,  // Commander (panier)
       'src/features/social-commerce/LookSelectionSheet.tsx': 1, // confirmer l’ajout des articles du look
-      'src/features/zsourcing/ZsourcingItemScreen.tsx': 1, // أضف إلى سلة التوريد (أمر المالك 28/11)
+      // Z Sourcing خرج من خريطة أزرار الشراء (جولة 29/11): هوية v3 المعتمدة
+      // من المالك تجعل CTA التوريد بختم v3 — أداة توريد للمشتري لا شراء
+      // استهلاكي، وسلة التوريد مستقلة عن سلة الشراء.
     });
   });
 

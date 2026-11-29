@@ -172,3 +172,59 @@ export function stripHtml(html: string, maxChars = 800): string {
   if (!text) return '';
   return text.length > maxChars ? `${text.slice(0, maxChars).trimEnd()}…` : text;
 }
+
+/* ═══════════ V3 (اعتماد المالك 29/11: هوية v3 كاملة) ═══════════ */
+
+/**
+ * نسبة العرض للبطاقة — إيقاع Masonry (Pinterest) كما في النموذج المعتمد.
+ * هذه قيمة **عرضية للإيقاع البصري مشتقّة بثبات من offerId — ليست بيانات
+ * منتج**: نفس العرض يعطي نفس النسبة دائماً حتى لا تقفز البطاقة عند إعادة
+ * البحث. المدى [0.72, 1.12] هو المدى المعتمد في النموذج v3 (حكم الوكيل:
+ * تفاوت معتدل لطيف — السقف الموصى به 0.62–1.15).
+ */
+export function zsLayoutRatio(offerId: string): number {
+  let hash = 0;
+  for (let index = 0; index < offerId.length; index += 1) {
+    hash = (hash * 31 + offerId.charCodeAt(index)) >>> 0;
+  }
+  const RATIO_MIN = 0.72;
+  const RATIO_SPAN = 0.4; // [0.72, 1.12]
+  return Math.round((RATIO_MIN + ((hash % 1000) / 1000) * RATIO_SPAN) * 100) / 100;
+}
+
+/**
+ * توزيع Masonry الحقيقي: كل بطاقة تذهب إلى **العمود الأقصر** (نموذج v3
+ * المعتمد — place()). الارتفاع المقدّر = نسبة الصورة + كتلة متن البطاقة
+ * الثابتة. دالة نقية — قابلة للاختبار بلا RN.
+ */
+export function masonryBalance<T>(items: T[], columns: number, ratioOf: (item: T) => number): T[][] {
+  const buckets: T[][] = Array.from({ length: Math.max(1, columns) }, () => []);
+  const heights = new Array(buckets.length).fill(0);
+  const BODY_WEIGHT = 1.18; // كتلة متن البطاقة (عنوان+سعر+meta+مورّد) بالنسبة لارتفاع الصورة.
+  for (const item of items) {
+    let shortest = 0;
+    for (let index = 1; index < heights.length; index += 1) {
+      if (heights[index] < heights[shortest]) shortest = index;
+    }
+    buckets[shortest].push(item);
+    heights[shortest] += ratioOf(item) + BODY_WEIGHT;
+  }
+  return buckets;
+}
+
+/** «≈ TND» بسعر الصرف المرجعي من الخادم — fx غائب ⇒ null (السطر يُخفى بصدق). */
+export function tndApproxLabel(priceCny: number | null, tndPerCny: number | null): string | null {
+  if (priceCny === null || tndPerCny === null || tndPerCny <= 0) return null;
+  const value = priceCny * tndPerCny;
+  return `≈ ${value.toFixed(1).replace('.', ',')} DT`;
+}
+
+/** اختصار المبيعات: 12800 ⇒ «12.8k» (نمط v3) — عرض فقط لا بيانات جديدة. */
+export function salesShort(count: number | null): string | null {
+  if (count === null || !Number.isFinite(count) || count < 0) return null;
+  if (count >= 1000) {
+    const k = (count / 1000).toFixed(1).replace('.0', '');
+    return `${k.replace('.', ',')}k`;
+  }
+  return String(count);
+}

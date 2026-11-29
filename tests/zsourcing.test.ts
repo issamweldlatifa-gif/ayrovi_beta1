@@ -12,6 +12,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from '../src/zsourcing/nexscope';
+import { zsourcingFx } from '../src/zsourcing/fx';
+import type { QatafoDatabase } from '../src/db/database';
 
 const KEY = 'test_nk_key';
 
@@ -84,6 +86,18 @@ describe('Z Sourcing — طبقة Nexscope (موثّق رسمي، صفر شبك�
     await provider.searchByKeyword({ zhQuery: '包', pageSize: 2 });
     expect(JSON.parse(String(calls[0].init?.body)).pageSize).toBe(100);
     expect(JSON.parse(String(calls[1].init?.body)).pageSize).toBe(10);
+  });
+
+  test('موثّق: فلتر المبيعات beginSaleCount يُمرَّر + total المرور الصادق للعدّاد الحي', async () => {
+    const calls = stubFetch(() => envelopeOk({ products: [], total: 142, totalPage: 8 }));
+    const provider = createNexscopeProvider();
+    const result = await provider.searchByKeyword({ zhQuery: '包', saleCountMin: 1000 });
+    expect(JSON.parse(String(calls[0].init?.body)).beginSaleCount).toBe(1000);
+    expect(result.total).toBe(142); // مرور موثّق — العدد الكلي من المزوّد لا عدّ عندنا
+    const absentCalls = stubFetch(() => envelopeOk({ products: [] }));
+    const absent = await provider.searchByKeyword({ zhQuery: '包' });
+    expect('beginSaleCount' in JSON.parse(String(absentCalls[0].init?.body))).toBe(false);
+    expect(absent.total).toBeNull(); // بلا total في الرد ⇒ null بلا تخمين
   });
 
   test('بحث الصورة: base64 نقي بلا بادئة + سقف 50 موثّق يُطبَّق', async () => {
@@ -214,6 +228,26 @@ describe('Z Sourcing — تحضير كلمة البحث (بلا AI)', () => {
 });
 
 /* ─── مُوحِّد التفاصيل (مفاتيح حية مرصودة + مرشّحات موثّقة لا مُختلعة) ─── */
+describe('Z Sourcing — سعر الصرف المرجعي (قرار المالك 29/11: API الصرف الموجود)', () => {
+  const fakeDb = (rules: unknown) => ({ getPricingRules: () => rules }) as unknown as QatafoDatabase;
+
+  test('CNY الحي من pricing_config ⇒ معدل السوق الخام + تاريخ السحب', () => {
+    const fx = zsourcingFx(fakeDb({ extraRates: { CNY: 0.431289 }, fxUpdatedAt: '2026-11-29T10:00:00Z' }));
+    expect(fx).toEqual({ tndPerCny: 0.431289, source: 'pricing_config', fetchedAt: '2026-11-29T10:00:00Z' });
+  });
+
+  test('غياب CNY أو قيمة فاسدة ⇒ null بصدق — لا 0.43 مُختلَعة', () => {
+    expect(zsourcingFx(fakeDb({ extraRates: {} }))).toEqual({ tndPerCny: null, source: 'absent', fetchedAt: null });
+    expect(zsourcingFx(fakeDb({ extraRates: { CNY: 999 } }))).toEqual({ tndPerCny: null, source: 'absent', fetchedAt: null });
+    expect(zsourcingFx(fakeDb({ extraRates: { CNY: 'abc' } }))).toEqual({ tndPerCny: null, source: 'absent', fetchedAt: null });
+  });
+
+  test('getPricingRules يرمي (بنية قديمة) ⇒ null بصدق', () => {
+    const throwing = { getPricingRules: () => { throw new Error('PRICING_CONFIG_MISSING'); } };
+    expect(zsourcingFx(throwing as unknown as QatafoDatabase)).toEqual({ tndPerCny: null, source: 'absent', fetchedAt: null });
+  });
+});
+
 describe('Z Sourcing — مُوحِّد التفاصيل', () => {
   const fixture = {
     product: {

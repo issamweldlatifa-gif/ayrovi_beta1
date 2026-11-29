@@ -625,7 +625,7 @@ app.use('/api/sbase', createSbaseRouter({
 }));
 app.use('/api', createApiRouter(db, scraper, visionExtractor));
 
-app.use('/api/zsourcing', createZSourcingRouter());
+app.use('/api/zsourcing', createZSourcingRouter(db));
 /* المرحلة 9 من أمر Z Sourcing: أدوات MCP لCLEAN فوق خدماتنا — JSON-RPC 2.0
    على /api/zsourcing/mcp، والمفتاح يبقى على الخادم، والمزوّد قابل للتبديل. */
 app.use('/api/zsourcing/mcp', createZsourcingMcpRouter());
