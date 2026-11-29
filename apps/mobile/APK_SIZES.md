@@ -1,7 +1,7 @@
 # Tailles d'APK — mesurées
 
-Dernière mesure : 2026-11-28 22:18 UTC
-Commit mesuré : `f331653e8c3ba177c090a601dcdf6d6de983ef64`
+Dernière mesure : 2026-11-29 15:10 UTC
+Commit mesuré : `ca43d24aaf1f329e09ef7bffeee602499668658b`
 
 Écrit automatiquement par `Mobile — APK Android (démo)`.
 Ne pas éditer à la main : réécrit à chaque build.
@@ -18,11 +18,11 @@ Ne pas éditer à la main : réécrit à chaque build.
 
 | famille | poids |
 |---|---|
-| TOTAL | 106.5 Mo |
+| TOTAL | 106.6 Mo |
 | lib/arm64-v8a | 37.3 Mo |
 | lib/armeabi-v7a | 25.0 Mo |
 | classes.dex | 23.0 Mo |
-| assets/ | 9.4 Mo |
+| assets/ | 9.5 Mo |
 | res/ | 9.2 Mo |
 | autre | 2.4 Mo |
 | META-INF/ | 0.1 Mo |
