@@ -57,6 +57,10 @@ html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-u
   --office-feature-background: linear-gradient(130deg, #4b25db, #3d1cb4 96%);
   --office-feature-text: #ffffff;
   --office-feature-badge: #ffffff2e;
+  /* Batch 4 : fond de page derrière la carte flottante + variante sombre des
+     bannières feature (rôles consommés par admin.css avec fallbacks Works). */
+  --office-page-backdrop: linear-gradient(160deg, #e4ddff 0%, #efebff 45%, #e7e4f8 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #4b25db, #2c1a86);
   /* Séries de graphiques — palette Management (Design System Pack §5) */
   --office-chart-series-1: #4b25db;
   --office-chart-series-2: #6fcdbd;
@@ -109,6 +113,9 @@ html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified
   --office-feature-background: linear-gradient(130deg, #4b25db, #3d1cb4 96%);
   --office-feature-text: #ffffff;
   --office-feature-badge: #ffffff2e;
+  /* Batch 4 : déclinaisons nuit des mêmes rôles page/bannière. */
+  --office-page-backdrop-dark: linear-gradient(160deg, #191d3a 0%, #10142b 50%, #0b0e1e 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #2c1a86, #1b1252);
   --office-chart-series-1: #b39dff;
   --office-chart-series-2: #6fcdbd;
   --office-chart-series-3: #f0b44a;
