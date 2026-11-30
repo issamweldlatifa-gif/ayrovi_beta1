@@ -8,6 +8,7 @@ on:
       - '.github/workflows/admin-owner-testing-apk.yml'
       - 'scripts/admin-apk-preflight.mjs'
       - 'scripts/architecture/check_admin_android_source.py'
+      - 'scripts/architecture/report_admin_android_build.py'
       - 'scripts/build-experience-design.mjs'
       - 'shared/independentSystems.ts'
       - 'shared/experienceDesign.generated.ts'
@@ -62,7 +63,14 @@ jobs:
           node scripts/admin-apk-preflight.mjs
           node scripts/build-experience-design.mjs --check
       - name: Build and lint distinct Admin owner-testing application (no deploy)
-        run: gradle -p apps/admin-android :app:assembleDebug :app:lintDebug --no-daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build-out/admin-github-build
+          gradle -p apps/admin-android :app:assembleDebug :app:lintDebug --no-daemon 2>&1 | tee build-out/admin-github-build/gradle.log
+      - name: Annotate native errors without bypassing build or lint
+        if: failure()
+        run: python scripts/architecture/report_admin_android_build.py
       - name: Verify package and debug signature; checksum
         shell: bash
         run: |
