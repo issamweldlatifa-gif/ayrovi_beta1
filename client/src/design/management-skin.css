@@ -78,6 +78,52 @@ html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-u
   --ay-e-accent-soft: #efebff;
 }
 
+/* ════════ D-P7-1 (Batch 2) — Déclinaison « mg nuit » ════════
+   Audit de contraste calculé le 30/11 (tous AA) : #EDEFF7/#1A1F36 14.14 · #C0C5DA/#1A1F36 9.47 ·
+   #8F98B5/#1A1F36 5.67 · #EDEFF7/#0D1226 16.16 · #8F98B5/#0D1226 6.47 · #FFFFFF/#4B25DB 8.12 ·
+   #14121F/#B39DFF 8.08 (action legacy nuit) · #B39DFF/#0D1226 8.12 (focus rail).
+   Spécificité (0,5,1) : couvre le bloc Works nuit (0,3,1) uniquement sous la peau mg. */
+html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified {
+  --office-surface-toolbar: #151a31;
+  --office-text-toolbar: #edeff7;
+  --office-text-toolbar-muted: #9aa3bd;
+  --office-surface-navigation: #0d1226;
+  --office-text-navigation: #edeff7;
+  --office-text-navigation-muted: #8f98b5;
+  --office-surface-navigation-selected: #4b25db;
+  --office-surface-canvas: #0f1222;
+  --office-surface-card: #1a1f36;
+  --office-border-default: #2a3050;
+  --office-border-subtle: #232944;
+  --office-border-emphasis: #39405f;
+  --office-text-primary: #edeff7;
+  --office-text-secondary: #c0c5da;
+  --office-text-caption: #8f98b5;
+  --office-surface-inset: #141831;
+  --office-surface-hover: #23284a;
+  --office-surface-tabs: #161a30;
+  --office-action-primary: #4b25db;
+  --office-action-hover: #5e39ea;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #2a2447;
+  --office-feature-background: linear-gradient(130deg, #4b25db, #3d1cb4 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+  --office-chart-series-1: #b39dff;
+  --office-chart-series-2: #6fcdbd;
+  --office-chart-series-3: #f0b44a;
+  --office-chart-series-4: #7c9cff;
+  --office-chart-series-5: #ee5a6c;
+  --office-focus-outer: #b39dff;
+  --office-navigator-focus: #b39dff;
+  --office-elevation-panel: 0 1px 2px rgba(0, 0, 0, .45);
+  --office-elevation-popover: 0 10px 26px rgba(0, 0, 0, .55);
+  /* Action legacy nuit : violet clair sur encre sombre (8.08 ✓AA), même convention
+     que la déclinaison Works nuit (#a9a2ff / #14121f). */
+  --zayrovi-color-brand-accent: #b39dff;
+  --ay-e-accent-soft: #2a2447;
+}
+
 /* — Couleur d'accent du rail : filet actif violet sous l'entrée choisie.
      Sélecteurs reprise des conventions existantes (un filet, pas une masse). — */
 html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified .office-nav-active,
