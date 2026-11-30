@@ -10,7 +10,8 @@ it('routes only the landing, its assets and share paths to the public web', () =
   for (const path of ['/', '/?utm_source=foo', '/ar/', '/site-assets/site.css', '/ar/s/official_id', '/sitemap.xml', '/ar/contact']) {
     expect(route(path), path).toBe('landing');
   }
-  for (const path of ['/admin', '/admin/orders', '/admin-build/assets/admin-123.js']) expect(route(path), path).toBe('admin');
+  for (const path of ['/admin', '/admin/orders', '/admin-build/assets/admin-123.js',
+    '/console', '/console?section=audit', '/console/identity', '/console-build/assets/console-9.js']) expect(route(path), path).toBe('admin');
   for (const path of ['/api/admin/auth/me', '/api/public/missing', '/auth/native-done.html', '/reset-password',
     '/publications?post=42', '/.well-known/assetlinks.json', '/.well-known/apple-app-site-association', '/privacy.html', '/terms.html',
     '/uploads/invoices/1.pdf', '/media/catalogue/blah.jpg', '/assets/old.js', '/administer', '/catalog', '/reels-viewer?id=42']) {

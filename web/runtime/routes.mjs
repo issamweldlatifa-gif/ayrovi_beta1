@@ -8,7 +8,10 @@ export const shareKinds = { p: 'product', r: 'reel', s: 'story' };
 // Evaluate on the unchanged incoming URL; forwarding must preserve the query and method.
 export function routeSurface({ pathname, searchParams }) {
   const path = pathname.replace(/\/+$/, '') || '/';
-  if (['/admin', '/admin-build'].some(prefix => startsAt(path, prefix))) return 'admin';
+  // D-10 (ratifié 30/11) : /console est la coquille de gouvernance centrale — surface
+  // ADMINISTRATIVE additive servie par le même bundle admin.html (dispatch par chemin).
+  // Aucune route /api ni aucun chemin d'exploitation existant n'est déplacé.
+  if (['/admin', '/admin-build', '/console', '/console-build'].some(prefix => startsAt(path, prefix))) return 'admin';
   if (path === '/' && returns.some(key => searchParams.has(key))) return 'legacy';
   if (['/', '/ar', '/robots.txt', '/sitemap.xml'].includes(path) || startsAt(path, '/site-assets') ||
       legalPaths.includes(path.replace(/^\/(?:ar\/)?/, '')) ||
