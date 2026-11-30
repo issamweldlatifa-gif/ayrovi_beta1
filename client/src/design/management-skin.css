@@ -1,0 +1,98 @@
+/*
+ * ════════════════════════════════════════════════════════════════════════════════
+ * ZADM-UIX-EXEC-01 — Phase 7 (batch 1) — Peau « Management » sur la coquille Works
+ * Design Freeze v1.0 ratifié par le propriétaire le 30/11 (« نفّذ دون توقف »).
+ *
+ * CE QUE FAIT CETTE FEUILLE :
+ *   Elle re-mappe les RÔLES (--office-*) de la coquille .bo-shell.bo-unified vers la
+ *   palette Management approuvée (violet #4B25DB / navy #111B38, images de référence 1).
+ *   Les composants consomment des rôles, pas des hex — coquille, KPI, cartes, tables,
+ *   graphiques (--bo-chart-* ⇒ --office-chart-series-*) et focus héritent d'un coup.
+ *
+ * CE QU'ELLE NE FAIT PAS :
+ *   • Aucune règle existante n'est supprimée : couche 100% additive, chargée après
+ *     office-tokens.css / admin-unified.css / admin-workspace.css.
+ *   • Aucun écran n'est réécrit ; aucune route, API ou donnée n'est touchée.
+ *   • La surface client / la marque publique ne voient jamais cette feuille (bundle
+ *     admin uniquement, portée html[data-console-skin='mg']).
+ *   • Le mode sombre (data-theme='dark') garde la palette Works nuit : :not() l'exclut
+ *     explicitement. Une déclinaison « mg nuit » est différée (D-P7-1, batch suivant).
+ *
+ * CONTRASTES (audit calculé 30/11, Design System Pack §2) :
+ *   #1B2140/blanc 15.69 · #3A4162/blanc 9.94 · #667085/blanc 4.97 · #667085/#F5F6FB 4.61
+ *   #FFFFFF/#4B25DB 8.12 · #EDEFF7/#111B38 14.78 · #9AA3BD/#111B38 6.74 · #17744E/blanc 5.76
+ * ════════════════════════════════════════════════════════════════════════════════ */
+
+/* — Rôles Management (mode clair uniquement) — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+  /* Barre d'en-tête */
+  --office-surface-toolbar: #ffffff;
+  --office-text-toolbar: #1b2140;
+  --office-text-toolbar-muted: #667085;
+  /* Rail navy (référence image 1) — sélection violette */
+  --office-surface-navigation: #111b38;
+  --office-text-navigation: #edeff7;
+  --office-text-navigation-muted: #9aa3bd;
+  --office-surface-navigation-selected: #4b25db;
+  /* Toile et cartes */
+  --office-surface-canvas: #f5f6fb;
+  --office-surface-card: #ffffff;
+  --office-border-default: #e3e6ee;
+  --office-border-subtle: #eceef5;
+  --office-border-emphasis: #d4d8e3;
+  /* Typographie */
+  --office-text-primary: #1b2140;
+  --office-text-secondary: #3a4162;
+  --office-text-caption: #667085;
+  /* Surfaces d'interaction */
+  --office-surface-inset: #f0f1f8;
+  --office-surface-hover: #efebff;
+  --office-surface-tabs: #eff0f8;
+  /* Action principale — violet Management */
+  --office-action-primary: #4b25db;
+  --office-action-hover: #3d1cb4;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #efebff;
+  /* Bannière « feature » : le dégradé reste réservé à ce seul usage (commande §4) */
+  --office-feature-background: linear-gradient(130deg, #4b25db, #3d1cb4 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+  /* Séries de graphiques — palette Management (Design System Pack §5) */
+  --office-chart-series-1: #4b25db;
+  --office-chart-series-2: #6fcdbd;
+  --office-chart-series-3: #f0b44a;
+  --office-chart-series-4: #b39dff;
+  --office-chart-series-5: #ee5a6c;
+  /* Focus et élévation */
+  --office-focus-outer: #4b25db;
+  --office-navigator-focus: #b39dff;
+  --office-elevation-panel: 0 1px 2px rgba(17, 27, 56, .08);
+  --office-elevation-popover: 0 10px 26px rgba(75, 37, 219, .14);
+}
+
+/* — Jetons hérités du socle (modèle A / editorial) re-mappés DANS la coquille
+     admin seulement : l'encre noire publique ne change pas, l'action admin devient
+     violette (#FFFFFF sur #4B25DB = 8.12:1 ✓AA). — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+  --zayrovi-color-brand-accent: #4b25db;
+  --ay-e-accent-soft: #efebff;
+}
+
+/* — Couleur d'accent du rail : filet actif violet sous l'entrée choisie.
+     Sélecteurs reprise des conventions existantes (un filet, pas une masse). — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified .office-nav-active,
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified [data-office-active='true'] {
+  box-shadow: inset 3px 0 0 #4b25db;
+}
+html[dir='rtl'][data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified .office-nav-active,
+html[dir='rtl'][data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified [data-office-active='true'] {
+  box-shadow: inset -3px 0 0 #4b25db;
+}
+
+/* — Sémantiques d'état : gérées par les composants existants (chips/badges admin.css) ;
+     le correctif G1 du jour verrouille déjà --mg-success à #17744E côté tokens Management.
+     Rien à redéfinir ici tant que les badges consomment leurs propres jetons. — */
+
+/* — Réduit : aucune animation propre dans cette feuille (Motion Pack §6 :
+     les transitions restent celles de la coquille, 140/200/220/450ms,
+     et prefers-reduced-motion est déjà honoré par office-tokens/admin-unified). — */

@@ -17,6 +17,10 @@ import { NavigationHistoryProvider } from './navigation/NavigationHistory';
 // D-10 : /console est la coquille de gouvernance centrale (surface additive, même
 // bundle admin.html, même session) ; /admin reste LA console d'exploitation, inchangée.
 const isConsoleSurface = window.location.pathname === '/console' || window.location.pathname.startsWith('/console/');
+// Phase 7 : l'attribut choisit la peau au niveau racine — 'mg' (violet/navy) pour la
+// console d'exploitation, 'cn' (noir/cobalt) pour /console. management-skin.css scope
+// ses rôles sur html[data-console-skin='mg'] : aucune surface client n'est touchée.
+document.documentElement.dataset.consoleSkin = isConsoleSurface ? 'cn' : 'mg';
 const Root = isConsoleSurface ? ConsoleApp : AdminApp;
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

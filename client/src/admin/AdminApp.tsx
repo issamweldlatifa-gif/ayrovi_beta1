@@ -24,6 +24,10 @@ import '../design/admin/office-tokens.css';
 import '../styles/admin-unified.css';
 import '../styles/admin-login.css';
 import '../styles/admin-workspace.css';
+// ZADM-UIX Phase 7 (batch 1, Freeze ratifié 30/11) : la peau Management se pose PAR-DESSUS
+// toutes les couches — remappe les rôles --office-* vers violet/navy approuvés, additif,
+// sans toucher le mode sombre (D-P7-1 différé) ni la moindre règle existante.
+import '../design/management-skin.css';
 import { OfficeIcon } from '../design/admin/OfficeIcon';
 import { OfficeListToolbar } from '../design/admin/OfficeListToolbar';
 import { OfficeViewSwitch } from '../design/admin/OfficeViewSwitch';
