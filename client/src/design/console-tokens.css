@@ -1,0 +1,102 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ZAYROVI ADMIN CONSOLE SKIN — Design Tokens v0.1 (Phase 2 · ZADM-UIX-EXEC-01)
+   Namespace: --cn-*  ·  Scope: ZAYROVI Admin (central governance shell)
+   Source: Owner reference image 02 (black sidebar / cobalt topbar /
+   light-gray canvas / white cards) — visual approximations pending audit.
+   RULES: additive-only file. NOT consumed by any code yet (A-5). Route +
+   API prefix pending D-10 ("/console", "/api/console/*" placeholders).
+   Never mixes violet (Management) into cobalt (Admin) surfaces.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core palette ── */
+  --cn-cobalt:        #1728F5;  /* primary actions, active nav, topbar */
+  --cn-cobalt-strong: #1020C4;  /* hover / pressed */
+  --cn-cobalt-soft:   #E9EDFF;  /* selected backgrounds, chips */
+  --cn-cobalt-fog:    #F3F5FF;
+
+  --cn-black:         #08090D;  /* sidebar surface */
+  --cn-black-2:       #101218;  /* sidebar hover / depth */
+  --cn-carbon-line:   #1F2230;  /* sidebar separators */
+
+  --cn-canvas:        #F1F2F5;  /* app background */
+  --cn-surface:       #FFFFFF;  /* cards */
+  --cn-surface-2:     #F8F9FC;  /* nested surfaces */
+
+  --cn-ink:           #12141D;  /* primary text on light */
+  --cn-ink-2:         #333A4C;  /* secondary text */
+  --cn-muted:         #606777;  /* captions — 5.3:1 on white ✓AA */
+  --cn-line:          #DFE2EA;  /* borders */
+  --cn-line-strong:   #CBD0DC;
+
+  /* ── Semantic ── */
+  --cn-success:       #236044;  /* 6.4:1 on white ✓AA */
+  --cn-success-soft:  #E8F6EF;
+  --cn-warning:       #8A5A08;  /* 5.5:1 on white ✓AA */
+  --cn-warning-soft:  #FFF4DC;
+  --cn-danger:        #B42318;  /* 6.1:1 on white ✓AA */
+  --cn-danger-soft:   #FFEBEA;
+  --cn-info:          #2A54C4;
+  --cn-info-soft:     #EAF0FD;
+
+  /* ── Charts (few, legible — reference-derived) ── */
+  --cn-chart-1:       #1728F5;  /* cobalt primary series */
+  --cn-chart-2:       #0B0E1A;  /* black series */
+  --cn-chart-3:       #A7B0FF;  /* pale cobalt series */
+  --cn-chart-4:       #6C769B;  /* neutral series */
+  --cn-chart-grid:    #E7E9F0;
+  --cn-chart-tooltip: #08090D;
+
+  /* ── Sidebar-on-black tokens ── */
+  --cn-side-text:     #F2F3F7;
+  --cn-side-muted:    #A7ACBC;
+  --cn-side-active-bg: var(--cn-cobalt);      /* active pill */
+  --cn-side-active-fg: #FFFFFF;               /* 7.9:1 on cobalt ✓AA */
+  --cn-side-hover:    #181B26;
+
+  /* ── Topbar (cobalt band — reference signature) ── */
+  --cn-topbar-bg:     var(--cn-cobalt);
+  --cn-topbar-fg:     #FFFFFF;
+  --cn-topbar-line:   #0F1CC4;
+  --cn-topbar-input-bg: rgba(255,255,255,.12);
+  --cn-topbar-input-fg: #FFFFFF;
+
+  /* ── Typography (stack inherited from brand assets — do not swap font) ── */
+  --cn-font: inherit;
+  --cn-fs-hero: 27px;   --cn-lh-hero: 1.3;
+  --cn-fs-h2:   19px;   --cn-lh-h2: 1.4;
+  --cn-fs-h3:   15.5px; --cn-lh-h3: 1.5;
+  --cn-fs-body: 14px;   --cn-lh-body: 1.75;
+  --cn-fs-small:12.5px; --cn-lh-small: 1.6;
+  --cn-fs-micro:11px;
+
+  /* ── Spacing scale (4px base) ── */
+  --cn-s1: 4px;  --cn-s2: 8px;  --cn-s3: 12px; --cn-s4: 16px;
+  --cn-s5: 20px; --cn-s6: 24px; --cn-s7: 32px; --cn-s8: 40px;
+
+  /* ── Radii (straighter than Management — reference is tighter) ── */
+  --cn-r-sm: 6px; --cn-r-md: 10px; --cn-r-lg: 14px; --cn-r-xl: 18px;
+  --cn-r-pill: 999px;
+
+  /* ── Elevation (quiet, hard-edged) ── */
+  --cn-e1: 0 1px 2px rgba(8,9,13,.06);
+  --cn-e2: 0 5px 14px rgba(8,9,13,.09);
+  --cn-e3: 0 12px 30px rgba(23,40,245,.12);   /* cobalt-tinted float */
+  --cn-e4: 0 22px 54px rgba(8,9,13,.20);
+
+  /* ── Motion ── */
+  --cn-t-fast: 140ms;  --cn-ease-fast: ease-out;
+  --cn-t-nav:  200ms;  --cn-ease-nav:  ease-out;
+  --cn-t-card: 220ms;  --cn-ease-card: cubic-bezier(.2,.7,.3,1);
+  --cn-t-drawer: 200ms; --cn-ease-drawer: ease-out;
+  --cn-t-modal: 160ms; --cn-ease-modal: ease-out;
+  --cn-t-chart: 450ms; --cn-ease-chart: cubic-bezier(.3,.7,.3,1);
+
+  /* ── Focus ── */
+  --cn-focus-ring: 0 0 0 3px rgba(23,40,245,.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --cn-t-fast: 0ms; --cn-t-nav: 0ms; --cn-t-card: 0ms;
+          --cn-t-drawer: 0ms; --cn-t-modal: 0ms; --cn-t-chart: 0ms; }
+}

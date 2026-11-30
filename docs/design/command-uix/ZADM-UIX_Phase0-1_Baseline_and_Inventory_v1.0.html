@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX-EXEC-01 — Phase 0+1: Baseline & Screen Inventory v1.0</title>
+<style>
+:root{--ink:#182033;--muted:#667085;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--navy:#101a35;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--red:#b42318;--rbg:#fff0ef;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.85 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1280px;margin:auto;padding:24px}.hero{background:linear-gradient(125deg,#111a35,#4321c9 65%,#6a42ef);color:#fff;padding:30px;border-radius:20px}.hero h1{font-size:25px;margin:0 0 8px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}.notice{padding:14px 17px;border-radius:12px;margin:15px 0;border-right:5px solid var(--amber);background:var(--abg)}.notice.red{background:var(--rbg);border-color:var(--red)}.notice.green{background:var(--gbg);border-color:var(--green)}.notice.blue{background:var(--bbg);border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:18px}nav{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;position:sticky;top:12px;align-self:start;max-height:94vh;overflow:auto}nav b{display:block;color:var(--muted);font-size:12px;margin:4px 0 9px}nav a{display:block;text-decoration:none;color:#455066;padding:5px 8px;border-radius:7px;font-size:12px}nav a:hover{background:var(--soft);color:var(--purple)}main{min-width:0}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:16px}h2{font-size:20px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:9px;margin:0 0 14px}h3{font-size:16px;color:#4321c9;margin:20px 0 8px}p{margin:7px 0}ul,ol{padding-right:23px}li{margin:4px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f7f7fc;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:var(--purple)}.stat small{color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}table{border-collapse:collapse;width:100%;min-width:700px;font-size:12.8px}th{background:#f0f2f8;text-align:right;padding:9px;color:#34405b}td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}code,pre{direction:ltr;text-align:left;font-family:Consolas,monospace}code{background:#f0f1f6;padding:2px 5px;border-radius:4px;font-size:12px}pre{white-space:pre-wrap;background:#171c2c;color:#f3f5ff;padding:13px;border-radius:10px;overflow:auto;font-size:12px}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 9px;background:var(--soft);color:#4525c8;margin:1px}.tag.green{background:var(--gbg);color:var(--green)}.tag.warn{background:var(--abg);color:var(--amber)}.tag.red{background:var(--rbg);color:var(--red)}.tag.blue{background:var(--bbg);color:var(--blue)}.check li{list-style:'✓  '}.footer{text-align:center;color:#7d8493;padding:22px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:12px}.card{padding:16px}}
+@media print{nav{display:none}.layout{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>ZADM-UIX-EXEC-01 — Phase 0 + Phase 1: Baseline Revalidation &amp; Screen Inventory</h1>
+<p style="margin:6px 0 0;opacity:.92;font-size:14px">تسليم أولي للأمر التنفيذي: إعادة التحقق من المرجع، سجل الأدلة، الفجوات المعروفة، جرد الشاشات الكامل (182 Web + 12 Mobile)، مصفوفة الملكية، أشجار التنقل، وسجل القرارات والافتراضات.</p>
+<div class="meta"><span>Phase 0+1 Deliverable — v1.0</span><span>30 November 2026</span><span>Branch: arena/e328c2d5-ayrovi-beta1 @ 7344455</span><span>Design-only — لا تغييرات تشغيلية</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="notice"><b>حدود هذا التسليم:</b> هذا تقرير Phase 0+1 (تثبيت المرجع + الجرد) مع بدء Phase 2 (نظاما التصميم). لا يُنقل أي شيء إلى implementation. كل ما هو «تصميم مقترح» يبقى مقترحاً حتى Design Freeze وأوامر الاعتماد لكل بوابة.</div>
+
+<div class="layout">
+<nav><b>الفهرس</b>
+<a href="#s1">1 — Evidence Register (Phase 0)</a>
+<a href="#s2">2 — Known Gaps &amp; Reconciliation</a>
+<a href="#s3">3 — Screen Inventory v1 (Phase 1)</a>
+<a href="#s4">4 — Mobile Proposals (12)</a>
+<a href="#s5">5 — Function Ownership Matrix</a>
+<a href="#s6">6 — Navigation Trees (حالي ← مقترح)</a>
+<a href="#s7">7 — Decision &amp; Assumption Register</a>
+<a href="#s8">8 — حالة المراحل والخطوة التالية</a>
+</nav>
+<main>
+
+<!-- ═══ 1 ═══ -->
+<div class="card" id="s1">
+<h2>1 — Evidence Register (Phase 0) <span class="tag green">منفّذ ومدقق</span></h2>
+<h3>1.1 حالة المستودع عند التنفيذ</h3>
+<div class="tablewrap"><table>
+<tr><th>البند</th><th>القيمة المثبتة</th></tr>
+<tr><td>Branch / HEAD</td><td><code>arena/e328c2d5-ayrovi-beta1</code> @ <code>7344455</code> (docs: master plan v1.0+v1.1) — الأمر اشترط إعادة الفحص بعد 9d9d851: <b>تقدّم HEAD بـ2 commits توثيقية فقط، لا شيفرة</b>.</td></tr>
+<tr><td>Dirty state</td><td>نظيف عند البدء (بعد أرشفة وثيقة الأمر نفسها في <code>docs/architecture/</code>).</td></tr>
+<tr><td>Test baseline</td><td><code>admin-office-design.test.tsx</code> 4/4 ✓ · <code>back-office-foundation</code> + <code>admin-permission-boundaries</code> = 41/42، <b>الفشل الوحيد = فجوة G1 (catalog:read/ADMIN على catalogue/meta) — موثقة سابقاً منذ a44d6dc، ليست انحداراً</b>. البيئة: node_modules مستعاد، vitest CLI.</td></tr>
+<tr><td>Build</td><td>آخر build ناجح موثق في الجلسة (1307bc4 → server 200/200 على /admin وlogin). لن يعاد بناء في مراحل التصميم إلا عند Phase 6.</td></tr>
+<tr><td>APK route</td><td><code>AdminActivity.java:66/:162</code> يفتح <code>BuildConfig.ADMIN_ORIGIN + "/admin"</code> ثابتاً؛ مسار محفوظ <code>/admin/legacy</code> (:114). <b>لا تغيير مسارات دون خطة APK (قيد الأمر §9).</b></td></tr>
+<tr><td>Dependencies</td><td>نفس stack القائم (React 18 + TS + Vite / Node+Express / SQLite). لا dependency جديدة — وثيقة الأمر تمنع دون اعتماد.</td></tr>
+</table></div>
+<h3>1.2 checksums للمراجع (aggregate sha256)</h3>
+<div class="tablewrap"><table>
+<tr><th>المرجع</th><th>الملفات</th><th>Aggregate SHA256 (بداية البصمة)</th></tr>
+<tr><td><code>docs/refs/Experience-Dossier-v1/</code></td><td>جزء من 305 ملفاً (المجموع مع الخريطة)</td><td><code>243ac59f949511b2…</code></td></tr>
+<tr><td><code>docs/refs/ZAYROVI-Systems-Admin-Map-v0.1/</code></td><td>—</td><td><code>f1f353a5611a4d3e…</code></td></tr>
+<tr><td>وثيقة الأمر (أرشفت)</td><td><code>docs/architecture/ZAYROVI_Admin_Management_Design_and_Execution_Command_v1.0.html</code></td><td>62,145 bytes — أُرشفت كما وصلت</td></tr>
+</table></div>
+<h3>1.3 تحقق الدوسيه (المطالبة الأساسية)</h3>
+<div class="tablewrap"><table>
+<tr><th>المطالبة في الأمر</th><th>التحقق الفعلي</th></tr>
+<tr><td>16 نظاماً و182 Web screen specification</td><td><span class="tag green">مطابق</span> <code>content/dossier.json</code> يحتوي <b>182 معرّفاً فريداً</b> لشاشات الأنظمة الـ16 (عدّ آلي).</td></tr>
+<tr><td>12 mobile proposal</td><td><span class="tag green">مطابق</span> mobile.sign-in … mobile.web-handoff — <b>12 معرّفاً</b> موجودين في الدوسيه.</td></tr>
+<tr><td>docs/ التسعة + dossier.json</td><td><span class="tag green">موجودة</span> (SCREEN-SPECIFICATIONS / SYSTEM-DOSSIERS / DESIGN-SYSTEM / NAVIGATION-AND-WORKFLOWS / ADMIN-AND-MOBILE-DOSSIER / CAPABILITY-TRACEABILITY / DECISIONS-AND-LIMITATIONS / QA-REPORT / RESEARCH-LIBRARY + DELIVERY-REPORT).</td></tr>
+<tr><td>QA: 18 browser groups / 20 static / 1,552 states / 216 PNG</td><td><span class="tag warn">موثقة لا معاد تشغيلها</span> — نتائج prototype محلي، تُعاد على نسخة المطوّر في Phase 4 ولا تُنقل كاختبارات production.</td></tr>
+<tr><td>342 endpoint</td><td><span class="tag warn">انحراف عدّ مُسوّى</span> — عدّ آلي جديد أعطى <b>360 تصريحاً خاماً لفعل router</b> عبر routers الـ11 الإدارية (الفرق = أسلوب العد: أسطر helpers/loops داخل نفس الملفات). الرقم المرجعي يبقى 342 من الجرد المفصل؛ التسوية موثقة في §2-K3.</td></tr>
+</table></div>
+<h3>1.4 التكاملات المجمدة (لا تُلمس في مراحل التصميم)</h3>
+<p>Konnect webhooks · Mailer · FX · Push · DHL/ناقلون · AI/Lens/Scraper/S BASE/AYWEBS/Assistant · customer OTP/OAuth/native handoff · public APIs · shared TS contracts · الوسائط والنسخ الاحتياطية.</p>
+</div>
+
+<!-- ═══ 2 ═══ -->
+<div class="card" id="s2">
+<h2>2 — Known Gaps &amp; Reconciliation</h2>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>الفجوة</th><th>الحالة</th><th>التعامل في التصميم</th></tr>
+<tr><td><b>G1</b></td><td>mapping ناقص لـcatalog:read → 403 على catalogue/meta لدور ADMIN (مثبت باختبار فاشل)</td><td><span class="tag red">bug حي</span></td><td>Remediation register — أول تغيير معتمد موصى به (D-09)، ليس إذناً ضمنياً الآن.</td></tr>
+<tr><td><b>G2</b></td><td>SUPER_ADMIN bypass في can()</td><td><span class="tag warn">سياسة ناقصة</span></td><td>Policy Center تصميم «Awaiting Owner Decision» — لا تنفيذ.</td></tr>
+<tr><td><b>G3</b></td><td>لا SoD إلزامي</td><td><span class="tag warn"></span></td><td>تصميم maker-checker في Change &amp; Approval Center (D-05).</td></tr>
+<tr><td><b>G4</b></td><td>SQLite واحدة — فصل منطقي لا تخزيني</td><td><span class="tag blue">قيد معماري</span></td><td>لا migration في مراحل التصميم (Phase 9 بوابة مستقلة).</td></tr>
+<tr><td><b>G5</b></td><td>erp_events ليس outbox موثوقاً</td><td><span class="tag warn"></span></td><td>Security Event contract صمّم مع outbox/retry كمقترح.</td></tr>
+<tr><td><b>G6</b></td><td>scope موجود غير مستغل</td><td><span class="tag blue"></span></td><td>Data Scope يظهر في كتالوج الصلاحيات كمقترح تفعيل.</td></tr>
+<tr><td><b>G7</b></td><td>bootstrap عبر ENV يحتاج سياسة إغلاق</td><td><span class="tag warn"></span></td><td>تصميم bootstrap lifecycle في Policy Center (G7/D-11-of-dossier = D11 emergency access).</td></tr>
+<tr><td><b>K3</b></td><td>فرق عدّ endpoints (342 مرجعي ↔ 360 عدّ خام)</td><td><span class="tag warn">تسوية</span></td><td>المرجع الرسمي 342؛ Inventory يستعمل خانة «عدّ خام» معلنة المنهجية لتجنب ادعاء دقة زائفة.</td></tr>
+<tr><td><b>K4</b></td><td>D-10 (تسمية /console و/api/console) غير محسوم</td><td><span class="tag warn">قرار معلق</span></td><td>التصميم يستعمل «Admin Console (مسار مؤقت — D-10)» دون تثبيت مسار في الكود.</td></tr>
+</table></div>
+</div>
+
+<!-- ═══ 3 ═══ -->
+<div class="card" id="s3">
+<h2>3 — Screen Inventory v1 (Phase 1) — 182 Web + 12 Mobile</h2>
+<p>الجدول يطابق كل معرّفات الدوسيه (182) مع وضعها الإنتاجي الفعلي من الجرد، وتصنيف المعالجة (keep/merge/rename/move/defer/retire) وفق الحدود المعمارية المعتمدة. <b>لا حذف ولا نقل ولا cutover في هذه المرحلة — التصنيف خطة تصميم فقط.</b></p>
+<div class="tablewrap"><table>
+<tr><th>النظام</th><th>شاشات</th><th>الروابط الحالية (62 قسماً)</th><th>التصنيف</th><th>المالك</th><th>ملاحظة إنتاجية</th></tr>
+<tr><td><b>IS01 Control</b></td><td>11 (control.*)</td><td>control · dashboard</td><td><span class="tag green">keep</span></td><td>Management</td><td>projections قراءة — موجودة فعلاً</td></tr>
+<tr><td><b>IS02 Commerce</b></td><td>11 (commerce.*)</td><td>orders · pricing · promos</td><td><span class="tag green">keep</span> + فصل Order/Payment/Fulfillment في التصميم</td><td>Management</td><td>موجود — canPay/canWrite مطبقة</td></tr>
+<tr><td><b>IS03 Finance</b></td><td>11 (finance.*)</td><td>reports (FinanceWorkspace)</td><td><span class="tag green">keep</span> · refunds/reconciliation/closing = شاشات جديدة بالتصميم</td><td>Management</td><td>جزئي — Refund review ≠ تنفيذ</td></tr>
+<tr><td><b>IS04 Catalogue</b></td><td>11 (catalogue.*)</td><td>catalogue-products/categories/brands · products · brands</td><td><span class="tag green">keep</span> + rename legacy شاشات (merging displayed as «السابقة»)</td><td>Management</td><td>تعريفات فقط — لا سعر/مخزون</td></tr>
+<tr><td><b>IS05 Inventory</b></td><td>11 (inventory.*)</td><td>inventory · inventory-movements · inventory-stocktakes</td><td><span class="tag green">keep</span></td><td>Management</td><td>مكتمل — DRAFT/COUNTING/CLOSED</td></tr>
+<tr><td><b>IS06 Purchasing</b></td><td>11 (purchasing.*)</td><td>purchasing · purchasing-orders · purchasing-receipts</td><td><span class="tag green">keep</span></td><td>Management</td><td>مكتمل — استلام جزئي</td></tr>
+<tr><td><b>IS07 Logistics</b></td><td>11 (logistics.*)</td><td>logistics · arrival-ingestion (+shipments)</td><td><span class="tag green">keep</span> + تدقيق حدود crm/crm360 (خطة v1.1)</td><td>Management</td><td>جزئي — pick/dispatch/returns بالتصميم</td></tr>
+<tr><td><b>IS08 CRM</b></td><td>11 (crm.*)</td><td>crm-dashboard · crm-parties/contacts/activities/tasks/issues</td><td><span class="tag green">keep</span> + روابط صريحة identity/party/contact (DEC-020)</td><td>Management</td><td>مكتمل — لا دمج آلي بالهاتف</td></tr>
+<tr><td><b>IS09 Discovery</b></td><td>11 (discovery.*)</td><td>discovery-sources/markets · lens-lab · lens-requests · ai-discovery</td><td><span class="tag green">keep</span></td><td>Management</td><td>أدلة مصادر لا موافقات تجارية</td></tr>
+<tr><td><b>IS10 AYWEBS Ops</b></td><td>11 (aywebs-ops.*)</td><td>aywebs-purchases</td><td><span class="tag green">keep</span> — بعض مسارات API بلا UI تُصمم الآن</td><td>Management</td><td>طابور تنفيذ وإثباتات</td></tr>
+<tr><td><b>IS11 CMS</b></td><td>11 (cms.*)</td><td>news · magazine-agent · stories · hero · home-featured/sections · public-nav · lens-section · arrivals · promotions · interface · design · zayrovi-news/highlights · social</td><td><span class="tag green">keep</span> + <span class="tag warn">cutover D10 (dossier) قبل مسارات كتابة جديدة</span></td><td>Management</td><td>Legacy publishers قائمة</td></tr>
+<tr><td><b>IS12 Merchant Ops</b></td><td>11 (merchant-ops.*)</td><td>merchant-ops</td><td><span class="tag warn">defer</span> — Concept only / not enabled</td><td>Management لاحقاً</td><td>لا تفعيل قبل D-07/dossier D07</td></tr>
+<tr><td><b>IS13 Ads Ops</b></td><td>11 (ads-ops.*)</td><td>ads-ops</td><td><span class="tag warn">defer</span> — Concept only / not enabled</td><td>Management لاحقاً</td><td>لا إنفاق حملات قبل D-08/dossier D08</td></tr>
+<tr><td><b>IS14 Intelligence</b></td><td>11 (intelligence.*)</td><td>intelligence · assistant</td><td><span class="tag green">keep</span> — طبقة قراءة/تحليل فقط</td><td>Management (قراءة)</td><td>كل مؤشر يعرض owner/source/freshness</td></tr>
+<tr><td><b>IS15 Admin</b></td><td><b>17 (admin.*)</b></td><td>users · audit · erp-employees · erp-organization · erp-permissions · erp-audit · erp-environment</td><td><span class="tag blue">move-by-redesign</span> → Admin Console (مسار مؤقت D-10)؛ الشاشات الحالية تبقى حتى جاهزية البديل (بوابة Phase 3/6)</td><td>Admin</td><td>الأساسات: admin_users/erp_*/memberships/governance API — مؤكدة</td></tr>
+<tr><td><b>IS16 Platform</b></td><td>11 (platform.*)</td><td>platform-ops · erp-events · settings (جزئي)</td><td><span class="tag green">keep</span> (تشغيل عند Management) + سياسات/حالة قراءة لAdmin</td><td>Management تشغيل · Admin سياسات</td><td>jobs ×6 وbackups فعليان</td></tr>
+</table></div>
+<p><b>المجموع:</b> 15×11 + 17 = <b>182 شاشة Web</b> (مطابق للدوسيه) + <b>12 proposal موبايل</b> (§4) + 56 historical mapping + 62 legacy sections في سجلات الخريطة v0.1. لكل معرّف ستُبنى مواصفة مستقلة كاملة (ID/الهدف/persona/fields/actions/permissions/states/…) في Phase 3 — هذه الفهرس coverage لا بديل عن المواصفات الأصلية.</p>
+</div>
+
+<!-- ═══ 4 ═══ -->
+<div class="card" id="s4">
+<h2>4 — Admin Mobile Proposals (12) <span class="tag warn">proposal — ليست تطبيقاً قائماً</span></h2>
+<p><code>mobile.sign-in · mobile.home · mobile.systems · mobile.inbox · mobile.task · mobile.review · mobile.scan · mobile.record · mobile.activity · mobile.security · mobile.denied · mobile.web-handoff</code></p>
+<p>الوضع: 12 معرّفاً موثقة في الدوسيه (تحقق آلي ✓). ليست جزءاً من تطبيق العملاء، وبناء native يتطلب قراراً مستقلاً (dossier D03/D04: مصادقة موبايل موحدة + تقنية). <b>التصميم يعرضها كموضع مستقبلي بشارة Not enabled فقط.</b></p>
+</div>
+
+<!-- ═══ 5 ═══ -->
+<div class="card" id="s5">
+<h2>5 — Function Ownership Matrix (مستوى النظام + الحدود الحرجة)</h2>
+<p>الامتداد الكامل screen/action/API/table/column/event يبني فوق هذا الهيكل في مستند Ownership Matrix التفصيلي (يُسلّم مع Phase 2/3). الحدود أدناه ملزمة لكل تصميم شاشة:</p>
+<div class="tablewrap"><table>
+<tr><th>الحد</th><th>القاعدة التصميمية</th></tr>
+<tr><td>Order ≠ Payment ≠ Fulfillment</td><td>عرض الطلب لا يعني صلاحية الدفع أو الاعتماد؛ العربون لا يساوي سداداً كاملاً — تبقى دورات مستقلة في UI واختبارات.</td></tr>
+<tr><td>Catalogue = تعريفات</td><td>لا سعر تجاري ولا مخزون داخل شاشات الكتالوج؛ مرجع عرض فقط.</td></tr>
+<tr><td>Inventory = كميات وحركات</td><td>الاستلام يصل من Purchasing كhandoff؛ لا دمج سجل الملكية.</td></tr>
+<tr><td>Identity ≠ Party ≠ Recipient</td><td>حساب دخول العميل ≠ مستلم الطلب ≠ علاقة CRM — روابط صريحة (DEC-020)، لا دمج آلي.</td></tr>
+<tr><td>Intelligence = قراءة مشتقة</td><td>لا تصبح مصدر حقيقة؛ كل بطاقة تربط بالمصدر المالك مع freshness/scope/source.</td></tr>
+<tr><td>Admin لا ينفذ مجالاً</td><td>لا أزرار طلبات/دفع/مخزون/CRM/نشر في Admin Console.</td></tr>
+<tr><td>Management لا ينشئ IAM</td><td>Staff Workspace: ملف قراءة + مهام + Access Request → Admin workflow.</td></tr>
+<tr><td>حساب العميل (D-12)</td><td>إجراءات حالة الدعم تشغيلية لدى Management عبر عقد المالك؛ نطاق هوية العملاء لا يلمسه Admin.</td></tr>
+</table></div>
+</div>
+
+<!-- ═══ 6 ═══ -->
+<div class="card" id="s6">
+<h2>6 — Navigation Trees: الحالي ← الهيكل المقترح</h2>
+<h3>6.1 الوضع الحالي (مثبت — 16 مساحة / 62 قسماً على /admin)</h3>
+<p>المصدر: خريطة v0.1 + AdminApp.tsx. القوقعة الواحدة الحالية تجمع كل شيء (تشغيل + حوكمة) — هذا ما سيفصل التصميم وظيفياً دون نقل مسارات.</p>
+<h3>6.2 Management — التجميع المقترح داخل نفس القوقعة (تصميم — لا نقل)</h3>
+<p>Command &amp; Operations (control/dashboard) · Commerce (orders/pricing/promos) · Finance (reports) · Catalogue (5 شاشات) · Inventory &amp; Purchasing (6) · Logistics (2) · CRM &amp; Support (7 + customers) · Discovery &amp; Sourcing (6) · Content &amp; Social (14) · Analytics &amp; Intelligence (2) · Platform Operations (3) · Staff Workspace (جديد) · Merchant/Ads (Concept not-enabled).</p>
+<h3>6.3 Admin Console — الهيكل المقترح (مسار مؤقت D-10)</h3>
+<p>Central Governance Overview · Identity Directory (+Workspace) · Organization &amp; Teams · System Registry · Memberships &amp; Access · Roles &amp; Permission Catalog · Policy Center · Sessions &amp; Security · Access &amp; Governance Audit · Integration Governance · Change &amp; Approval Center · (Devices/MDM: موضع مستقبلي Not enabled).</p>
+<div class="notice blue"><b>قواعد التنقل الملزمة:</b> breadcrumbs ثابتة · حفظ فلاتر وسياق عند فتح التفاصيل · global search حسب الصلاحية بلا تسريب · لا قائمة موحّدة بين النظامين · شاشات IS12/13 تظهر بشارة Future/Not enabled.</div>
+</div>
+
+<!-- ═══ 7 ═══ -->
+<div class="card" id="s7">
+<h2>7 — Decision &amp; Assumption Register</h2>
+<h3>7.1 قرارات Master Plan (D-01…D-12) — كما في v1.1</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>القرار</th><th>الحالة</th></tr>
+<tr><td>D-01</td><td>التشغيل يبقى /admin (تطور في مكانها) — Admin مضاف على مسار مؤقت</td><td><span class="tag warn">بانتظار اعتماد التنقيح</span></td></tr>
+<tr><td>D-02</td><td>إعادة استخدام governance API بعد تدقيقه (مؤكد أصيل: commands+receipts)</td><td><span class="tag blue">تحقق تقني جارٍ</span></td></tr>
+<tr><td>D-03</td><td>ملكية Employee/Org data عموداً وجدولاً</td><td><span class="tag warn">تصميم</span></td></tr>
+<tr><td>D-04</td><td>MFA staged — الأجهزة مؤجلة بعده</td><td><span class="tag warn">اعتماد</span></td></tr>
+<tr><td>D-05</td><td>SoD / maker-checker</td><td><span class="tag warn">اعتماد</span></td></tr>
+<tr><td>D-06</td><td>نفس الخادم أولاً — الفصل بالقياس</td><td><span class="tag blue">مبدأ</span></td></tr>
+<tr><td>D-07 / D-08</td><td>Merchant / Ads مؤجلة</td><td><span class="tag warn">مؤجل</span></td></tr>
+<tr><td>D-08(خطة)</td><td>إيقاف شاشات IAM القديمة بعد cutover فقط</td><td><span class="tag warn">مؤجل</span></td></tr>
+<tr><td>D-09</td><td>G1 أول تغيير معتمد موصى به (Phase 1 خطة) — ليس إذناً الآن</td><td><span class="tag red">يحتاج أمراً صريحاً</span></td></tr>
+<tr><td>D-10</td><td>تسمية /console و/api/console نهائياً</td><td><span class="tag warn">معلق — التصميم يستعمل placeholder</span></td></tr>
+<tr><td>D-11</td><td>أدوار مخصصة مقابل CHECK constraint — migration مستقلة</td><td><span class="tag warn">تصميم</span></td></tr>
+<tr><td>D-12</td><td>حدود إجراءات حالة حساب العملاء</td><td><span class="tag warn">تصميم</span></td></tr>
+</table></div>
+<h3>7.2 قرارات Experience Dossier (D01–D12) — بانتظار المالك، لا شيء منها منفذ</h3>
+<p>D01 Admin boundary (لا super-system) · D02 role catalogue (ليست منحاً إنتاجية) · D03 unified mobile auth · D04 mobile technology · D05 deposit/procurement rules · D06 finance account linkage (order_refunds) · D07 merchant ops · D08 ads ops · D09 offline/notifications · D10 CMS legacy cutover · D11 emergency access &amp; delegation · D12 locale/accessibility acceptance. <b>المصدر: DECISIONS-DIGEST-AR.md — مطابقة نصية.</b></p>
+<h3>7.3 افتراضات هذا التسليم (A-1…A-6)</h3>
+<ul>
+<li><b>A-1:</b> الصورة 1 = Management، الصورة 2 = Admin (نص الأمر صريح) — القيم اللونية تقريبية ستُثبت بعد contrast audit في Design System Pack.</li>
+<li><b>A-2:</b> «165 شاشة Management» في الأمر = 182 − 17 Admin (العد ينشطر اختلاف دوسيه/أمر؛ المرجع 182 إجمالاً).</li>
+<li><b>A-3:</b> بيانات العرض كلها synthetic؛ لا عرض أرقام تجميلية في الإنتاج (قيد الأمر §4).</li>
+<li><b>A-4:</b> بلا أي network call في الprototype (قيد الأمر §14).</li>
+<li><b>A-5:</b> tokens الجديدة ملفات مضافة (scoped) لا تستبدل office-tokens المعتمدة — لا استهلاك في الكود قبل Phase 6.</li>
+<li><b>A-6:</b> القيم الحرفية للألوان مقروءة من الصور بصرياً (لا source files للموجات) — تُعدل بعد قياس تباين آلي.</li>
+</ul>
+</div>
+
+<!-- ═══ 8 ═══ -->
+<div class="card" id="s8">
+<h2>8 — حالة المراحل والخطوة التالية</h2>
+<div class="tablewrap"><table>
+<tr><th>المرحلة</th><th>الحالة</th><th>المخرجات</th></tr>
+<tr><td>Phase 0 — Freeze &amp; Revalidation</td><td><span class="tag green">منجزة</span></td><td>§1 Evidence Register + §2 Known Gaps — بلا تغييرات تشغيلية</td></tr>
+<tr><td>Phase 1 — Ownership &amp; Inventory</td><td><span class="tag green">منجزة (مستوى التغطية)</span></td><td>§3–§6: Inventory v1 (182+12 مطابق آلياً) + Ownership Matrix (مستوى النظام) + Navigation Trees — الامتداد عمود-بعمود مع Phase 2/3</td></tr>
+<tr><td>Phase 2 — Design System &amp; IA</td><td><span class="tag blue">بدأت</span></td><td>ملفا tokens scoped (management-tokens.css / console-tokens.css) + Style Guide تفاعلي (Showcase v0.1) — الإكمال: typography/spacing النهائي + component inventory كامل</td></tr>
+<tr><td>Phase 3 — High-Fidelity (كل الشاشات)</td><td><span class="tag">قادمة</span></td><td>مواصفات مستقلة لكل ID + Prototype — على دفعات تقريرية</td></tr>
+<tr><td>Phase 4–5 — QA &amp; Design Freeze</td><td><span class="tag">قادمة</span></td><td>Prototype QA Report → عرض المالك → Freeze v1.0</td></tr>
+<tr><td>Phase 6+ — Implementation</td><td><span class="tag red">مقفلة</span></td><td>لا تبدأ إلا بعد Design Freeze وبوابات الاعتماد (D-10/D-11/IAM spec)</td></tr>
+</table></div>
+<div class="notice green"><b>لا شيء يمنع استمرار التصميم:</b> كل القرارات المفتوحة موثقة بمواضع «Awaiting Owner Decision» في التصميم نفسه، والعمل يكمل على ما لا يعتمد عليها وفق قاعدة التقدم في الأمر §15.</div>
+</div>
+
+</main>
+</div>
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Phase 0+1 Deliverable v1.0 · 30/11/2026 · Design-only · بلا أسرار أو بيانات حقيقية</div>
+</div>
+</body>
+</html>

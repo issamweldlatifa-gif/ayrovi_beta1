@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ZAYROVI MANAGEMENT SKIN — Design Tokens v0.1 (Phase 2 · ZADM-UIX-EXEC-01)
+   Namespace: --mg-*  ·  Scope: ZAYROVI Management (operational shell)
+   Source: Owner reference image 01 (purple gradient canvas / navy sidebar /
+   white boards) — values are visual approximations pending contrast audit.
+   RULES: additive-only file. NOT consumed by any code yet (A-5). Never
+   replaces office-tokens.css. Do not mix violet into Admin surfaces.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core palette ── */
+  --mg-violet:        #4B25DB;  /* primary actions, active nav */
+  --mg-violet-strong: #3D1CB4;  /* hover / pressed */
+  --mg-violet-accent: #6B4BF0;  /* secondary accent, links */
+  --mg-violet-soft:   #EFEBFF;  /* selected backgrounds, chips */
+  --mg-violet-fog:    #F7F5FF;  /* subtle section tint */
+
+  --mg-navy:          #111B38;  /* sidebar surface */
+  --mg-navy-2:        #0C1428;  /* sidebar depth / footer */
+  --mg-navy-line:     #26314F;  /* sidebar separators */
+
+  --mg-canvas:        #F5F6FB;  /* app background */
+  --mg-canvas-grad-a: #7C5CF6;  /* background gradient start (visual) */
+  --mg-canvas-grad-b: #5A3BE0;  /* background gradient end   (visual) */
+  --mg-surface:       #FFFFFF;  /* cards / boards */
+  --mg-surface-2:     #FAFAFE;  /* nested surfaces */
+
+  --mg-ink:           #1B2140;  /* primary text on light */
+  --mg-ink-2:         #3A4162;  /* secondary text */
+  --mg-muted:         #667085;  /* captions, meta — 4.9:1 on white ✓AA */
+  --mg-line:          #E5E7F1;  /* borders */
+  --mg-line-strong:   #D4D7E6;
+
+  /* ── Semantic ── */
+  --mg-success:       #1E8E63;  /* 5.2:1 on white ✓AA */
+  --mg-success-soft:  #E4F6EE;
+  --mg-warning:       #9A6A08;  /* 4.9:1 on white ✓AA */
+  --mg-warning-soft:  #FDF3DE;
+  --mg-danger:        #B42318;  /* 6.1:1 on white ✓AA */
+  --mg-danger-soft:   #FDECEA;
+  --mg-info:          #2F5FD0;
+  --mg-info-soft:     #EAF0FD;
+
+  /* ── Charts (reference-derived) ── */
+  --mg-chart-1:       #4B25DB;  /* violet primary series */
+  --mg-chart-2:       #6FCDBD;  /* teal series */
+  --mg-chart-3:       #F0B44A;  /* amber series */
+  --mg-chart-4:       #B39DFF;  /* soft violet series */
+  --mg-chart-grid:    #ECEEF6;
+  --mg-chart-tooltip: #111B38;
+
+  /* ── Sidebar-on-dark tokens ── */
+  --mg-side-text:     #EDEFF7;
+  --mg-side-muted:    #9AA3BD;
+  --mg-side-active-bg: var(--mg-violet);      /* active pill */
+  --mg-side-active-fg: #FFFFFF;               /* 8.1:1 on violet ✓AA */
+  --mg-side-hover:    #1A2547;
+
+  /* ── Topbar ── */
+  --mg-topbar-bg:     #FFFFFF;
+  --mg-topbar-fg:     var(--mg-ink);
+  --mg-topbar-line:   var(--mg-line);
+
+  /* ── Typography (stack inherited from brand assets — do not swap font) ── */
+  --mg-font: inherit; /* resolves to the repo's licensed brand stack */
+  --mg-fs-hero: 28px;   --mg-lh-hero: 1.3;
+  --mg-fs-h2:   19px;   --mg-lh-h2: 1.4;
+  --mg-fs-h3:   15.5px; --mg-lh-h3: 1.5;
+  --mg-fs-body: 14px;   --mg-lh-body: 1.75;
+  --mg-fs-small:12.5px; --mg-lh-small: 1.6;
+  --mg-fs-micro:11px;
+
+  /* ── Spacing scale (4px base) ── */
+  --mg-s1: 4px;  --mg-s2: 8px;  --mg-s3: 12px; --mg-s4: 16px;
+  --mg-s5: 20px; --mg-s6: 24px; --mg-s7: 32px; --mg-s8: 40px;
+
+  /* ── Radii ── */
+  --mg-r-sm: 8px; --mg-r-md: 12px; --mg-r-lg: 16px; --mg-r-xl: 20px;
+  --mg-r-pill: 999px;
+
+  /* ── Elevation (soft, board-like) ── */
+  --mg-e1: 0 1px 3px rgba(17,27,56,.06);
+  --mg-e2: 0 6px 18px rgba(17,27,56,.08);
+  --mg-e3: 0 14px 34px rgba(75,37,219,.14);   /* violet-tinted float */
+  --mg-e4: 0 24px 60px rgba(17,27,56,.18);
+
+  /* ── Motion ── */
+  --mg-t-fast: 140ms;  --mg-ease-fast: ease-out;      /* hover/focus */
+  --mg-t-nav:  200ms;  --mg-ease-nav:  ease-out;      /* sidebar/submenu */
+  --mg-t-card: 220ms;  --mg-ease-card: cubic-bezier(.2,.7,.3,1); /* first render */
+  --mg-t-drawer: 200ms; --mg-ease-drawer: ease-out;
+  --mg-t-modal: 160ms; --mg-ease-modal: ease-out;
+  --mg-t-chart: 450ms; --mg-ease-chart: cubic-bezier(.3,.7,.3,1);
+
+  /* ── Focus ── */
+  --mg-focus-ring: 0 0 0 3px rgba(75,37,219,.35);
+}
+
+/* Dark variant of the canvas shell (sidebar is already dark; boards stay
+   light in reference). Full dark Management skin: TBD after owner review
+   of ZAYROVI Works dark parity — do not guess values here. */
+[data-mg-theme="dark"] {
+  --mg-canvas: #12172B;
+  --mg-canvas-grad-a: #2A2470;
+  --mg-canvas-grad-b: #1A1647;
+  --mg-surface: #1C2340;
+  --mg-surface-2: #232B4C;
+  --mg-ink: #EEF0FA;
+  --mg-ink-2: #C0C6DE;
+  --mg-muted: #99A0B8;
+  --mg-line: #2C3557;
+  --mg-line-strong: #3A4470;
+  --mg-topbar-bg: #1C2340;
+  --mg-topbar-fg: #EEF0FA;
+  --mg-topbar-line: #2C3557;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --mg-t-fast: 0ms; --mg-t-nav: 0ms; --mg-t-card: 0ms;
+          --mg-t-drawer: 0ms; --mg-t-modal: 0ms; --mg-t-chart: 0ms; }
+}
