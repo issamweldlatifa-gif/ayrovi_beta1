@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAYROVI Administration Ecosystem — Master Plan v1.1 (Reviewed &amp; Refined)</title>
+<style>
+:root{--ink:#202437;--muted:#626a7d;--line:#e4e7ef;--bg:#f5f7fb;--purple:#5546c8;--soft:#eeecff;--navy:#30364b;--green:#167653;--gbg:#e8f6ef;--amber:#8a5a08;--abg:#fff4dc;--red:#a52e35;--rbg:#ffeded}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1250px;margin:auto;padding:22px}.hero{background:linear-gradient(130deg,#30364b,#5546c8);color:white;padding:30px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0;font-size:26px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips span{background:#ffffff20;border:1px solid #ffffff40;padding:3px 11px;border-radius:22px;font-size:12px}.notice{padding:13px 17px;border-radius:11px;margin:14px 0;background:var(--abg);border-right:4px solid #d49a2d}.notice.red{background:var(--rbg);border-color:#d34c53}.notice.green{background:var(--gbg);border-color:#23936a}.notice.blue{background:#eaf2fe;border-color:#2f6fd6}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px}nav{position:sticky;top:10px;align-self:start;max-height:95vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:13px;padding:14px}nav b{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}nav a{display:block;text-decoration:none;color:#50586c;padding:4px 7px;border-radius:6px;font-size:12px}nav a:hover{background:var(--soft);color:var(--purple)}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;margin-bottom:16px}h2{font-size:20px;color:var(--navy);border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 14px}h2 i{display:inline-grid;place-items:center;background:var(--purple);color:white;width:29px;height:29px;border-radius:8px;font-style:normal;font-size:14px;margin-left:7px}h3{font-size:16px;color:var(--purple);margin:20px 0 7px}p{margin:7px 0}ul,ol{padding-right:22px}li{margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.box{background:#fafbfe;border:1px solid var(--line);border-radius:11px;padding:13px}.box strong{color:var(--purple)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f7f7fc;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--purple)}.stat small{color:var(--muted)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th{background:#f1f2f8;text-align:right;padding:9px}td{padding:9px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}code,pre{direction:ltr;text-align:left;font-family:Consolas,monospace}code{background:#f0f1f7;padding:2px 5px;border-radius:4px}pre{white-space:pre-wrap;background:#222638;color:#eef0fa;border-radius:10px;padding:13px}.phase{border:1px solid var(--line);border-right:5px solid var(--purple);border-radius:11px;padding:14px;margin:11px 0}.phase h3{margin:0 0 5px}.tag{font-size:11px;border-radius:20px;padding:2px 8px;background:var(--soft);color:var(--purple)}.muted{color:var(--muted)}.footer{text-align:center;color:#858b9a;font-size:12px;padding:20px}
+.rev{display:inline-block;background:#fff2d9;color:#8a5b00;border:1px dashed #d9b45f;border-radius:20px;padding:1px 10px;font-size:11px;font-weight:700;vertical-align:middle}
+.new{display:inline-block;background:var(--soft);color:var(--purple);border-radius:20px;padding:1px 10px;font-size:11px;font-weight:700;vertical-align:middle}
+.basis{display:inline-block;background:var(--gbg);color:var(--green);border-radius:20px;padding:1px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}.bad{color:var(--red);font-weight:700}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:17px}.hero h1{font-size:22px}}
+@media print{nav{display:none}.layout{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>ZAYROVI Administration Ecosystem — المخطط المعماري وخطة التنفيذ الشاملة <span style="font-size:14px;background:#ffffff25;border:1px solid #ffffff50;border-radius:20px;padding:3px 12px;vertical-align:middle">v1.1 منقّحة</span></h1>
+<p style="margin:8px 0 0;font-size:14px;opacity:.92">Architecture &amp; Implementation Master Plan — إعادة تنظيم المنصة الحالية إلى ZAYROVI Management وبناء ZAYROVI Admin المركزي مع الحفاظ على التكاملات واستمرارية التشغيل.<br><b style="opacity:.95">نسخة منقّحة بعد مراجعة دقيقة مقابل الشيفرة الفعلية (commit 9d9d851) — سجل التنقيح الكامل في القسم 18 (C1–C14).</b></p>
+<div class="chips"><span>Document ID: ZADM-MP-01-R1</span><span>Version 1.1 — Reviewed &amp; Refined Draft</span><span>30 November 2026</span><span>Source: ZADM-01 Audit v1.0 + code verification</span><span>Not Authorized for Execution</span></div>
+</div>
+
+<div class="notice red"><b>تنبيه حاكم:</b> هذه خطة تصميم وتنفيذ مقترحة وليست أمر تنفيذ. لا نقل أو حذف أو تعديل صلاحيات أو قاعدة بيانات أو API أو ارتباط قبل مراجعة المالك واعتماده الصريح لكل بوابة. المراجعة والتنقيح في هذه النسخة عمل توثيقي صرف — لم يُنفّذ أي تغيير شيفرة.</div>
+
+<div class="layout">
+<nav>
+<b>الفهرس</b>
+<a href="#s0">0 — المنهجية وحدود الوثيقة</a>
+<a href="#s1">1 — الملخص التنفيذي</a>
+<a href="#s2">2 — الوضع الحالي</a>
+<a href="#s3">3 — المبادئ المعمارية</a>
+<a href="#s4">4 — ملكية الوظائف</a>
+<a href="#s5">5 — ZAYROVI Management</a>
+<a href="#s6">6 — ZAYROVI Admin</a>
+<a href="#s7">7 — IAM والصلاحيات</a>
+<a href="#s8">8 — الأمن والتدقيق</a>
+<a href="#s9">9 — الربط وواجهات API</a>
+<a href="#s10">10 — البيانات والمخططات</a>
+<a href="#s11">11 — الواجهات</a>
+<a href="#s12">12 — مراحل التنفيذ</a>
+<a href="#s13">13 — الاختبارات والقبول</a>
+<a href="#s14">14 — النشر والرجوع</a>
+<a href="#s15">15 — المخاطر</a>
+<a href="#s16">16 — تسليمات المطور</a>
+<a href="#s17">17 — قرارات الاعتماد</a>
+<a href="#s18">18 — سجل التنقيح v1.0→v1.1</a>
+</nav>
+
+<div>
+
+<!-- ═══════ 0 ═══════ -->
+<div class="card" id="s0">
+<h2><i>0</i> المنهجية وحدود الوثيقة <span class="rev">مُنقّح C9</span></h2>
+<p>الخطة مبنية على تقرير ZAYROVI — Admin &amp; Management Comprehensive Audit (ZADM-01 v1.0) بتاريخ 30/11/2026، الذي يصف قراءة المستودع <code>ayrovi_beta1</code>. <b>منقّح v1.1:</b> المرجع الآن <code>1307bc4</code> (P0 دفعة 1) + <code>9d9d851</code> (commit التوثيق) — وكل رقم أو آلية في هذه الخطة <b>أعيد التحقق منها من الشيفرة مباشرة</b> أثناء التنقيح، وليس نقلاً من التقرير فقط.</p>
+<ul>
+<li>الأرقام والآليات الحالية أدناه هي ما وثّقه الجرد <b>ومُثبت بشيفرة عند 9d9d851</b>؛ وتعاد إعادة التحقق عند التنفيذ على commit حديث.</li>
+<li>الأسماء الجديدة للكيانات وواجهات API هي نماذج منطقية مقترحة ما لم يُذكر أنها موجودة فعلاً — <b>منقّح v1.1:</b> كل كيان مقترح وُثّق الآن بـ«أساسه الفعلي الموجود» (§7.1) لمنع البناء الموازي.</li>
+<li>لا نفترض وجود تجار أو شركاء أو مستخدمين خارجيين حالياً؛ دعمهم مؤجل وغير مفعّل.</li>
+<li>لا نفترض أن كل موديول مساحة عمل يساوي إدارة مستقلة؛ الملكية تُحدد على مستوى الوظيفة والبيانات والفعل.</li>
+<li><b>منقّح v1.1:</b> الوثيقة المنظمة للتنظيم تبقى <b>ZAYROVI Systems &amp; Admin Map v0.1</b> (16 مساحة عمل / 62 قسماً) — هذه الخطة تبني عليها ولا تستبدلها.</li>
+</ul>
+</div>
+
+<!-- ═══════ 1 ═══════ -->
+<div class="card" id="s1">
+<h2><i>1</i> الملخص التنفيذي</h2>
+<h3>ZAYROVI Management — الإدارة التشغيلية</h3>
+<p>المنصة الحالية <b>تتطور في مكانها</b> (نفس القوقعة ونفس المسارات <code>/admin</code> — منقّح C1/C2)، وتملك حقيقة العمليات اليومية:</p>
+<ul>
+<li>Commerce / Orders / Pricing / Promotions.</li>
+<li>Finance التشغيلية وسجل المعاملات.</li>
+<li>Catalogue / Inventory / Purchasing.</li>
+<li>Arrival / Logistics / Shipping / Delivery.</li>
+<li>CRM 360 / Support / Customers كبيانات تشغيلية منفصلة عن IAM.</li>
+<li>Discovery / Lens / AYWEBS Ops / AI operations.</li>
+<li>CMS / Magazine / Social Commerce / Platform Ops.</li>
+</ul>
+<h3>ZAYROVI Admin — الإدارة المركزية والحوكمة</h3>
+<p>منصة <b>جديدة على مسار وبادئة API مستقلين مضافَين</b> (منقّح C1)، لإدارة من يدخل المنظومة، وما الأنظمة التي يمكنه استخدامها، ومن يمنح الصلاحيات، وكيف تتم المصادقة والتدقيق:</p>
+<ul>
+<li>Identity Directory والحسابات الداخلية.</li>
+<li>Organization / Teams / Memberships.</li>
+<li>Roles / Permission Catalog / Access Policies.</li>
+<li>Authentication / MFA / Sessions / (Devices لاحقاً — منقّح C7).</li>
+<li>Access &amp; Governance Audit.</li>
+<li>System Registry / Integration Governance / Platform Policies.</li>
+</ul>
+<div class="notice green"><b>قاعدة الملكية:</b> Admin يملك حقيقة الهوية والوصول والحوكمة؛ Management يملك حقيقة العمليات. لا يوجد مصدران مستقلان لنفس الحقيقة، <b>ولا نسختان متوازيتان لنفس الواجهة أو الوظيفة</b> (منقّح v1.1). إدارة العملاء تبقى منفصلة تماماً عن حسابات الموظفين.</div>
+<p><b>النهج:</b> بناء جديد للواجهة المركزية فوق الأساسات القائمة التي تجتاز التدقيق، وتحول المنصة الحالية إلى Management <b>داخل نفس القوقعة</b> تدريجياً، مع الحفاظ على API والتكاملات. لا حذف أو إطفاء قبل إثبات التكافؤ والاختبارات والقبول وخطة الرجوع.</p>
+</div>
+
+<!-- ═══════ 2 ═══════ -->
+<div class="card" id="s2">
+<h2><i>2</i> الوضع الحالي كما وثّقه الجرد — مُثبت بالشيفرة <span class="rev">مُنقّح C13</span></h2>
+<div class="stats">
+<div class="stat"><b>16</b><small>مساحة عمل</small></div>
+<div class="stat"><b>62</b><small>قسماً/شاشة</small></div>
+<div class="stat"><b>342</b><small>Admin API</small></div>
+<div class="stat"><b>118</b><small>جدولاً</small></div>
+<div class="stat"><b>24</b><small>موديول ERP</small></div>
+<div class="stat"><b>16</b><small>نظاماً مستقلاً</small></div>
+<div class="stat"><b>4</b><small>أدوار legacy</small></div>
+<div class="stat"><b>18</b><small>CI workflows</small></div>
+</div>
+<h3>2.1 البنية التقنية</h3>
+<div class="tablewrap"><table>
+<tr><th>الطبقة</th><th>الوضع المرصود</th><th>ما يعنيه للخطة</th></tr>
+<tr><td>Frontend</td><td>React 18 + TypeScript SPA / Vite؛ <b>منقّح: 39 ملف tsx في <code>client/src/admin/</code> منها ~35 شاشة</b>؛ موقع عميل في المستودع نفسه؛ تطبيق Expo للعميل؛ <b>Admin Android APK (Java) يفتح <code>BuildConfig.ADMIN_ORIGIN + "/admin"</code> مباشرة — ثابت مبرمج في AdminActivity.java:66 و:162، مع مرجع مسار محفوظ <code>/admin/legacy</code> عند :114</b>.</td><td>قوقعتان منفصلتان ومساران مستقلان؛ <b>تغيير مسار التشغيل يتطلب إصدار APK جديد</b> — دليل حاسم لقرار D-01 المنقّح.</td></tr>
+<tr><td>Backend</td><td>Node.js + Express وخادم مركزي مع routers متخصصة وmiddleware للجلسة وCSRF وthrottle والتدقيق.</td><td>حدود خدمات منطقية أولاً، ونفس الخادم مؤقتاً؛ التفويض دوال داخل العملية (<code>can()</code> / <code>requireSystem</code>).</td></tr>
+<tr><td>Database</td><td>SQLite واحدة مشتركة بين الموقع والتطبيق والإدارة، 118 جدولاً.</td><td>لا تغيير قبل Data Ownership Matrix؛ لا فصل قاعدة البيانات لمجرد الفصل الشكلي.</td></tr>
+<tr><td>Storage</td><td>قرص محلي للوسائط وcache ونسخ احتياطي دوري.</td><td>حماية اتساق نسخ قاعدة البيانات والملفات.</td></tr>
+<tr><td>Integrations</td><td>Konnect webhooks، Mailer، Push، FX، DHL/ناقلون، AI/Lens/Scraper/S BASE/AYWEBS/Assistant.</td><td>تجميد العقود الحالية وعدم تغييرها ضمنياً.</td></tr>
+</table></div>
+<h3>2.2 أساسات الهوية والحوكمة الموثقة — <span class="ok">مؤكدة بالشيفرة عند 9d9d851</span></h3>
+<ul>
+<li><code>admin_users</code> و<code>admin_sessions</code> للحسابات والجلسات الإدارية التقليدية (كوكي <code>zayrovi_admin_session</code>).</li>
+<li><code>erp_employees</code> و<code>erp_organizations / branches / departments / teams</code> للموظفين والهيكل المؤسسي.</li>
+<li><code>erp_role_permissions</code> لمنح RBAC (role × module_key × action × resource_type × scope × granted × origin) — <b>منقّح C3: عمود <code>role</code> مقفول بـCHECK constraint على الأربعة فقط: SUPER_ADMIN / ADMIN / CONTENT_MANAGER / ORDER_MANAGER (permissions.ts:28–36) — الأدوار المخصصة تتطلب migration إضافية</b>.</li>
+<li><code>system_memberships</code> و<code>system_sessions</code> لعضويات وجلسات per-system مع versioning وإبطال الجلسات عند تغير العضوية.</li>
+<li>Governance API على <code>/api/systems/:systemKey/*</code> (auth/login · auth/me · logout/logout-all · workspace · access/users · access/memberships · governance) و<code>system_command_receipts</code> بأوامر محكومة <code>membership.create</code> / <code>membership.update</code> / <code>session.revoke</code> مع idempotency وreceipts — <b>مؤكد بالقراءة المباشرة</b>؛ أساس قائم يستحق التدقيق وإعادة الاستخدام، لا قبولاً أعمى.</li>
+</ul>
+<h3>2.3 فجوات الجرد G1–G7 <span class="rev">مُنقّح C4</span></h3>
+<ul>
+<li><b>G1:</b> mapping ناقص لـ<code>catalog:read</code> في <code>LEGACY_PERMISSION_MAP</code> (permissions.ts:46) يؤثر في <code>GET /api/admin/catalogue/meta</code> — <b>منقّح: يؤثر على الدور ADMIN (legacy) تحديداً؛ SUPER_ADMIN لا يتأثر لأنه يتجاوز <code>can()</code> (permissions.ts:197)</b>. مثبت باختبار فاشل — <span class="bad">bug تشغيلي حي</span> يحتاج إصلاحاً معتمداً (D-09).</li>
+<li><b>G2:</b> تجاوز SUPER_ADMIN مبرمج في <code>can()</code> ويحتاج سياسة مالك وbreak-glass.</li>
+<li><b>G3:</b> لا يوجد فصل مهام إلزامي بين التنفيذ والاعتماد.</li>
+<li><b>G4:</b> قاعدة بيانات واحدة؛ الفصل الحالي منطقي لا تخزيني.</li>
+<li><b>G5:</b> <code>erp_events</code> ليس outbox موثوقاً.</li>
+<li><b>G6:</b> scope موجود (all/organization/branch/department/team/own) لكنه غير مستغل على نطاق واسع.</li>
+<li><b>G7:</b> bootstrap عبر ENV يحتاج سياسة مكتوبة وإغلاقاً بعد التهيئة.</li>
+</ul>
+<p>تُسجل الفجوات في خطة إصلاح، ولا تُعالج مباشرة قبل موافقة المالك على تصميم IAM وخطة التغيير. <b>منقّح: G1 موصى به كأول تغيير معتمد (بوابة Phase 1) لأنه يعطل شاشة تشغيلية فعلاً</b> — انظر D-09.</p>
+</div>
+
+<!-- ═══════ 3 ═══════ -->
+<div class="card" id="s3">
+<h2><i>3</i> المبادئ والقرارات المعمارية الحاكمة <span class="rev">مُنقّح C2</span></h2>
+<div class="tablewrap"><table>
+<tr><th>المبدأ</th><th>التطبيق</th></tr>
+<tr><td>مصدر حقيقة واحد</td><td>Admin يملك Identity/Access/Governance. Management يملك الطلبات والمالية والمخزون والكتالوج والمحتوى والعمليات.</td></tr>
+<tr><td><b>منقّح v1.1 — لا نظامان متوازيان</b></td><td><b>لا يُبنى أبداً نسخة ثانية من نفس الوظيفة أو الشاشة أو الجدول أثناء الانتقال. التحويل يجري في مكان الوظيفة (in-place) أو يُبنى الجديد فوق الأساس القائم — لا الاثنان معاً.</b> أي اقتراح ينتهك هذا يُرفض تلقائياً.</td></tr>
+<tr><td><b>منقّح v1.1 — التطور في المكان</b></td><td>المنصة التشغيلية تبقى على مساراتها الحالية (<code>/admin</code>) وتتبنى هوية Management تدريجياً؛ المنصة المركزية الجديدة تأخذ مساراً وبادئة API جديدين مضافَين فقط.</td></tr>
+<tr><td>الفصل الوظيفي أولاً</td><td>مسارات وواجهات وعقود مستقلة على نفس الخادم في البداية؛ لا microservices مبكرة. <b>منقّح: التفويض يبقى دوال داخل العملية حتى Phase 8 (C5).</b></td></tr>
+<tr><td>قابلية الفصل مستقبلاً</td><td>كل نظام له owner وAPI contract وdata ownership وsecurity boundary واختبارات مستقلة.</td></tr>
+<tr><td>التوافق الخلفي</td><td>الموقع والتطبيق وwebhooks والمسارات العامة تبقى دون كسر حتى اعتماد cutover منفصل.</td></tr>
+<tr><td>Least Privilege</td><td>صلاحية لكل نظام وفعل ومورد ونطاق بيانات، لا دور عام شامل لكل الحياة اليومية.</td></tr>
+<tr><td>SoD</td><td>الفصل بين الإنشاء والمراجعة والاعتماد والتنفيذ الحساس.</td></tr>
+<tr><td>Fail-safe</td><td>تعطل Admin لا يوقف مسار العميل؛ لكن العمليات الإدارية الحساسة تُرفض إذا تعذر التحقق.</td></tr>
+<tr><td>لا مستخدمين خارجيين الآن</td><td>الحسابات داخلية لـZAYROVI؛ حسابات التجار والشركاء والموردين مؤجلة.</td></tr>
+<tr><td>تغيير قابل للتدقيق والرجوع</td><td>قرار + سبب + مراجعة + backup + tests + موافقة + rollback.</td></tr>
+</table></div>
+<h3>قرارات تصميمية مقترحة</h3>
+<ul>
+<li>المنصة الحالية تصبح ZAYROVI Management تدريجياً <b>في مكانها</b> (منقّح C1/C2).</li>
+<li>إنشاء ZAYROVI Admin كمنصة مركزية منفصلة وظيفياً على مسار وبادئة API جديدين مضافَين (منقّح C1).</li>
+<li>المستخدم الداخلي هوية واحدة وله عضويات متعددة حسب الأنظمة.</li>
+<li>Customer Accounts تبقى منفصلة تماماً عن Admin identities.</li>
+<li>لا نسخ لكلمات المرور أو session secrets بين المنصتين.</li>
+<li>إدارة التكاملات التشغيلية التفصيلية تبقى عند مالكها؛ Admin يدير سياسات الوصول والموافقة المركزية.</li>
+</ul>
+</div>
+
+<!-- ═══════ 4 ═══════ -->
+<div class="card" id="s4">
+<h2><i>4</i> حدود الملكية: Management مقابل Admin <span class="rev">مُنقّح C6</span></h2>
+<p>التوزيع التالي اقتراح مبدئي يحتاج تثبيتاً عبر جرد وظيفة-بوظيفة؛ اسم المساحة وحده لا يكفي.</p>
+<div class="tablewrap"><table>
+<tr><th>الوظيفة</th><th>المالك</th><th>الحد</th></tr>
+<tr><td>Orders / Commerce / Pricing / Promos</td><td>Management</td><td>دورات الطلب والدفع والتنفيذ مستقلة؛ عرض الطلب لا يعني صلاحية الدفع أو الاعتماد.</td></tr>
+<tr><td>Finance register / gifts / reports</td><td>Management</td><td>المالية التشغيلية ملكية تشغيلية؛ Admin لا يملك ledger ولا يعتمد المعاملات.</td></tr>
+<tr><td>Catalogue / Products / Categories / Brands</td><td>Management</td><td>تعريف المنتج لا يملك سعر البيع أو المخزون؛ مرشح استقلال لاحق.</td></tr>
+<tr><td>Inventory / Stocktakes</td><td>Management</td><td>حقيقة الكميات والحركات والحجز.</td></tr>
+<tr><td>Purchasing / Suppliers / Receipts</td><td>Management</td><td>موردون كسجلات تشغيلية فقط؛ لا حسابات خارجية الآن.</td></tr>
+<tr><td>Arrival / Logistics / Shipping / Delivery</td><td>Management</td><td>الناقلون والتتبع والاستلام والتجهيز والتسليم.</td></tr>
+<tr><td>CRM 360 / Support</td><td>Management</td><td>تمييز حساب دخول العميل عن الشخص/المستلم/العلاقة؛ لا دمج تلقائي بالهاتف.</td></tr>
+<tr><td><b>منقّح C6 — عمليات حسابات العملاء (تعليق/حالة لغرض الدعم)</b></td><td>Management</td><td>إدارة حالة حساب عميل لغرض تشغيلي (دعم/إساءة) عمل تشغيلي لدى Management؛ <b>نطاق هوية العملاء نفسه مستقل تماماً ولا يملكه Admin ولا يلمسه</b> — قرار تفصيلي في D-12.</td></tr>
+<tr><td>Discovery / Lens / AYWEBS / AI Ops</td><td>Management</td><td>تشغيل الأدوات؛ استقلال تقني محتمل لاحقاً، لا ملكية Admin.</td></tr>
+<tr><td>CMS / Magazine / Social Commerce</td><td>Management</td><td>النشر والمحتوى؛ روابط المنتجات عبر عقود قراءة.</td></tr>
+<tr><td>Merchant Ops / Ads Ops</td><td>Management لاحقاً</td><td>Concept فقط، لا تفعيل قبل قرارات وسياسات مستقلة.</td></tr>
+<tr><td>Users / Identity / Authentication</td><td>Admin</td><td>مصدر هوية الموظفين وحالة الحساب والمصادقة.</td></tr>
+<tr><td>Organization / Teams / Memberships</td><td>Admin</td><td>الهيكل والعضويات مركزية؛ Management يقرأ ويستخدم الإسناد التشغيلي.</td></tr>
+<tr><td>Roles / Permissions / Policies</td><td>Admin</td><td>منح مركزي وفحص خادمي عند كل فعل.</td></tr>
+<tr><td>Sessions / MFA / Access Audit</td><td>Admin</td><td>سجل الوصول مركزي؛ business audit يبقى في Management.</td></tr>
+<tr><td>Platform Registry / Global Policies</td><td>Admin</td><td>حوكمة الأنظمة مركزية؛ metrics والتشغيل التفصيلي في Platform Ops.</td></tr>
+<tr><td><b>منقّح C6 — erp_events</b></td><td>مقسّم</td><td>أحداث الأعمال تبقى عند Management؛ استهلاك أحداث الوصول/الحوكمة لصالح Admin عبر عقد لاحق — مع قيد G5 (ليس outbox موثوقاً).</td></tr>
+<tr><td><b>منقّح C6 — system_command_receipts</b></td><td>Admin</td><td>سجل أوامر الحوكمة ملكية Admin؛ Management لا يكتب فيه.</td></tr>
+<tr><td><b>منقّح C6 — الوسائط والنسخ الاحتياطية</b></td><td>Management (Platform Ops)</td><td>التشغيل اليومي للنسخ والوسائط تشغيلي؛ متطلبات سياسة النسخ (RPO/RTO، اتساق DB+files) تحددها Admin Policies.</td></tr>
+<tr><td><b>منقّح C6 — erp_sequences</b></td><td>Management</td><td>ترقيم تشغيلي مملوك للعمليات؛ Admin لا يتدخل.</td></tr>
+</table></div>
+<h3>توجيه المساحات الـ16</h3>
+<div class="tablewrap"><table>
+<tr><th>المساحة الحالية</th><th>الوجهة المقترحة</th></tr>
+<tr><td>Dashboard / Control</td><td>تقسيم: Management للعمليات اليومية، Admin للحوكمة المركزية.</td></tr>
+<tr><td>Commerce / Finance / Catalogue / Inventory / Purchasing</td><td>Management — حفظ الوظائف والملكية.</td></tr>
+<tr><td>Logistics / Arrival</td><td>Management — تدقيق حدود crm مقابل crm360 وarrival-ingestion.</td></tr>
+<tr><td>CRM / Customers / Support</td><td>Management — customer identity تبقى منفصلة.</td></tr>
+<tr><td>Discovery / AI / Lens / AYWEBS</td><td>Management — تشغيل المحركات وعملياتها.</td></tr>
+<tr><td>CMS / Content</td><td>Management — معالجة D10 cutover قبل أي تبديل.</td></tr>
+<tr><td>Merchant Ops / Ads Ops</td><td>Management مستقبلي — Concept فقط.</td></tr>
+<tr><td>Intelligence Hub</td><td>طبقة قراءة مشتركة لا تملك بيانات الأنظمة المصدرية.</td></tr>
+<tr><td>Identity &amp; Governance</td><td>Admin — فصل مصدر الحقيقة.</td></tr>
+<tr><td>Platform Ops</td><td>Management للتشغيل، Admin للسياسات والحوكمة وقراءة الحالة.</td></tr>
+</table></div>
+</div>
+
+<!-- ═══════ 5 ═══════ -->
+<div class="card" id="s5">
+<h2><i>5</i> التصميم الوظيفي لـ ZAYROVI Management <span class="rev">مُنقّح C2/C8/C10</span></h2>
+<div class="notice blue"><b>منقّح v1.1 (C2):</b> Management ليس قوقعة جديدة تبنى بجانب القديمة — إنه <b>نفس القوقعة الحالية على /admin تتطور في مكانها</b> تحت هوية ZAYROVI Works المعتمدة (C8). كل ما في هذا القسم هو إعادة تنظيم داخلية للتنقل والشاشات، لا بناء موازٍ.</div>
+<p>Management بيئة تشغيل الأعمال، لا لوحة IAM. يحافظ على الوظائف التشغيلية الحالية ويعيد تنظيمها حول سير العمل:</p>
+<div class="tablewrap"><table>
+<tr><th>الوحدة</th><th>المحتوى</th><th>الأساس</th></tr>
+<tr><td>01 Command &amp; Operations</td><td>Operations Overview، Daily Queues، Exceptions، Alerts، Tasks.</td><td><span class="basis">موجود: dashboard + control</span></td></tr>
+<tr><td>02 Commerce</td><td>Orders، Order Review، Pricing، Promotions، Payment Evidence، Fulfillment.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>03 Finance</td><td>Transaction Register، Reconciliation، Gifts/Credits، Reports؛ Accounting لاحقاً.</td><td><span class="basis">موجود جزئياً</span></td></tr>
+<tr><td>04 Catalogue</td><td>Products، Variants، Categories، Brands، Media، Data Quality.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>05 Inventory &amp; Purchasing</td><td>Stock، Movements، Stocktakes، Supplier Records، Purchase Orders، Receipts.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>06 Logistics</td><td>Arrivals، Documents، Shipments، Cartons، Carrier Connections، Packing، Dispatch، Delivery.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>07 CRM &amp; Support</td><td>CRM 360، Parties، Contacts، Activities، Tasks، Issues، Support Tickets، <b>حسابات العملاء (تشغيلي — C6/D-12)</b>.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>08 Discovery &amp; Sourcing Ops</td><td>Discovery Sources، Z Lens Lab/Requests، AYWEBS Purchases، AI Tools Operations.</td><td><span class="basis">موجود</span></td></tr>
+<tr><td>09 Content &amp; Social Commerce</td><td>Magazine، News، Stories، Reels، Hero، Home Sections، Editorial Workflow.</td><td><span class="basis">موجود جزئياً</span></td></tr>
+<tr><td>10 Analytics &amp; Intelligence</td><td>Operational KPIs، Commerce Analytics، Journey Views، Data Quality، Read-only insights.</td><td><span class="basis">موجود جزئياً (مظلة قراءة)</span></td></tr>
+<tr><td>11 Platform Operations</td><td>Service Health، Jobs، Integrations Status، Backups، Media Health، Environment.</td><td><span class="basis">موجود جزئياً</span></td></tr>
+<tr><td><b>منقّح C10 — مفاهيمية مؤجلة</b></td><td>Merchant Ops (D-07) وAds Ops (D-08) — لوحات حدود مفاهيمية بلا تفعيل، كما في الخريطة v0.1.</td><td><span class="basis">Concept فقط</span></td></tr>
+<tr><td><b>12 Staff Workspace</b> <span class="new">جديد — يتطلب بناء</span></td><td>My Profile (read-only)، My Team، My Tasks، Access Request إلى Admin.</td><td><span class="basis">جزئي (tasks موجودة) + بناء جديد</span></td></tr>
+</table></div>
+<h3>ما يزال في Management وما يُمنع فيه</h3>
+<p><b>يبقى:</b> عرض هوية الموظف وصلاحياته الفعالة للقراءة، إسناده لمهام تشغيلية، وطلب الوصول عبر workflow.</p>
+<p><b>يُمنع:</b> إنشاء هوية إدارية أو تغيير كلمة المرور المركزية أو تعطيل الحساب أو منح role/membership أو إدارة MFA والجلسات العامة.</p>
+<p>إعدادات كل وحدة تشغيلية تبقى عند مالك الوحدة، أما سياسات المنصة العامة فملك Admin.</p>
+<div class="notice"><b>منقّح C8 — مرجع التصميم:</b> أي عمل واجهة Management يبني فوق نظام <b>ZAYROVI Works المعتمد</b> (office-tokens.css — light+dark مكتملتان؛ دفعة P0 الأولى منجزة عند 1307bc4؛ العقد الوظيفي SCREEN-FUNCTION-CONTRACT-AR). لا تصميم موازٍ ولا استبدال tokens دون أمر.</div>
+</div>
+
+<!-- ═══════ 6 ═══════ -->
+<div class="card" id="s6">
+<h2><i>6</i> التصميم الوظيفي لـ ZAYROVI Admin <span class="rev">مُنقّح C1/C7</span></h2>
+<div class="notice blue"><b>منقّح v1.1 (C1):</b> واجهة ومسار دخول وقوقعة مستقلة على <b>مسار جديد مضاف</b> (مقترح <code>/console</code> — قرار D-10) وبـ<b>بادئة API جديدة مضافة</b> (مقترح <code>/api/console/*</code>) دون أي مساس بـ<code>/admin</code> ولا <code>/api/admin/*</code> (342 endpoint) ولا <code>/api/systems/*</code> (Governance). وجود governance API في الشيفرة لا يعني أن المنصة جاهزة؛ يجب تدقيقه واختباره وتوسيعه حسب الحاجة.</div>
+<div class="tablewrap"><table>
+<tr><th>الوحدة</th><th>الصفحات والوظائف</th><th>الحدود</th><th>الأساس الموجود</th></tr>
+<tr><td>Central Dashboard</td><td>حالة الأنظمة، المستخدمون النشطون، أحداث الأمن، طلبات الوصول، تغييرات الحوكمة.</td><td>حوكمة لا تشغيل الطلبات.</td><td><span class="basis">موجود جزئياً: governance workspace</span></td></tr>
+<tr><td>Identity Directory</td><td>قائمة الحسابات الداخلية، ملف الهوية، الحالة، MFA، الاسترداد، التاريخ.</td><td>لا عملاء أو تجار حالياً.</td><td><span class="basis">admin_users (حقول مضافة)</span></td></tr>
+<tr><td>Organization &amp; Teams</td><td>المؤسسة والفروع والإدارات والفرق والأعضاء والمديرون.</td><td>تمييز الفرق المؤسسية عن فرق تكاملات Connections.</td><td><span class="basis">erp_organizations/branches/departments/teams</span></td></tr>
+<tr><td>System Registry</td><td>تعريف الأنظمة، مالكها، المسار، الحالة، إصدار العقد والاعتماديات.</td><td>التسجيل لا يمنح صلاحيات تلقائياً.</td><td><span class="basis">INDEPENDENT_SYSTEMS — 16 نظاماً</span></td></tr>
+<tr><td>Membership &amp; Access</td><td>عضويات المستخدم في كل نظام، القدرات، التعليق والإلغاء، طلبات الوصول.</td><td>لا دخول بلا membership نشطة.</td><td><span class="basis">system_memberships + governance API</span></td></tr>
+<tr><td>Roles &amp; Permission Catalog</td><td>كتالوج module/action/resource/scope، أدوار وقوالب وإصدارات ومراجعة أثر.</td><td>الدور محدد بنطاق نظام ولا يمنح ضمنياً. <b>منقّح C3: الأدوار المخصصة تتطلب migration إضافية بسبب CHECK constraint (D-11)</b>.</td><td><span class="basis">erp_role_permissions</span></td></tr>
+<tr><td>Policy Center</td><td>Password، MFA، Session، Recovery، Device، SoD، Break-glass.</td><td>سياسات قابلة للاختبار وليست ENV مبعثرة.</td><td><span class="basis">جديد فعلاً (متفرقات ENV اليوم)</span></td></tr>
+<tr><td>Session &amp; Device Security</td><td>جلسات المستخدم والنظام والجهاز، MFA level، revoke session/all.</td><td>لا مشاركة cookies بين الأنظمة. <b>منقّح C7: صفحات الأجهزة مؤجلة بعد قرار D-04 — لا التقاط أجهزة في الشيفرة اليوم</b>.</td><td><span class="basis">admin_sessions + system_sessions + revoke</span></td></tr>
+<tr><td>Access &amp; Governance Audit</td><td>Login، deny، grants، membership changes، revocations، policy changes.</td><td>منفصل عن business audit.</td><td><span class="basis">audit_logs + erp_audit_changes + SYSTEM_ACCESS history</span></td></tr>
+<tr><td>Integration Governance</td><td>سجل التكاملات، المالك، الموافقة، scopes، metadata للأسرار.</td><td>لا عرض أسرار خام في المتصفح.</td><td><span class="basis">connections (REQUEST/APPROVE/CLOSE)</span></td></tr>
+<tr><td>Change &amp; Approval Center</td><td>طلبات تغيير، سبب، diff قبل/بعد، موافقات، command receipt.</td><td>لا تنفيذ صامت.</td><td><span class="basis">system_command_receipts + بناء جديد للطلبات</span></td></tr>
+</table></div>
+<h3>صفحات أساسية</h3>
+<ul>
+<li>Admin Home / Central Overview.</li>
+<li>Users Directory → User Profile → Security &amp; Access.</li>
+<li>Organization → Branches → Departments → Teams → Members.</li>
+<li>Systems Registry → System Detail → Dependencies.</li>
+<li>Memberships → Grant / Change / Suspend / Revoke.</li>
+<li>Roles → Role Builder → Permission Matrix → Impact Preview <b>(بعد قرار D-11)</b>.</li>
+<li>Policies → MFA / Session / Password / Recovery / SoD.</li>
+<li>Sessions &amp; Devices → Revoke / Revoke All <b>(Devices بعد D-04)</b>.</li>
+<li>Audit Explorer → Access Events / Governance Changes.</li>
+<li>Integration Registry → Approval / Credentials Metadata / Health.</li>
+<li>Change Requests → Review → Approve / Reject → Receipt.</li>
+</ul>
+<h3>خارج النطاق الآن</h3>
+<ul>
+<li>بوابة التجار أو الشركاء أو الموردين.</li>
+<li>إدارة حسابات العملاء أو دمج customer_accounts مع admin_users.</li>
+<li>إدارة الطلبات أو المالية أو المحاسبة.</li>
+<li>MDM أو SIEM كامل قبل الحاجة، أو multi-tenant قبل وجود نموذج معتمد.</li>
+</ul>
+</div>
+
+<!-- ═══════ 7 ═══════ -->
+<div class="card" id="s7">
+<h2><i>7</i> معمارية الهوية والوصول IAM <span class="rev">مُنقّح C3</span></h2>
+<pre>Identity User → Employee Profile → Organization / Team → System Membership → Role Assignment → Permission → Resource + Scope</pre>
+<p>الهوية تجيب: من المستخدم؟ العضوية: أي نظام يمكنه دخوله؟ الدور: ما مجموعة المسؤوليات؟ الصلاحية: أي فعل على أي مورد؟ النطاق: أي بيانات؟ لا تختزل الطبقات في حقل role واحد.</p>
+<h3>7.1 الكيانات المنطقية — كلها فوق الأساسات القائمة <span class="rev">مُنقّح C3: عمود الأساس الفعلي</span></h3>
+<p><b>قاعدة منقّحة حاكمة:</b> لا يُبنى أي جدول موازٍ لوظيفة قائمة. الكيانات أدناه إما إعادة تسمية منطقية لجداول قائمة، أو حقول مضافة إضافياً، أو بنية جديدة فعلية أين لا يوجد أساس.</p>
+<div class="tablewrap"><table>
+<tr><th>الكيان المقترح</th><th>الحقول/المسؤولية</th><th>الأساس الفعلي الموجود</th><th>الطبيعة</th></tr>
+<tr><td>IdentityUser</td><td>id, email/username, display_name, status, auth_state, timestamps.</td><td><code>admin_users</code></td><td><span class="ok">قائم + حقول مضافة</span></td></tr>
+<tr><td>EmployeeProfile</td><td>employee_id, identity_user_id, employee_code, org_unit_id, employment_status.</td><td><code>erp_employees</code></td><td><span class="ok">قائم + ربط</span></td></tr>
+<tr><td>OrganizationUnit</td><td>id, parent_id, type, name, code, status.</td><td><code>erp_organizations / branches / departments / teams</code></td><td><span class="ok">قائم</span></td></tr>
+<tr><td>SystemDefinition</td><td>system_key, name, owner, base_path, status, contract_version.</td><td><code>INDEPENDENT_SYSTEMS</code> (shared/independentSystems.ts — 16 نظاماً)</td><td><span class="ok">قائم + owner/contract_version مضافان</span></td></tr>
+<tr><td>SystemMembership</td><td>id, user_id, system_key, status, version, granted_by, reason, validity.</td><td><code>system_memberships</code> (version موجودة)</td><td><span class="ok">قائم + حقول مضافة</span></td></tr>
+<tr><td>Role</td><td>id, system_key, name, description, status, version.</td><td><code>erp_role_permissions.role</code> — <b>مقفول بCHECK على الأربعة (C3)</b></td><td><span class="warn">توسعة تحتاج migration إضافية (D-11)</span></td></tr>
+<tr><td>Permission</td><td>permission_key, system_key, module, action, resource_type, scope_type.</td><td><code>erp_role_permissions</code> (module_key/action/resource_type/scope)</td><td><span class="ok">قائم</span></td></tr>
+<tr><td>RolePermission</td><td>role_id, permission_key, ALLOW/DENY, scope_policy.</td><td><code>erp_role_permissions</code> (granted 0/1 + scope) — DENY يحتاج عموداً/منطقاً إضافياً</td><td><span class="ok">قائم + effect مضاف</span></td></tr>
+<tr><td>UserRoleAssignment</td><td>user_id, role_id, system_key, assigned_by, reason, validity.</td><td>حقل <code>role</code> الواحد على admin_user اليوم + memberships</td><td><span class="warn">جديد فعلاً — يتطلب تصميم تعدد الأدوار</span></td></tr>
+<tr><td>AccessRequest</td><td>requester, target_user, system, role, scope, reason, status, approver.</td><td>لا أساس</td><td><span class="new">جديد — بناء</span></td></tr>
+<tr><td>SessionRecord</td><td>session_id, user_id, system_key, device_ref, last_seen, mfa_level, revoked_at.</td><td><code>admin_sessions</code> + <code>system_sessions</code> (revoke/version موجودة)</td><td><span class="ok">قائم + device_ref/mfa_level بعد D-04</span></td></tr>
+<tr><td>AuditEvent</td><td>actor, action, target, before/after summary, reason, timestamp, correlation_id.</td><td><code>audit_logs</code> + <code>erp_audit_changes</code> + SYSTEM_ACCESS history + receipts</td><td><span class="ok">قائم + توحيد schema</span></td></tr>
+</table></div>
+<h3>7.2 نموذج الصلاحية</h3>
+<pre>Membership
+  -> Role Assignment
+     -> Permission:
+        system_key
+        module_key
+        action
+        resource_type
+        scope_type / scope_id
+        effect = ALLOW | DENY
+        controlled_conditions</pre>
+<p>الأفعال: read, create, update, delete, execute, approve, reject, assign, export, manage. لا تُمنح كلها افتراضياً؛ approve ليست execute. <b>مثبت بالواقع اليوم:</b> شاشة الطلب تُفتح ب<code>commerce:read</code> وتنفيذ الدفع يحتاج <code>payments:write</code> — الدخول لموديول ≠ كل صلاحياته.</p>
+<h3>7.3 الأدوار الداخلية الأولية المقترحة</h3>
+<div class="tablewrap"><table>
+<tr><th>الدور</th><th>النطاق</th><th>المسؤولية والحدود</th></tr>
+<tr><td>Platform Owner</td><td>Admin</td><td>المالك الأعلى؛ حساب محدود، MFA قوي، لا يستخدم للحركة اليومية العادية. <b>مع سياسة break-glass موثقة (G2)</b>.</td></tr>
+<tr><td>Security Administrator</td><td>Admin</td><td>سياسات الأمن والجلسات والتحقيق؛ لا يعتمد منحه لنفسه.</td></tr>
+<tr><td>Identity Administrator</td><td>Admin</td><td>الحسابات والفرق والعضويات؛ لا يعدل سجل التدقيق.</td></tr>
+<tr><td>Access Approver</td><td>Admin</td><td>اعتماد طلبات الوصول، منفصل عن مقدم الطلب.</td></tr>
+<tr><td>Auditor / Read Only</td><td>Admin</td><td>قراءة التدقيق دون تعديل.</td></tr>
+<tr><td>System Administrator</td><td>نظام محدد</td><td>إدارة إعدادات نظامه فقط.</td></tr>
+<tr><td>Team Lead</td><td>Management</td><td>توزيع العمل ضمن نطاق الفريق دون IAM مركزي.</td></tr>
+<tr><td>Operational Specialist</td><td>Management</td><td>تنفيذ عمليات محددة بأقل صلاحية.</td></tr>
+<tr><td>Finance Maker / Finance Approver</td><td>Management</td><td>إنشاء المعاملة مقابل اعتمادها؛ فصل إلزامي.</td></tr>
+<tr><td>Content Editor / Publisher</td><td>Management</td><td>تحرير مقابل نشر بحسب نوع المحتوى.</td></tr>
+</table></div>
+<p>هذه أدوار مقترحة وليست الأدوار الأربعة الحالية. يجب بناء mapping فعلي لكل legacy grant قبل تحويل أي حساب. <b>منقّح C3: تفعيلها يتطلب قرار D-11 (migration إضافية لفك CHECK constraint) — لا تُنفذ قبل اعتماده.</b></p>
+<h3>7.4 Data Scope</h3>
+<p>Global / Organization / Branch / Department / Team / Resource-owned / Explicit list. يُفرض النطاق في استعلام الخادم، لا بإخفاء الصفوف في الواجهة. يبدأ التفعيل بعد تحديد الفروع والمخازن والفرق والحاجة الواقعية؛ لا نفترض scope غير موجود. <b>الأساس القائم:</b> عمود <code>scope</code> يدعم أصلاً all/organization/branch/department/team/own — التفعيل استعمال أوسع لبنية قائمة، لا بنية جديدة.</p>
+<h3>7.5 مصفوفة الصلاحيات المطلوبة</h3>
+<p>لكل صفحة وendpoint وفعل: النظام، الموديول، action، resource، scope، الدور، هل يحتاج موافقة، هل يسجل audit. يجب اختبارها آلياً، وعدم الاكتفاء بمصفوفة الواجهة.</p>
+</div>
+
+<!-- ═══════ 8 ═══════ -->
+<div class="card" id="s8">
+<h2><i>8</i> الأمن والتدقيق وفصل المهام</h2>
+<h3>8.1 المصادقة</h3>
+<ul>
+<li>MFA إلزامي للحسابات عالية الامتياز ثم تعميم تدريجي على الحسابات الداخلية.</li>
+<li>حماية أسرار MFA وتقديم recovery codes مرة واحدة؛ لا تخزين أسرار خام.</li>
+<li>throttle وrate limits وتنبيهات وسياسة استرداد مكتوبة. <b>الأساس القائم: throttle موجود + TOTP + recovery + bootstrap reset محدود الاستعمال (admin_bootstrap_reset_usage)</b>.</li>
+<li>جلسات httpOnly/Secure/SameSite مناسبة، CSRF للحركات المغيرة، وتدوير session IDs.</li>
+<li>bootstrap الأولي محدود وموثق ويغلق بعد التهيئة؛ لا حساب bootstrap دائم (G7).</li>
+</ul>
+<h3>8.2 التفويض</h3>
+<ul>
+<li>التحقق الخادمي عند كل API وفعل؛ إخفاء الزر ليس حماية. <b>مؤكد بالواقع: كل الـ342 endpoint محمية بخادمياً</b>.</li>
+<li>membership + permission + scope + policy checks قبل القراءة/الكتابة.</li>
+<li>رفض افتراضي عند غياب grant؛ fail-closed للعمليات الحساسة.</li>
+<li>إبطال الجلسات عند تعطيل الحساب أو سحب العضوية أو تغيير الدور ضمن SLA محدد. <b>الأساس القائم: active=0 يبطل عند أول تحقق؛ membership version bump يبطل الجلسات فوراً</b>.</li>
+<li>تحديد سياسة SUPER_ADMIN وbreak-glass وعدم وجود تجاوز غير قابل للتقييد بلا قرار موثق (G2).</li>
+</ul>
+<h3>8.3 فصل المهام SoD</h3>
+<div class="tablewrap"><table>
+<tr><th>العملية</th><th>القاعدة</th><th>الضبط</th></tr>
+<tr><td>إنشاء/اعتماد معاملة مالية</td><td>Maker لا يعتمد معاملته.</td><td>actor != approver، مع استثناء موثق.</td></tr>
+<tr><td>طلب/اعتماد صلاحية</td><td>لا اعتماد ذاتي أو رفع صلاحية للنفس.</td><td>Approver منفصل وreceipt.</td></tr>
+<tr><td>تغيير سياسة أمن</td><td>مراجعة مستقلة للتغييرات عالية المخاطر.</td><td>سبب + diff + تأكيد إضافي + audit.</td></tr>
+<tr><td>تعطيل حساب</td><td>إبطال فوري مع مراجعة لاحقة.</td><td>إشعار مالك/أمن وسجل مراجعة.</td></tr>
+<tr><td>تحرير/نشر المحتوى</td><td>فصل حسب خطورة المحتوى.</td><td>workflow نشر واعتماد.</td></tr>
+</table></div>
+<h3>8.4 سجلات التدقيق</h3>
+<ul>
+<li>Authentication: login success/failure, MFA, recovery, logout.</li>
+<li>Access: permission denied, membership checks, system entry.</li>
+<li>Governance: user/role/policy/membership changes.</li>
+<li>Administrative: session revoke, system state, integration approval.</li>
+<li>Business audit يبقى في Management: order/payment/stock/purchase/shipment/content.</li>
+</ul>
+<p>كل حدث يسجل actor, target, action, timestamp, reason, correlation ID, result، وملخص before/after. لا كلمات مرور ولا tokens ولا أسرار.</p>
+</div>
+
+<!-- ═══════ 9 ═══════ -->
+<div class="card" id="s9">
+<h2><i>9</i> معمارية الربط وواجهات API <span class="rev">مُنقّح C5</span></h2>
+<pre>ZAYROVI ADMIN — Central
+Identity · Organization · Memberships · Roles · Policies · Sessions · Access Audit · System Registry
+
+ZAYROVI MANAGEMENT
+Commerce · Finance · Catalogue · Inventory · Purchasing · Logistics · CRM · Discovery · AYWEBS · CMS · Platform Ops
+
+Secure Governance Contracts — تحقق صلاحيات/عضويات وطلبات وصول وأحداث تدقيق</pre>
+<div class="notice blue"><b>منقّح v1.1 (C5) — وضع التنفيذ الفعلي للعقود:</b> اليوم كل التحقق داخل العملية الواحدة (<code>can()</code>، <code>requireSystem</code> دوال). العقود في 9.1 تُنفَّذ في المراحل 3–5 <b>كوحدات/دوال داخلية بحدود ملفات وعقد واضحة</b>، بلا شبكة. تحويلها إلى HTTP service-to-service يحدث فقط في Phase 8 عند فصل مثبت — لن نبني خادم IAM مبكراً (مبدأ §3).</div>
+<h3>9.1 عقود التكامل</h3>
+<div class="tablewrap"><table>
+<tr><th>العقد</th><th>الاتجاه</th><th>الغرض</th><th>الضوابط</th></tr>
+<tr><td>Identity Profile Read</td><td>Management → Admin</td><td>قراءة أقل قدر من بيانات الهوية والحالة.</td><td>Read-only، version، cache TTL.</td></tr>
+<tr><td>Authorization Check</td><td>Management → IAM</td><td>فحص capability/action/resource/scope.</td><td>قرار خادمي وميزانية latency. <b>منقّح: دالة داخلية حتى Phase 8</b>.</td></tr>
+<tr><td>Membership Snapshot</td><td>Admin → Management</td><td>إصدار العضوية والقدرات.</td><td>Versioned ومصادق داخلياً وTTL قصير.</td></tr>
+<tr><td>Access Request</td><td>Management → Admin</td><td>طلب وصول مع سبب.</td><td>لا يمنح تلقائياً.</td></tr>
+<tr><td>Governance Command</td><td>Admin UI → Admin API</td><td>تغيير عضوية أو إبطال جلسة.</td><td>CSRF، idempotency، receipt، audit. <b>الأساس القائم: system_command_receipts + membership.create/update + session.revoke</b>.</td></tr>
+<tr><td>Security Event</td><td>Management → Admin</td><td>إرسال أحداث وصول مهمة.</td><td>Schema موحد؛ outbox/retry للأحداث الحرجة. <b>قيد G5: erp_events ليس outbox موثوقاً — الحدث الحرج يحتاج آلية إضافية</b>.</td></tr>
+</table></div>
+<h3>9.2 قواعد API <span class="rev">مُنقّح C1/C5</span></h3>
+<ul>
+<li><b>منقّح:</b> مسارات المركزي الجديدة تضاف تحت بادئة جديدة مقترحة <code>/api/console/*</code> (identity و/systems و/memberships و/policies) — <b>إضافية فقط؛ لا إعادة تسمية <code>/api/admin/*</code> (342 endpoint) ولا <code>/api/systems/*</code> (Governance) نهائياً ضمن هذا المشروع</b>.</li>
+<li>كل أمر تغييري يحمل reason وidempotency key وcorrelation ID. <b>الأساس القائم يطبقه في أوامر الحوكمة بالفعل</b>.</li>
+<li>لا تغيير breaking في public/customer APIs أو Konnect webhook ضمن هذا المشروع.</li>
+<li>لا تجعل Admin شرطاً لحظياً لكل عملية عامة في الموقع.</li>
+<li>عند فصل الخوادم لاحقاً: service-to-service authentication قوي، مع عدم الاعتماد على shared DB كعقد دائم.</li>
+</ul>
+<h3>9.3 استمرارية الخدمة عند تعطل Admin</h3>
+<ul>
+<li>مسارات العميل والطلبات القائمة لا تتوقف بسبب تعطل واجهة Admin.</li>
+<li>العمليات منخفضة المخاطر قد تستعمل membership snapshot محدود العمر وفق سياسة واضحة.</li>
+<li>العمليات الحساسة ترفض عند تعذر التحقق؛ لا cache قديم بعد انتهاء TTL أو revocation.</li>
+</ul>
+</div>
+
+<!-- ═══════ 10 ═══════ -->
+<div class="card" id="s10">
+<h2><i>10</i> البيانات والمخططات <span class="rev">مُنقّح C3/C6</span></h2>
+<h3>10.1 ملكية مجموعات البيانات</h3>
+<div class="tablewrap"><table>
+<tr><th>البيانات</th><th>المالك المستهدف</th><th>المستهلك</th><th>قاعدة الانتقال</th></tr>
+<tr><td>admin_users / identity</td><td>Admin</td><td>Management عبر عقد قراءة</td><td>المصدر الحالي مؤقت؛ cutover يبدأ بتحويل مسار الكتابة (واجهات/أوامر) لا بنقل جداول — <b>منقّح C5</b>؛ cutover فيزيائي فقط في Phase 8.</td></tr>
+<tr><td>admin_sessions / system_sessions</td><td>Admin Security</td><td>الأنظمة حسب عقد الجلسة</td><td>لا نقل session secrets عشوائياً؛ إعادة مصادقة مدروسة.</td></tr>
+<tr><td>erp_employees / organization</td><td>Admin للهيكل والهوية الوظيفية المركزية</td><td>Management للقراءة والإسناد</td><td>حسم HR data ownership لكل عمود وجدول (D-03).</td></tr>
+<tr><td>erp_role_permissions / memberships</td><td>Admin</td><td>كل الأنظمة</td><td>مصدر واحد للمنح ومنع ازدواج الصلاحيات. <b>منقّح: تمديد الكيانات القائمة لا استبدالها (C3)؛ CHECK constraint قيد معروف (D-11)</b>.</td></tr>
+<tr><td>orders / payments / finance</td><td>Management</td><td>التجارة والمالية</td><td>لا تنقل إلى Admin.</td></tr>
+<tr><td>catalogue / inventory / purchasing</td><td>Management</td><td>Commerce/CMS/Logistics</td><td>عقود واضحة حسب مالك الحقيقة.</td></tr>
+<tr><td>customer_* (~16–25 جدولاً)</td><td>Customer Identity Domain</td><td>الموقع وتطبيق العميل</td><td>يبقى منفصلاً عن موظفي ZAYROVI. <b>منقّح C6: عمليات حالة الحساب لغرض الدعم تشغيلية لدى Management (D-12)</b>.</td></tr>
+<tr><td>audit_logs / erp_audit_changes</td><td>مقسّم بحسب نوع الحدث</td><td>Admin وManagement</td><td>Access/Governance إلى Admin؛ Business audit إلى Management.</td></tr>
+<tr><td><b>منقّح C6 — erp_events</b></td><td>مقسّم</td><td>الأنظمة</td><td>أحداث الأعمال عند Management؛ استهلاك حوكمة لصالح Admin عبر عقد لاحق — قيد G5.</td></tr>
+<tr><td><b>منقّح C6 — system_command_receipts</b></td><td>Admin</td><td>Admin فقط للكتابة</td><td>سجل أوامر الحوكمة — لا كتابة من Management.</td></tr>
+<tr><td><b>منقّح C6 — الوسائط ونسخ الملفات</b></td><td>Management (Platform Ops)</td><td>الكل للقراءة</td><td>اتساق DB+files في النسخ الاحتياطية شرط؛ سياسة RPO/RTO من Admin Policies.</td></tr>
+<tr><td><b>منقّح C6 — erp_sequences</b></td><td>Management</td><td>الأنظمة التشغيلية</td><td>ترقيم تشغيلي — لا تدخل من Admin.</td></tr>
+</table></div>
+<h3>10.2 سياسة migrations <span class="rev">مُنقّح C3</span></h3>
+<ul>
+<li>استخراج schema كامل مع indexes/triggers/foreign keys/counts.</li>
+<li>Data Ownership Matrix: owner, writers, readers, PII class, retention, backup لكل جدول.</li>
+<li>لا rename/drop أو نقل مباشر في المراحل الأولى.</li>
+<li>migrations additive: إنشاء بنية جديدة، backfill، تحقق، ثم cutover. <b>منقّح: فك CHECK constraint على role (D-11) هو أول حالة معروفة ستتطلب إعادة بناء جدول في SQLite — يُصمم ويُجرّب dry-run وrollback قبل أي تفعيل أدوار مخصصة</b>.</li>
+<li>حفظ ID mapping وunique constraints وreferential integrity.</li>
+<li>مطابقة counts وchecksums والعلاقات وعينات البيانات.</li>
+<li>rollback مجرب لكل migration؛ منع dual-write غير المنضبط.</li>
+</ul>
+<h3>10.3 تدفق إنشاء مستخدم داخلي</h3>
+<pre>Authorized Admin Operator
+ -> Identity Request (reason + unique email)
+ -> Duplicate / Policy Validation
+ -> Approval (when required)
+ -> Identity Created: Pending Activation
+ -> Secure Invitation / First Login
+ -> MFA Enrollment + Recovery
+ -> Organization Assignment
+ -> System Membership + Role + Scope
+ -> Audit Receipt + Notification</pre>
+<h3>10.4 تدفق طلب صلاحية</h3>
+<pre>Employee / Team Lead
+ -> Access Request (system + role + scope + reason)
+ -> Admin Policy Evaluation
+ -> Independent Approver Review
+ -> Grant or Reject
+ -> Membership Version Increment
+ -> Revoke affected sessions / refresh authorization
+ -> Audit Receipt + Notification</pre>
+</div>
+
+<!-- ═══════ 11 ═══════ -->
+<div class="card" id="s11">
+<h2><i>11</i> الواجهة وتجربة الاستخدام <span class="rev">مُنقّح C1/C8 — قرار المسارات</span></h2>
+<div class="notice"><b>منقّح v1.1 — نقطة المسارات الحاسمة:</b> v1.0 اقترحت «/admin للمركزي و/management للتشغيل». المراجعة رفضت ذلك بدليل الشيفرة: <b>APK الأدمين يفتح <code>ADMIN_ORIGIN + "/admin"</code> ثابتاً (AdminActivity.java:66/:162)</b>، وروابط <code>?section=</code> جزء من الاستخدام اليومي، و342 endpoint تحت <code>/api/admin/*</code>. نقل التشغيل إلى /management يعني كسر APK + إعادة توجيه كل المستخدمين + مخاطرة بلا فائدة — ويناقض مبدأ «لا كسر عقود» في هذه الخطة نفسها. <b>التنقيح: التشغيل يبقى على /admin ويتطور في مكانه؛ المركزي الجديد يأخذ مساراً جديداً مقترحاً <code>/console</code> (بدائل للتقييم: /central، /zadmin — D-10)</b>.</div>
+<ul>
+<li>مساران وقوقعتان منفصلتان: <b>Management = /admin الحالية تتطور في مكانها</b>؛ Admin = /console الجديدة المضافة.</li>
+<li>Management يركز على queues وسير العمل اليومي؛ Admin يركز على users/access/policy/security/systems/audit.</li>
+<li>مكتبة تصميم مشتركة ممكنة — <b>والمعتمد اليوم هو ZAYROVI Works (C8)</b> — لكن لا تفرض تجربة واحدة أو صلاحيات متشابهة.</li>
+<li>إظهار الهوية والصلاحيات الفعالة في Management للقراءة فقط، مع مصدر وتاريخ مزامنة.</li>
+<li>طلبات الصلاحيات من Management تذهب إلى Admin workflow ولا تنفذ محلياً.</li>
+<li>حالات الحساب: Pending → Invited → Active → Suspended → Deactivated/Archived.</li>
+<li>حالات العضوية: Requested → Approved → Active → Suspended/Revoked/Expired.</li>
+<li>قبل التغيير الحساس: عرض المستهدف والأثر وdiff قبل/بعد وسبب التغيير.</li>
+<li>تجنب الحذف النهائي للحسابات والفرق؛ استخدم التعطيل/الأرشفة مع الاحتفاظ بالتدقيق.</li>
+<li><b>منقّح C13:</b> أي قرار نهائي على المسارات يمر بفحص routing وAPK وdeep links في Phase 0 (فحص ADMIN_ORIGIN في BuildConfig قبل أي إصدار APK).</li>
+</ul>
+</div>
+
+<!-- ═══════ 12 ═══════ -->
+<div class="card" id="s12">
+<h2><i>12</i> خطة الانتقال والتنفيذ المرحلية <span class="rev">مُنقّح C2/C4/C9</span></h2>
+<div class="phase">
+<h3>Phase 0 — Baseline Freeze &amp; Re-validation</h3>
+<ul>
+<li>تثبيت commit مرجعي حديث ومقارنته بالمرجع الموثق. <b>منقّح C9: المرجع الآن 1307bc4 + 9d9d851؛ أي تقدم لاحق يثبت قبل البدء</b>.</li>
+<li>إعادة تشغيل الاختبارات وتحديث inventory للمساحات والشاشات والـAPI والجداول.</li>
+<li>جرد كل مستهلك لـ/admin وcustomer APIs وwebhooks وAPK Admin <b>منقّح: يشمل قراءة ADMIN_ORIGIN وإصدارات APK المنشورة</b>.</li>
+<li>نسخة احتياطية واستعادة تجريبية في staging.</li>
+<li><b>بوابة الخروج:</b> Baseline Report حديث، لا اختلافات مجهولة، والاختبارات الأساسية خضراء.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 1 — Functional Ownership &amp; Contracts <span class="rev">مُنقّح C4</span></h3>
+<ul>
+<li>Function Ownership Matrix لكل شاشة وendpoint وجدول وevent — <b>تبدأ من مصفوفة ملكية تقرير الجرد §4/§7</b>.</li>
+<li>تصنيف A Management / B Admin / C Shared Read / D Future Independent.</li>
+<li>تحديد owner وreaders/writers لكل أصل.</li>
+<li>تصميم المسارات والعقود دون تحويل فعلي.</li>
+<li><b>منقّح C4: توصية — أول تغيير معتمد هنا هو إصلاح G1 (bug تشغيلي مثبت باختبار فاشل)</b>، بقرار صريح من المالك واختبار regression.</li>
+<li><b>بوابة الخروج:</b> اعتماد المالك للملكية والحدود قبل التطوير.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 2 — IAM Target Design &amp; Gap Plan <span class="rev">مُنقّح C3</span></h3>
+<ul>
+<li>تدقيق governance API والعضويات والجلسات والreceipts.</li>
+<li>تصميم Identity/Organization/Roles/Permissions/Scope/Policies/Audit <b>فوق الأساسات المحددة في §7.1 — بلا جداول موازية</b>.</li>
+<li>mapping للأدوار القديمة والمنح والعضويات.</li>
+<li>SoD وMFA وbootstrap/recovery وbreak-glass.</li>
+<li>خطة G1–G7 واختبار كل فجوة. <b>منقّح: تصميم migration فك CHECK constraint (D-11) بdry-run وrollback — دون تنفيذه هنا</b>.</li>
+<li><b>بوابة الخروج:</b> موافقة على IAM specification وPermission Matrix وThreat Model.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 3 — ZAYROVI Admin Foundation (Additive) <span class="rev">مُنقّح C1</span></h3>
+<ul>
+<li>إنشاء قوقعة Admin على <b>مسار جديد مضاف /console (D-10)</b> وبادئة <code>/api/console/*</code> — <b>دون أي مساس ب/admin أو /api/admin/* أو /api/systems/*</b>.</li>
+<li>بناء Central Dashboard وIdentity Directory وSystem Registry.</li>
+<li>إضافة واجهات Teams/Memberships/Roles/Permissions فوق governance API بعد تدقيقه.</li>
+<li>بناء Audit Explorer وSession Management وPolicy Center تدريجياً.</li>
+<li>إبقاء الشاشات القديمة عاملة دون إزالة. <b>منقّح: القاعدة الأشد — شاشة IAM في Management لا تُخفى إلا حين يوجد بديلها في /console عاملاً ومختبراً (لا فجوة صلاحيات لحظة واحدة)</b>.</li>
+<li><b>بوابة الخروج:</b> كل أوامر الحوكمة تمر عبر commands محكومة وreceipts واختبارات boundaries.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 4 — ZAYROVI Management Reorganization <span class="rev">مُنقّح C2 — إعادة كتابة كاملة</span></h3>
+<div class="notice red"><b>لماذا أُعيدت الكتابة؟</b> v1.0 نصت «إنشاء قوقعة Management ومساراتها مع إبقاء /admin القديم للتوافق مؤقتاً» — هذا بناء قوقعتين متوازيتين لنفس الوظائف، وهو النقل الميكانيكي والتكرار الذي منعه المالك صراحة.</div>
+<ul>
+<li><b>لا قوقعة ثانية.</b> القوقعة الحالية على /admin تتبنى هوية ZAYROVI Management تدريجياً عبر نظام ZAYROVI Works المعتمد (tokens + عقد الوظائف) — تطور في المكان، وظائف كما هي.</li>
+<li>إعادة تنظيم التنقل والشاشات التشغيلية دون تغيير منطق الأعمال ولا مسارات الـAPI.</li>
+<li>إخفاء وظائف IAM من Management فقط بعد جاهزية Admin البديل في /console (بدءاً من Phase 3) — كل إخفاء له بديل يعمل.</li>
+<li>تحويل تعديلات الهوية المحلية إلى read-only + Access Request.</li>
+<li>اختبار APK/WebView/deep links والتوافق مع التطبيق والموقع — <b>APK يبقى يفتح /admin دون إصدار جديد</b>.</li>
+<li><b>بوابة الخروج:</b> تكافؤ الوظائف التشغيلية 100% وعدم كسر API أو الموقع أو التطبيق أو webhooks، و<b>اختبار عدم التوازي: لا مسارين يخدمان نفس الوظيفة</b>.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 5 — Identity &amp; Governance Cutover <span class="rev">مُنقّح C5</span></h3>
+<ul>
+<li><b>منقّح: الـcutover هنا تحويل مسار الكتابة (write-path) — واجهات وأوامر الحوكمة تمر حصراً عبر Admin — لا نقل جداول.</b> الفصل الفيزيائي مؤجل لPhase 8.</li>
+<li>dry-run لترحيل users/employee links/org units/roles/grants/memberships عندما يتطلب قرار (مثل D-11).</li>
+<li>خطة إعادة مصادقة؛ لا نسخ session secrets عشوائياً.</li>
+<li>Admin يصبح مصدر المنح وManagement مستهلكاً فقط.</li>
+<li>مطابقة counts/checksums واختبارات login/authorization/revocation.</li>
+<li><b>بوابة الخروج:</b> لا ازدواج هوية أو صلاحيات متضاربة.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 6 — Integration Hardening &amp; Reliability</h3>
+<ul>
+<li>service-to-service auth عند الفصل، cache TTL وإبطال العضويات.</li>
+<li>تقييم outbox/retry للأحداث الحرجة بدلاً من best-effort (معالجة G5).</li>
+<li>تدقيق backup/restore للقاعدة والوسائط.</li>
+<li>قياس الأخطاء والlatency والqueues والrate limits والتنبيهات.</li>
+<li>اختبار استمرار رحلة العميل عند تعطل Admin.</li>
+<li><b>بوابة الخروج:</b> resilience وrestore وsecurity tests ناجحة.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 7 — Legacy Retirement (قرار مستقل)</h3>
+<ul>
+<li>قائمة كل شاشة/API/table قديم تم استبداله ودليل الاستخدام الصفري.</li>
+<li>إيقاف feature-by-feature بعد موافقة المالك وفترة مراقبة.</li>
+<li>لا حذف API أو جداول قبل backup وrollback وقرار منفصل.</li>
+<li>قرار مستقل بإيقاف /admin القديم أو إبقائه redirect compatibility. <b>منقّح: بعد التنقيح C1 لا يوجد «/admin قديم» تشغيلي — القاعدة تنطبق على شاشات IAM القديمة داخل القوقعة بعد انتقالها إلى /console</b>.</li>
+<li><b>بوابة الخروج:</b> موافقة صريحة على كل إطفاء أو حذف.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Phase 8 — Optional Service Separation</h3>
+<ul>
+<li>فصل Admin على خادم/قاعدة مستقلة عند ثبوت حاجة أمنية أو تشغيلية.</li>
+<li>API خارجي ومصادقة service-to-service ومراقبة — <b>هنا فقط تتحول عقود §9.1 من دوال داخلية إلى HTTP</b>.</li>
+<li>فصل Management أو Catalogue أو Finance لاحقاً بقرارات مستقلة.</li>
+<li><b>بوابة الخروج:</b> دراسة تكلفة/فائدة وSLO وخطة بيانات ورجوع معتمدة.</li>
+</ul>
+</div>
+</div>
+
+<!-- ═══════ 13 ═══════ -->
+<div class="card" id="s13">
+<h2><i>13</i> الاختبارات ومعايير القبول <span class="rev">مُنقّح C11</span></h2>
+<h3>وظيفية</h3>
+<ul>
+<li>كل صفحة تشغيلية لها بديل مطابق قبل إخفاء القديم.</li>
+<li>كل create/update/approve/delete/export يعمل حسب الصلاحية الفعلية.</li>
+<li>Order / Payment / Fulfillment تبقى دورات مستقلة.</li>
+<li>اختبار CMS cutover وAYWEBS API/UI وarrival-ingestion.</li>
+<li>اختبار APK Admin وWebView والروابط العميقة.</li>
+</ul>
+<h3>IAM والأمن</h3>
+<ul>
+<li>لا دخول دون membership نشطة؛ ولا صلاحيات واجهة فقط.</li>
+<li>membership version change يبطل الجلسات المتأثرة.</li>
+<li>اختبار تعطيل المستخدم وإبطال الجلسات ضمن SLA.</li>
+<li>maker لا يعتمد معاملته، وrequester لا يعتمد طلبه.</li>
+<li>اختبار MFA/recovery/throttle/CSRF/session fixation.</li>
+<li>اختبار cross-system cookies وIDOR وscope isolation وprivilege escalation.</li>
+<li>اختبار G1–G7 وتوثيق نتيجة كل فجوة.</li>
+</ul>
+<h3>عدم الانحدار</h3>
+<ul>
+<li>Customer login/OTP/OAuth/native handoff/push لا تتأثر.</li>
+<li>Vitrine وPublic APIs والسلة والطلبات لا تتأثر.</li>
+<li>Konnect webhook URL والعقد لا يتغيران.</li>
+<li>Mailer/FX/DHL/Lens/AI/Sourcing لا تنكسر.</li>
+<li>CI workflows المعنية خضراء، مع smoke tests بعد النشر.</li>
+<li>backup وrestore للقاعدة والوسائط مثبتان عملياً.</li>
+</ul>
+<h3><b>منقّح C11 — اختبارات إضافية</b></h3>
+<ul>
+<li><b>اختبار عدم التوازي:</b> لا يوجد مساران (routes) أو شاشتان في prod يخدمان نفس الوظيفة — حارس آلي يمنع عودة النسخ الموازية بعد التنقيح C1/C2.</li>
+<li><b>اختبار حدود التفويض الداخلي:</b> كل دفعة تُثبت أن التفويض يمر بنقاط <code>can()</code>/<code>requireAdmin</code>/<code>requireSystem</code> نفسها (لا طرق مختصرة للتجاوز).</li>
+<li><b>اختبار ثبات مسارات التشغيل:</b> /admin و/api/admin/* و/api/systems/* تبقى كما هي — أي diff في مساراتها يفشل البناء.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>معيار</th><th>شرط القبول</th></tr>
+<tr><td>Data integrity</td><td>counts والعلاقات مطابقة، لا سجلات يتيمة أو مكررة.</td></tr>
+<tr><td>Authorization</td><td>كل endpoint موثق ومختبر ولا زيادة صلاحيات غير مقصودة.</td></tr>
+<tr><td>Continuity</td><td>لا توقف غير مخطط للموقع والتطبيق والطلبات والدفع.</td></tr>
+<tr><td>Ownership</td><td>لا يوجد مصدر حقيقة مزدوج. <b>منقّح: ولا وظيفة مكررة في نظامين</b>.</td></tr>
+<tr><td>Auditability</td><td>كل تغيير له فاعل وسبب وموافقة وreceipt.</td></tr>
+<tr><td>Rollback</td><td>تم اختبار الرجوع في staging.</td></tr>
+<tr><td>Owner Sign-off</td><td>موافقة صريحة لكل بوابة.</td></tr>
+</table></div>
+</div>
+
+<!-- ═══════ 14 ═══════ -->
+<div class="card" id="s14">
+<h2><i>14</i> النشر والرجوع والتشغيل <span class="rev">مُنقّح C1</span></h2>
+<ul>
+<li>بيئات development/staging/production مع بيانات اختبار منزوعة الحساسية.</li>
+<li>Feature flags لتفعيل Admin الجديد ومجموعات الشاشات تدريجياً.</li>
+<li>المسارات العامة وwebhooks لا تتغير ضمنياً؛ المسارات القديمة تبقى توافقية.</li>
+<li>نشر الواجهة الجديدة أولاً دون نقل مصدر البيانات، ثم تفعيل الوظائف بعد اختبارات الوصول.</li>
+<li>مراقبة errors/latency/login failures/403/5xx/command receipts/event delivery.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>نوع التغيير</th><th>خطة الرجوع</th></tr>
+<tr><td>Admin UI</td><td>إخفاء feature flag والعودة للشاشات القديمة دون schema change.</td></tr>
+<tr><td><b>منقّح C1 — Management shell</b></td><td><b>لا إعادة توجيه مسارات (المسار ثابت /admin) — الرجوع بالـtokens/الثيم وfeature flags دون أي مساس بالمسارات أو deep links أو APK</b>.</td></tr>
+<tr><td>IAM grants</td><td>استرجاع snapshot المنح وإبطال الجلسات المتأثرة ومراجعة أمنية.</td></tr>
+<tr><td>Data migration</td><td>استعادة backup متناسق أو reverse migration مجرب.</td></tr>
+<tr><td>Service separation</td><td>إعادة توجيه التكامل للخدمة السابقة دون ازدواج كتابة.</td></tr>
+</table></div>
+<p>النسخ الاحتياطية تشمل DB والوسائط والملفات المرجعية بشكل متناسق ومشفر؛ يجب اختبار restore دورياً وتحديد RPO/RTO قبل الإنتاج. نسخة DB بلا ملفاتها قد تنتج حالة غير متسقة.</p>
+</div>
+
+<!-- ═══════ 15 ═══════ -->
+<div class="card" id="s15">
+<h2><i>15</i> المخاطر والاعتماديات <span class="rev">مُنقّح — خطران مضافان</span></h2>
+<div class="tablewrap"><table>
+<tr><th>الخطر</th><th>الأثر</th><th>التخفيف</th></tr>
+<tr><td>مصدران للهوية/الصلاحيات</td><td>منح متضارب أو دخول خاطئ.</td><td>Single Source of Truth وcutover مخطط وread-only consumer.</td></tr>
+<tr><td><b>منقّح — قوقعتان متوازيتان لنفس الوظائف</b></td><td><b>نظامان متداخلان، تعارض بيانات، ضعف حوكمة — عكس هدف المشروع.</b></td><td><b>مبدأ §3 «لا نظامان متوازيان» + اختبار عدم التوازي (§13) + Phase 4 معاد كتابتها.</b></td></tr>
+<tr><td>كسر API مشترك</td><td>تعطل الموقع أو التطبيق.</td><td>Contract tests وversioning وعدم كسر العقود.</td></tr>
+<tr><td><b>منقّح — تعارض مسارات/APK</b></td><td><b>كسر تطبيق الأدمين وروابط العمل اليومي.</b></td><td><b>ثبات /admin (C1) + فحص ADMIN_ORIGIN في Phase 0 + اختبار APK في كل بوابة.</b></td></tr>
+<tr><td><b>منقّح C3 — CHECK constraint يقفل الأدوار</b></td><td><b>فشل تفعيل أدوار مخصصة أو migration غير منضبط على جدول حوكمة.</b></td><td><b>قرار D-11 مستقل، تصميم migration additive بdry-run وrollback، لا تفعيل قبل اعتماده.</b></td></tr>
+<tr><td>نقل جداول مبكر</td><td>فقد بيانات وتعطل joins.</td><td>Ownership Matrix وadditive migration وdry-run.</td></tr>
+<tr><td>تعطل Admin</td><td>تعطل التفويض الإداري.</td><td>cache محدود، استمرار جلسات سليمة، fail-closed للحساس.</td></tr>
+<tr><td>صلاحيات واسعة/SoD ضعيف</td><td>خطأ أمني أو مالي.</td><td>Least privilege وmaker-checker واختبارات escalation.</td></tr>
+<tr><td>G1 permission mapping</td><td>منع وصول مشروع.</td><td>قرار إصلاح مستقل واختبار regression — <b>منقّح: أولوية موصى بها في Phase 1</b>.</td></tr>
+<tr><td>erp_events best-effort</td><td>فقد أحداث أو عدم اتساق.</td><td>outbox/retry للأحداث التي تتطلب ضماناً.</td></tr>
+<tr><td>اعتماد التخزين المحلي</td><td>فقد ملفات.</td><td>تدقيق التخزين والنسخ والاستعادة.</td></tr>
+<tr><td>توسع نطاق المشروع</td><td>تأخير وكلفة.</td><td>عدم بناء بوابة تجار أو MDM أو microservices ضمن المبادرة.</td></tr>
+<tr><td>انحراف المطور عن التصميم</td><td>تبسيط أو تغيير فلسفة المنظومة.</td><td>Change Requests وموافقة المالك قبل الانحراف.</td></tr>
+</table></div>
+<p><b>اعتماديات يجب عدم كسرها:</b> Vitrine وCustomer App وCustomer Accounts/OTP/OAuth/Push؛ Konnect وwebhooks؛ Mailer وFX وDHL؛ AI Core وLens وScraper وS BASE وAYWEBS وAssistant؛ shared TypeScript contracts والوسائط والنسخ الاحتياطية.</p>
+</div>
+
+<!-- ═══════ 16 ═══════ -->
+<div class="card" id="s16">
+<h2><i>16</i> التسليمات المطلوبة من المطور <span class="rev">مُنقّح C14</span></h2>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>التسليم</th><th>المحتوى الإلزامي</th></tr>
+<tr><td>01</td><td>Developer Implementation Plan — Revised Edition</td><td>المراحل والاعتماديات والجهد والملفات والمسؤولين والmigrations والاختبارات والرجوع — <b>منقّح: يُطابق هذه الخطة v1.1 بنداً بنداً بما فيها D-01 المنقّح</b>.</td></tr>
+<tr><td>02</td><td>Function Ownership Matrix</td><td>كل شاشة/API/table/event ومالكها ومستهلكو القراءة/الكتابة وتصنيف A/B/C/D — <b>منقّح C14: تبدأ من مصفوفة ملكية تقرير الجرد §4 ولا تبدأ من صفحة بيضاء</b>.</td></tr>
+<tr><td>03</td><td>Target Architecture Pack</td><td>Context/container/component/deployment diagrams وحدود الثقة وتدفقات البيانات.</td></tr>
+<tr><td>04</td><td>IAM &amp; Permission Specification</td><td>الكيانات والأدوار وكتالوج الصلاحيات والنطاق والسياسات وSoD وlegacy mapping — <b>منقّح C14: مع عمود «الأساس الفعلي» لكل كيان (§7.1) وقيد CHECK (D-11)</b>.</td></tr>
+<tr><td>05</td><td>API Contracts</td><td>OpenAPI أو ما يعادله، request/response/errors/auth/versioning/idempotency — <b>منقّح: يشمل تثبيت قاعدة «إضافية فقط» لبادئة /api/console/*</b>.</td></tr>
+<tr><td>06</td><td>Database &amp; Migration Pack</td><td>ERD وschema diff وownership matrix وscripts وdry-run وrollback.</td></tr>
+<tr><td>07</td><td>Security &amp; Threat Model</td><td>Threats وtrust boundaries وMFA/session security وabuse cases وaudit.</td></tr>
+<tr><td>08</td><td>UI/UX Specification</td><td>Navigation trees وpage inventory وrole matrix وprototypes وحالات الخطأ والتحميل — <b>منقّح C14: تلتزم نظام ZAYROVI Works المعتمد</b>.</td></tr>
+<tr><td>09</td><td>Test &amp; Acceptance Pack</td><td>Unit/integration/e2e/security/contract/regression evidence — <b>منقّح: مع اختبارات §13 الإضافية الثلاثة</b>.</td></tr>
+<tr><td>10</td><td>Deployment &amp; Rollback Runbook</td><td>Feature flags وrelease order وbackup/restore وmonitoring وincident response.</td></tr>
+<tr><td>11</td><td>Operations Documentation</td><td>Runbooks ودليل Admin ودليل إدارة الصلاحيات والاسترداد.</td></tr>
+<tr><td>12</td><td>Change Log &amp; Decision Register</td><td>كل انحراف أو قرار مع السبب والمالك والأثر والحالة.</td></tr>
+</table></div>
+<p>تسلم الوثائق كملفات HTML مستقلة ومنظمة مثل تقرير الجرد — <b>منقّح C14: بنفس معاييره: عربية RTL، فهرس وجداول ومخططات، responsive، بلا أسرار أو بيانات حقيقية</b>. يجب أن تميز كل معلومة بين: موجودة، مقترحة، تحتاج تحققاً، وقرار ينتظر الاعتماد.</p>
+</div>
+
+<!-- ═══════ 17 ═══════ -->
+<div class="card" id="s17">
+<h2><i>17</i> القرارات المفتوحة وسجل الاعتماد <span class="rev">مُنقّح C12</span></h2>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>القرار</th><th>التوصية الحالية</th><th>الحالة</th></tr>
+<tr><td><b>D-01 منقّح</b></td><td>المسارات النهائية</td><td><b>منقّح C1: التشغيل يبقى /admin (تطور في المكان)؛ المركزي الجديد على مسار مضاف مقترح /console + بادئة /api/console/* إضافية. لا نقل مسارات تشغيلية</b> — الدليل: APK يفتح /admin ثابتاً + 342 endpoint + deep links.</td><td>بانتظار اعتماد التنقيح</td></tr>
+<tr><td>D-02</td><td>إعادة استخدام governance API</td><td>إعادة استخدام ما يجتاز التدقيق والاختبار فقط — <b>مؤكد بالشيفرة أنه قائم وأصيل: أوامر محكومة + receipts + versioning</b>.</td><td>تحقق تقني</td></tr>
+<tr><td>D-03</td><td>ملكية Employee/Organization data</td><td>Admin يملك IAM؛ حسم بيانات HR والملف الوظيفي عموداً وجدولاً.</td><td>بانتظار التصميم</td></tr>
+<tr><td>D-04</td><td>MFA والأجهزة</td><td>MFA إلزامي للامتيازات العالية ثم تعميم تدريجي؛ <b>الأجهزة مؤجلة إلى بعده (C7)</b>.</td><td>بانتظار الاعتماد</td></tr>
+<tr><td>D-05</td><td>SoD والاستثناءات</td><td>Maker-checker للماليات والحوكمة الحساسة.</td><td>بانتظار الاعتماد</td></tr>
+<tr><td>D-06</td><td>فصل الخوادم وقواعد البيانات</td><td>نفس الخادم أولاً بحدود مستقلة؛ الفصل بناء على القياس.</td><td>مبدأ مبدئي</td></tr>
+<tr><td>D-07</td><td>حسابات التجار والشركاء</td><td>غير مفعلة؛ دراسة مستقبلية.</td><td>مؤجل</td></tr>
+<tr><td>D-08</td><td>إيقاف /admin القديم</td><td>قرار مستقل بعد مراقبة وقبول. <b>منقّح: بعد C1 تنطبق على شاشات IAM القديمة داخل القوقعة بعد انتقالها إلى /console، لا على مسار التشغيل</b>.</td><td>مؤجل</td></tr>
+<tr><td><b>D-09 منقّح</b></td><td>معالجة G1–G7</td><td>خطة إصلاح منفصلة مع اختبار واعتماد لكل تغيير. <b>منقّح C4: G1 bug تشغيلي مثبت — توصية بإصلاحه كأول تغيير معتمد في Phase 1</b>.</td><td>تحتاج دراسة</td></tr>
+<tr><td><b>D-10 جديد</b></td><td>تسمية مسار Admin المركزي</td><td><b>مقترح /console (بدائل للتقييم في Phase 0: /central، /zadmin) + بادئة API مقترحة /api/console/* — قرار تسمية فقط، المسارات التشغيلية خارج القرار</b>.</td><td>بانتظار الاعتماد</td></tr>
+<tr><td><b>D-11 جديد</b></td><td>أدوار مخصصة مقابل CHECK constraint</td><td><b>erp_role_permissions.role مقفول على الأربعة (permissions.ts:28–36)؛ تفعيل أدوار مخصصة يتطلب migration additive مجربة (dry-run + rollback) بقرار مستقل</b>.</td><td>بانتظار التصميم</td></tr>
+<tr><td><b>D-12 جديد</b></td><td>حدود عمليات حالة حساب العملاء</td><td><b>الإدارة التشغيلية لحالة حساب عميل (تعليق لغرض دعم/إساءة) لدى Management؛ نطاق هوية العملاء مستقل لا يلمسه Admin — يحدد بدقة في Ownership Matrix</b>.</td><td>بانتظار التصميم</td></tr>
+</table></div>
+<h3>بوابات الاعتماد الإلزامية</h3>
+<ol>
+<li>اعتماد Function Ownership Matrix.</li>
+<li>اعتماد IAM &amp; Security Specification.</li>
+<li>اعتماد Target Architecture وAPI/Data Contracts.</li>
+<li>اعتماد migration والاختبارات والرجوع.</li>
+<li>مراجعة Developer Implementation Plan — Revised Edition ومقارنتها بهذه الخطة <b>(v1.1 المنقّحة)</b>.</li>
+<li>إصدار أمر تنفيذ صريح لكل مرحلة؛ مراجعة الوثيقة لا تعني الموافقة على التنفيذ.</li>
+</ol>
+<div class="notice green"><b>التوصية الختامية:</b> نراجع هذه الخطة المنقحة أولاً (§18 يسهّل المطابقة بنداً بنداً). بعدها تُرسل للمطور لإعداد خطة تنفيذ منقحة ومفصلة. نطابق النسختين بنداً بنداً، ونغلق الاختلافات قبل أي أمر تنفيذ. لا نقل ولا حذف ولا تعديل صلاحيات أو قاعدة بيانات أو API قبل الاعتماد الصريح.</div>
+</div>
+
+<!-- ═══════ 18 ═══════ -->
+<div class="card" id="s18">
+<h2><i>18</i> سجل التنقيح v1.0 → v1.1 — نتائج المراجعة الدقيقة</h2>
+<p>كل تعديل في هذه النسخة موثق هنا: موضعه، ما ورد في v1.0، التنقيح، والدليل من الشيفرة عند commit 9d9d851. <b>لا تعديل معماري خارج هذا السجل.</b></p>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>الموضع</th><th>ما ورد في v1.0</th><th>التنقيح في v1.1</th><th>الدليل/السبب</th></tr>
+<tr><td><b>C1</b> <span class="warn">حاكم</span></td><td>§11، §17 (D-01)، §9.2</td><td>«/admin للمركزي و/management للتشغيل».</td><td>التشغيل يبقى /admin ويتطور في مكانه؛ المركزي الجديد على مسار مضاف مقترح /console وبادئة /api/console/* إضافية؛ لا إعادة تسمية /api/admin/* ولا /api/systems/*.</td><td><code>AdminActivity.java:66/:162</code> يفتح <code>ADMIN_ORIGIN+"/admin"</code> ثابتاً؛ 342 endpoint تحت /api/admin/*؛ deep links <code>?section=</code> (AdminApp.tsx:1134)؛ تناقض مع مبدأ «لا كسر عقود».</td></tr>
+<tr><td><b>C2</b> <span class="warn">حاكم</span></td><td>§12 Phase 4، §1، §3، §15</td><td>«إنشاء قوقعة Management ومساراتها مع إبقاء /admin القديم للتوافق مؤقتاً».</td><td>إلغاء القوقعة الموازية؛ تبني القوقعة الحالية هوية Management في مكانها؛ مبدأ جديد «لا نظامان متوازيان»؛ خطر مضاف + اختبار عدم التوازي.</td><td>ملاحظة المالك: لا نقل ميكانيكي ولا تكرار وظائف — قوقعتان متوازيتان = نظامان متداخلان.</td></tr>
+<tr><td><b>C3</b></td><td>§7.1، §10.2، §15، §17 (D-11)</td><td>كيانات منطقية مقترحة دون ربط بالأساس القائم؛ لا ذكر لقيد الأدوار.</td><td>عمود «الأساس الفعلي» لكل كيان (قائم/حقول مضافة/جديد فعلاً)؛ توثيق CHECK constraint على role (الأربعة فقط) وmigration additive المطلوبة بقرار D-11.</td><td><code>erp_role_permissions</code> CREATE TABLE (permissions.ts:28–36) — CHECK(role IN ...).</td></tr>
+<tr><td><b>C4</b></td><td>§2.3، §12 Phase 1، §17 (D-09)</td><td>G1 «يؤثر في catalogue/meta لبعض الأدوار»؛ إصلاح مؤجل بلا أولوية.</td><td>تحديد الدور المتأثر ADMIN (legacy)؛ SUPER_ADMIN لا يتأثر (bypass)؛ توصية G1 كأول تغيير معتمد في Phase 1.</td><td>LEGACY_PERMISSION_MAP (permissions.ts:46)؛ bypass عند :197؛ اختبار فاشل مثبت.</td></tr>
+<tr><td><b>C5</b></td><td>§3، §9، §10.1، §12 Phase 5، Phase 8</td><td>عقود حوكمة تُصاغ كأنها استدعاءات شبكية.</td><td>المراحل 3–5 تنفذ العقود دوال داخل العملية (نمط can()/requireSystem القائم)؛ HTTP فقط في Phase 8؛ cutover = تحويل مسار الكتابة لا نقل جداول.</td><td>التفويض دوال داخلية اليوم؛ منع microservices مبكرة (مبدأ الخطة نفسه).</td></tr>
+<tr><td><b>C6</b></td><td>§4، §10.1</td><td>مصفوفة الملكية بلا صفوف لعمليات العملاء وerp_events وreceipts والوسائط وsequences.</td><td>5 صفوف مضافة مع حدودها؛ قرار جديد D-12 لحدود عمليات حالة حساب العملاء.</td><td>فجوات ملكية كانت ستفتح قرارات improvisation أثناء التنفيذ.</td></tr>
+<tr><td><b>C7</b></td><td>§6، §17 (D-04)</td><td>صفحات Devices ضمن وحدات Admin من الصف الأول.</td><td>الأجهزة مؤجلة بعد قرار D-04 — لا التقاط أجهزة في الشيفرة اليوم.</td><td>الجرد: لا device management قائم (device_ref غير موجود).</td></tr>
+<tr><td><b>C8</b></td><td>§5، §11، §16</td><td>لا مرجع لنظام التصميم المعتمد.</td><td>الالتزام بZAYROVI Works المعتمد (tokens light+dark مكتملتان، P0 دفعة 1 عند 1307bc4، عقد SCREEN-FUNCTION-CONTRACT-AR) — أي عمل Management يبني فوقه.</td><td>office-tokens.css + admin.css + الالتزام المنجز (commit 1307bc4).</td></tr>
+<tr><td><b>C9</b></td><td>§0، §12 Phase 0</td><td>المرجع 1307bc4 فقط.</td><td>المرجع 1307bc4 + 9d9d851 (docs)؛ كل رقم أعيد التحقق منه من الشيفرة مباشرة أثناء التنقيح.</td><td>حالة الفرع عند كتابة النسخة المنقحة.</td></tr>
+<tr><td><b>C10</b></td><td>§5</td><td>Merchant Ops وAds Ops غائبان عن قائمة وحدات Management.</td><td>إضافتهما كمساحتين مفهوميتين مؤجلتين (D-07/D-08) بلا تفعيل — اتساق مع §4 والخريطة v0.1.</td><td>الخريطة المنظمة (16 مساحة) تشملهما كConcept.</td></tr>
+<tr><td><b>C11</b></td><td>§13</td><td>لا حارس ضد عودة التوازي؛ لا حارس لحدود التفويض.</td><td>3 اختبارات مضافة: عدم التوازي، حدود التفويض الداخلية، ثبات مسارات التشغيل.</td><td>يخدم التنقيحين C1/C2 ويمنع الانكثار لاحقاً.</td></tr>
+<tr><td><b>C12</b></td><td>§17</td><td>D-01..D-09 كما هي.</td><td>تحديث D-01 وD-04 وD-08 وD-09؛ إضافة D-10 (تسمية مسار Admin) وD-11 (أدوار مخصصة/CHECK) وD-12 (عمليات حساب العملاء).</td><td>نتائج المراجعة C1/C3/C4/C6/C7.</td></tr>
+<tr><td><b>C13</b></td><td>§2.1، §11</td><td>«Admin Android WebView» بلا تفاصيل.</td><td>توثيق الدليل: AdminActivity.java يفتح ADMIN_ORIGIN+/admin ثابتاً (l66/l162) ويعالج مساراً محفوظاً /admin/legacy (l114)؛ أي تغيير مسار يتطلب إصدار APK جديد.</td><td>قراءة مباشرة للكود.</td></tr>
+<tr><td><b>C14</b></td><td>§16</td><td>تسليمات عامة دون أساس مرجعي.</td><td>المخرج 02 يبدأ من مصفوفة الجرد؛ المخرج 04 بعمود الأساس الفعلي وقيد CHECK؛ معايير الوثائق معيار تقرير الجرد (RTL، بلا أسرار).</td><td>اتساق مع ZADM-01 ومنع البدء من الصفر.</td></tr>
+</table></div>
+<div class="notice"><b>ما لم يتغير (مؤكد سليم في v1.0 بعد المراجعة):</b> إحصائيات §2 (16/62/342/118/24/16/4/18) — مطابقة للشيفرة · أساسات §2.2 — مؤكدة · فصل الهويتين · عقود §9.1 مع الضوابط · تدفقات §10.3/§10.4 · حالات الحساب والعضوية §11 · مراحل 0/2/3/6/7/8 بجوهرة · معايير قبول §13 الأساسية · خطة الرجوع §14 · التسليمات الـ12 §16 · بوابات الاعتماد §17.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-MP-01-R1 · Architecture &amp; Implementation Master Plan v1.1 (Reviewed &amp; Refined) · Draft for Owner Review · Confidential Project Document · لا أسرار</div>
+
+</div>
+</div>
+</div>
+</body>
+</html>
