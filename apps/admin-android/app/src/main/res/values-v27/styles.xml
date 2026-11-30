@@ -1,0 +1,7 @@
+<resources>
+    <!-- Keep API 26 support: this navigation-bar appearance attribute starts
+         at API 27 and must not be declared in the unqualified base theme. -->
+    <style name="AdminTheme" parent="BaseAdminTheme">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -36,6 +36,12 @@ def audit():
     check('Native form resubmission is refused rather than replayed', 'onFormResubmission(' in java and 'dontResend.sendToTarget();' in java and 'resend.sendToTarget();' not in java)
     check('HTTP/TLS error cannot be overwritten as successful document finish', 'onReceivedHttpError(' in java and 'if (!documentFailed && allowedPage(Uri.parse(url)))' in java)
     check('Distinct Admin and testing packages; WebView debug remains disabled', "applicationId 'app.zayrovi.admin'" in gradle and "applicationIdSuffix '.testing'" in gradle and 'debuggable false' in gradle)
+    base_styles = ET.parse(APP / 'app/src/main/res/values/styles.xml').getroot()
+    api27_styles = ET.parse(APP / 'app/src/main/res/values-v27/styles.xml').getroot()
+    check('API 27 light-navigation attribute isolated from API 26 base theme',
+          not base_styles.findall(".//item[@name='android:windowLightNavigationBar']")
+          and bool(api27_styles.findall(".//style[@name='AdminTheme']/item[@name='android:windowLightNavigationBar']"))
+          and "minSdk 26" in gradle)
     keys = re.findall(r"key:\s*'([a-z-]+)'", (ROOT / 'shared/independentSystems.ts').read_text())
     check('Registry still has exactly sixteen unique system keys', len(keys) == len(set(keys)) == 16)
     icons = []

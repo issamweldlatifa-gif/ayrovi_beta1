@@ -85,7 +85,7 @@ jobs:
         run: |
           echo '## Admin owner-testing APK' >> "$GITHUB_STEP_SUMMARY"
           echo 'Separate testing package, debug signature, existing owner-confirmed beta1 origin. No password, token or membership is embedded.' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Compilation/lint is NOT live host parity, complete interface migration, device/owner acceptance, or deployment approval. Production remains NO_GO.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Experimental beta per owner: prior owner acceptance and full production restore certification are waived/deferred, not passed. Compilation/lint is NOT live host parity, complete interface migration or device testing. No deployment is performed by this job.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: ZAYROVI-Admin-owner-testing-debug

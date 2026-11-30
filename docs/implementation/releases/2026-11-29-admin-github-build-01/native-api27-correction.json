@@ -1,0 +1,22 @@
+{
+  "scope": "Experimental Admin Android build correction",
+  "failedRun": 46353721938,
+  "checkRun": 141632841513,
+  "confirmedErrors": [
+    {
+      "path": "apps/admin-android/app/src/main/res/values/styles.xml",
+      "line": 6,
+      "message": "NewApi: `android:windowLightNavigationBar` requires API level 27 (current min is 26)"
+    },
+    {
+      "path": ".github",
+      "line": 204,
+      "message": "Process completed with exit code 1."
+    }
+  ],
+  "fix": "Move API 27 windowLightNavigationBar attribute to values-v27/AdminTheme, inherit shared BaseAdminTheme; retain minSdk 26. No lint baseline/suppression/check disablement.",
+  "localSourceChecks": 12,
+  "localNativeCompilation": false,
+  "newRunnerBuild": "PENDING_PUSH",
+  "betaScope": "No actual business orders/transactions per owner. Prior owner acceptance waived and full production restoration certification deferred, not passed."
+}
