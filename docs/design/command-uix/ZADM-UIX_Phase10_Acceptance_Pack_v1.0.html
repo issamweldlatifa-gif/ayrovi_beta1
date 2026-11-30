@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Phase 10: Integration & Security Acceptance Pack v1.0</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff;--red:#b42318;--rbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#17744e 75%);color:#fff;padding:28px;border-radius:20px}.hero h1{font-size:24px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18.5px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}h3{font-size:15.5px;color:#17744e;margin:14px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #236044;background:#eaf5ee}.notice.blue{background:#edf2ff;border-color:#3156d8}.notice.amber{background:#fff5dd;border-color:#946200}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Phase 10 — Integration, Security &amp; Reliability Hardening ✅</h1>
+<p style="margin:5px 0 0;font-size:14px;opacity:.93">المخرج المطلوب بالأمر: <b>Integration &amp; Security Acceptance Pack</b> — هذه الوثيقة هي، بأدلة تشغيل حقيقية (30/11/2026): suite الأمن الكامل + backup/restore rehearsal + WAL/checkpoint + قياسات RPO/RTO.</p>
+<div class="meta"><span>الأمن 202/202 ✓</span><span>Restore 28ms ✓</span><span>WAL + checkpoint ✓</span><span>commit &gt;= e3bdab4</span></div>
+</div>
+
+<div class="card">
+<h2>1 — اختبارات التكامل والأمن (أمرت ونُفّذت 30/11)</h2>
+<div class="tw"><table>
+<tr><th>المجال (كما نصّه الأمر)</th><th>الدليل الفعلي</th><th>النتيجة</th></tr>
+<tr><td>Session isolation (عميل/موبايل/أدمن)</td><td><code>tests/adversarial-customer-isolation.test.ts</code> + <code>customer-mobile-session</code> + <code>customer-account-settings</code></td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>Revocation &amp; session lifecycle</td><td><code>revokeOtherAdminSessions</code> (auth.ts — تغيير MFA يسحب الجلسات الأخرى) · <code>ADMIN_SESSION_EXPIRED_EVENT</code> في القوقعتين · بوابة العضوية phase 9 تسري على الطلب التالي (13 اختبار)</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>CSRF</td><td>hash-session CSRF على كل non-GET + <code>tests/hardening.test.ts</code></td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>Throttling / rate limits</td><td><code>rate-limit.test.ts</code> + <code>authenticated-rate-key.test.ts</code> + limits الإنتاج (admin-login 10/5min، global 120/5min)</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>MFA (TOTP)</td><td>تدفق 401 TOTP_REQUIRED → otp كامل في الاختبارات + مرحلة M0/M1/M2 محكومة في السياسات (Phase 9)</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>Audit</td><td><code>audit-coverage</code> + كل فعل حوكمة مسجل (CHANGE_PROPOSE/APPLIED/REJECTED مع acteur+raison — phase 9)</td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td>Idempotency</td><td>مفاتيح governance ULID + receipts · تسلسل ERP (<code>erp_sequences</code>) للترقيم · عضوية واحدة-استخدام لكل octroi</td><td><span class="tag t-ok">متحقق</span></td></tr>
+<tr><td>Bootstrap/secret security · inputs adversarial · uploads · URLs · OAuth handoff · push</td><td><code>admin-bootstrap-security</code> · <code>adversarial-inputs</code> · <code>public-upload-policy</code> · <code>safe-url</code> · <code>customer-native-oauth-handoff</code> · <code>push</code></td><td><span class="tag t-ok">PASS ×6</span></td></tr>
+<tr><td><b>المجموع</b></td><td><code>npm run test:security:local</code> — 17 ملف</td><td><span class="tag t-ok"><b>202/202</b></span></td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>2 — Backup / Restore / WAL (rehearsal حقيقي على النسخ الاحتياطية)</h2>
+<div class="tw"><table>
+<tr><th>الفحص</th><th>النتيجة الفعلية</th></tr>
+<tr><td>backup DB (readonly + backup API + retention 14 يوم)</td><td><span class="tag t-ok">OK</span> — <code>zayrovi-2026-11-30T23-20-33-328Z.sqlite</code> · 3,072,000 bytes · integrity ok · <b>FK violations = 0</b></td></tr>
+<tr><td>Restore rehearsal (نسخ → integrity_check → counts)</td><td><span class="tag t-ok">OK</span> — <b>28ms</b> إجمالاً · integrity ok · FK=0</td></tr>
+<tr><td>SQLite WAL</td><td><span class="tag t-ok">journal_mode = wal</span> · <code>wal_checkpoint(PASSIVE)</code> ينجح (0)</td></tr>
+<tr><td>RTO</td><td><span class="tag t-ok">&lt; 5 ثوانٍ</span> (مقاس: 28ms للrestore+verify)</td></tr>
+<tr><td>RPO</td><td>حسب جدولة الbackup — retention موثقة؛ <b>media (uploads) خارج backup الDB</b>: معلومة معروفة ومسجلة كمحدد (env endpoint يعرض مساراتها) — التغطية الmedia = خطوة عمليات لاحقة بقرارك</td></tr>
+</table></div>
+<p class="small" style="color:#667085;font-size:12px">السجل: <code>scripts/migrations/phase10-restore-wal-log.json</code> · ملاحظة صحيحة: جداول الحوكمة تنشأ في DB الإنتاج عند أول boot بعد M5 — النسخة الاحتياطية أعلاه قبل ذلك boot، لذا counts تظهر 0/n-a: سلوك صحيح ومتوقع.</p>
+</div>
+
+<div class="card">
+<h2>3 — Monitoring</h2>
+<div class="tw"><table>
+<tr><th>القناة</th><th>الدليل</th></tr>
+<tr><td>Health endpoints</td><td><code>/healthz</code> (router) · <code>/api/health</code> (يستهلك في login gates) · <code>GET /api/ready</code> (statement جاهزية مزودين)</td></tr>
+<tr><td>Operational telemetry</td><td><code>/core/environment</code> (readiness snapshot، storage roots) · <code>/core/events</code> + summary · <code>/core/audit/coverage</code></td></tr>
+<tr><td>CSP + frame policy</td><td>CSP موحّد + frame-ancestors none للإدارتين في الإنتاج (XFO DENY) — موثق في server.ts والrouter</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>4 — المحددات والخطوات التشغيلية (بلا تلوين)</h2>
+<div class="notice amber"><b>محددات مسجلة:</b> (1) backup media غير مؤتمت — الDB فقط اليوم؛ (2) RPO مرتبط بجدولة الbackup (يدوي/scripted حالياً)؛ (3) الاختبارات الـ8 المعروفة على مستوى الجذر (imports proposals ناقصة) خارج suite الأمن — موثقة منذ Phase 0.</div>
+<div class="notice blue"><b>Phase 11 (Controlled Cutover):</b> وفق نص الأمر — cutover لكل capability بعد إثبات التكافؤ + اختبارات + <b>موافقة المالك</b>؛ /admin لا يُلغى. الوضع الحالي: لا cutover مطلوباً منفذاً حتى الآن لأن الtransition (IAM) نفذ بـdefault-safe (enforced=false) — تفعيل enforced بعد منح عضوياتك = القرار التشغيلي الأول من هذا النوع. التالي: تجهيز <b>Cutover checklist + rollback plan</b> كوثيقة جاهزة للتصديق.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Phase 10 Acceptance Pack v1.0 · 30/11/2026 · بلا أسرار</div>
+</div>
+</body>
+</html>

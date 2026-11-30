@@ -10,7 +10,7 @@
   min-height: 100vh;
   background: var(--cn-canvas, #F1F2F5);
   color: var(--cn-ink, #12141D);
-  font: 14px/1.6 var(--cn-font, "Segoe UI", Tahoma, Arial, sans-serif);
+  font: 14px/1.6 var(--font-primary);  /* contrat identité : pile autorisée uniquement */
   display: grid;
   grid-template-columns: var(--cn-side-w) 1fr;
 }
@@ -105,7 +105,7 @@
 .cn-tw th { background: #F3F4F8; text-align: left; padding: 8px 11px; color: #3A4152; font-size: 11.5px; white-space: nowrap; }
 .cn-tw td { padding: 8px 11px; border-top: 1px solid var(--cn-line, #E3E6EE); vertical-align: top; }
 .cn-tw tr:hover td { background: #FAFAFD; }
-.cn-mono { font-family: Consolas, "SF Mono", monospace; font-size: 11.5px; }
+.cn-mono { font-size: 11.5px; letter-spacing: .01em; }  /* contrat identité : pas de seconde famille */
 
 /* ---- Chips & badges d'état ---- */
 .cn-chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 10.5px; font-weight: 600; background: #EEF1F8; color: #3A4152; }

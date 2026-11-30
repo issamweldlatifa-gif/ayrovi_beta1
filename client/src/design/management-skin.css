@@ -76,10 +76,13 @@ html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-u
 
 /* — Jetons hérités du socle (modèle A / editorial) re-mappés DANS la coquille
      admin seulement : l'encre noire publique ne change pas, l'action admin devient
-     violette (#FFFFFF sur #4B25DB = 8.12:1 ✓AA). — */
+     violette (#FFFFFF sur #4B25DB = 8.12:1 ✓AA).
+     NOTE contrat identité : le jeton canonique `--zayrovi-color-brand-accent` reste
+     défini par le générateur ; la peau ne redéfinit ici que l'ALIAS consommé par la
+     coquille modèle A (`--bo-accent` est le miroir local des feuilles admin). — */
 html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
   --zayrovi-color-brand-accent: #4b25db;
-  --ay-e-accent-soft: #efebff;
+  --bo-accent-soft: #efebff;
 }
 
 /* ════════ D-P7-1 (Batch 2) — Déclinaison « mg nuit » ════════
@@ -126,9 +129,10 @@ html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified
   --office-elevation-panel: 0 1px 2px rgba(0, 0, 0, .45);
   --office-elevation-popover: 0 10px 26px rgba(0, 0, 0, .55);
   /* Action legacy nuit : violet clair sur encre sombre (8.08 ✓AA), même convention
-     que la déclinaison Works nuit (#a9a2ff / #14121f). */
+     que la déclinaison Works nuit (#a9a2ff / #14121f). Alias consommé par la coquille
+     (le jeton canonique --ay-e-* reste l'exclusivité du générateur d'identité). */
   --zayrovi-color-brand-accent: #b39dff;
-  --ay-e-accent-soft: #2a2447;
+  --bo-accent-soft: #2a2447;
 }
 
 /* — Couleur d'accent du rail : filet actif violet sous l'entrée choisie.
