@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Phase 8: مواصفة IAM v1.0 (تصميم — بانتظار التصديق)</title>
+<style>
+:root{--ink:#182033;--muted:#667085;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--red:#b42318;--rbg:#fff0ef;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1120px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#1728f5 70%);color:#fff;padding:28px;border-radius:20px}.hero h1{font-size:24px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:16px}
+nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:12px;align-self:start;max-height:94vh;overflow:auto}
+nav b{display:block;color:var(--muted);font-size:11px;margin:6px 0}nav a{display:block;text-decoration:none;color:#455066;padding:4px 8px;border-radius:7px;font-size:12px}nav a:hover{background:var(--soft);color:var(--purple)}
+main{min-width:0}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h2{font-size:18.5px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 12px}h3{font-size:15.5px;color:#4321c9;margin:15px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.6px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:11.5px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:var(--gbg);color:var(--green)}.t-warn{background:var(--abg);color:var(--amber)}.t-blue{background:var(--bbg);color:var(--blue)}.t-red{background:var(--rbg);color:var(--red)}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #d69b2b;background:var(--abg)}.notice.green{background:var(--gbg);border-color:var(--green)}.notice.blue{background:var(--bbg);border-color:var(--blue)}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}}
+@media print{nav{display:none}.layout{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Phase 8 — مواصفة IAM v1.0 (تصميم كامل — بانتظار التصديق)</h1>
+<p style="margin:5px 0 0;font-size:13.5px;opacity:.92">ZADM-UIX-EXEC-01 · 30/11/2026 — هذه المواصفة تُصمّم نموذج الهوية/العضويات/الكفاءات/الجلسات للنظامين، وتقفل بوابة D-11 إجرائياً. <b>هذه وثيقة تصميم: لا تنفيذ schema ولا endpoints في هذه المرحلة.</b> التفعيل يجري في Phase 9 بعد تصديق المالك على كل قسم تحمل شارة «بانتظار التصديق».</p>
+<div class="meta"><span>Phase 8 — Design only</span><span>بانتظار تصديق المالك</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="layout">
+<nav><b>الفهرس</b>
+<a href="#s1">1 — النطاق والوضع المؤكد</a>
+<a href="#s2">2 — المفاهيم الخمسة</a>
+<a href="#s3">3 — نموذج العضويات (مقترح)</a>
+<a href="#s4">4 — نموذج الكفاءات</a>
+<a href="#s5">5 — MFA متدرج (D-04)</a>
+<a href="#s6">6 — Maker-Checker (D-05)</a>
+<a href="#s7">7 — الجلسات والسحب</a>
+<a href="#s8">8 — Audit الحوكمة</a>
+<a href="#s9">9 — بوابة D-11 (Migration)</a>
+<a href="#s10">10 — أثر /console</a>
+<a href="#s11">11 — معايير قبول Phase 9</a>
+<a href="#s12">12 — مخاطر وقرارات مفتوحة</a>
+</nav>
+<main>
+
+<div class="card" id="s1"><h2>1 — النطاق والوضع المؤكد (من الكود، لا افتراض)</h2>
+<div class="tw"><table>
+<tr><th>الواقعة في المستودع اليوم</th><th>الدليل</th></tr>
+<tr><td>4 أدوار إدارية ثابتة بالكود: SUPER_ADMIN / ADMIN / CONTENT_MANAGER / ORDER_MANAGER + قيد CHECK على الجدول</td><td><code>src/admin/permissions.ts</code> · schema ERP</td></tr>
+<tr><td>17 سلسلة صلاحية legacy (بعد G1) مرآة في <code>erp_role_permissions</code> مع origin=SEED، وSUPER_ADMIN bypass</td><td><code>src/erp-core/permissions.ts</code> (LEGACY_PERMISSION_MAP = 18 مدخلاً بينها catalog:read)</td></tr>
+<tr><td>موظفون <code>erp_employees</code> مع role/status/manager/branch/department + شجرة منظمة</td><td><code>src/erp-core/</code> (employees/organization)</td></tr>
+<tr><td>قرار صلاحية مركزي <code>can(db, role, {module,action,resourceType,record,employee})</code> يدعم scopes (all/organization/branch/department/team/own)</td><td>ERP engine — ERP_SCOPES</td></tr>
+<tr><td>MFA TOTP موجودة فعلاً في login (رد 401 TOTP_REQUIRED + otp ثانٍ)</td><td><code>client/src/admin/api.ts</code> + AdminApp login</td></tr>
+<tr><td>16 نظاماً بكيانات معتمدة + تصنيف كفاءات لكل نظام (systemCapabilities)</td><td><code>shared/independentSystems.ts</code></td></tr>
+<tr><td>حوكمة مضافة حديثاً: /console قراءة فقط + أقسام Not enabled ببواباتها</td><td>Phase 6 (commit 5c6ff4b)</td></tr>
+</table></div>
+<div class="notice">كل ما فوق هذا الأساس في هذه الوثيقة = <b>تصميم مقترح</b> يلتزم ممنوعات §15: لا CHECK تعديل، لا دور جديد بالكود، لا endpoints مصيرية قبل البوابة.</div>
+</div>
+
+<div class="card" id="s2"><h2>2 — المفاهيم الخمسة (مفردات المواصفة)</h2>
+<div class="tw"><table>
+<tr><th>المفهوم</th><th>التعريف الدقيق</th><th>حاله اليوم</th></tr>
+<tr><td><b>Identity</b> — هوية</td><td>حساب موظف واحد (email فريد) — لا هويات مزدوجة، لا حسابات مشتركة (ممنوع بالسياسة الأمنية)</td><td><code>erp_employees</code> + جدول admin موجود ✓</td></tr>
+<tr><td><b>Membership</b> — عضوية</td><td>ربط صريح هوية↔نظام من الـ16، بحالة (نشطة/معلقة/مسحوبة) وسبب ومُعيِّن وتاريخ — <b>العضوية لا تمنح صلاحية بذاتها</b>: هي شرط ضروري لا كافٍ</td><td><span class="tag t-warn">مقترح — لا جدول بعد</span> (اليوم الوصول = الدور فقط)</td></tr>
+<tr><td><b>Capability</b> — كفاءة</td><td>القدرة الفعلية على action على resourceType في scope — تُحسم من الدور + scope + العضوية النشطة معاً</td><td>موجود بنصفه (دور+scope) — دمج العضوية = Phase 9</td></tr>
+<tr><td><b>Session</b> — جلسة</td><td>حالة دخول حية (cookie+CSRF+TOTP arm) قابلة للسحب الفوري — السحب يمنع «الطلب القادم» لا «الطلب الجاري»</td><td>موجود + حدث <code>ADMIN_SESSION_EXPIRED_EVENT</code> ✓</td></tr>
+<tr><td><b>Change</b> — تغيير محكوم</td><td>عملية حوكمة (عضوية/دور/سياسة) تمر بصانع→معتمد→تطبيق→إثبات، مع سبب إلزامي</td><td><span class="tag t-warn">مقترح (D-05)</span></td></tr>
+</table></div>
+</div>
+
+<div class="card" id="s3"><h2>3 — نموذج العضويات (تصميم الجدول المقترح — لا تنفيذ)</h2>
+<p>جدول واحد additive <code>erp_system_memberships</code> (مقترح لـPhase 9 بعد التصديق — <b>هو نفسه موضوع بوابة D-11</b>):</p>
+<div class="tw"><table>
+<tr><th>الحقل</th><th>النوع</th><th>القاعدة</th></tr>
+<tr><td>id</td><td>ULID</td><td>مفتاح</td></tr>
+<tr><td>employee_id</td><td>FK → erp_employees</td><td>لا عضوية بلا موظف قائم</td></tr>
+<tr><td>system_key</td><td>enum(16)</td><td>أحد مفاتيح INDEPENDENT_SYSTEMS حصراً — <b>لا نظام مخترع</b></td></tr>
+<tr><td>status</td><td>ACTIVE/PENDING/SUSPENDED/REVOKED</td><td>السحب لا يحذف السطر — سجل حي</td></tr>
+<tr><td>scope</td><td>ERP_SCOPES الموجودة</td><td>لا scope جديد</td></tr>
+<tr><td>granted_by / granted_at / reason</td><td>FK/timestamp/text</td><td>السبب إلزامي عند المنح والسحب معاً</td></tr>
+<tr><td>revoked_by / revoked_at / revoke_reason</td><td>—</td><td>السحب الفوري على capabilities؛ الجلسات تُسحب بعملية منفصلة صريحة</td></tr>
+<tr><td>created_at / updated_at</td><td>timestamp</td><td>—</td></tr>
+</table></div>
+<h3>قواعد الحسم (تُكتب في المحرك، لا في الواجهة)</h3>
+<ul>
+<li><b>Effective capability = الدور يمنحها (SEED/متجاوز) ∧ العضوية بالنظام ACTIVE ∧ scope يغطي السجل.</b> غياب العضوية لا يوسّع شيئاً — يضيّق فقط (مبدأ لا-توسعة).</li>
+<li>SUPER_ADMIN يبقى god-role للتوافق — لا يُقيد بجدول العضويات (قرار توافق صريح، يُراجع بعد تصديق منفصل).</li>
+<li>الموظف بلا أي عضوية نشطة يبقى قادراً على دخول القوقعة (dashboard:read) بلا أي شاشة نظام — حالة «Onboarding» مشروعة.</li>
+<li>كل تغيير عضوية يمر عبر Change (§6) ويكتب audit (§8).</li>
+</ul>
+</div>
+
+<div class="card" id="s4"><h2>4 — نموذج الكفاءات: التوسعة بلا كسر</h2>
+<ul>
+<li><b>السلاسل الـ17 legacy ثابتة</b> — أي كفاءة جديدة تُعرّف بزوج <code>module:action</code> ERP جديد في الخريطة + seed، بنفس نمط G1 (تسمية وصول يُمارَس أصلاً — لا إنشاء صلاحية من العدم).</li>
+<li>كفاءات الأنظمة المعلنة في <code>systemCapabilities()</code> (catalogue:*/crm:*/cms:*) هي <b>الأسماء المستهدفة</b> — كل واحدة تدخل الخريطة عند تفعيل نظامها ببوابتها، بترتيب الاعتماديات وليس دفعة واحدة.</li>
+<li>العرض في /console §«Rôles & permissions» يبقى مصفوفة الأدوار×السلاسل (كما نُفذ) + عمود «عضوية نظام مطلوبة» بعد Phase 9.</li>
+<li><b>ممنوع صراحة:</b> تعديل CHECK الأدوار الأربعة، إضافة role خامس بالكود، أو ALLOW/DENY مباشر — كل توسعة = سطر seed + قرار مسجل.</li>
+</ul>
+</div>
+
+<div class="card" id="s5"><h2>5 — MFA متدرج (D-04 — التصميم النهائي)</h2>
+<div class="tw"><table>
+<tr><th>المرحلة</th><th>المنفذون</th><th>الآلية (موجودة أصلاً)</th></tr>
+<tr><td>M0 — اختياري</td><td>أي موظف</td><td>التسجيل الذاتي TOTP من ملف الموظف (البنية موجودة في login كول)</td></tr>
+<tr><td>M1 — مطلوب للحوكمة</td><td>SUPER_ADMIN + كل من له عضوية IS15 نشطة</td><td>إجبار عند الدخول — رفض session بلا TOTP مسجل</td></tr>
+<tr><td>M2 — مطلوب للمالية</td><td>حاملو payments:write/reports:write</td><td>نفس الآلية؛ إعادة challenge عند العمليات الحساسة (signing step-up) — تصميم، تفعيل ببوابة</td></tr>
+</table></div>
+<div class="notice blue">الانتقال M0→M1→M2 يعلن مسبقاً بمدة سماح (grace) لكل موظف، ويظهر في /console §Centre de politiques بعد التصديق. الاسترداد: أكواد احتياطية واحدة-استخدام تُصدر وتُسجل audit — لا أسئلة أمنية، لا SMS.</div>
+</div>
+
+<div class="card" id="s6"><h2>6 — Maker-Checker / مركز التغييرات (D-05 — التصميم النهائي)</h2>
+<div class="tw"><table>
+<tr><th>العنصر</th><th>التصميم</th></tr>
+<tr><td>العمليات المشمولة (البداية)</td><td>منح/سحب عضوية · تعديل دور موظف · تفعيل/تعطيل M1/M2 لشخص · أي سياسة أمنية — <b>العمليات التجارية اليومية (طلبات/أسعار) تبقى خارج الطابور</b> (لا تعطيل تشغيل)</td></tr>
+<tr><td>القاعدة</td><td>الصانع ≠ المعتمد (حتى لو الدوران نفسه يسمحان) · SUPER_ADMIN يستثنى فقط من الطابور لا من audit</td></tr>
+<tr><td>دورة الحياة</td><td>PROPOSED (سبب إلزامي) → APPROVED (معتمد ثانٍ + ملاحظة) → APPLIED (تطبيق ذري) → RECEIPT (إثبات بالمعرفات) — أو REJECTED/EXPIRED (72س)</td></tr>
+<tr><td>العرض</td><td>/console §Changements & approbations بعد التصديق — القائمة + الفعل + الإثبات؛ لا تنفيذ أي تغيير من الشاشة قبل اكتمال الدورة</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="s7"><h2>7 — الجلسات والسحب (Semantics)</h2>
+<ul>
+<li><b>سحب العضوية ≠ سحب الجلسة:</b> العضوية المسحوبة تسري على <b>الطلب القادم فوراً</b> (الحسم في كل طلب API) — الجلسة تبقى «حية تقنياً» لكن بلا أي كفاءة النظام المسحوب؛ رسالة القوقعة = «Restreint». سحب الجلسة فعٌل منفصل صريح (force logout) يُسجل بسبه.</li>
+<li>كل حسم كفاءة يقرأ العضوية الحية من القاعدة (لا cache صلاحيات في العميل) — كما هو اليوم بالضبط مع can().</li>
+<li>الانتهاء بالخمول: مدة مقترحة 30 يوماً للحوكمة، 12 ساعة للمالية (step-up M2 يعوض) — أرقام قابلة للتصديق.</li>
+</ul>
+</div>
+
+<div class="card" id="s8"><h2>8 — Audit الحوكمة (الحقول الملزمة)</h2>
+<p>عبر بنية <code>erp_events</code>/<code>erp_audit</code> الموجودة — لا جدول audit جديد:</p>
+<div class="tw"><table>
+<tr><th>الحقل</th><th>القاعدة</th></tr>
+<tr><td>actor / role وقت الفعل</td><td>المنفذ الفعلي (صانع أو معتمد أو نظام)</td></tr>
+<tr><td>action</td><td>MEMBERSHIP_GRANT/REVOKE/SUSPEND · ROLE_CHANGE · POLICY_CHANGE · SESSION_REVOKE · MFA_ENROLL/RESET</td></tr>
+<tr><td>target</td><td>employee + system_key (أو session id)</td></tr>
+<tr><td>reason</td><td><b>إلزامي على مستوى الخادم</b> — الرفض 400 بلا سبب (لا يُترك للواجهة)</td></tr>
+<tr><td>change_id</td><td>مرجع إلزامي لأي فعل مرّ بالطابور (§6)</td></tr>
+<tr><td>before/after</td><td>JSON الحالة قبل/بعد (نمط ERP الموجود في audit(req,db,{before,after}))</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="s9"><h2>9 — بوابة D-11: إجراء Migration (إجرائي — يُنفذ حرفياً بهذا الترتيب في Phase 9)</h2>
+<div class="tw"><table>
+<tr><th>الخطوة</th><th>الوصف</th><th>دليل الاخروج</th></tr>
+<tr><td>M1. تصميم SQL</td><td>سكريبت additive واحد: إنشاء <code>erp_system_memberships</code> فقط — <b>لا تعديل أي جدول قائم ولا CHECK ولا عمود في جداول الإنتاج</b></td><td>السكريبت مراجَع + rollback script مقابل له</td></tr>
+<tr><td>M2. Dry-run</td><td>تنفيذ على نسخة قاعدة حقيقية في بيئة معزولة — قياس المدة + فحص القيود + عدد صفوف متوقع (0 صف بداية)</td><td>سجل dry-run موثق بالأرقام</td></tr>
+<tr><td>M3. Rollback rehearsal</td><td>تنفيذ الrollback فعلياً على النسخة + إعادة dry-run ثانية — إثبات قابلية التراجع مرتين</td><td>سجل rehearsal</td></tr>
+<tr><td>M4. تصديق المالك</td><td>عرض M1–M3 على المالك — <b>لا تنفيذ إنتاج قبل التوقيع</b> (هذه البوابة الوحيدة التي لا يفتحها أمر 30/11 لأنها جوهر D-11)</td><td>تصديق مسجل بالتاريخ</td></tr>
+<tr><td>M5. تنفيذ + seed أصفار</td><td>تطبيق على الإنتاج + الجدول يبدأ فارغاً (لا عضويات مفترضة) — ثم المنح عبر Change Center فقط</td><td>audit يحمل السكريبت+النسخة</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="s10"><h2>10 — أثر التصديق على /console (تسلسل التفعيل)</h2>
+<div class="tw"><table>
+<tr><th>قسم Not enabled اليوم</th><th>يتفعل بعد</th></tr>
+<tr><td>Adhésions & accès</td><td>M5 (الجدول حي) + قراءة memberships للـconsole (endpoint قراءة additive بgate users:read أو 403 كما هو)</td></tr>
+<tr><td>Changements & approbations</td><td>بناء Change Center (§6) — endpoints الطابور additive</td></tr>
+<tr><td>Centre de politiques</td><td>M1/M2 مفعّلة + سياسات الجلسات مصدّقة</td></tr>
+<tr><td>Intégrations / Appareils</td><td>يبقى Future-boundary — لا تصميم مفعل بعد (قرار صريح)</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="s11"><h2>11 — معايير قبول Phase 9 (قابلة للفحص آلياً)</h2>
+<ul>
+<li>حسم كفاءة بلا عضوية نشطة = 403 حتى لو الدور يسمح (اختبار boundaries جديد) — والعكس صحيح: عضوية بلا دور لا تمنح شيئاً.</li>
+<li>كل منح/سحب بلا سبب = رفض خادم 400 (اختبار).</li>
+<li>صانع = معتمد = رفض 409 (اختبار الطابور).</li>
+<li>سحب عضوية يظهر أثره في الطلب التالي مباشرة (اختبار تكاملي بلا إعادة دخول).</li>
+<li>rollback rehearsal موثق قبل أي M5 (شرط مسبق غير قابل للتفاوض).</li>
+<li>134/134 اختبارات القوقعة القائمة تبقى خضراء كول (لا انحدار).</li>
+</ul>
+</div>
+
+<div class="card" id="s12"><h2>12 — مخاطر وقرارات مفتوحة (بانتظار المالك)</h2>
+<div class="tw"><table>
+<tr><th>القرار المفتوح</th><th>الخيار الموصى به في التصميم</th></tr>
+<tr><td>R-IAM-1: هل يقيد SUPER_ADMIN بجدول العضويات؟</td><td>لا (توافق + god-role) — مراجعة لاحقة منفصلة</td></tr>
+<tr><td>R-IAM-2: مدد الخمول (30ج حوكمة / 12س مالية)</td><td>كما في §7 — قابلة للتعديل عند التصديق</td></tr>
+<tr><td>R-IAM-3: من يملك دور «معتمد» أول سلسلة الاعتمادات؟</td><td>SUPER_ADMIN فقط في البداية (حتى تكتمل مصفوفة المعتمدين)</td></tr>
+<tr><td>R-IAM-4: دعوة العملاء/التجار إلى أي عضوية؟</td><td>مرفوض في هذه المواصفة — IS12/IS13 حدود مستقبلية</td></tr>
+</table></div>
+<div class="notice green"><b>حالة المواصفة:</b> تصميم مكتمل — الأقسام 3،5،6،9 تحمل بوابة تصديق صريحة لكل واحدة. لا شيء منها منفذ في الكود. /console تعرض أقسامها كبطاقات Not enabled حتى يكتمل تسلسل التفعيل أعلاه.</div>
+</div>
+
+</main>
+</div>
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Phase 8 IAM Spec v1.0 · 30/11/2026 · تصميم فقط — لا تنفيذ · بلا أسرار</div>
+</div>
+</body>
+</html>
