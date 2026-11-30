@@ -86,6 +86,10 @@ export const ControlPage: React.FC<{ navigate: (section: string, request?: strin
   }, [visible, t]);
 
   return <div className="admin-grid">
+    <div className="zw-hero">
+      <strong>{t('Contrôle — lecture exécutive, aucune écriture ici', 'القيادة — قراءة تنفيذية، لا كتابة هنا')}</strong>
+      <p>{t('Files du jour et accès direct aux seize systèmes : chaque donnée reste la propriété de son écran propriétaire (IS01/D01).', 'ملامخ اليوم ووصول مباشر إلى الأنظمة الستة عشر: كل بيانة تبقى ملك شاشتها الأم (IS01/D01).')}</p>
+    </div>
     <Card wide title={t('Files du jour — lecture seule', 'ملامخ اليوم — قراءة فقط')} sub={t('Control agrège et renvoie vers le système propriétaire : il ne marque aucun paiement, ne bouge aucun stock, ne modifie pas l’identité (IS01/D01).', 'القيادة تجمّع وتحيل إلى النظام صاحب البيانات: لا تُقرّ دفعة، لا تحرّك مخزوناً، لا تعدّل هوية (IS01/D01).')}>
       <div className="admin-queues">{queues.map(q => <QueueCard key={q.key} label={q.label} sub={q.sub} count={q.count} onOpen={() => navigate(q.section, q.request)} />)}</div>
     </Card>

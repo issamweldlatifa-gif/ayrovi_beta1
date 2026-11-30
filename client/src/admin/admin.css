@@ -1523,3 +1523,80 @@ html[data-theme='dark'] .admin-table th { color: var(--admin-text-soft); }
 .admin-link-button { padding: 0; border: 0; background: none; color: var(--bo-accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 /* Carte visée par une notification (file AYWEBs) */
 .admin-card.is-requested { outline: 2px solid var(--bo-accent); outline-offset: 2px; }
+
+/* ═══ ZAYROVI Works v1 — P0 shell reskin (design: docs/design/zayrovi-works) ═══
+   Presentation layer only: no markup, no functions, no permissions change. */
+
+html:not([data-theme='dark']) body {
+  background: linear-gradient(160deg, #9b98ee 0%, #8a87e9 45%, #7673db 100%);
+  background-attachment: fixed;
+}
+html[data-theme='dark'] body {
+  background: linear-gradient(160deg, #232043 0%, #1b1936 50%, #12101f 100%);
+  background-attachment: fixed;
+}
+/* Floating application card */
+.bo-shell.bo-unified {
+  margin: clamp(12px, 2.6vw, 30px);
+  min-height: calc(100vh - clamp(24px, 5.2vw, 60px));
+  border-radius: 22px;
+  box-shadow: 0 40px 80px -32px rgba(43, 40, 90, .45);
+  overflow: clip;
+}
+html[data-theme='dark'] .bo-shell.bo-unified {
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6);
+}
+@media (max-width: 880px) { .bo-shell.bo-unified { margin: 0; min-height: 100vh; border-radius: 0; } }
+
+/* Navy rail: peri accent on the active workspace */
+.bo-office-group[data-active='true'] > .bo-office-module {
+  box-shadow: inset 3.5px 0 0 var(--office-chart-series-1);
+}
+.bo-office-module .office-icon { color: #cdc9ff; }
+
+/* Cards: ZAYROVI Works panel language */
+.admin-card, .admin-workspace .card {
+  border-radius: var(--office-radius-panel);
+  box-shadow: 0 1px 2px rgba(58, 63, 81, .05), 0 14px 34px -22px rgba(58, 63, 81, .28);
+}
+.admin-queue-card {
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(58, 63, 81, .04);
+  position: relative;
+  overflow: hidden;
+}
+.admin-queue-card::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: var(--office-chart-series-1);
+  opacity: .35;
+  transition: opacity .15s ease;
+}
+.admin-queue-card.is-pending::before { background: var(--office-chart-series-3); opacity: 1; }
+.admin-queue-card > b { font-variant-numeric: tabular-nums; font-size: 17px; }
+
+/* Tables: editorial numerals + gentle rows */
+.admin-main table { font-variant-numeric: tabular-nums; }
+.admin-main tbody tr { transition: background .12s ease; }
+
+/* Topbar: pill search, softer controls */
+.bo-search { border-radius: 24px; background: var(--office-surface-inset); }
+.admin-icon-button { border-radius: 12px; }
+.admin-status-badge { border-radius: 20px; }
+
+/* Periwinkle hero (executive read banner on Control) */
+.zw-hero {
+  background: linear-gradient(135deg, #6c6ae0, #5a50d4);
+  color: #ffffff;
+  border-radius: var(--office-radius-panel);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 18px 40px -20px rgba(86, 71, 214, .55);
+}
+.zw-hero strong { font-size: 16px; letter-spacing: -.2px; display: block; }
+.zw-hero p { margin: 6px 0 0; font-size: 12.5px; opacity: .88; line-height: 1.6; }
+html[data-theme='dark'] .zw-hero { background: linear-gradient(135deg, #3a3670, #2b2857); }
