@@ -173,7 +173,7 @@ export interface PermissionCheckInput {
 export interface PermissionDecision {
   allowed: boolean;
   /** Why the decision was made — surfaced in audit and in the debug endpoint. */
-  reason: 'legacy-role' | 'erp-grant' | 'erp-denial' | 'no-grant' | 'denied-by-row';
+  reason: 'legacy-role' | 'erp-grant' | 'erp-denial' | 'no-grant' | 'denied-by-row' | 'membership-required';
   scope: string;
   grantId: string | null;
 }
@@ -319,7 +319,9 @@ export function requireErpPermission(db: QatafoDatabase, options: ErpPermissionR
       return res.status(403).json({ success: false, error: 'Vous ne disposez pas de cette permission.' });
     }
     const employee = resolveEmployee(db, identity.id);
-    const decision = can(db, identity.role, { module: moduleName, action: actionName, resourceType: options.resourceType ?? null, employee });
+    // Phase 9 (spécification ratifiée 30/11) : la décision effective intègre la porte
+    // d'adhésion — inerte tant que `memberships_enforced` vaut false (défaut M5).
+    const decision = canWithMembershipGate(db, identity.role, { module: moduleName, action: actionName, resourceType: options.resourceType ?? null, employee });
     if (!decision.allowed && options.permissive === false) {
       writeAuditEvent(db, {
         actor: { id: identity.id, name: identity.name, ipAddress: req.ip || null },
@@ -327,6 +329,9 @@ export function requireErpPermission(db: QatafoDatabase, options: ErpPermissionR
         newValues: { status: 403, module: moduleName, action: actionName, reason: decision.reason },
         context: auditContextFromRequest(db, req),
       });
+      if (decision.reason === 'membership-required') {
+        return res.status(403).json({ success: false, code: 'MEMBERSHIP_REQUIRED', error: 'Adhésion ACTIVE au système requise pour ce module (Phase 9).' });
+      }
       return res.status(403).json({ success: false, code: 'ERP_PERMISSION_DENIED', error: 'Permission ERP insuffisante pour cette action.' });
     }
     // Catalogue opts in: session activity follows successful authorization. Existing
@@ -337,4 +342,25 @@ export function requireErpPermission(db: QatafoDatabase, options: ErpPermissionR
     req.erpAuditContext = { employee, requestId: (req as Request & { requestId?: string }).requestId ?? null, sessionId: identity.id, userAgent: identity.csrfToken ? String(req.headers['user-agent'] || '').slice(0, 300) : null };
     next();
   };
+}
+
+/* ═════════ ZADM-UIX Phase 9 — porte d'adhésion (spécification ratifiée 30/11) ═════════
+ * Décision effective = rôle (∧ adhésion ACTIVE lorsque la politique l'exige). La porte
+ * n'est branchée QUE sur `requireErpPermission`/`canEmployee` (surfaces ERP modernes) ;
+ * les garde legacy historiques (requireAdmin) restent inchangés — aucun comportement
+ * existant ne change tant que `memberships_enforced` vaut false (défaut, M5 table vide). */
+import { MODULE_TO_SYSTEM, membershipAllows } from './governance';
+
+export function canWithMembershipGate(
+  db: QatafoDatabase,
+  legacyRole: AdminRole | string | null | undefined,
+  check: PermissionCheckInput,
+): PermissionDecision {
+  const decision = can(db, legacyRole, check);
+  if (!decision.allowed) return decision;
+  if (legacyRole === 'SUPER_ADMIN') return decision; // R-IAM-1 : god-role non restreint.
+  if (!membershipAllows(db, check.module, check.employee)) {
+    return { allowed: false, reason: 'membership-required', scope: 'all', grantId: null };
+  }
+  return decision;
 }

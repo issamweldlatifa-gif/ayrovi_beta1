@@ -126,6 +126,29 @@
 @keyframes cn-pulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cn-skel i { animation: none; } .console-root * { transition: none !important; } }
 
+/* ---- Toast (résultat non sensible) ---- */
+.cn-toast {
+  position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 50;
+  background: #0B0E1A; color: #F2F3F7; border-inline-start: 4px solid #17744E;
+  border-radius: 10px; padding: 11px 15px; font-size: 12.5px; max-width: 380px;
+  box-shadow: 0 8px 24px rgba(8, 9, 13, .18);
+}
+@media (prefers-reduced-motion: reduce) { .cn-toast { transition: none; } }
+
+/* ---- Modale de proposition / décision (Change Center) ---- */
+.cn-overlay { position: fixed; inset: 0; background: rgba(8, 9, 13, .5); display: grid; place-items: center; z-index: 40; }
+.cn-modal { background: #fff; border-radius: 14px; padding: 22px 24px; width: min(480px, 92vw); max-height: 88vh; overflow: auto; }
+.cn-modal h3 { margin: 0 0 6px; font-size: 15px; color: var(--cn-ink, #12141D); }
+.cn-modal .cn-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--cn-muted, #606777); }
+.cn-modal label { display: block; font-size: 11.5px; font-weight: 600; color: #3A4152; margin: 10px 0 4px; }
+.cn-modal input, .cn-modal select, .cn-modal textarea {
+  width: 100%; border: 1px solid #C9CEDC; border-radius: 8px; padding: 8px 11px; font-size: 13px; background: #fff;
+  color: var(--cn-ink, #12141D); font: inherit;
+}
+.cn-modal textarea { min-height: 70px; resize: vertical; }
+.cn-modal .cn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.cn-modal .cn-impact { background: #F1F2F5; border-radius: 8px; padding: 9px 12px; font-size: 12px; color: #2A2E3C; margin: 10px 0; }
+
 /* ---- Cartes « non activé » ---- */
 .cn-na-card { background: #FBFBFD; border: 1px solid var(--cn-line, #E3E6EE); border-radius: 12px; padding: 16px 18px; }
 .cn-na-card h3 { margin: 0 0 5px; font-size: 13.5px; color: #3A4152; }

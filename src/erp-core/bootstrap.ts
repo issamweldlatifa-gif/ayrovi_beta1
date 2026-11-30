@@ -12,6 +12,7 @@ import { ensureIdentitySchema, backfillEmployeesFromAdminUsers } from './identit
 import { ensureAuditSchema } from './audit';
 import { ensureEventsSchemaIfMissing } from './events';
 import { ensurePermissionSchema, seedLegacyPermissions } from './permissions';
+import { ensureGovernanceSchema } from './governance';
 import { ensureNotificationSchema } from './notifications';
 import { ensureAyWebsSchema } from '../aywebs/schema';
 
@@ -30,6 +31,10 @@ export function ensureErpCoreSchema(db: QatafoDatabase): void {
   ensureIdentitySchema(db);
   ensureAuditSchema(db);
   ensurePermissionSchema(db);
+  // ZADM-UIX Phase 9 (M5, spécification ratifiée 30/11) : tables de gouvernance IAM
+  // additives — adhésions (VIDE au démarrage), file maker-checker, politiques. Aucune
+  // table existante modifiée, aucune adhésion présumée.
+  ensureGovernanceSchema(db);
   ensureNotificationSchema(db);
   // AYWEBs (Master Order §42) : tables `ayweb_*`, numérotation AYW- et grants
   // `aywebs:*` dans le moteur ERP. Additif, idempotent, jamais bloquant.

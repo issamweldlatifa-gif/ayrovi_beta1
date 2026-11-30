@@ -60,6 +60,7 @@ import { writeAuditEvent, finalizeRequestAudit } from '../erp-core/audit';
 import { auditContextFromAdminRequest } from './audit';
 import { servePrivateDocument } from '../documents/fileAccess';
 import { createErpCoreRouter } from '../erp-core/routes';
+import { createGovernanceRouter } from '../erp-core/governance';
 import { sendMail } from '../services/mailer';
 import {
   cleanupExpiredSessions,
@@ -587,6 +588,9 @@ export function createAdminRouter(
   // coquille décrit l'espace de travail (navigation, descripteurs, recherche, capacités) et ne
   // déplace aucune écriture. Le moteur générique s'y enregistre lui-même, source unique.
   router.use('/back-office', createBackOfficeRouter(db));
+  // ZADM-UIX Phase 9 (spécification ratifiée 30/11) : gouvernance IAM — adhésions,
+  // file maker-checker, politiques. Montage ADDITIF : aucune route existante déplacée.
+  router.use('/governance', createGovernanceRouter(db));
 
 
   /* ==================== LENS SECTION — إدارة كاملة للمحتوى (Dashboard = source of truth) ==================== */

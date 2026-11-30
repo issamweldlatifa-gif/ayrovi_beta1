@@ -376,13 +376,249 @@ function EnvironmentSection() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Phase 9 (spécification ratifiée 30/11) — Adhésions / File / Politiques */
+/* ------------------------------------------------------------------ */
+
+const SYSTEM_KEYS_UI = INDEPENDENT_SYSTEMS.map((s) => ({ key: s.key, id: s.id, name: s.name }));
+const SCOPE_OPTIONS = ['all', 'organization', 'branch', 'department', 'team', 'own'];
+
+function ChangeCenterModal({ onClose, onDone, employeeOptions }: {
+  onClose: () => void;
+  onDone: (message: string, kind: 'ok' | 'bad') => void;
+  employeeOptions: Array<{ id: string; label: string }>;
+}) {
+  const [mode, setMode] = useState<'grant' | 'revoke' | 'policy'>('grant');
+  const [employeeId, setEmployeeId] = useState(employeeOptions[0]?.id ?? '');
+  const [systemKey, setSystemKey] = useState('catalogue');
+  const [scope, setScope] = useState('all');
+  const [policyKey, setPolicyKey] = useState('memberships_enforced');
+  const [policyValue, setPolicyValue] = useState('true');
+  const [reason, setReason] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    if (!reason.trim()) { setError('La raison est obligatoire (400 côté serveur).'); return; }
+    setBusy(true); setError('');
+    try {
+      const payload = mode === 'policy' ? { key: policyKey, value: policyValue } : { employeeId, systemKey, scope };
+      const result = await adminApi<any>('/governance/changes', { method: 'POST', body: JSON.stringify({ kind: mode === 'grant' ? 'MEMBERSHIP_GRANT' : mode === 'revoke' ? 'MEMBERSHIP_REVOKE' : 'POLICY_CHANGE', payload, reason }) });
+      onDone(`Proposition ${result.data?.id} créée — en attente d'un second approbateur (72 h)`, 'ok');
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Proposition refusée');
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="cn-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="cn-modal" role="dialog" aria-modal="true">
+        <h3>Proposer un changement gouverné</h3>
+        <p className="cn-sub">Maker ≠ checker : un second SUPER_ADMIN devra approuver sous 72 h. Raison journalisée.</p>
+        <label>Type</label>
+        <select value={mode} onChange={(e) => setMode(e.target.value as 'grant' | 'revoke' | 'policy')}>
+          <option value="grant">Octroi d&apos;adhésion (MEMBERSHIP_GRANT)</option>
+          <option value="revoke">Retrait d&apos;adhésion (MEMBERSHIP_REVOKE)</option>
+          <option value="policy">Changement de politique (POLICY_CHANGE)</option>
+        </select>
+        {mode !== 'policy' && (
+          <>
+            <label>Employé</label>
+            <select value={employeeId} onChange={(e) => setEmployeeId(e.target.value)}>
+              {employeeOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+            <label>Système (parmi les 16 approuvés)</label>
+            <select value={systemKey} onChange={(e) => setSystemKey(e.target.value)}>
+              {SYSTEM_KEYS_UI.map((s) => <option key={s.key} value={s.key}>{s.id} · {s.name}</option>)}
+            </select>
+            {mode === 'grant' && (
+              <>
+                <label>Portée (scope ERP existant)</label>
+                <select value={scope} onChange={(e) => setScope(e.target.value)}>
+                  {SCOPE_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </>
+            )}
+          </>
+        )}
+        {mode === 'policy' && (
+          <>
+            <label>Politique</label>
+            <select value={policyKey} onChange={(e) => setPolicyKey(e.target.value)}>
+              <option value="memberships_enforced">memberships_enforced</option>
+              <option value="mfa_stage">mfa_stage</option>
+              <option value="session_idle_governance_days">session_idle_governance_days</option>
+              <option value="session_idle_finance_hours">session_idle_finance_hours</option>
+            </select>
+            <label>Valeur</label>
+            <input value={policyValue} onChange={(e) => setPolicyValue(e.target.value)} />
+          </>
+        )}
+        <label>Raison (obligatoire, journalisée)</label>
+        <textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex. onboarding CMS — mandat du 30/11" />
+        {error && <div className="cn-login-err" role="alert">{error}</div>}
+        <div className="cn-row">
+          <button className="cn-out" style={{ color: '#12141D', border: '1px solid #C9CEDC', background: '#fff' }} type="button" onClick={onClose}>Annuler</button>
+          <button className="cn-out" type="button" disabled={busy || !employeeOptions.length} onClick={submit}>{busy ? 'Envoi…' : 'Proposer'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DecideModal({ change, onClose, onDone, kind }: {
+  change: { id: string; kind: string; proposal_reason: string };
+  onClose: () => void;
+  onDone: (message: string, kind: 'ok' | 'bad') => void;
+  kind: 'approve' | 'reject';
+}) {
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const submit = async () => {
+    setBusy(true); setError('');
+    try {
+      await adminApi(`/governance/changes/${change.id}/${kind}`, { method: 'POST', body: JSON.stringify({ note }) });
+      onDone(kind === 'approve' ? `Changement ${change.id} appliqué — reçu généré` : `Changement ${change.id} rejeté`, kind === 'approve' ? 'ok' : 'bad');
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Décision refusée');
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="cn-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="cn-modal" role="dialog" aria-modal="true">
+        <h3>{kind === 'approve' ? 'Approuver' : 'Rejeter'} — {change.kind}</h3>
+        <p className="cn-sub">Motif du proposant : « {change.proposal_reason} » · votre note est journalisée.</p>
+        <label>Note de décision</label>
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. vérifié contre la matrice approuvée" />
+        {error && <div className="cn-login-err" role="alert">{error}</div>}
+        <div className="cn-row">
+          <button className="cn-out" style={{ color: '#12141D', border: '1px solid #C9CEDC', background: '#fff' }} type="button" onClick={onClose}>Annuler</button>
+          <button className="cn-out" style={{ background: kind === 'approve' ? '#17744E' : '#B42318', borderColor: 'transparent' }} type="button" disabled={busy} onClick={submit}>{busy ? '…' : kind === 'approve' ? 'Approuver & appliquer' : 'Rejeter'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MembershipsSection({ isSuper, notify }: { isSuper: boolean; notify: (message: string, kind: 'ok' | 'bad') => void }) {
+  const [list, setList] = useState<Panel<any>>({ status: 'loading' });
+  const [employees, setEmployees] = useState<Panel<any>>({ status: 'loading' });
+  const [modal, setModal] = useState(false);
+  useEffect(() => {
+    loadPanel<any>('/governance/memberships').then(setList);
+    loadPanel<any>('/core/employees?page=1&pageSize=100').then(setEmployees);
+  }, []);
+  const employeeOptions = employees.status === 'ok'
+    ? rowsOf(employees.data).map((row: any) => ({ id: String(row.id), label: `${row.employeeCode ?? '—'} · ${row.fullName ?? row.name ?? '—'}` }))
+    : [];
+  return (
+    <>
+      <div className="cn-card">
+        <h2>Adhésions aux systèmes</h2>
+        <p className="cn-sub">Liens explicites identité ↔ système (Phase 9, table vide au démarrage). L&apos;octroi et le retrait passent par la file maker-checker.</p>
+        <PanelFrame panel={list} empty="Aucune adhésion enregistrée — la table démarre vide (M5).">
+          {(data) => {
+            const rows = rowsOf(data);
+            return rows.length ? (
+              <div className="cn-tw"><table>
+                <thead><tr><th>Employé</th><th>Système</th><th>Statut</th><th>Scope</th><th>Raison</th><th>Octroyé</th></tr></thead>
+                <tbody>{rows.map((row: any, index: number) => (
+                  <tr key={row.id ?? index}>
+                    <td>{row.employeeCode ?? '—'} · {row.fullName ?? '—'}</td>
+                    <td className="cn-mono">{row.system_key}</td>
+                    <td><span className={`cn-chip ${row.status === 'ACTIVE' ? 'cn-chip--ok' : row.status === 'REVOKED' ? 'cn-chip--danger' : 'cn-chip--warn'}`}>{row.status}</span></td>
+                    <td className="cn-mono">{row.scope}</td>
+                    <td>{row.reason}</td>
+                    <td className="cn-mono">{row.granted_at ?? '—'}</td>
+                  </tr>
+                ))}</tbody>
+              </table></div>
+            ) : null;
+          }}
+        </PanelFrame>
+        {isSuper && <div style={{ marginTop: 10 }}><button className="cn-out" type="button" onClick={() => setModal(true)}>Proposer un changement (octroi / retrait / politique)</button></div>}
+      </div>
+      {modal && <ChangeCenterModal employeeOptions={employeeOptions} onClose={() => setModal(false)} onDone={notify} />}
+    </>
+  );
+}
+
+function ChangesSection({ isSuper, notify }: { isSuper: boolean; notify: (message: string, kind: 'ok' | 'bad') => void }) {
+  const [list, setList] = useState<Panel<any>>({ status: 'loading' });
+  const [decide, setDecide] = useState<{ change: any; kind: 'approve' | 'reject' } | null>(null);
+  const load = useCallback(() => { loadPanel<any>('/governance/changes').then(setList); }, []);
+  useEffect(() => { load(); }, [load]);
+  return (
+    <>
+      <div className="cn-card">
+        <h2>Centre changements &amp; approbations</h2>
+        <p className="cn-sub">File maker-checker : PROPOSED → (second SUPER_ADMIN) → APPLIED avec reçu · REJECTED · EXPIRED 72 h.</p>
+        <PanelFrame panel={list} empty="Aucun changement dans la file.">
+          {(data) => {
+            const rows = rowsOf(data);
+            return rows.length ? (
+              <div className="cn-tw"><table>
+                <thead><tr><th>ID</th><th>Type</th><th>Payload</th><th>Statut</th><th>Proposé par</th><th>Raison</th><th>Expire</th>{isSuper && <th>Décision</th>}</tr></thead>
+                <tbody>{rows.map((row: any) => (
+                  <tr key={row.id}>
+                    <td className="cn-mono">{row.id.slice(0, 14)}…</td>
+                    <td><span className="cn-chip">{row.kind}</span></td>
+                    <td className="cn-mono" style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.payload}</td>
+                    <td><span className={`cn-chip ${row.status === 'APPLIED' ? 'cn-chip--ok' : row.status === 'PROPOSED' ? 'cn-chip--info' : row.status === 'REJECTED' || row.status === 'EXPIRED' ? 'cn-chip--danger' : 'cn-chip--warn'}`}>{row.status}</span></td>
+                    <td className="cn-mono">{row.proposed_by?.slice(0, 10)}…</td>
+                    <td>{row.proposal_reason}</td>
+                    <td className="cn-mono">{row.expires_at?.slice(0, 16).replace('T', ' ')}</td>
+                    {isSuper && (
+                      <td>
+                        {row.status === 'PROPOSED' && (
+                          <div className="cn-chip-row">
+                            <button className="cn-out" style={{ padding: '4px 10px' }} type="button" onClick={() => setDecide({ change: row, kind: 'approve' })}>Approuver</button>
+                            <button className="cn-out" style={{ padding: '4px 10px', background: '#B42318', borderColor: 'transparent' }} type="button" onClick={() => setDecide({ change: row, kind: 'reject' })}>Rejeter</button>
+                          </div>
+                        )}
+                        {row.receipt && <span className="cn-mono" style={{ fontSize: 10 }}>reçu ✓</span>}
+                      </td>
+                    )}
+                  </tr>
+                ))}</tbody>
+              </table></div>
+            ) : null;
+          }}
+        </PanelFrame>
+        {!isSuper && <p className="cn-sub" style={{ marginTop: 8 }}>La décision finale est réservée aux SUPER_ADMIN (R-IAM-3, spécification ratifiée).</p>}
+      </div>
+      {decide && <DecideModal change={decide.change} kind={decide.kind} onClose={() => setDecide(null)} onDone={(m, k) => { notify(m, k); load(); }} />}
+    </>
+  );
+}
+
+function PoliciesSection() {
+  const [list, setList] = useState<Panel<any>>({ status: 'loading' });
+  useEffect(() => { loadPanel<any>('/governance/policies').then(setList); }, []);
+  return (
+    <div className="cn-card">
+      <h2>Politiques déclarées</h2>
+      <p className="cn-sub">Configuration gouvernée — toute modification passe par un POLICY_CHANGE dans la file (jamais d&apos;écriture directe).</p>
+      <PanelFrame panel={list} empty="Aucune politique déclarée.">
+        {(data) => {
+          const rows = rowsOf(data);
+          return rows.length ? <div className="cn-chip-row">{rows.map((row: any) => (
+            <span key={row.key} className="cn-chip cn-mono">{row.key} = <b>{row.value}</b></span>
+          ))}</div> : null;
+        }}
+      </PanelFrame>
+      <p className="cn-sub" style={{ marginTop: 10 }}>MFA : mfa_stage M0 (auto-enrôlement TOTP actif) → M1/M2 s&apos;activent par changement gouverné avec délai de grâce (spécification §5).</p>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Sections « Non activé » — portes de ratification, jamais simulées   */
 /* ------------------------------------------------------------------ */
 
 const NOT_ENABLED: Array<{ id: string; title: string; why: string; gate: string }> = [
-  { id: 'memberships', title: 'Adhésions & accès par système', why: 'La spécification IAM (portail de ratification D-11/Phase 8) doit figer le modèle avant toute exposition. Aucune donnée d\'adhésion n\'est inventée.', gate: 'IAM spec — Awaiting ratification' },
-  { id: 'policy', title: 'Centre de politiques (MFA échelonné)', why: 'D-04 : MFA progressif par rôle — la conception est gelée, l\'activation serveur attend la porte IAM. Le login existant applique déjà la TOTP quand elle est armée.', gate: 'D-04 — design frozen, activation gated' },
-  { id: 'changes', title: 'Centre changements & approbations', why: 'D-05 : maker-checker / séparation des tâches — le modèle est gelé côté design ; le flux serveur attend la porte IAM spec.', gate: 'D-05 — design frozen, activation gated' },
   { id: 'integrations', title: 'Gouvernance des intégrations', why: 'Aucun registre d\'intégrations n\'existe encore côté serveur — aucune liste ne sera fabriquée.', gate: 'Future scope — no endpoint' },
   { id: 'devices', title: 'Appareils (MDM)', why: 'Frontière future du dossier (IS12/IS13) : périmètre réservé, aucune opération déclarée.', gate: 'Future-boundary — Not enabled' },
 ];
@@ -414,12 +650,12 @@ const SECTIONS: SectionDef[] = [
   { id: 'identity', label: 'Annuaire identités', kind: 'live' },
   { id: 'organization', label: 'Organisation & équipes', kind: 'live' },
   { id: 'catalog', label: 'Rôles & permissions', kind: 'live' },
+  { id: 'memberships', label: 'Adhésions & accès (Phase 9)', kind: 'live' },
+  { id: 'changes', label: 'Changements & approbations (Phase 9)', kind: 'live' },
+  { id: 'policy', label: 'Politiques (Phase 9)', kind: 'live' },
   { id: 'sessions', label: 'Sessions & sécurité', kind: 'live' },
   { id: 'audit', label: 'Audit accès & gouvernance', kind: 'live' },
   { id: 'environment', label: 'Environnement', kind: 'live' },
-  { id: 'memberships', label: 'Adhésions & accès', kind: 'na' },
-  { id: 'policy', label: 'Centre de politiques', kind: 'na' },
-  { id: 'changes', label: 'Changements & approbations', kind: 'na' },
   { id: 'integrations', label: 'Intégrations', kind: 'na' },
   { id: 'devices', label: 'Appareils (MDM)', kind: 'na' },
 ];
@@ -482,6 +718,11 @@ export function ConsoleApp() {
   const [checking, setChecking] = useState(true);
   const [section, setSection] = useState<string>(() => sectionFromLocation());
   const [query_, setQuery_] = useState('');
+  const [toastMsg, setToastMsg] = useState<{ text: string; kind: 'ok' | 'bad' } | null>(null);
+  const notify = useCallback((text: string, kind: 'ok' | 'bad') => {
+    setToastMsg({ text, kind });
+    window.setTimeout(() => setToastMsg(null), 5000);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -508,6 +749,7 @@ export function ConsoleApp() {
   const filtered = query_ === '' ? SECTIONS : SECTIONS.filter((s) => s.label.toLowerCase().includes(query_.toLowerCase()));
   return (
     <div className="console-root">
+      {toastMsg && <div className="cn-toast" role="status" style={{ borderInlineStartColor: toastMsg.kind === 'ok' ? '#17744E' : '#B42318' }}>{toastMsg.text}</div>}
       <aside className="cn-side">
         <div className="cn-brand">
           <div className="cn-brand-mark" aria-hidden="true">Z</div>
@@ -540,12 +782,15 @@ export function ConsoleApp() {
           </div>
         </header>
         <main className="cn-body">
-          <div className="cn-crumbs">Console de gouvernance <span aria-hidden="true">›</span> <b>{current.label}</b> <span className="cn-chip cn-chip--info" style={{ marginInlineStart: 10 }}>Lecture seule</span></div>
+          <div className="cn-crumbs">Console de gouvernance <span aria-hidden="true">›</span> <b>{current.label}</b> <span className="cn-chip cn-chip--info" style={{ marginInlineStart: 10 }}>Phase 9 · spécification ratifiée 30/11</span></div>
           {current.id === 'overview' && <OverviewSection role={role} />}
           {current.id === 'registry' && <RegistrySection />}
           {current.id === 'identity' && <IdentitySection />}
           {current.id === 'organization' && <OrganizationSection />}
           {current.id === 'catalog' && <CatalogSection role={role} />}
+          {current.id === 'memberships' && <MembershipsSection isSuper={role === 'SUPER_ADMIN'} notify={notify} />}
+          {current.id === 'changes' && <ChangesSection isSuper={role === 'SUPER_ADMIN'} notify={notify} />}
+          {current.id === 'policy' && <PoliciesSection />}
           {current.id === 'sessions' && <SessionsSection />}
           {current.id === 'audit' && <AuditSection />}
           {current.id === 'environment' && <EnvironmentSection />}
