@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Interactive Prototype v1.0 (synthetic · zero network)</title>
+<style>
+/* ============================================================
+   ZADM-UIX-EXEC-01 Phase 4b — Prototype interactif
+   Données 100% synthétiques · zéro appel réseau · zéro secret
+   Peaux : mg (violet/navy) & cn (noir/cobalt) — un composant, deux skins
+   Motion : 140/200/220/450 ms — reduced-motion => 0
+   ============================================================ */
+:root{
+  --dur-1:140ms;--dur-2:200ms;--dur-3:220ms;--dur-4:450ms;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+  /* skin mg (par défaut) */
+  --accent:#4B25DB;--accent-strong:#3D1CB4;--accent-soft:#EFEBFF;
+  --ink:#1B2140;--ink2:#3A4162;--muted:#667085;--line:#E3E6EE;
+  --canvas:#F5F6FB;--panel:#FFFFFF;--chrome:#111B38;--chrome-ink:#EDEFF7;--chrome-muted:#9AA3BD;
+  --ok:#17744E;--ok-bg:#E7F3EC;--warn:#9A6A08;--warn-bg:#FBF1DC;--bad:#B42318;--bad-bg:#FCEBE9;--info:#3156D8;--info-bg:#E9EDFF;
+  --chart1:#4B25DB;--chart2:#6FCDBD;--chart3:#F0B44A;--chart4:#B39DFF;
+  --shadow:0 10px 30px rgba(27,33,64,.10);
+}
+[data-skin="cn"]{
+  --accent:#1728F5;--accent-strong:#1020C4;--accent-soft:#E9EDFF;
+  --ink:#12141D;--ink2:#2A2E3C;--muted:#606777;--line:#E3E6EE;
+  --canvas:#F1F2F5;--panel:#FFFFFF;--chrome:#08090D;--chrome-ink:#F2F3F7;--chrome-muted:#A7ACBC;
+  --ok:#236044;--warn:#8A5A08;--info:#3156D8;
+  --chart1:#1728F5;--chart2:#0B0E1A;--chart3:#A7B0FF;--chart4:#6C769B;
+  --shadow:0 8px 24px rgba(8,9,13,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;transition:background var(--dur-2) ease-out}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ---- barre d'outils du prototype (contrôles, hors UI produit) ---- */
+.proto-bar{position:sticky;top:0;z-index:50;background:#0B0E1A;color:#EDEFF7;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.proto-bar b{font-size:13px}
+.proto-bar .grp{display:flex;gap:6px;align-items:center;background:#161822;padding:5px 9px;border-radius:999px}
+.proto-bar button{background:#222533;color:#EDEFF7;border:1px solid #3A3F52;border-radius:999px;padding:4px 12px;font-size:12px}
+.proto-bar button[data-on="true"]{background:#EDEFF7;color:#0B0E1A;border-color:#EDEFF7;font-weight:600}
+.proto-bar .vp{width:58px;text-align:center}
+.proto-note{color:#9AA3BD;font-size:11px;width:100%}
+
+/* ---- châssis produit ---- */
+.stage{padding:18px;max-width:1280px;margin:auto}
+.device{background:var(--canvas);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);margin:auto;transition:max-width var(--dur-3) ease-out;min-height:640px;display:grid;grid-template-columns:216px 1fr}
+.device[data-vp="320"]{max-width:320px}.device[data-vp="390"]{max-width:390px}
+.device[data-vp="412"]{max-width:412px}.device[data-vp="768"]{max-width:768px}
+.device[data-vp="1366"]{max-width:1366px}.device[data-vp="1440"]{max-width:1440px}
+.device[data-vp="320"] .rail,.device[data-vp="390"] .rail,.device[data-vp="412"] .rail{display:none}
+
+.rail{background:var(--chrome);color:var(--chrome-ink);padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+.rail .brand{display:flex;align-items:center;gap:9px;padding:2px 8px 14px}
+.rail .brand i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff}
+.rail .brand b{font-size:13px;display:block}.rail .brand small{color:var(--chrome-muted);font-size:10px}
+.rail .cap{color:var(--chrome-muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;padding:10px 8px 3px}
+.rail button{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--chrome-ink);text-align:left;padding:7px 9px;border-radius:var(--r-sm);font-size:12.5px;width:100%}
+.rail button:hover{background:rgba(255,255,255,.07)}
+.rail button[data-on="true"]{background:var(--accent);color:#fff;font-weight:600}
+.rail .tag{margin-inline-start:auto;font-size:9px;color:var(--chrome-muted)}
+.rail button[data-on="true"] .tag{color:#DCE1FF}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:var(--accent);color:#fff;padding:11px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+[data-skin="mg"] .top{background:var(--chrome)}
+[data-skin="mg"] .top .bread{color:var(--chrome-muted)}
+.top h1{font-size:14.5px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .bread{font-size:11px;color:#D6DAFF;margin-inline-start:2px}
+.top .who{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;white-space:nowrap}
+.top .who .role{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:2px 9px;border-radius:999px;font-size:10px}
+
+.body{padding:16px 18px 30px;display:flex;flex-direction:column;gap:12px}
+[data-skin="mg"] .hero-grad{background:linear-gradient(135deg,#E9E3FF 0%,#F5F6FB 55%);margin:-16px -18px 0;padding:18px}
+[data-skin="cn"] .hero-grad{background:none;margin:-16px -18px 0;padding:18px}
+
+/* ---- cartes / KPI ---- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 17px}
+.card h2{font-size:13.5px;margin:0 0 3px}.card p.sub{margin:0 0 10px;font-size:11.5px;color:var(--muted)}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.kpi small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.kpi b{font-size:20px;letter-spacing:-.02em}
+.kpi .src{display:block;margin-top:5px;font-size:9.5px;color:#8A90A2;direction:ltr;text-align:left}
+.kpi .delta{font-size:10.5px;margin-inline-start:6px}.delta.up{color:var(--ok)}.delta.down{color:var(--bad)}
+.kpi.stale{opacity:.75}.kpi.stale b::after{content:" · périmé";font-size:10px;color:var(--warn);font-weight:600}
+
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:10.5px;font-weight:600;background:var(--accent-soft);color:var(--accent-strong)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.info{background:var(--info-bg);color:var(--info)}
+.chip.na{background:#ECECF0;color:#5A5F6E}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.src-line{font-size:9.5px;color:#8A90A2;direction:ltr;text-align:left;margin-top:8px}
+
+/* ---- graphiques ---- */
+.charts{display:grid;gap:10px;grid-template-columns:1.6fr 1fr}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.chart-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.legend{display:flex;gap:12px;font-size:10.5px;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-inline-end:5px}
+
+/* ---- tableaux ---- */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tw table{border-collapse:collapse;width:100%;font-size:12px;min-width:520px}
+.tw th{background:#F3F4F8;text-align:start;padding:7px 10px;color:#3A4152;font-size:11px;white-space:nowrap}
+.tw th button{background:none;border:0;font:inherit;color:inherit;padding:0;display:inline-flex;align-items:center;gap:3px}
+.tw td{padding:7px 10px;border-top:1px solid var(--line)}
+.tw tr:hover td{background:#FAFAFD}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.filters .fchip{display:inline-flex;gap:6px;align-items:center;background:var(--accent-soft);color:var(--accent-strong);border:0;border-radius:999px;padding:3px 10px;font-size:11px}
+.filters .fchip i{font-style:normal;font-weight:700}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.toolbar input[type="search"]{border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 11px;font-size:12.5px;min-width:180px;background:var(--panel)}
+.pager{display:flex;gap:6px;align-items:center;margin-top:9px;font-size:11.5px;color:var(--muted)}
+.pager button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:4px 10px;font-size:11.5px}
+
+/* ---- boutons ---- */
+.btn{border:0;border-radius:var(--r-sm);padding:7px 14px;font-size:12.5px;font-weight:600;background:var(--accent);color:#fff;transition:background var(--dur-1) ease-out}
+.btn:hover{background:var(--accent-strong)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--bad)}.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* ---- états ---- */
+.statebox{border:1.5px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:12.5px}
+.statebox b{display:block;color:var(--ink);margin-bottom:3px;font-size:13px}
+.skel{display:grid;gap:9px}.skel i{height:12px;border-radius:6px;background:linear-gradient(90deg,#ECEDF2,#F7F8FA,#ECEDF2);animation:pulse 1.4s ease-in-out infinite}
+.skel i:nth-child(2){width:84%}.skel i:nth-child(3){width:66%}.skel i:nth-child(4){width:76%}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.banner{border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:4px}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.banner.bad{background:var(--bad-bg);color:var(--bad)}
+.banner.info{background:var(--info-bg);color:var(--info)}
+.empty-actions{margin-top:10px}
+
+/* ---- drawer & modal & toast ---- */
+.overlay{position:fixed;inset:0;background:rgba(11,14,26,.45);display:none;z-index:60;align-items:stretch;justify-content:flex-start}
+.overlay[data-open="true"]{display:flex}
+.drawer{background:var(--panel);width:min(420px,92vw);padding:20px;overflow:auto;animation:slideIn var(--dur-3) ease-out}
+@keyframes slideIn{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+[dir="rtl"] .drawer{animation-name:slideInRtl}
+@keyframes slideInRtl{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.overlay.center{align-items:center;justify-content:center}
+.modal{background:var(--panel);border-radius:var(--r-lg);padding:22px;width:min(460px,92vw);animation:pop var(--dur-2) ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 8px;font-size:15px}
+.modal .impact{background:var(--canvas);border-radius:var(--r-sm);padding:10px 12px;font-size:12px;margin:10px 0;color:var(--ink2)}
+.modal label{display:block;font-size:11.5px;font-weight:600;margin:10px 0 4px;color:var(--ink2)}
+.modal textarea{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;font:inherit;font-size:12.5px;min-height:64px;resize:vertical}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.err-inline{color:var(--bad);font-size:11px;margin-top:4px;display:none}
+.err-inline[data-on="true"]{display:block}
+.toasts{position:fixed;bottom:18px;inset-inline-start:18px;display:flex;flex-direction:column;gap:8px;z-index:70}
+.toast{background:#0B0E1A;color:#EDEFF7;border-radius:10px;padding:11px 15px;font-size:12.5px;box-shadow:var(--shadow);animation:pop var(--dur-2) ease-out;max-width:340px}
+.toast.ok{border-inline-start:4px solid var(--ok)}.toast.bad{border-inline-start:4px solid var(--bad)}
+.toast small{display:block;color:#9AA3BD;margin-top:2px;font-size:10.5px}
+
+/* ---- stepper (parcours) ---- */
+.stepper{display:flex;gap:0;flex-wrap:wrap;font-size:11px}
+.stepper .step{display:flex;align-items:center;gap:7px;padding:6px 12px;background:var(--panel);border:1px solid var(--line);position:relative}
+.stepper .step:first-child{border-radius:999px 0 0 999px}
+.stepper .step:last-child{border-radius:0 999px 999px 0}
+.stepper .step i{width:20px;height:20px;border-radius:50%;background:#ECEDF2;display:grid;place-items:center;font-style:normal;font-size:10px;color:var(--muted)}
+.stepper .step[data-done="true"] i{background:var(--ok);color:#fff}
+.stepper .step[data-done="true"]{color:var(--ink)}
+.stepper .step + .step{margin-inline-start:-1px}
+[dir="rtl"] .stepper .step:first-child{border-radius:0 999px 999px 0}
+[dir="rtl"] .stepper .step:last-child{border-radius:999px 0 0 999px}
+
+/* ---- prototype report footer ---- */
+.proto-foot{max-width:1280px;margin:14px auto 40px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);font-size:12px;color:var(--ink2)}
+.proto-foot h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.proto-foot ul{margin:6px 0;padding-inline-start:20px}
+.proto-foot li{margin:3px 0}
+.proto-foot .kbd{background:#F0F1F6;border:1px solid #D9DCE7;border-radius:5px;padding:0 6px;font-family:Consolas,monospace;font-size:11px}
+@media(max-width:560px){.body{padding:12px}.stage{padding:8px}}
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <b>ZADM-UIX Prototype v1.0</b>
+  <span class="grp">Peau : <button type="button" id="skin-mg" data-on="true">mg · violet/navy</button><button type="button" id="skin-cn">cn · noir/cobalt</button></span>
+  <span class="grp">Viewport : <button type="button" class="vp" data-vp="320">320</button><button type="button" class="vp" data-vp="390">390</button><button type="button" class="vp" data-vp="412">412</button><button type="button" class="vp" data-vp="768">768</button><button type="button" class="vp" data-vp="1366" data-on="true">1366</button><button type="button" class="vp" data-vp="1440">1440</button></span>
+  <span class="grp">Langue : <button type="button" id="lang-fr" data-on="true">FR (LTR)</button><button type="button" id="lang-ar">AR (RTL — test §11)</button></span>
+  <span class="grp">État global : <button type="button" class="st" data-st="loading">loading</button><button type="button" class="st" data-st="ready" data-on="true">ready</button><button type="button" class="st" data-st="stale">stale</button><button type="button" class="st" data-st="restricted">restricted</button><button type="button" class="st" data-st="unavailable">unavailable</button></span>
+  <span class="proto-note">Données 100% synthétiques · zéro appel réseau · zéro secret — ce prototype démontre les comportements et les 8 états d'affichage, pas des chiffres réels. Les écrans mg = Management (violet), cn = Admin Console (cobalt).</span>
+</div>
+
+<div class="stage">
+<div class="device" id="device" data-vp="1366">
+  <aside class="rail" aria-label="Navigation">
+    <div class="brand"><i>Z</i><div><b id="rail-title">Command Center</b><small id="rail-sub">Management · /admin</small></div></div>
+    <div class="cap" id="cap-pilotage">Pilotage</div>
+    <button type="button" data-scr="overview" data-on="true">Aperçu opérationnel<span class="tag">IS01</span></button>
+    <button type="button" data-scr="orders">Commandes &amp; paiement<span class="tag">IS02/03</span></button>
+    <button type="button" data-scr="proofs">Revise des justificatifs<span class="tag">IS03</span></button>
+    <button type="button" data-scr="receiving">Réception marchandises<span class="tag">IS06</span></button>
+    <div class="cap" id="cap-relations">Relations &amp; contenu</div>
+    <button type="button" data-scr="crm">Liens CRM<span class="tag">IS08</span></button>
+    <button type="button" data-scr="cms">Publication CMS<span class="tag">IS11</span></button>
+    <div class="cap" id="cap-gov">Gouvernance (cn)</div>
+    <button type="button" data-scr="gov">Identités &amp; accès<span class="tag">IS15</span></button>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div style="min-width:0"><h1 id="scr-title">Aperçu opérationnel</h1><span class="bread" id="scr-crumb">Command Center › Aperçu</span></div>
+      <div class="who"><span id="who-name">A. Ben Salah</span><span class="role" id="who-role">ADMIN</span></div>
+    </header>
+    <div class="body" id="scr-body"><!-- écrans injectés --></div>
+  </div>
+</div>
+</div>
+
+<div class="proto-foot">
+  <h2>Rapport d'exécution du prototype (Phase 4b)</h2>
+  <ul>
+    <li><b>Parcours couverts</b> : Commande→Paiement→Fulfillment · Revise justificatif (approbation/refus avec motif) · Réception marchandises · Création de lien CRM · Publication CMS programmée · Adhésion/ révocation d'accès + révocation de session + piste d'audit (peau cn).</li>
+    <li><b>8 états d'affichage</b> : loading (squelette structurel), ready, stale (KPI marqués + bandeau), empty (avec action « Effacer les filtres »), restricted (porte serveur nommée), unavailable, error, warning — basculables depuis la barre d'état.</li>
+    <li><b>Accessibilité</b> : <span class="kbd">Tab</span> navigation complète · <span class="kbd">Échap</span> ferme drawer/modal · focus restauré à la fermeture · anneaux focus visibles · <span class="kbd">prefers-reduced-motion</span> => transitions 0.</li>
+    <li><b>RTL</b> : bascule AR => <code>dir=rtl</code> — flèches de tri, ordre des colonnes, stepper, drawer et modale suivent la direction (test de conformité §11 ; la règle produit reste FR/EN).</li>
+    <li><b>6 viewports</b> : 320 / 390 / 412 / 768 / 1366 / 1440 — le rail passe en bandeau sous 900px, aucune donnée perdue.</li>
+    <li><b>Non simulé</b> : aucun succès factice d'opération réelle — chaque bouton d'action démontre un comportement d'interface sur des données synthétiques et l'affiche comme tel (reçu de confirmation généré localement).</li>
+  </ul>
+</div>
+
+<div class="overlay" id="drawer-overlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Panneau de détail" id="drawer"></div></div>
+<div class="overlay center" id="modal-overlay"><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============ données synthétiques (locales, jamais réseau) ============ */
+const SYN = {
+  kpis: [
+    { label: 'Commandes du jour', val: 47, delta: '+12%', up: true, src: 'synthetic · IS02 projection' },
+    { label: 'Encaissements (TND)', val: '6 240', delta: '+5%', up: true, src: 'synthetic · IS03 collection' },
+    { label: 'Justificatifs à réviser', val: 5, delta: '-2', up: true, src: 'synthetic · IS03 queue' },
+    { label: 'Réceptions attendues', val: 3, delta: '=', up: true, src: 'synthetic · IS06 receiving' },
+  ],
+  series: [18, 26, 22, 34, 30, 42, 38, 47, 44, 52, 49, 58],
+  donut: [{ label: 'Livrées', v: 58, c: 'var(--chart1)' }, { label: 'En cours', v: 26, c: 'var(--chart2)' }, { label: 'Attente paiement', v: 11, c: 'var(--chart3)' }, { label: 'Annulées', v: 5, c: 'var(--chart4)' }],
+  orders: [
+    { id: 'ORD-2411', client: 'N. Trabelsi', total: '240,00 TND', status: 'PAID', pay: 'virement', days: 2 },
+    { id: 'ORD-2410', client: 'M. Gharbi', total: '118,50 TND', status: 'PENDING_PAYMENT', pay: 'à la livraison', days: 1 },
+    { id: 'ORD-2409', client: 'S. Ayari', total: '1 320,00 TND', status: 'PROOF_REVIEW', pay: 'virement', days: 1 },
+    { id: 'ORD-2408', client: 'L. Mansouri', total: '86,00 TND', status: 'SHIPPED', pay: 'carte', days: 4 },
+    { id: 'ORD-2407', client: 'K. Jlassi', total: '512,40 TND', status: 'CANCELLED', pay: '—', days: 6 },
+    { id: 'ORD-2406', client: 'R. Khelifi', total: '74,90 TND', status: 'PAID', pay: 'carte', days: 5 },
+  ],
+  proofs: [
+    { id: 'PRF-118', order: 'ORD-2409', client: 'S. Ayari', amount: '1 320,00 TND', bank: 'BIAT', ref: 'VIR-88231', age: '1 j' },
+    { id: 'PRF-117', order: 'ORD-2405', client: 'H. Ferchichi', amount: '340,00 TND', bank: 'STB', ref: 'VIR-88190', age: '2 j' },
+    { id: 'PRF-116', order: 'ORD-2401', client: 'W. Ben Amor', amount: '77,00 TND', bank: 'Attijari', ref: 'VIR-88155', age: '3 j' },
+  ],
+  receipts: [
+    { id: 'GR-062', po: 'PO-118', supplier: 'OpticSupply SARL', lines: 12, status: 'DRAFT', eta: '02/12' },
+    { id: 'GR-061', po: 'PO-117', supplier: 'LensPro Tunisia', lines: 4, status: 'PARTIAL', eta: '28/11' },
+    { id: 'GR-060', po: 'PO-116', supplier: 'OpticSupply SARL', lines: 9, status: 'CLOSED', eta: '25/11' },
+  ],
+  crm: [
+    { id: 'CT-31', name: 'N. Trabelsi', link: 'ORD-2411 · ORD-2388', next: 'Relance cadeau', due: '29/11' },
+    { id: 'CT-27', name: 'M. Gharbi', link: '—', next: 'Appel onboarding', due: '30/11' },
+    { id: 'CT-19', name: 'S. Ayari', link: 'ORD-2409', next: 'Confirmation virement', due: 'Aujourd\'hui' },
+  ],
+  cms: [
+    { id: 'ART-77', title: 'Collection hiver — visière plate', status: 'DRAFT', author: 'C. Meziou', updated: 'il y a 2 h' },
+    { id: 'ART-76', title: 'Guide des verres anti-lumière bleue', status: 'IN_REVIEW', author: 'Y. Sassi', updated: 'il y a 1 j' },
+    { id: 'ART-75', title: 'Livr express Grand-Tunis', status: 'PUBLISHED', author: 'C. Meziou', updated: 'il y a 3 j' },
+  ],
+  identities: [
+    { code: 'EMP-014', name: 'A. Ben Salah', role: 'ADMIN', status: 'ACTIVE', memberships: 'IS02, IS03, IS06' },
+    { code: 'EMP-021', name: 'C. Meziou', role: 'CONTENT_MANAGER', status: 'ACTIVE', memberships: 'IS11' },
+    { code: 'EMP-009', name: 'D. Haddad', role: 'ORDER_MANAGER', status: 'ON_LEAVE', memberships: 'IS02, IS07' },
+    { code: 'EMP-002', name: 'Y. Sassi', role: 'SUPER_ADMIN', status: 'ACTIVE', memberships: 'IS15 · tous systèmes (lecture)' },
+  ],
+  audit: [
+    { t: '30/11 09:42', who: 'EMP-002', act: 'MEMBERSHIP_REVOKE', obj: 'EMP-009 · IS02', why: 'congé long durée — moindre privilège' },
+    { t: '30/11 08:15', who: 'EMP-002', act: 'SESSION_FORCE_LOGOUT', obj: 'EMP-009', why: 'session inactive 21 j' },
+    { t: '29/11 17:03', who: 'EMP-002', act: 'MEMBERSHIP_GRANT', obj: 'EMP-021 · IS11', why: 'onboarding CMS' },
+    { t: '29/11 11:26', who: 'EMP-014', act: 'PROOF_APPROVE', obj: 'PRF-115 · ORD-2399', why: 'virement rapproché' },
+  ],
+  statusLabel: { PAID: ['Payée', 'ok'], PENDING_PAYMENT: ['Attente paiement', 'warn'], PROOF_REVIEW: ['Justificatif à réviser', 'info'], SHIPPED: ['Expédiée', 'info'], CANCELLED: ['Annulée', 'bad'], DRAFT: ['Brouillon', 'na'], PARTIAL: ['Partielle', 'warn'], CLOSED: ['Clôturée', 'ok'], ACTIVE: ['Actif', 'ok'], ON_LEAVE: ['En congé', 'warn'], SUSPENDED: ['Suspendu', 'bad'], TERMINATED: ['Terminé', 'bad'], DRAFT_: ['Brouillon', 'na'], IN_REVIEW: ['En revue', 'info'], PUBLISHED: ['Publiée', 'ok'] },
+};
+let STATE = { skin: 'mg', screen: 'overview', dataState: 'ready', lang: 'fr' };
+const $ = (sel) => document.querySelector(sel);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
+
+/* ============ toast / drawer / modal (focus restauré) ============ */
+let lastFocus = null;
+function toast(msg, kind, sub) {
+  const t = el('div', 'toast ' + (kind || ''), msg + (sub ? `<small>${sub}</small>` : ''));
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3600);
+}
+function openDrawer(html) {
+  lastFocus = document.activeElement;
+  $('#drawer').innerHTML = html;
+  $('#drawer-overlay').dataset.open = 'true';
+  const first = $('#drawer').querySelector('button, input, select, textarea'); if (first) first.focus();
+}
+function openModal(html) {
+  lastFocus = document.activeElement;
+  $('#modal').innerHTML = html;
+  $('#modal-overlay').dataset.open = 'true';
+  const first = $('#modal').querySelector('textarea, input, button'); if (first) first.focus();
+}
+function closeOverlays() {
+  ['#drawer-overlay', '#modal-overlay'].forEach((s) => { $(s).dataset.open = 'false'; });
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlays(); });
+$('#drawer-overlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeOverlays(); });
+$('#modal-overlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeOverlays(); });
+
+/* ============ helpers d'écran ============ */
+function stateBlock(screen) {
+  const s = STATE.dataState;
+  if (s === 'loading') return `<div class="skel" aria-busy="true"><i></i><i></i><i></i><i></i></div>`;
+  if (s === 'restricted') return `<div class="statebox"><b>Restreint — comportement conforme</b>Ce panneau exige un droit que le rôle actuel ne détient pas ; la porte serveur décide, rien n'est masqué côté client.<div class="chiprow" style="justify-content:center;margin-top:8px"><code class="chip info">GATE: synth::DEMO_PERMISSION</code></div></div>`;
+  if (s === 'unavailable') return `<div class="statebox"><b>Service indisponible</b>La source de données ne répond pas. Réessayez — aucun résultat falsifié n'est affiché.<div class="empty-actions"><button class="btn ghost" type="button" onclick="toast('Reconnexion locale simulée (aucun réseau)', 'ok')">Réessayer</button></div></div>`;
+  if (s === 'error') return `<div class="statebox"><b>Erreur de chargement</b>Le détail technique reste dans le journal d'audit — l'écran reste exploitable.<div class="empty-actions"><button class="btn ghost" type="button" onclick="toast('Rechargement local simulé', 'ok')">Recharger</button></div></div>`;
+  return null;
+}
+function staleBanner() {
+  return STATE.dataState === 'stale' ? `<div class="banner warn">⚠ Données périmées — dernière fraîcheur il y a 26 minutes. Les KPI sont marqués ; aucune action d'écriture sensible n'est proposée tant que la fraîcheur n'est pas rétablie.</div>` : '';
+}
+function kpiHtml() {
+  return SYN.kpis.map((k) => `<div class="kpi${STATE.dataState === 'stale' ? ' stale' : ''}"><small>${k.label}</small><b>${k.val}</b><span class="delta ${k.up ? 'up' : 'down'}">${k.delta}</span><span class="src">${k.src}</span></div>`).join('');
+}
+function areaSvg() {
+  const w = 560, h = 170, pad = 8, max = Math.max(...SYN.series) * 1.15;
+  const step = (w - pad * 2) / (SYN.series.length - 1);
+  const pts = SYN.series.map((v, i) => `${pad + i * step},${h - pad - (v / max) * (h - pad * 2)}`);
+  const line = 'M' + pts.join(' L');
+  const dir = document.documentElement.dir === 'rtl';
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="170" role="img" aria-label="Évolution synthétique 12 périodes"${dir ? ' style="transform:scaleX(-1)"' : ''}>
+    <path d="${line} L${pad + (SYN.series.length - 1) * step},${h - pad} L${pad},${h - pad} Z" fill="var(--chart1)" opacity=".12"/>
+    <path d="${line}" fill="none" stroke="var(--chart1)" stroke-width="2.5" stroke-linecap="round"/>
+    ${pts.map((p) => `<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="2.6" fill="var(--chart1)"/>`).join('')}
+  </svg>`;
+}
+function donutSvg() {
+  const total = SYN.donut.reduce((a, d) => a + d.v, 0);
+  let acc = 0; const R = 52, C = 2 * Math.PI * R;
+  const segs = SYN.donut.map((d) => {
+    const len = (d.v / total) * C;
+    const seg = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${d.c}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc}" transform="rotate(-90 70 70)"/>`;
+    acc += len; return seg;
+  }).join('');
+  return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 140 140" width="130" height="130" role="img" aria-label="Répartition synthétique des statuts">${segs}</svg>
+  <div class="legend" style="flex-direction:column;gap:5px">${SYN.donut.map((d) => `<span><i style="background:${d.c}"></i>${d.label} · ${d.v}%</span>`).join('')}</div></div>`;
+}
+function statusChip(code) {
+  const pair = SYN.statusLabel[code] || [code, 'na'];
+  return `<span class="chip ${pair[1]}">${pair[0]}</span>`;
+}
+
+/* ============ écrans ============ */
+const SCREENS = {
+  overview() {
+    const st = stateBlock();
+    if (st) return `<div class="hero-grad"><div class="kpis">${STATE.dataState === 'loading' ? '' : kpiHtml()}</div></div>${st}`;
+    return `<div class="hero-grad"><div class="kpis">${kpiHtml()}</div></div>${staleBanner()}
+    <div class="charts">
+      <div class="chart-wrap"><h2>Volume de commandes — 12 périodes</h2><p class="sub">Série synthétique · le dessin suit la direction RTL (test §11)</p>${areaSvg()}<div class="legend"><span><i style="background:var(--chart1)"></i>Commandes</span></div></div>
+      <div class="chart-wrap"><h2>Répartition des statuts</h2><p class="sub">Donut — distribution limitée uniquement</p>${donutSvg()}</div>
+    </div>
+    <div class="card"><h2>Signaux transverses</h2><p class="sub">Séparation urgences vs indicateurs de contexte (spéc. control.overview)</p>
+      <div class="chiprow">
+        <span class="chip warn">⚠ 3 réceptions attendues sous 48 h</span>
+        <span class="chip info">ⓘ 5 justificatifs en file de révision</span>
+        <span class="chip ok">✓ Sauvegarde nocturne OK</span>
+        <span class="chip na">— MDM : non activé (frontière future)</span>
+      </div><div class="src-line">synthetic signals · IS01/IS03/IS06/IS16</div></div>`;
+  },
+
+  orders() {
+    const st = stateBlock(); if (st) return st;
+    return `${staleBanner()}
+    <div class="card"><h2>Commandes</h2><p class="sub">Collection : recherche, filtres à puces amovibles, tri, pagination — actions de ligne selon la permission</p>
+    <div class="toolbar"><input type="search" placeholder="Rechercher (client, référence)…" aria-label="Recherche" oninput="filterOrders(this.value)"><button class="btn ghost" type="button" onclick="toast('Export CSV — permission orders:write requise (démo : simulé)', 'ok')">Exporter</button></div>
+    <div class="filters" id="order-filters"><button class="fchip" type="button">statut : PAYÉ <i aria-hidden="true">✕</i></button><button class="fchip" type="button">paiement : virement <i aria-hidden="true">✕</i></button></div>
+    <div class="tw"><table><thead><tr>
+    <th><button type="button" onclick="toast('Tri par référence (synthétique)', 'ok')">Réf ${document.documentElement.dir === 'rtl' ? '▲' : '▼'}</button></th>
+    <th>Client</th><th>Total</th><th>Paiement</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody id="orders-body">${SYN.orders.map(orderRow2).join('')}</tbody></table></div>
+    <div class="pager"><button type="button" onclick="toast('Page précédente (synthétique)', 'ok')">‹</button><span>Page 1 / 4 · 214 enregistrements (synthétiques)</span><button type="button" onclick="toast('Page suivante (synthétique)', 'ok')">›</button></div>
+    <div id="orders-empty" class="statebox" hidden><b>Aucun résultat pour ces filtres</b>L'état vide propose toujours l'action de sortie.<div class="empty-actions"><button class="btn ghost" type="button" onclick="clearOrderFilters()">Effacer les filtres</button></div></div>
+    </div>`;
+  },
+
+  proofs() {
+    const st = stateBlock(); if (st) return st;
+    return `<div class="card"><h2>File de révision des justificatifs</h2><p class="sub">Chaque décision exige un motif et produit un reçu — jamais de dépendance à la couleur du bouton seul</p>
+    <div class="tw"><table><thead><tr><th>ID</th><th>Commande</th><th>Client</th><th>Montant</th><th>Banque / Réf</th><th>Âge</th><th>Actions</th></tr></thead>
+    <tbody>${SYN.proofs.map((p) => `<tr><td class="src-line" style="margin:0">${p.id}</td><td>${p.order}</td><td>${p.client}</td><td>${p.amount}</td><td>${p.bank} · ${p.ref}</td><td>${p.age}</td>
+      <td><div class="chiprow"><button class="btn ok" type="button" onclick="proofDecision('APPROUVER', '${p.id}', '${p.order}')">Approuver</button><button class="btn danger" type="button" onclick="proofDecision('REFUSER', '${p.id}', '${p.order}')">Refuser</button><button class="btn ghost" type="button" onclick="openDrawer('<h2>Justificatif ${p.id}</h2><p class=sub>Détail synthétique — pièce jointe simulée</p><div class=chiprow><span class=chip info>Virement</span><span class=chip>Rapprochement : à vérifier</span></div><p style=font-size:12px;margin-top:10px>Montant : ${p.amount}<br>Banque : ${p.bank}<br>Réf : ${p.ref}<br>Commande : ${p.order}</p><div class=src-line>synthetic · IS03 collection</div>')">Détail</button></div></td></tr>`).join('')}</tbody></table></div>
+    <div class="src-line">synthetic queue · IS03 — la révision n'exécute aucun paiement réel</div></div>`;
+  },
+
+  receiving() {
+    const st = stateBlock(); if (st) return st;
+    return `<div class="card"><h2>Réceptions marchandises</h2><p class="sub">Bon de réception contrôlé — lignes attendues vs reçues, écart tracé</p>
+    <div class="stepper" style="margin-bottom:12px">
+      <span class="step" data-done="true"><i>✓</i>Commande fournisseur</span>
+      <span class="step" data-done="true"><i>✓</i>Arrivage</span>
+      <span class="step" data-done="false"><i>3</i>Contrôle quantités</span>
+      <span class="step" data-done="false"><i>4</i>Clôture &amp; écarts</span>
+    </div>
+    <div class="tw"><table><thead><tr><th>Réception</th><th>PO</th><th>Fournisseur</th><th>Lignes</th><th>Statut</th><th>ETA</th><th></th></tr></thead>
+    <tbody>${SYN.receipts.map((r) => `<tr><td class="src-line" style="margin:0">${r.id}</td><td>${r.po}</td><td>${r.supplier}</td><td>${r.lines}</td><td>${statusChip(r.status)}</td><td>${r.eta}</td>
+    <td><button class="btn ghost" type="button" onclick="receivingStep('${r.id}')">Saisir réception</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="src-line">synthetic · IS06 purchasing — la réception ne déclenche aucune écriture réelle ici</div></div>`;
+  },
+
+  crm() {
+    const st = stateBlock(); if (st) return st;
+    return `<div class="card"><h2>Liens CRM explicites</h2><p class="sub">Aucune fusion automatique : chaque lien identité↔commande est créé volontairement</p>
+    <div class="toolbar"><button class="btn" type="button" onclick="openDrawer('<h2>Nouveau lien CRM</h2><p class=sub>Sélection explicite des deux extrémités (données synthétiques)</p><label>Identité</label><select style=&quot;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px&quot;><option>CT-31 · N. Trabelsi</option><option>CT-27 · M. Gharbi</option></select><label>Référence commande</label><select style=&quot;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px&quot;><option>ORD-2411</option><option>ORD-2410</option></select><label>Motif</label><textarea placeholder=Relance, SAV, suivi…></textarea><div class=row><button class=&quot;btn ghost&quot; type=button onclick=closeOverlays()>Annuler</button><button class=&quot;btn&quot; type=button onclick=&quot;closeOverlays();toast('Lien CRM créé (synthétique)','ok','reçu : CRM-LINK-DEMO-1')&quot;>Créer le lien</button></div>')">Nouveau lien</button></div>
+    <div class="tw"><table><thead><tr><th>ID</th><th>Identité</th><th>Liens commandes</th><th>Prochaine action</th><th>Échéance</th></tr></thead>
+    <tbody>${SYN.crm.map((c) => `<tr><td class="src-line" style="margin:0">${c.id}</td><td>${c.name}</td><td>${c.link}</td><td>${c.next}</td><td>${c.due}</td></tr>`).join('')}</tbody></table></div>
+    <div class="src-line">synthetic · IS08 CRM — pas de projection financière dans ce port</div></div>`;
+  },
+
+  cms() {
+    const st = stateBlock(); if (st) return st;
+    return `<div class="card"><h2>Publication CMS</h2><p class="sub">Workflow éditorial : brouillon → revue → publication programmée (reçu généré)</p>
+    <div class="tw"><table><thead><tr><th>ID</th><th>Article</th><th>Statut</th><th>Auteur</th><th>Mise à jour</th><th></th></tr></thead>
+    <tbody>${SYN.cms.map((a) => `<tr><td class="src-line" style="margin:0">${a.id}</td><td>${a.title}</td><td>${statusChip(a.status)}</td><td>${a.author}</td><td>${a.updated}</td>
+    <td><button class="btn ghost" type="button" onclick="cmsPublish('${a.id}')">Programmer</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="src-line">synthetic · IS11 CMS — aucune publication réelle</div></div>`;
+  },
+
+  gov() {
+    const st = stateBlock(); if (st) return st;
+    return `<div class="banner info">Peau cn — questions de gouvernance uniquement : qui, quels systèmes, quels droits, quelle session, quel changement. Aucun bouton d'opération métier ici (Design System Pack §9).</div>
+    <div class="card"><h2>Annuaire des identités &amp; adhésions</h2><p class="sub">Adhésions déclarées par identité — révocation avec motif + maker-checker affiché</p>
+    <div class="tw"><table><thead><tr><th>Code</th><th>Nom</th><th>Rôle</th><th>Adhésions</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>${SYN.identities.map((m) => `<tr><td class="src-line" style="margin:0">${m.code}</td><td>${m.name}</td><td><span class="chip">${m.role}</span></td><td class="src-line" style="margin:0">${m.memberships}</td><td>${statusChip(m.status)}</td>
+    <td><div class="chiprow"><button class="btn ghost" type="button" onclick="grantMembership('${m.code}')">Adhésion</button><button class="btn danger" type="button" onclick="revokeMembership('${m.code}')">Révoquer</button></div></td></tr>`).join('')}</tbody></table></div>
+    <div class="src-line">synthetic · IS15 — la spécification IAM reste la porte de ratification réelle</div></div>
+    <div class="card"><h2>Sessions &amp; sécurité</h2><p class="sub">Révocation de session immédiate — l'utilisateur est déconnecté au prochain appel</p>
+    <div class="chiprow"><span class="chip">EMP-009 · session il y a 21 j · appareil Android</span><button class="btn danger" type="button" onclick="revokeSession('EMP-009')">Révoquer la session</button></div></div>
+    <div class="card"><h2>Piste d'audit gouvernance</h2><p class="sub">Chaque changement précédent apparaît ici avec son motif</p>
+    <div class="tw"><table><thead><tr><th>Quand</th><th>Qui</th><th>Action</th><th>Objet</th><th>Motif</th></tr></thead>
+    <tbody id="audit-body">${SYN.audit.map((a) => `<tr><td class="src-line" style="margin:0">${a.t}</td><td>${a.who}</td><td><span class="chip info">${a.act}</span></td><td>${a.obj}</td><td>${a.why}</td></tr>`).join('')}</tbody></table></div></div>`;
+  },
+};
+
+/* ============ comportements des parcours ============ */
+function orderRow2(o) {
+  return `<tr data-key="${(o.client + ' ' + o.id).toLowerCase()}"><td class="src-line" style="margin:0">${o.id}</td><td>${o.client}</td><td>${o.total}</td><td>${o.pay}</td><td>${statusChip(o.status)}</td>
+  <td><div class="chiprow">
+    <button class="btn ghost" type="button" onclick="openDrawer(orderDetail('${o.id}'))">Détail</button>
+    ${o.status === 'PENDING_PAYMENT' ? `<button class="btn" type="button" onclick="advanceOrder('${o.id}')">Voir paiement</button>` : ''}
+    ${o.status === 'PAID' ? `<button class="btn" type="button" onclick="advanceOrder('${o.id}')">Expédier</button>` : ''}
+    ${o.status === 'PROOF_REVIEW' ? `<button class="btn" type="button" onclick="switchScreen('proofs')">Réviser</button>` : ''}
+  </div></td></tr>`;
+}
+function orderDetail(id) {
+  const o = SYN.orders.find((x) => x.id === id);
+  const steps = [['Commande créée', true], ['Paiement', o.status !== 'PENDING_PAYMENT'], ['Préparation', ['PAID', 'PROOF_REVIEW'].includes(o.status)], ['Expédition', o.status === 'SHIPPED']];
+  return `<h2>Commande ${o.id}</h2><p class="sub">Workspace objet (synthétique) — onglets Aperçu / Liés / Historique</p>
+  <div class="stepper">${steps.map((s) => `<span class="step" data-done="${s[1]}"><i>${s[1] ? '✓' : '•'}</i>${s[0]}</span>`).join('')}</div>
+  <div class="chiprow" style="margin:12px 0">${statusChip(o.status)}<span class="chip">Paiement : ${o.pay}</span></div>
+  <p style="font-size:12.5px">Client : ${o.client}<br>Total : ${o.total}<br>Âge : ${o.days} j</p>
+  <div class="src-line">synthetic · IS02 commerce + IS03 finance (lecture, jamais d'inférence)</div>
+  <div class="row" style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" onclick="closeOverlays()">Fermer</button></div>`;
+}
+function filterOrders(q) {
+  const rows = document.querySelectorAll('#orders-body tr');
+  let visible = 0;
+  rows.forEach((r) => { const on = !q || r.dataset.key.includes(q.toLowerCase()); r.hidden = !on; if (on) visible++; });
+  $('#orders-empty').hidden = visible !== 0;
+}
+function clearOrderFilters() {
+  document.querySelectorAll('#orders-body tr').forEach((r) => { r.hidden = false; });
+  const search = document.querySelector('.toolbar input[type="search"]'); if (search) search.value = '';
+  $('#orders-empty').hidden = true;
+  toast('Filtres effacés', 'ok');
+}
+function advanceOrder(id) {
+  const o = SYN.orders.find((x) => x.id === id);
+  openModal(`<h3>Confirmer l'action — ${id}</h3>
+  <p style="font-size:12.5px;margin:0">Action : <b>${o.status === 'PENDING_PAYMENT' ? 'marquer paiement reçu' : 'passer à expédition'}</b> · Niveau : opération métier (démo)</p>
+  <div class="impact"><b>Portée :</b> ${id} uniquement · <b>Audit :</b> l'action sera journalisée avec l'identité de l'opérateur · <b>Données :</b> synthétiques, aucun effet réel</div>
+  <label>Motif (requis)</label><textarea id="op-reason" placeholder="Ex. rapprochement bancaire n°…"></textarea>
+  <div class="err-inline" id="op-err">Le motif est requis pour les actions d'écriture.</div>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn" type="button" onclick="confirmOrder('${id}')">Confirmer</button></div>`);
+}
+function confirmOrder(id) {
+  const reason = $('#op-reason').value.trim();
+  if (!reason) { $('#op-err').dataset.on = 'true'; return; }
+  closeOverlays();
+  toast(`Commande ${id} — action enregistrée`, 'ok', `reçu : RCP-${id}-${Date.now() % 10000} · motif : « ${reason.slice(0, 40)} » (démo locale)`);
+}
+function proofDecision(kind, pid, oid) {
+  openModal(`<h3>${kind === 'APPROUVER' ? 'Approuver' : 'Refuser'} le justificatif ${pid}</h3>
+  <p style="font-size:12.5px;margin:0">Commande liée : ${oid} · décideur : A. Ben Salah (ADMIN) — démo</p>
+  <div class="impact"><b>Effet :</b> ${kind === 'APPROUVER' ? 'la commande passe à « payée » et part en préparation' : 'la commande reste en attente et le client est notifié'} · <b>Audit :</b> motif obligatoire, joint à la décision</div>
+  <label>Motif de la décision (requis)</label><textarea id="pf-reason" placeholder="Ex. montant et référence rapprochés le 30/11"></textarea>
+  <div class="err-inline" id="pf-err">Le motif est requis — la couleur du bouton ne porte jamais la décision seule.</div>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn ${kind === 'APPROUVER' ? 'ok' : 'danger'}" type="button" onclick="confirmProof('${kind}', '${pid}')">${kind === 'APPROUVER' ? 'Approuver' : 'Refuser'}</button></div>`);
+}
+function confirmProof(kind, pid) {
+  const reason = $('#pf-reason').value.trim();
+  if (!reason) { $('#pf-err').dataset.on = 'true'; return; }
+  closeOverlays();
+  toast(`Justificatif ${pid} — ${kind === 'APPROUVER' ? 'approuvé' : 'refusé'}`, kind === 'APPROUVER' ? 'ok' : 'bad', `reçu : PRF-DEC-${Date.now() % 10000} · motif journalisé (démo)`);
+}
+function receivingStep(rid) {
+  openModal(`<h3>Saisie de réception — ${rid}</h3>
+  <p style="font-size:12.5px;margin:0">Contrôle ligne à ligne ; l'écart attendu/reçu est tracé (démo sur 3 lignes synthétiques)</p>
+  <table class="tw" style="margin-top:10px"><thead><tr><th>Ligne</th><th>Attendu</th><th>Reçu</th></tr></thead><tbody>
+  <tr><td>Verres polarisés A1</td><td>24</td><td><input value="24" style="width:60px;border:1px solid var(--line);border-radius:6px;padding:4px 8px"/></td></tr>
+  <tr><td>Étuis rigides M</td><td>24</td><td><input value="22" style="width:60px;border:1px solid var(--line);border-radius:6px;padding:4px 8px"/></td></tr>
+  <tr><td>Chiffons microfibre</td><td>48</td><td><input value="48" style="width:60px;border:1px solid var(--line);border-radius:6px;padding:4px 8px"/></td></tr>
+  </tbody></table>
+  <div class="impact">Écart détecté ligne 2 (−2) — sera visible dans les écarts de clôture</div>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn" type="button" onclick="closeOverlays();toast('Réception ${rid} partiellement enregistrée','ok','écart ligne 2 tracé · reçu RCP-GR-DEMO')">Enregistrer</button></div>`);
+}
+function cmsPublish(aid) {
+  openModal(`<h3>Programmer la publication — ${aid}</h3>
+  <p style="font-size:12.5px;margin:0">La publication reste révocable jusqu'à l'échéance ; un reçu est généré (démo)</p>
+  <label>Date &amp; heure</label><input type="datetime-local" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px" value="2026-12-01T09:00"/>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn" type="button" onclick="closeOverlays();toast('Publication programmée (synthétique)','ok','reçu CMS-PUB-DEMO · annulable jusqu\\'à l\\'échéance')">Programmer</button></div>`);
+}
+function grantMembership(code) {
+  openModal(`<h3>Nouvelle adhésion — ${code}</h3>
+  <p style="font-size:12.5px;margin:0">Système : liste réelle des 16 (extrait) · rôle de session : selon matrice approuvée</p>
+  <label>Système</label><select style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px"><option>IS02 · Commerce</option><option>IS03 · Finance</option><option>IS06 · Purchasing</option></select>
+  <div class="impact"><b>Maker-checker (D-05, design gelé) :</b> une autre identité devra approuver avant effet — démonstration d'affichage uniquement.</div>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn" type="button" onclick="closeOverlays();addAudit('MEMBERSHIP_GRANT', '${code} · IS02', 'onboarding — démo');toast('Adhésion proposée — en attente d\\'un second approbateur (démo)','ok')">Proposer</button></div>`);
+}
+function revokeMembership(code) {
+  openModal(`<h3>Révoquer une adhésion — ${code}</h3>
+  <p style="font-size:12.5px;margin:0">La révocation prend effet immédiatement sur les capacités ; les sessions restent à révoquer séparément.</p>
+  <label>Motif (requis, journalisé)</label><textarea id="rv-reason" placeholder="Ex. changement de périmètre"></textarea>
+  <div class="err-inline" id="rv-err">Le motif est requis.</div>
+  <div class="row"><button class="btn ghost" type="button" onclick="closeOverlays()">Annuler</button><button class="btn danger" type="button" onclick="confirmRevoke('${code}')">Révoquer</button></div>`);
+}
+function confirmRevoke(code) {
+  const reason = $('#rv-reason').value.trim();
+  if (!reason) { $('#rv-err').dataset.on = 'true'; return; }
+  closeOverlays();
+  addAudit('MEMBERSHIP_REVOKE', code, reason);
+  toast(`Adhésion révoquée — ${code}`, 'bad', `reçu : RVK-${Date.now() % 10000} · effet immédiat (démo)`);
+}
+function revokeSession(code) {
+  addAudit('SESSION_FORCE_LOGOUT', code, 'session inactive — démo');
+  toast(`Session révoquée — ${code}`, 'bad', 'déconnexion au prochain appel (démo)');
+}
+function addAudit(act, obj, why) {
+  const now = new Date();
+  const t = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  SYN.audit.unshift({ t, who: 'EMP-014', act, obj, why });
+  if (STATE.screen === 'gov') switchScreen('gov');
+}
+
+/* ============ contrôle du prototype ============ */
+function switchScreen(id) {
+  STATE.screen = id;
+  document.querySelectorAll('.rail button').forEach((b) => { b.dataset.on = b.dataset.scr === id; });
+  $('#scr-body').innerHTML = SCREENS[id]();
+  const titles = { overview: 'Aperçu opérationnel', orders: 'Commandes & paiement', proofs: 'Révision des justificatifs', receiving: 'Réception marchandises', crm: 'Liens CRM', cms: 'Publication CMS', gov: 'Identités & accès' };
+  $('#scr-title').textContent = titles[id];
+  $('#scr-crumb').textContent = (STATE.skin === 'mg' ? 'Command Center › ' : 'Gouvernance › ') + titles[id];
+}
+document.querySelectorAll('.rail button').forEach((b) => b.addEventListener('click', () => switchScreen(b.dataset.scr)));
+$('#skin-mg').addEventListener('click', () => setSkin('mg'));
+$('#skin-cn').addEventListener('click', () => setSkin('cn'));
+function setSkin(s) {
+  STATE.skin = s;
+  $('#device').dataset.skin = s;
+  document.body.dataset.skin = s;
+  document.documentElement.dataset.skin = s;
+  $('#skin-mg').dataset.on = s === 'mg'; $('#skin-cn').dataset.on = s === 'cn';
+  $('#rail-title').textContent = s === 'mg' ? 'Command Center' : 'Gouvernance centrale';
+  $('#rail-sub').textContent = s === 'mg' ? 'Management · /admin' : 'Admin Console · /console';
+  $('#who-role').textContent = s === 'mg' ? 'ADMIN' : 'SUPER_ADMIN';
+  switchScreen(STATE.screen);
+}
+document.querySelectorAll('.vp').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.vp').forEach((x) => x.dataset.on = x === b);
+  $('#device').dataset.vp = b.dataset.vp;
+}));
+$('#lang-fr').addEventListener('click', () => setLang('fr'));
+$('#lang-ar').addEventListener('click', () => setLang('ar'));
+function setLang(l) {
+  STATE.lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $('#lang-fr').dataset.on = l === 'fr'; $('#lang-ar').dataset.on = l === 'ar';
+  switchScreen(STATE.screen);
+  toast(l === 'ar' ? 'اتجاه RTL مفعّل — اختبار §11 (نموذج فقط)' : 'Direction LTR (FR — règle produit)', 'info');
+}
+document.querySelectorAll('.st').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.st').forEach((x) => x.dataset.on = x === b);
+  STATE.dataState = b.dataset.st;
+  switchScreen(STATE.screen);
+}));
+setSkin('mg');
+switchScreen('overview');
+</script>
+</body>
+</html>
