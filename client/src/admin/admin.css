@@ -1588,9 +1588,11 @@ html[data-theme='dark'] .bo-shell.bo-unified {
 .admin-icon-button { border-radius: 12px; }
 .admin-status-badge { border-radius: 20px; }
 
-/* Periwinkle hero (executive read banner on Control) */
+/* Periwinkle hero (executive read banner on Control) — ZADM-UIX Phase 7 batch 3 :
+   le dégradé passe par le rôle --office-feature-background (fallback Works inchangé
+   hors peau mg ; sous html[data-console-skin='mg'] il adopte le violet Management). */
 .zw-hero {
-  background: linear-gradient(135deg, #6c6ae0, #5a50d4);
+  background: var(--office-feature-background, linear-gradient(135deg, #6c6ae0, #5a50d4));
   color: #ffffff;
   border-radius: var(--office-radius-panel);
   padding: 20px 24px;
