@@ -10,7 +10,6 @@ import './styles/journey.css';
 import './design/management-tokens.css';
 import './design/console-tokens.css';
 import { AdminApp } from './admin/AdminApp';
-import { ConsoleApp } from './console/ConsoleApp';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { NavigationHistoryProvider } from './navigation/NavigationHistory';
 
@@ -21,8 +20,13 @@ const isConsoleSurface = window.location.pathname === '/console' || window.locat
 // console d'exploitation, 'cn' (noir/cobalt) pour /console. management-skin.css scope
 // ses rôles sur html[data-console-skin='mg'] : aucune surface client n'est touchée.
 document.documentElement.dataset.consoleSkin = isConsoleSurface ? 'cn' : 'mg';
-const Root = isConsoleSurface ? ConsoleApp : AdminApp;
+// Phase 12 (suivi des limitations) : le chunk de gouvernance est CHARGÉ À LA DEMANDE —
+// il ne pèse plus sur le bundle d'exploitation /admin (CSP script-src 'self' : ok).
+const LazyConsole = React.lazy(() => import('./console/ConsoleApp').then((m) => ({ default: m.ConsoleApp })));
+const rootNode = isConsoleSurface
+  ? <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#08090D' }} aria-busy="true" />}><LazyConsole /></React.Suspense>
+  : <AdminApp />;
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><LocaleProvider><NavigationHistoryProvider><Root /></NavigationHistoryProvider></LocaleProvider></React.StrictMode>,
+  <React.StrictMode><LocaleProvider><NavigationHistoryProvider>{rootNode}</NavigationHistoryProvider></LocaleProvider></React.StrictMode>,
 );

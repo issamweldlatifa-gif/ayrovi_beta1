@@ -146,6 +146,44 @@ html[dir='rtl'][data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo
   box-shadow: inset -3px 0 0 #4b25db;
 }
 
+/* ════════ Batch 5 — Écran de connexion / amorçage sur l'identité mg ════════
+   admin-login.css fixe ses propres rôles --bo-* avec une spécificité html + 2 classes :
+   la peau reprend exactement le même sélecteur pour adopter la palette Management.
+   Contrastes calculés 30/11 : #1B2140/blanc 15.69 · #667085/blanc 4.97 ·
+   #FFFFFF/#4B25DB 8.12 · nuit : #EDEFF7/#0F1222 16.19 · #14121F/#B39DFF 8.08. */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-login.admin-login--secure,
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-boot {
+  --bo-canvas: #f5f6fb;
+  --bo-card: #ffffff;
+  --bo-sunken: #f0f1f8;
+  --bo-ink: #1b2140;
+  --bo-muted: #3a4162;
+  --bo-soft: #667085;
+  --bo-line: #e3e6ee;
+  --bo-line-firm: #d4d8e3;
+  --bo-line-soft: #eceef5;
+  --bo-accent: #4b25db;
+  --bo-accent-hover: #3d1cb4;
+  --bo-on-accent: #ffffff;
+  --bo-accent-soft: #efebff;
+}
+html[data-console-skin='mg'][data-theme='dark'] .admin-login.admin-login--secure,
+html[data-console-skin='mg'][data-theme='dark'] .admin-boot {
+  --bo-canvas: #0f1222;
+  --bo-card: #1a1f36;
+  --bo-sunken: #141831;
+  --bo-ink: #edeff7;
+  --bo-muted: #c0c5da;
+  --bo-soft: #8f98b5;
+  --bo-line: #2a3050;
+  --bo-line-firm: #39405f;
+  --bo-line-soft: #232944;
+  --bo-accent: #b39dff;
+  --bo-accent-hover: #cbb6ff;
+  --bo-on-accent: #14121f;
+  --bo-accent-soft: #2a2447;
+}
+
 /* — Sémantiques d'état : gérées par les composants existants (chips/badges admin.css) ;
      le correctif G1 du jour verrouille déjà --mg-success à #17744E côté tokens Management.
      Rien à redéfinir ici tant que les badges consomment leurs propres jetons. — */
