@@ -1,0 +1,47 @@
+name: Publish existing beta — verify actual rollout
+# Owner explicitly requested experimental beta publication. No PR/merge, new
+# service, database reset, account grant, credential reset or paid-plan change.
+on:
+  push:
+    branches: ['arena/073fce74-ayrovi-beta1']
+    paths:
+      - 'render.yaml'
+      - '.github/workflows/beta-publication.yml'
+      - 'scripts/verify-beta-release.mjs'
+      - 'scripts/architecture/request_beta_deploy.py'
+      - 'scripts/architecture/test_beta_release_observer.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: publish-existing-beta-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish-and-observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Check approved visual distribution and observer regressions
+        run: |
+          node scripts/build-experience-design.mjs --check
+          node --test scripts/architecture/test_beta_release_observer.mjs
+      - name: Request exact beta commit through an existing secure hook, if configured
+        env:
+          # Optional, beta-specific hook configured by the owner in GitHub
+          # Secrets. Never insert a chat API key or hook into source/inputs.
+          BETA1_RENDER_DEPLOY_HOOK: ${{ secrets.BETA1_RENDER_DEPLOY_HOOK }}
+        run: python scripts/architecture/request_beta_deploy.py
+      - name: Verify actual host revision, sixteen entries and unauthenticated denials
+        if: ${{ !cancelled() }}
+        run: node scripts/verify-beta-release.mjs
+      - name: Retain credential-free rollout observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beta-publication-observation
+          path: build-out/beta-release-observation.json
+          if-no-files-found: ignore
+          retention-days: 7
