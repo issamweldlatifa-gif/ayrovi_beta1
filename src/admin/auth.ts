@@ -165,7 +165,8 @@ export function clearAdminCookie(res: Response) {
   res.setHeader('Set-Cookie', cookieValue('', 0));
 }
 
-export function resolveAdmin(db: QatafoDatabase, req: Request): AdminIdentity | null {
+/** `touchSession:false` lets a scoped guard finish authorization before activity writes. */
+export function resolveAdmin(db: QatafoDatabase, req: Request, options: { touchSession?: boolean } = {}): AdminIdentity | null {
   const token = parseCookie(req.headers.cookie, COOKIE_NAME);
   if (!token) return null;
   const session = db.get<any>(`SELECT s.*,u.email,u.name,u.role,u.active,u.totp_enabled
@@ -173,7 +174,9 @@ export function resolveAdmin(db: QatafoDatabase, req: Request): AdminIdentity | 
     WHERE s.id=? AND s.expires_at>?`, hashToken(token), new Date().toISOString());
   if (!session || !session.active) return null;
   const csrfToken = String(req.headers['x-csrf-token'] || '');
-  db.run('UPDATE admin_sessions SET last_seen_at=? WHERE id=?', new Date().toISOString(), session.id);
+  if (options.touchSession !== false) {
+    db.run('UPDATE admin_sessions SET last_seen_at=? WHERE id=?', new Date().toISOString(), session.id);
+  }
   return {
     id: session.user_id,
     email: session.email,
@@ -185,9 +188,9 @@ export function resolveAdmin(db: QatafoDatabase, req: Request): AdminIdentity | 
   };
 }
 
-export function requireAdmin(db: QatafoDatabase, permission?: AdminPermission) {
+export function requireAdmin(db: QatafoDatabase, permission?: AdminPermission, options: { touchSession?: boolean } = {}) {
   return (req: Request, res: Response, next: NextFunction) => {
-    const admin = resolveAdmin(db, req);
+    const admin = resolveAdmin(db, req, options);
     if (!admin) {
       clearAdminCookie(res);
       return res.status(401).json({ success: false, error: 'Session administrateur invalide ou expirée.' });

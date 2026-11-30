@@ -76,7 +76,7 @@ export function listAttributes(db: QatafoDatabase, appliesTo?: string): Catalogu
 
 /** Reads the declared catalogue of attributes (used by GET /attributes and validation). */
 function attributeMap(db: QatafoDatabase): Record<string, CatalogueAttributeRow> {
-  const map: Record<string, CatalogueAttributeRow> = {};
+  const map: Record<string, CatalogueAttributeRow> = Object.create(null);
   for (const row of listAttributes(db)) map[row.attribute_key] = row;
   return map;
 }
@@ -87,7 +87,7 @@ function attributeMap(db: QatafoDatabase): Record<string, CatalogueAttributeRow>
  */
 export function validateAttributes(db: QatafoDatabase, raw: unknown, appliesTo: 'product' | 'variant'): AttrResult<Record<string, string>> {
   if (raw === undefined || raw === null || raw === '') return { ok: true, value: {} };
-  if (Array.isArray(raw)) {
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
     return { ok: false, code: CATALOGUE_ERRORS.ATTRIBUTE_UNKNOWN, message: '« attributes » doit être un objet clé/valeur.', details: [{ field: 'attributes', reason: 'TYPE' }] };
   }
   const source = asObject(raw);
@@ -157,6 +157,10 @@ export function applyAttributes(db: QatafoDatabase, input: { productId: string; 
   }
   // A key removed from the payload is removed from the row set (a replace, not an append).
   const placeholders = keys.length ? keys.map(() => '?').join(',') : null;
+  if (!placeholders) {
+    if (variantId) db.run('DELETE FROM catalogue_attribute_values WHERE product_id=? AND variant_id=?', input.productId, variantId);
+    else db.run('DELETE FROM catalogue_attribute_values WHERE product_id=? AND variant_id IS NULL', input.productId);
+  }
   if (placeholders) {
     if (variantId) {
       db.run(`DELETE FROM catalogue_attribute_values WHERE product_id=? AND variant_id=? AND attribute_key NOT IN (${placeholders})`,

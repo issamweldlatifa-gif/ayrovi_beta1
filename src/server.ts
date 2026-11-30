@@ -26,6 +26,7 @@ import { createApiRouter } from './api/routes';
 import { observeCheckoutFunnel } from './analytics/funnel';
 import { createZayrovixRouter } from './zayrovix/routes';
 import { createAdminRouter } from './admin/routes';
+import { mountIndependentSystems } from './independent-systems/routes';
 import { requireAdmin } from './admin/auth';
 import { createPublicRouter } from './public/routes';
 import { isLegacyReturn, publicHomepageRouter } from './public/homepage';
@@ -432,6 +433,9 @@ try {
 if (process.env.NODE_ENV !== 'test') {
   console.info(`[erp-core] employés créés=${erpCoreBoot.employeesCreated} grants miroir=${erpCoreBoot.permissionGrantsSeeded} modules=${ERP_MODULES.length}`);
 }
+// Controlled rollout: explicit memberships only; no legacy role/session migration.
+// Default off until this additive schema and scoped entries pass release gates.
+mountIndependentSystems(app, db);
 const scraper = new SmartLinkScraper();
 const visionExtractor = new VisualProductExtractor();
 

@@ -20,7 +20,7 @@ interface TimelineItem {
   meta?: Record<string, unknown>;
 }
 
-export function partyTimeline(db: QatafoDatabase, partyId: string, query: { page?: unknown; pageSize?: unknown }) {
+export function partyTimeline(db: QatafoDatabase, partyId: string, query: { page?: unknown; pageSize?: unknown }, options: { includeLegacyOrders?: boolean } = {}) {
   const items: TimelineItem[] = [];
 
   // 1) Événements d'état de la fiche elle-même (création, archivage, changements de statut).
@@ -36,7 +36,9 @@ export function partyTimeline(db: QatafoDatabase, partyId: string, query: { page
     });
   }
 
-  // 2) Commandes legacy liées (via les raccordements customers / customer_accounts).
+  // 2) Legacy compatibility only. The independent CRM port deliberately excludes
+  // Commerce order/financial projections, without reading them then filtering in UI.
+  if (options.includeLegacyOrders !== false) {
   const links = db.all<{ id: string; ref_type: string; ref_id: string }>(
     'SELECT id,ref_type,ref_id FROM crm360_party_links WHERE party_id=?', partyId);
   const customerIds = links.filter((l) => l.ref_type === 'customer').map((l) => l.ref_id);
@@ -54,6 +56,8 @@ export function partyTimeline(db: QatafoDatabase, partyId: string, query: { page
         meta: { status: order.status, total_tnd: Number(order.total_tnd || 0) },
       });
     }
+  }
+
   }
 
   // 3) Événements du module liés à la fiche OU à l'un de ses contacts.

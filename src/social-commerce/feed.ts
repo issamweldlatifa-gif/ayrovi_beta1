@@ -1,3 +1,4 @@
+import { storyMediaSafe } from '../services/storyMediaSafety';
 import { createHash } from 'node:crypto';
 import type { QatafoDatabase } from '../db/database';
 import { readPublishedSocial } from '../magazine/publicSocialReads';
@@ -24,7 +25,7 @@ type Cursor = {
   positions: Partial<Record<'reel' | 'story', Position>>; editorial: number;
   nextSource: number; lastKind: SocialFeedItem['kind'] | null; recentBrands: string[][];
 };
-type Candidate = { item: SocialFeedItem; position?: Position; brands: string[] };
+type Candidate = { suppressed?: boolean; item: SocialFeedItem; position?: Position; brands: string[] };
 
 export class SocialFeedRequestError extends Error {
   constructor(readonly code: 'INVALID_SOCIAL_PAGE' | 'SOCIAL_FEED_CHANGED') { super(code); }
@@ -116,7 +117,7 @@ export function readSocialFeed(db: QatafoDatabase, rawFilter: unknown, rawCursor
       const { id, title, description, title_ar, description_ar, media_type, media_url, arrival_id, promotion_id, publish_at, expires_at, priority, status } = row;
       // Never resurrect a dead product link via a legacy target_url on a shoppable story.
       const product = products[0];
-      return { position: { at: publish_at, id }, brands: brandKeys(products), item: { kind: 'story', id,
+      return { suppressed: !storyMediaSafe(media_url), position: { at: publish_at, id }, brands: brandKeys(products), item: { kind: 'story', id,
         content: { id, title, description, title_ar, description_ar, media_type, media_url, arrival_id, promotion_id, publish_at, expires_at, priority, status,
           product_id: product?.id ?? null, product: product ?? null, cta: row.cta, target_url: row.product_id || row.content_mode === 'shoppable' ? '' : row.target_url } } };
     }),
@@ -147,7 +148,7 @@ export function readSocialFeed(db: QatafoDatabase, rawFilter: unknown, rawCursor
     const key = sources[next], candidate = queues[key].shift();
     if (key === 'editorial') cursor.editorial++;
     else if (candidate?.position) cursor.positions[key] = candidate.position;
-    if (!candidate) continue;
+    if (!candidate || candidate.suppressed) continue;
     const conflict = candidate.brands.some(brand => cursor.recentBrands.some(recent => recent.includes(brand)));
     if (conflict) {
       // Keep the real editorial media, not the repeated purchase offer. Curated looks/picks are indivisible.

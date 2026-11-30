@@ -1,0 +1,37 @@
+import groovy.json.JsonSlurper
+plugins { id 'com.android.application' }
+
+// Public deployment origin, never a password/token. No guessed production host.
+def origin = (System.getenv('ZAYROVI_ADMIN_ORIGIN') ?: '').trim().replaceAll('/+$', '')
+def parsed
+try { parsed = new URI(origin) } catch (Exception e) { throw new GradleException('VERIFIED_ADMIN_HTTPS_ORIGIN_REQUIRED') }
+if (parsed.scheme != 'https' || !parsed.host || parsed.rawUserInfo || parsed.rawQuery || parsed.rawFragment || (parsed.rawPath && parsed.rawPath != '') || (parsed.port != -1 && parsed.port != 443)) {
+    throw new GradleException('VERIFIED_ADMIN_HTTPS_ORIGIN_REQUIRED')
+}
+def repo = rootProject.projectDir.parentFile.parentFile
+def systems = (new File(repo, 'shared/independentSystems.ts').text =~ /key:\s*'([a-z-]+)'/).collect { it[1] }
+if (systems.size() != 16 || systems.toSet().size() != 16) throw new GradleException('SIXTEEN_SYSTEM_REGISTRY_REQUIRED')
+def tokens = new JsonSlurper().parse(new File(repo, 'docs/design/zayrovi-experience-dossier/content/design-tokens.json'))
+
+android {
+    namespace 'app.zayrovi.admin'
+    compileSdk 36
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'app.zayrovi.admin'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0-owner-testing'
+        buildConfigField 'String', 'ADMIN_ORIGIN', '"' + origin + '"'
+        buildConfigField 'String', 'SYSTEM_KEYS', '"' + systems.join(',') + '"'
+        buildConfigField 'String', 'PRIMARY_COLOR', '"' + tokens.colors[tokens.aliases.primary] + '"'
+        resValue 'color', 'admin_primary', tokens.colors[tokens.aliases.primary]
+    }
+    buildTypes {
+        debug { debuggable false; applicationIdSuffix '.testing'; versionNameSuffix '-debug' }
+        // Do not fabricate a release keystore or distribute an unsigned release.
+        release { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

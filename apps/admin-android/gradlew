@@ -1,0 +1,4 @@
+#!/bin/sh
+# Reuse the repository's existing Gradle wrapper; never touches customer assets.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$ROOT/../../android/gradlew" -p "$ROOT" "$@"

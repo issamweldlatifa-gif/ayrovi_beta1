@@ -52,8 +52,10 @@ export function seedCataloguePermissions(db: QatafoDatabase): { seeded: number }
  */
 export function requireCatalogue(db: QatafoDatabase, action: CatalogueAction | string, resourceType: string) {
   return [
-    requireAdmin(db),
-    requireErpPermission(db, { module: CATALOGUE_MODULE_KEY, action: String(action), resourceType, permissive: false }),
+    // Neither session resolution writes activity before the route-specific decision.
+    // Failed permission checks still emit the existing denial audit AFTER the decision.
+    requireAdmin(db, undefined, { touchSession: false }),
+    requireErpPermission(db, { module: CATALOGUE_MODULE_KEY, action: String(action), resourceType, permissive: false, deferSessionActivity: true }),
   ];
 }
 

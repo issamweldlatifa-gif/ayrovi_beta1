@@ -1,6 +1,7 @@
 import { readPublicHighlights } from '../services/zayroviHighlights';
 import { readHomeDailyOffer, readPublicZayroviNews } from '../services/zayroviNews';
 import { readPublicBlackFriday } from '../catalogue/blackFriday';
+import { storyMediaReferencesSafe } from '../services/storyMediaSafety';
 import { STORY_CARD_COLUMNS, readPublishedStoryEditorial } from '../services/storyEditorial';
 import { legacyReferenceArtworkFilter } from '../magazine/cataloguePublications';
 import { linkedPublicationProductFilter, parseLinkedPublicationProducts, publicationMediaWithDuration } from '../magazine/publicationVideoRelated';
@@ -716,7 +717,7 @@ export function createPublicRouter(db: QatafoDatabase): Router {
     const now = new Date().toISOString();
     const rows = db.all<any>(`SELECT ${STORY_CARD_COLUMNS.map(key => `s.${key}`).join(',')},${LINKED_PRODUCT_JOIN_SELECT} FROM stories s LEFT JOIN products p ON p.id=s.product_id
       WHERE s.status='PUBLISHED' AND s.publish_at<=?
-      AND (s.expires_at IS NULL OR s.expires_at>?) ORDER BY s.priority DESC,s.publish_at DESC`, now, now).map(withLinkedProduct)
+      AND (s.expires_at IS NULL OR s.expires_at>?) ORDER BY s.priority DESC,s.publish_at DESC`, now, now).filter(storyMediaReferencesSafe).map(withLinkedProduct)
       // Story shoppable dont le produit n'est plus vendable : on coupe le lien, pour que le CTA
       // existant (qui suit product_id) n'ouvre jamais une page produit morte.
       .map((story) => (story.content_mode === 'shoppable' && !story.product ? { ...story, product_id: null } : story));
@@ -779,7 +780,7 @@ export function createPublicRouter(db: QatafoDatabase): Router {
     const arrivals = db.all<any>(`SELECT * FROM arrivals WHERE status IN ('ACTIVE','SCHEDULED') ORDER BY expected_arrival_at`).map(mapArrival);
     const products = readPublicProducts(db, { scope: 'home', limit: 12 }).map(mapProduct);
     const promotions = db.all<any>(`SELECT * FROM promotions WHERE status='ACTIVE' AND starts_at<=? AND ends_at>? ORDER BY starts_at DESC LIMIT 8`, now, now);
-    const stories = db.all<any>(`SELECT * FROM stories WHERE status='PUBLISHED' AND publish_at<=? AND (expires_at IS NULL OR expires_at>?) ORDER BY priority DESC,publish_at DESC LIMIT 12`, now, now);
+    const stories = db.all<any>(`SELECT * FROM stories WHERE status='PUBLISHED' AND publish_at<=? AND (expires_at IS NULL OR expires_at>?) ORDER BY priority DESC,publish_at DESC LIMIT 12`, now, now).filter(storyMediaReferencesSafe);
     const news = db.all<any>(`SELECT * FROM news_items WHERE status IN ('PUBLISHED','SCHEDULED') AND published_at<=? ORDER BY published_at DESC LIMIT 8`, now);
     res.json({ success: true, data: { brands, arrivals, products, promotions, stories, news }, serverTime: now });
   });

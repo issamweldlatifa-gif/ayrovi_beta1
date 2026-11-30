@@ -1,3 +1,4 @@
+import { normalizeTimestamp, normalizePublicationLifecycle } from '../cms/publicationLifecycle';
 import { ZAYROVI_HIGHLIGHTS_KEY } from '../../shared/zayroviHighlights';
 import { pickHighlightReels, readHighlightsSettings, saveHighlightsSettings } from '../services/zayroviHighlights';
 import { ZAYROVI_NEWS_KEY, readZayroviNews, saveZayroviNews, searchZayroviNewsSources } from '../services/zayroviNews';
@@ -7,7 +8,8 @@ import { isPublicationCampaign } from '../../shared/publicationCampaign';
 import { releaseCatalogueReservations } from '../catalogue/localSale';
 import { isGeneratedPublicationEditorialAsset } from '../../shared/publicationLayouts';
 import { readStoryEditorial } from '../../shared/storyEditorial';
-import { STORY_CARD_COLUMNS, prepareStoryEditorial } from '../services/storyEditorial';
+import { STORY_CARD_COLUMNS } from '../services/storyEditorial';
+import { STORY_FIELDS,STORY_REQUIRED,STORY_ENUMS,prepareStoryMutation,persistStoryMutation } from '../cms/storyMutation';
 import { normalizePublicationContent } from '../../shared/publicationContent';
 import { normalizePublicationFeedSettings } from '../../shared/publicationFeed';
 import { readEditionState, updateEditionState } from '../social-commerce/editions';
@@ -104,7 +106,8 @@ import {
 import { lensPerformanceReport } from '../zayrovix/services/lensPerformanceTrace';
 import { funnelSummary } from '../analytics/funnel';
 import { ayWebsAnalyticsSummary } from '../aywebs/analytics';
-import { decideShoppable, type ProductSnapshot } from '../services/shoppableContent';
+import { decideShoppable } from '../services/shoppableContent';
+import { catalogueProductSnapshot } from '../services/shoppableProductLookup';
 import { createAyWebsAdminRouter } from '../aywebs/adminRoutes';
 import { socialTotalSql } from '../db/socialTotals';
 import {
@@ -168,11 +171,11 @@ export const resources: Record<string, ResourceConfig> = {
   },
   stories: {
     table: 'stories', module: 'STORIES', prefix: 'story', permission: 'content:write',
-    fields: ['category','media_type','media_url','secondary_images','title','description','title_ar','description_ar','cta','target_url','content_mode','product_id','arrival_id','promotion_id','publish_at','expires_at','priority','status'],
-    required: ['media_type','media_url','title','publish_at','status'], searchable: ['title','description','cta'],
+    fields: [...STORY_FIELDS],
+    required: STORY_REQUIRED, searchable: ['title','description','cta'],
     sortable: ['title','media_type','publish_at','expires_at','priority','status','created_at'], defaultSort: 'priority',
     jsonFields: ['secondary_images'],
-    enums: { category: ['ARRIVAGE','NEW','STYLE','INFO','PROMO'], media_type: ['IMAGE','VIDEO'], status: ['DRAFT','SCHEDULED','PUBLISHED','EXPIRED'], content_mode: ['normal','shoppable'] },
+    enums: STORY_ENUMS,
     softDelete: { status: 'EXPIRED' },
   },
   news: {
@@ -277,33 +280,6 @@ function serializeJsonFields(row: Record<string, any>, fields: string[] = []) {
   return result;
 }
 
-function normalizeTimestamp(value: unknown, field: string): string {
-  if (typeof value !== 'string') throw new Error(`Date invalide pour ${field}.`);
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(Z|[+-]\d{2}:\d{2})?$/.exec(value);
-  if (!match) throw new Error(`Date invalide pour ${field}. Utilisez une date et une heure ISO 8601.`);
-
-  const [, yearText, monthText, dayText, hourText, minuteText, secondText = '0', , timezone] = match;
-  const year = Number(yearText);
-  const month = Number(monthText);
-  const day = Number(dayText);
-  const hour = Number(hourText);
-  const minute = Number(minuteText);
-  const second = Number(secondText);
-  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const timezoneValid = !timezone || timezone === 'Z' || (() => {
-    const [offsetHour, offsetMinute] = timezone.slice(1).split(':').map(Number);
-    return offsetHour <= 23 && offsetMinute <= 59;
-  })();
-
-  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]
-      || hour > 23 || minute > 59 || second > 59 || !timezoneValid) {
-    throw new Error(`Date invalide pour ${field}.`);
-  }
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) throw new Error(`Date invalide pour ${field}.`);
-  return date.toISOString();
-}
 
 function sanitizePayload(body: any, config: ResourceConfig, partial = false): Record<string, any> {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Le contenu envoyé est invalide.');
@@ -342,21 +318,6 @@ function sanitizePayload(body: any, config: ResourceConfig, partial = false): Re
   return payload;
 }
 
-function normalizePublicationLifecycle(resource: string, payload: Record<string, any>, existing?: Record<string, any>) {
-  if (resource !== 'news') return;
-  const status = String(payload.status ?? existing?.status ?? '');
-  const publication = String(payload.published_at ?? existing?.published_at ?? '');
-  const publicationTime = new Date(publication).getTime();
-  const now = Date.now();
-  if (status === 'SCHEDULED' && (!Number.isFinite(publicationTime) || publicationTime <= now)) {
-    throw new Error('Pour programmer la publication, choisissez une date future. Pour publier immédiatement, utilisez le statut PUBLISHED.');
-  }
-  // PUBLISHED signifie explicitement «publier maintenant». Une date future avec ce statut
-  // produisait auparavant une fausse pastille «Publié» tout en restant invisible au public.
-  if (status === 'PUBLISHED' && Number.isFinite(publicationTime) && publicationTime > now) {
-    payload.published_at = new Date(now).toISOString();
-  }
-}
 
 function validateResourceDates(resource: string, payload: Record<string, any>, existing?: Record<string, any>) {
   const value = (field: string) => payload[field] ?? existing?.[field] ?? null;
@@ -380,9 +341,6 @@ function validateResourceDates(resource: string, payload: Record<string, any>, e
  * jamais une URL libre ; la couleur manuelle est un hexadécimal.
  */
 /** Lecture du produit dans le catalogue existant (source unique). */
-function catalogueProductSnapshot(db: QatafoDatabase, productId: string): ProductSnapshot | null {
-  return db.get<any>('SELECT id,name,image,status,final_price,stock_status FROM products WHERE id=?', productId) ?? null;
-}
 
 /**
  * Articles supplémentaires d'un contenu (lot F1). La liste est FACULTATIVE : sans
@@ -417,23 +375,6 @@ function linkOrReject(res: Response, value: unknown, kind: MediaLinkKind): strin
 }
 
 function validateResourcePayload(db: QatafoDatabase, resource: string, payload: Record<string, any>, existing?: Record<string, any>) {
-  if (resource === 'stories') {
-    // Lien du média : seulement quand il est saisi (une ancienne valeur n'est pas re-validée).
-    if (payload.media_url !== undefined) {
-      const kind: MediaLinkKind = String(payload.media_type ?? existing?.media_type ?? 'IMAGE') === 'VIDEO' ? 'video' : 'image';
-      const link = normalizeMediaLink(payload.media_url, kind);
-      if (link.ok === false) throw new Error(link.error);
-      payload.media_url = link.url;
-    }
-    // Mode + produit : décidés ici, côté serveur (jamais seulement dans l'interface).
-    const productInput = payload.product_id !== undefined ? payload.product_id : existing?.product_id;
-    const decision = decideShoppable(payload.content_mode ?? existing?.content_mode, productInput,
-      (id) => catalogueProductSnapshot(db, id));
-    if (decision.ok === false) throw new Error(decision.error);
-    payload.content_mode = decision.mode;
-    payload.product_id = decision.productId;
-    return;
-  }
   if (resource !== 'hero-slides') return;
   const type = String(payload.destination_type ?? existing?.destination_type ?? '');
   const value = String(payload.destination_value ?? existing?.destination_value ?? '').trim();
@@ -1913,20 +1854,22 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
 
     router.post(`/${resource}`, requireAdmin(db, config.permission), (req, res) => {
       try {
-        const payload = sanitizePayload(req.body, config);
+        const storyChange = resource === 'stories' ? prepareStoryMutation(db, req.body) : null;
+        const payload = storyChange ? storyChange.payload : sanitizePayload(req.body, config);
         normalizePublicationLifecycle(resource, payload);
         validateResourceDates(resource, payload);
-        const storyIds = resource === 'stories' ? prepareStoryEditorial(db, req.body, payload) : undefined;
-        validateResourcePayload(db, resource, payload);
+        if (!storyChange) validateResourcePayload(db, resource, payload);
         if (resource === 'products') recomputeProductPricing(db, payload);
         const id = `${config.prefix}_${randomUUID()}`;
         const now = new Date().toISOString();
         const columns = ['id', ...Object.keys(payload), 'created_at', 'updated_at'];
         const values = [id, ...Object.values(payload), now, now];
         db.transaction(() => {
-          db.run(`INSERT INTO ${config.table} (${columns.join(',')}) VALUES (${columns.map(() => '?').join(',')})`, ...values);
-          addRelations(db, resource, id, req.body);
-          if (storyIds) setContentProducts(db, 'story', id, storyIds, now);
+          if (storyChange) persistStoryMutation(db, id, payload, storyChange.productIds, now, true);
+          else {
+            db.run(`INSERT INTO ${config.table} (${columns.join(',')}) VALUES (${columns.map(() => '?').join(',')})`, ...values);
+            addRelations(db, resource, id, req.body);
+          }
         });
         const created = withRelations(db, resource, db.get<any>(`SELECT * FROM ${config.table} WHERE id=?`, id));
         config.afterSave?.(db, created, null);
@@ -1942,21 +1885,23 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
       try {
         const existing = db.get<any>(`SELECT * FROM ${config.table} WHERE id=?`, req.params.id);
         if (!existing) return res.status(404).json({ success: false, error: 'Élément introuvable.' });
-        const payload = sanitizePayload(req.body, config, true);
+        const storyChange = resource === 'stories' ? prepareStoryMutation(db, req.body, existing) : null;
+        const payload = storyChange ? storyChange.payload : sanitizePayload(req.body, config, true);
         normalizePublicationLifecycle(resource, payload, existing);
         validateResourceDates(resource, payload, existing);
-        const storyIds = resource === 'stories' ? prepareStoryEditorial(db, req.body, payload, existing) : undefined;
-        validateResourcePayload(db, resource, payload, existing);
+        if (!storyChange) validateResourcePayload(db, resource, payload, existing);
         if (resource === 'products') recomputeProductPricing(db, payload, existing);
         if (Object.keys(payload).length === 0 && !req.body.arrival_ids && !req.body.product_ids) return res.status(400).json({ success: false, error: 'Aucune modification reçue.' });
         const now = new Date().toISOString();
         db.transaction(() => {
-          if (Object.keys(payload).length) {
-            const assignments = [...Object.keys(payload).map((field) => `${field}=?`), 'updated_at=?'];
-            db.run(`UPDATE ${config.table} SET ${assignments.join(',')} WHERE id=?`, ...Object.values(payload), now, req.params.id);
+          if (storyChange) persistStoryMutation(db, req.params.id, payload, storyChange.productIds, now);
+          else {
+            if (Object.keys(payload).length) {
+              const assignments = [...Object.keys(payload).map((field) => `${field}=?`), 'updated_at=?'];
+              db.run(`UPDATE ${config.table} SET ${assignments.join(',')} WHERE id=?`, ...Object.values(payload), now, req.params.id);
+            }
+            addRelations(db, resource, req.params.id, req.body);
           }
-          addRelations(db, resource, req.params.id, req.body);
-          if (storyIds) setContentProducts(db, 'story', req.params.id, storyIds, now);
         });
         const updated = withRelations(db, resource, db.get<any>(`SELECT * FROM ${config.table} WHERE id=?`, req.params.id));
         config.afterSave?.(db, updated, existing);
@@ -1972,7 +1917,8 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
       const existing = db.get<any>(`SELECT * FROM ${config.table} WHERE id=?`, req.params.id);
       if (!existing) return res.status(404).json({ success: false, error: 'Élément introuvable.' });
       const assignments = Object.keys(config.softDelete).map((field) => `${field}=?`);
-      db.run(`UPDATE ${config.table} SET ${assignments.join(',')},updated_at=? WHERE id=?`, ...Object.values(config.softDelete), new Date().toISOString(), req.params.id);
+      if (resource === 'stories') persistStoryMutation(db, req.params.id, config.softDelete, undefined, new Date().toISOString());
+      else db.run(`UPDATE ${config.table} SET ${assignments.join(',')},updated_at=? WHERE id=?`, ...Object.values(config.softDelete), new Date().toISOString(), req.params.id);
       audit(db, req, 'ARCHIVE', config.module, req.params.id, existing, config.softDelete);
       res.json({ success: true });
     });

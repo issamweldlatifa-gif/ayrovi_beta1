@@ -1,0 +1,1967 @@
+{
+  "authority": "Full implementation/build/conditional-release order; preserve policies, boundaries and existing Admin password. No PR or merge.",
+  "overall": "IN_PROGRESS_NOT_A_PRODUCTION_RELEASE",
+  "productionDeployment": false,
+  "adminApkProduced": false,
+  "complete194ScreenAcceptance": false,
+  "workstreams": [
+    {
+      "area": "Approved design baseline",
+      "status": "ADOPTED_FOR_IMPLEMENTATION",
+      "evidence": "Existing updated Experience Dossier v1; official artwork unchanged"
+    },
+    {
+      "area": "Actual Web interfaces and navigation",
+      "status": "PARTIAL_IMPLEMENTATION",
+      "evidence": "16 entry/login pairs; existing Catalogue/CRM/CMS/Admin operational ports; Admin launchpad integration in progress"
+    },
+    {
+      "area": "All documented backend integrations/business states",
+      "status": "INCOMPLETE",
+      "evidence": "Existing real operational API tests do not establish all 194 screen contracts; no fake dashboards or domain rules introduced"
+    },
+    {
+      "area": "Central Admin permissions and sixteen paths",
+      "status": "IMPLEMENTED_LOCAL_TESTS_PASS",
+      "evidence": "Round05 browser: sixteen paths/filter/explicit target/no grants/no password change/no destination session; stale review/member read tests pass"
+    },
+    {
+      "area": "Unified Admin Android APK",
+      "status": "SOURCE_PREPARED_BUILD_BLOCKED",
+      "evidence": "Separate hybrid Android project and manual-only job; no Java/SDK or verified runtime origin here; no built/installed APK"
+    },
+    {
+      "area": "Real owner account/testing permissions",
+      "status": "LIVE_ACCOUNT_UNVERIFIED",
+      "evidence": "No credentials reset or automatic grant; explicit actor/target memberships and real owner testing still required"
+    },
+    {
+      "area": "Integrated regression/security QA",
+      "status": "EIGHT_LOCAL_PROFILES_TYPECHECK_BUILD_PASS_HOST_PENDING",
+      "evidence": "See execution-evidence.json: current source-isolated runs, actual API/browser calls with synthetic data; not full platform/host/device acceptance"
+    },
+    {
+      "area": "Representative host data/files and restoration",
+      "status": "RELEASE_BLOCKED",
+      "evidence": "Source restoration and synthetic WAL/receipt tests only; no consistent live snapshot/file ownership/reference proof"
+    },
+    {
+      "area": "Owner operational testing and corrections",
+      "status": "PENDING_REAL_OWNER_TEST",
+      "evidence": "No automated result substitutes for owner operation of implemented interfaces/APK"
+    },
+    {
+      "area": "Deployment/runtime parity/security verification",
+      "status": "RELEASE_BLOCKED",
+      "evidence": "Host runtime, proxy/session/cookie behavior, space/locks and candidate parity unobserved"
+    },
+    {
+      "area": "Rollback preserving accepted writes",
+      "status": "LOCAL_VERIFIED_HOST_PENDING",
+      "evidence": "Synthetic restore preserves newer source writes; no live rollback or old-backup overwrite"
+    },
+    {
+      "area": "Final release and installation packages",
+      "status": "NOT_READY",
+      "evidence": "Only bounded review evidence; no production release or Admin APK installation artifact claimed"
+    }
+  ],
+  "systems": [
+    {
+      "id": "IS01",
+      "key": "control",
+      "title": "Control",
+      "entry": "/control",
+      "login": "/control/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS02",
+      "key": "commerce",
+      "title": "Commerce",
+      "entry": "/commerce",
+      "login": "/commerce/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS03",
+      "key": "finance",
+      "title": "Finance",
+      "entry": "/finance",
+      "login": "/finance/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS04",
+      "key": "catalogue",
+      "title": "Catalogue",
+      "entry": "/catalogue",
+      "login": "/catalogue/login",
+      "currentOperationalStage": "definition-operations-port",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS05",
+      "key": "inventory",
+      "title": "Inventory",
+      "entry": "/inventory",
+      "login": "/inventory/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS06",
+      "key": "purchasing",
+      "title": "Purchasing",
+      "entry": "/purchasing",
+      "login": "/purchasing/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS07",
+      "key": "logistics",
+      "title": "Logistics",
+      "entry": "/logistics",
+      "login": "/logistics/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS08",
+      "key": "crm",
+      "title": "CRM",
+      "entry": "/crm",
+      "login": "/crm/login",
+      "currentOperationalStage": "relationship-operations-port",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS09",
+      "key": "discovery",
+      "title": "Discovery",
+      "entry": "/discovery",
+      "login": "/discovery/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS10",
+      "key": "aywebs-ops",
+      "title": "AYWEBS Ops",
+      "entry": "/aywebs-ops",
+      "login": "/aywebs-ops/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS11",
+      "key": "cms",
+      "title": "CMS",
+      "entry": "/cms",
+      "login": "/cms/login",
+      "currentOperationalStage": "news-editorial-operations-port",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS12",
+      "key": "merchant-ops",
+      "title": "Merchant Ops",
+      "entry": "/merchant-ops",
+      "login": "/merchant-ops/login",
+      "currentOperationalStage": "future-boundary",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS13",
+      "key": "ads-ops",
+      "title": "Ads Ops",
+      "entry": "/ads-ops",
+      "login": "/ads-ops/login",
+      "currentOperationalStage": "future-boundary",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS14",
+      "key": "intelligence",
+      "title": "Intelligence",
+      "entry": "/intelligence",
+      "login": "/intelligence/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS15",
+      "key": "admin",
+      "title": "Admin",
+      "entry": "/admin",
+      "login": "/admin/login",
+      "currentOperationalStage": "access-governance",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    },
+    {
+      "id": "IS16",
+      "key": "platform",
+      "title": "Platform",
+      "entry": "/platform",
+      "login": "/platform/login",
+      "currentOperationalStage": "access-foundation",
+      "entryAndDataAuthentication": "Explicit system membership + account/password/MFA when configured + scoped session; operations enforce capabilities and domain authority",
+      "fullyAccepted": false
+    }
+  ],
+  "screens": [
+    {
+      "id": "control.overview",
+      "system": "control",
+      "title": "Operational brief",
+      "designRoute": "#/system/control/overview",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.signals",
+      "system": "control",
+      "title": "Signal inbox",
+      "designRoute": "#/system/control/signals",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.signal",
+      "system": "control",
+      "title": "Signal investigation",
+      "designRoute": "#/system/control/signal",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.journey",
+      "system": "control",
+      "title": "Commercial journey",
+      "designRoute": "#/system/control/journey",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.priorities",
+      "system": "control",
+      "title": "Priority review",
+      "designRoute": "#/system/control/priorities",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.handoffs",
+      "system": "control",
+      "title": "Cross-system handoffs",
+      "designRoute": "#/system/control/handoffs",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.brief",
+      "system": "control",
+      "title": "Daily brief editor",
+      "designRoute": "#/system/control/brief",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.reports",
+      "system": "control",
+      "title": "Management views",
+      "designRoute": "#/system/control/reports",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.activity",
+      "system": "control",
+      "title": "Coordination history",
+      "designRoute": "#/system/control/activity",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.settings",
+      "system": "control",
+      "title": "View preferences",
+      "designRoute": "#/system/control/settings",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "control.access",
+      "system": "control",
+      "title": "Projection access",
+      "designRoute": "#/system/control/access",
+      "actualSystemEntry": "/control",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.overview",
+      "system": "commerce",
+      "title": "Commerce desk",
+      "designRoute": "#/system/commerce/overview",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.records",
+      "system": "commerce",
+      "title": "Orders",
+      "designRoute": "#/system/commerce/records",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.detail",
+      "system": "commerce",
+      "title": "Order workspace",
+      "designRoute": "#/system/commerce/detail",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.quote",
+      "system": "commerce",
+      "title": "Quote builder",
+      "designRoute": "#/system/commerce/quote",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.quote-review",
+      "system": "commerce",
+      "title": "Quote review",
+      "designRoute": "#/system/commerce/quote-review",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.recipients",
+      "system": "commerce",
+      "title": "Order recipient contact",
+      "designRoute": "#/system/commerce/recipients",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.payment-view",
+      "system": "commerce",
+      "title": "Deposit & remaining balance",
+      "designRoute": "#/system/commerce/payment-view",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.procurement",
+      "system": "commerce",
+      "title": "Procurement eligibility",
+      "designRoute": "#/system/commerce/procurement",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.fulfillment",
+      "system": "commerce",
+      "title": "Fulfillment requests",
+      "designRoute": "#/system/commerce/fulfillment",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.exceptions",
+      "system": "commerce",
+      "title": "Commercial exceptions",
+      "designRoute": "#/system/commerce/exceptions",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "commerce.policies",
+      "system": "commerce",
+      "title": "Policy questions",
+      "designRoute": "#/system/commerce/policies",
+      "actualSystemEntry": "/commerce",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.overview",
+      "system": "finance",
+      "title": "Financial review desk",
+      "designRoute": "#/system/finance/overview",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.transactions",
+      "system": "finance",
+      "title": "Transaction register",
+      "designRoute": "#/system/finance/transactions",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.detail",
+      "system": "finance",
+      "title": "Movement evidence",
+      "designRoute": "#/system/finance/detail",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.proofs",
+      "system": "finance",
+      "title": "Payment evidence queue",
+      "designRoute": "#/system/finance/proofs",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.collection",
+      "system": "finance",
+      "title": "Collection review form",
+      "designRoute": "#/system/finance/collection",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.reconciliation",
+      "system": "finance",
+      "title": "Reconciliation workspace",
+      "designRoute": "#/system/finance/reconciliation",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.refunds",
+      "system": "finance",
+      "title": "Refund review",
+      "designRoute": "#/system/finance/refunds",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.balances",
+      "system": "finance",
+      "title": "Remaining balances",
+      "designRoute": "#/system/finance/balances",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.closing",
+      "system": "finance",
+      "title": "Period review",
+      "designRoute": "#/system/finance/closing",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.reports",
+      "system": "finance",
+      "title": "Financial reports",
+      "designRoute": "#/system/finance/reports",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "finance.schema-review",
+      "system": "finance",
+      "title": "Account relationship review",
+      "designRoute": "#/system/finance/schema-review",
+      "actualSystemEntry": "/finance",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.overview",
+      "system": "catalogue",
+      "title": "Definition studio",
+      "designRoute": "#/system/catalogue/overview",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.products",
+      "system": "catalogue",
+      "title": "Product library",
+      "designRoute": "#/system/catalogue/products",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.detail",
+      "system": "catalogue",
+      "title": "Product definition",
+      "designRoute": "#/system/catalogue/detail",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.create",
+      "system": "catalogue",
+      "title": "New definition",
+      "designRoute": "#/system/catalogue/create",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.variants",
+      "system": "catalogue",
+      "title": "Variant matrix",
+      "designRoute": "#/system/catalogue/variants",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.media",
+      "system": "catalogue",
+      "title": "Media references",
+      "designRoute": "#/system/catalogue/media",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.taxonomy",
+      "system": "catalogue",
+      "title": "Taxonomy tree",
+      "designRoute": "#/system/catalogue/taxonomy",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.attributes",
+      "system": "catalogue",
+      "title": "Attribute dictionary",
+      "designRoute": "#/system/catalogue/attributes",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.quality",
+      "system": "catalogue",
+      "title": "Definition approval",
+      "designRoute": "#/system/catalogue/quality",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.archive",
+      "system": "catalogue",
+      "title": "Archive impact",
+      "designRoute": "#/system/catalogue/archive",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "catalogue.activity",
+      "system": "catalogue",
+      "title": "Definition history",
+      "designRoute": "#/system/catalogue/activity",
+      "actualSystemEntry": "/catalogue",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.overview",
+      "system": "inventory",
+      "title": "Stock operations",
+      "designRoute": "#/system/inventory/overview",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.records",
+      "system": "inventory",
+      "title": "Stock by SKU",
+      "designRoute": "#/system/inventory/records",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.detail",
+      "system": "inventory",
+      "title": "SKU stock ledger",
+      "designRoute": "#/system/inventory/detail",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.reservations",
+      "system": "inventory",
+      "title": "Reservation queue",
+      "designRoute": "#/system/inventory/reservations",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.movements",
+      "system": "inventory",
+      "title": "Movement journal",
+      "designRoute": "#/system/inventory/movements",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.receiving",
+      "system": "inventory",
+      "title": "Inbound handoff",
+      "designRoute": "#/system/inventory/receiving",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.count",
+      "system": "inventory",
+      "title": "Stock count",
+      "designRoute": "#/system/inventory/count",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.variance",
+      "system": "inventory",
+      "title": "Count variance review",
+      "designRoute": "#/system/inventory/variance",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.locations",
+      "system": "inventory",
+      "title": "Location directory",
+      "designRoute": "#/system/inventory/locations",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.reports",
+      "system": "inventory",
+      "title": "Availability & aging",
+      "designRoute": "#/system/inventory/reports",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "inventory.settings",
+      "system": "inventory",
+      "title": "Inventory controls",
+      "designRoute": "#/system/inventory/settings",
+      "actualSystemEntry": "/inventory",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.overview",
+      "system": "purchasing",
+      "title": "Purchasing desk",
+      "designRoute": "#/system/purchasing/overview",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.needs",
+      "system": "purchasing",
+      "title": "Procurement needs",
+      "designRoute": "#/system/purchasing/needs",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.suppliers",
+      "system": "purchasing",
+      "title": "Supplier directory",
+      "designRoute": "#/system/purchasing/suppliers",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.detail",
+      "system": "purchasing",
+      "title": "Purchase order workspace",
+      "designRoute": "#/system/purchasing/detail",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.create",
+      "system": "purchasing",
+      "title": "Draft purchase order",
+      "designRoute": "#/system/purchasing/create",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.review",
+      "system": "purchasing",
+      "title": "Purchase authorization",
+      "designRoute": "#/system/purchasing/review",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.receipts",
+      "system": "purchasing",
+      "title": "Receiving worklist",
+      "designRoute": "#/system/purchasing/receipts",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.receipt",
+      "system": "purchasing",
+      "title": "Receive goods",
+      "designRoute": "#/system/purchasing/receipt",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.variance",
+      "system": "purchasing",
+      "title": "Receipt variance",
+      "designRoute": "#/system/purchasing/variance",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.handoffs",
+      "system": "purchasing",
+      "title": "Inventory handoffs",
+      "designRoute": "#/system/purchasing/handoffs",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "purchasing.reports",
+      "system": "purchasing",
+      "title": "Supplier & receipt analysis",
+      "designRoute": "#/system/purchasing/reports",
+      "actualSystemEntry": "/purchasing",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.overview",
+      "system": "logistics",
+      "title": "Fulfillment control",
+      "designRoute": "#/system/logistics/overview",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.records",
+      "system": "logistics",
+      "title": "Fulfillment queue",
+      "designRoute": "#/system/logistics/records",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.detail",
+      "system": "logistics",
+      "title": "Shipment workspace",
+      "designRoute": "#/system/logistics/detail",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.pick",
+      "system": "logistics",
+      "title": "Pick & pack checklist",
+      "designRoute": "#/system/logistics/pick",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.dispatch",
+      "system": "logistics",
+      "title": "Dispatch review",
+      "designRoute": "#/system/logistics/dispatch",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.tracking",
+      "system": "logistics",
+      "title": "Tracking timeline",
+      "designRoute": "#/system/logistics/tracking",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.exceptions",
+      "system": "logistics",
+      "title": "Delivery exceptions",
+      "designRoute": "#/system/logistics/exceptions",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.address",
+      "system": "logistics",
+      "title": "Address clarification",
+      "designRoute": "#/system/logistics/address",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.returns",
+      "system": "logistics",
+      "title": "Return coordination",
+      "designRoute": "#/system/logistics/returns",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.reports",
+      "system": "logistics",
+      "title": "Delivery performance",
+      "designRoute": "#/system/logistics/reports",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "logistics.settings",
+      "system": "logistics",
+      "title": "Carrier configuration review",
+      "designRoute": "#/system/logistics/settings",
+      "actualSystemEntry": "/logistics",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.overview",
+      "system": "crm",
+      "title": "Relationship desk",
+      "designRoute": "#/system/crm/overview",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.records",
+      "system": "crm",
+      "title": "Relationships",
+      "designRoute": "#/system/crm/records",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.detail",
+      "system": "crm",
+      "title": "Relationship workspace",
+      "designRoute": "#/system/crm/detail",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.create",
+      "system": "crm",
+      "title": "New relationship",
+      "designRoute": "#/system/crm/create",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.contacts",
+      "system": "crm",
+      "title": "Contact directory",
+      "designRoute": "#/system/crm/contacts",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.tasks",
+      "system": "crm",
+      "title": "Tasks & follow-ups",
+      "designRoute": "#/system/crm/tasks",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.activity",
+      "system": "crm",
+      "title": "Activity timeline",
+      "designRoute": "#/system/crm/activity",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.notes",
+      "system": "crm",
+      "title": "Relationship notes",
+      "designRoute": "#/system/crm/notes",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.links",
+      "system": "crm",
+      "title": "Explicit reference links",
+      "designRoute": "#/system/crm/links",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.contact-edit",
+      "system": "crm",
+      "title": "Contact editor",
+      "designRoute": "#/system/crm/contact-edit",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "crm.settings",
+      "system": "crm",
+      "title": "Follow-up preferences",
+      "designRoute": "#/system/crm/settings",
+      "actualSystemEntry": "/crm",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.overview",
+      "system": "discovery",
+      "title": "Discovery lab",
+      "designRoute": "#/system/discovery/overview",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.search",
+      "system": "discovery",
+      "title": "Source search",
+      "designRoute": "#/system/discovery/search",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.detail",
+      "system": "discovery",
+      "title": "Observation evidence",
+      "designRoute": "#/system/discovery/detail",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.compare",
+      "system": "discovery",
+      "title": "Candidate comparison",
+      "designRoute": "#/system/discovery/compare",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.shortlist",
+      "system": "discovery",
+      "title": "Research shortlist",
+      "designRoute": "#/system/discovery/shortlist",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.catalogue-handoff",
+      "system": "discovery",
+      "title": "Definition proposal",
+      "designRoute": "#/system/discovery/catalogue-handoff",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.quote-handoff",
+      "system": "discovery",
+      "title": "Commercial request",
+      "designRoute": "#/system/discovery/quote-handoff",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.quality",
+      "system": "discovery",
+      "title": "Source quality review",
+      "designRoute": "#/system/discovery/quality",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.runs",
+      "system": "discovery",
+      "title": "Research run history",
+      "designRoute": "#/system/discovery/runs",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.reports",
+      "system": "discovery",
+      "title": "Discovery insights",
+      "designRoute": "#/system/discovery/reports",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "discovery.settings",
+      "system": "discovery",
+      "title": "Source policy questions",
+      "designRoute": "#/system/discovery/settings",
+      "actualSystemEntry": "/discovery",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.overview",
+      "system": "aywebs-ops",
+      "title": "Execution desk",
+      "designRoute": "#/system/aywebs-ops/overview",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.queue",
+      "system": "aywebs-ops",
+      "title": "Purchase execution queue",
+      "designRoute": "#/system/aywebs-ops/queue",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.detail",
+      "system": "aywebs-ops",
+      "title": "Execution workspace",
+      "designRoute": "#/system/aywebs-ops/detail",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.capture",
+      "system": "aywebs-ops",
+      "title": "Capture inspection",
+      "designRoute": "#/system/aywebs-ops/capture",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.checklist",
+      "system": "aywebs-ops",
+      "title": "Execution checklist",
+      "designRoute": "#/system/aywebs-ops/checklist",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.exceptions",
+      "system": "aywebs-ops",
+      "title": "Operational exceptions",
+      "designRoute": "#/system/aywebs-ops/exceptions",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.proof",
+      "system": "aywebs-ops",
+      "title": "Receipt evidence",
+      "designRoute": "#/system/aywebs-ops/proof",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.handoff",
+      "system": "aywebs-ops",
+      "title": "Fulfillment handoff",
+      "designRoute": "#/system/aywebs-ops/handoff",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.health",
+      "system": "aywebs-ops",
+      "title": "Capture health",
+      "designRoute": "#/system/aywebs-ops/health",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.history",
+      "system": "aywebs-ops",
+      "title": "Execution history",
+      "designRoute": "#/system/aywebs-ops/history",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "aywebs-ops.settings",
+      "system": "aywebs-ops",
+      "title": "Execution safeguards",
+      "designRoute": "#/system/aywebs-ops/settings",
+      "actualSystemEntry": "/aywebs-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.overview",
+      "system": "cms",
+      "title": "Editorial studio",
+      "designRoute": "#/system/cms/overview",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.news",
+      "system": "cms",
+      "title": "News library",
+      "designRoute": "#/system/cms/news",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.editor",
+      "system": "cms",
+      "title": "Editorial editor",
+      "designRoute": "#/system/cms/editor",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.reels",
+      "system": "cms",
+      "title": "Reels studio",
+      "designRoute": "#/system/cms/reels",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.stories",
+      "system": "cms",
+      "title": "Stories storyboard",
+      "designRoute": "#/system/cms/stories",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.hero",
+      "system": "cms",
+      "title": "Hero publication set",
+      "designRoute": "#/system/cms/hero",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.media",
+      "system": "cms",
+      "title": "Media library",
+      "designRoute": "#/system/cms/media",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.calendar",
+      "system": "cms",
+      "title": "Publication calendar",
+      "designRoute": "#/system/cms/calendar",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.review",
+      "system": "cms",
+      "title": "Publication review",
+      "designRoute": "#/system/cms/review",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.archive",
+      "system": "cms",
+      "title": "Archive & expiry",
+      "designRoute": "#/system/cms/archive",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "cms.settings",
+      "system": "cms",
+      "title": "Editorial governance",
+      "designRoute": "#/system/cms/settings",
+      "actualSystemEntry": "/cms",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.overview",
+      "system": "merchant-ops",
+      "title": "Merchant scope review",
+      "designRoute": "#/system/merchant-ops/overview",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.records",
+      "system": "merchant-ops",
+      "title": "Merchant concepts",
+      "designRoute": "#/system/merchant-ops/records",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.detail",
+      "system": "merchant-ops",
+      "title": "Merchant concept profile",
+      "designRoute": "#/system/merchant-ops/detail",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.intake",
+      "system": "merchant-ops",
+      "title": "Intake concept",
+      "designRoute": "#/system/merchant-ops/intake",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.catalogue",
+      "system": "merchant-ops",
+      "title": "Contribution review concept",
+      "designRoute": "#/system/merchant-ops/catalogue",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.orders",
+      "system": "merchant-ops",
+      "title": "Merchant order visibility concept",
+      "designRoute": "#/system/merchant-ops/orders",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.issues",
+      "system": "merchant-ops",
+      "title": "Merchant support concept",
+      "designRoute": "#/system/merchant-ops/issues",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.settlement",
+      "system": "merchant-ops",
+      "title": "Settlement boundary review",
+      "designRoute": "#/system/merchant-ops/settlement",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.reports",
+      "system": "merchant-ops",
+      "title": "Merchant reporting concept",
+      "designRoute": "#/system/merchant-ops/reports",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.access",
+      "system": "merchant-ops",
+      "title": "Merchant access options",
+      "designRoute": "#/system/merchant-ops/access",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "merchant-ops.settings",
+      "system": "merchant-ops",
+      "title": "Owner decision checklist",
+      "designRoute": "#/system/merchant-ops/settings",
+      "actualSystemEntry": "/merchant-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.overview",
+      "system": "ads-ops",
+      "title": "Advertising scope review",
+      "designRoute": "#/system/ads-ops/overview",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.campaigns",
+      "system": "ads-ops",
+      "title": "Campaign concepts",
+      "designRoute": "#/system/ads-ops/campaigns",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.detail",
+      "system": "ads-ops",
+      "title": "Campaign concept workspace",
+      "designRoute": "#/system/ads-ops/detail",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.brief",
+      "system": "ads-ops",
+      "title": "Campaign brief concept",
+      "designRoute": "#/system/ads-ops/brief",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.creative",
+      "system": "ads-ops",
+      "title": "Creative review concept",
+      "designRoute": "#/system/ads-ops/creative",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.audience",
+      "system": "ads-ops",
+      "title": "Consent & audience questions",
+      "designRoute": "#/system/ads-ops/audience",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.experiments",
+      "system": "ads-ops",
+      "title": "Experiment comparison concept",
+      "designRoute": "#/system/ads-ops/experiments",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.review",
+      "system": "ads-ops",
+      "title": "Launch governance concept",
+      "designRoute": "#/system/ads-ops/review",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.reports",
+      "system": "ads-ops",
+      "title": "Measurement concept",
+      "designRoute": "#/system/ads-ops/reports",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.history",
+      "system": "ads-ops",
+      "title": "Change review concept",
+      "designRoute": "#/system/ads-ops/history",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "ads-ops.settings",
+      "system": "ads-ops",
+      "title": "Advertising decision checklist",
+      "designRoute": "#/system/ads-ops/settings",
+      "actualSystemEntry": "/ads-ops",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.overview",
+      "system": "intelligence",
+      "title": "Analysis workspace",
+      "designRoute": "#/system/intelligence/overview",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.reports",
+      "system": "intelligence",
+      "title": "Analysis library",
+      "designRoute": "#/system/intelligence/reports",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.detail",
+      "system": "intelligence",
+      "title": "Metric detail",
+      "designRoute": "#/system/intelligence/detail",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.explore",
+      "system": "intelligence",
+      "title": "Exploration canvas",
+      "designRoute": "#/system/intelligence/explore",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.funnel",
+      "system": "intelligence",
+      "title": "Journey analysis",
+      "designRoute": "#/system/intelligence/funnel",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.quality",
+      "system": "intelligence",
+      "title": "Data quality review",
+      "designRoute": "#/system/intelligence/quality",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.lineage",
+      "system": "intelligence",
+      "title": "Data lineage",
+      "designRoute": "#/system/intelligence/lineage",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.annotations",
+      "system": "intelligence",
+      "title": "Analyst annotations",
+      "designRoute": "#/system/intelligence/annotations",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.schedules",
+      "system": "intelligence",
+      "title": "Report delivery proposal",
+      "designRoute": "#/system/intelligence/schedules",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.access",
+      "system": "intelligence",
+      "title": "Analytical access scope",
+      "designRoute": "#/system/intelligence/access",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "intelligence.settings",
+      "system": "intelligence",
+      "title": "Metric governance",
+      "designRoute": "#/system/intelligence/settings",
+      "actualSystemEntry": "/intelligence",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.overview",
+      "system": "admin",
+      "title": "Identity governance",
+      "designRoute": "#/system/admin/overview",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.users",
+      "system": "admin",
+      "title": "Identity directory",
+      "designRoute": "#/system/admin/users",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.detail",
+      "system": "admin",
+      "title": "Identity workspace",
+      "designRoute": "#/system/admin/detail",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.user-edit",
+      "system": "admin",
+      "title": "Account profile proposal",
+      "designRoute": "#/system/admin/user-edit",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.memberships",
+      "system": "admin",
+      "title": "System memberships",
+      "designRoute": "#/system/admin/memberships",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.membership-edit",
+      "system": "admin",
+      "title": "Membership change",
+      "designRoute": "#/system/admin/membership-edit",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.roles",
+      "system": "admin",
+      "title": "Roles & capability matrix",
+      "designRoute": "#/system/admin/roles",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.reviews",
+      "system": "admin",
+      "title": "Access review campaign",
+      "designRoute": "#/system/admin/reviews",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.revocation",
+      "system": "admin",
+      "title": "Revocation impact review",
+      "designRoute": "#/system/admin/revocation",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.sessions",
+      "system": "admin",
+      "title": "Session directory",
+      "designRoute": "#/system/admin/sessions",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.authentication",
+      "system": "admin",
+      "title": "Authentication & MFA",
+      "designRoute": "#/system/admin/authentication",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.organization",
+      "system": "admin",
+      "title": "Organization proposal",
+      "designRoute": "#/system/admin/organization",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.audit",
+      "system": "admin",
+      "title": "Access audit trail",
+      "designRoute": "#/system/admin/audit",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.policies",
+      "system": "admin",
+      "title": "Identity policy questions",
+      "designRoute": "#/system/admin/policies",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.mobile-access",
+      "system": "admin",
+      "title": "Mobile access relationship",
+      "designRoute": "#/system/admin/mobile-access",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.notifications",
+      "system": "admin",
+      "title": "Governance notifications",
+      "designRoute": "#/system/admin/notifications",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "admin.settings",
+      "system": "admin",
+      "title": "Admin review checklist",
+      "designRoute": "#/system/admin/settings",
+      "actualSystemEntry": "/admin",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.overview",
+      "system": "platform",
+      "title": "Platform operations",
+      "designRoute": "#/system/platform/overview",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.runtime",
+      "system": "platform",
+      "title": "Runtime identity",
+      "designRoute": "#/system/platform/runtime",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.jobs",
+      "system": "platform",
+      "title": "Jobs & delivery",
+      "designRoute": "#/system/platform/jobs",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.incidents",
+      "system": "platform",
+      "title": "Incident board",
+      "designRoute": "#/system/platform/incidents",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.incident",
+      "system": "platform",
+      "title": "Incident timeline",
+      "designRoute": "#/system/platform/incident",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.backups",
+      "system": "platform",
+      "title": "Backup evidence",
+      "designRoute": "#/system/platform/backups",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.restore",
+      "system": "platform",
+      "title": "Restore rehearsal",
+      "designRoute": "#/system/platform/restore",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.integrations",
+      "system": "platform",
+      "title": "Integration health",
+      "designRoute": "#/system/platform/integrations",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.resources",
+      "system": "platform",
+      "title": "Capacity & disk",
+      "designRoute": "#/system/platform/resources",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.flags",
+      "system": "platform",
+      "title": "Feature containment",
+      "designRoute": "#/system/platform/flags",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "platform.settings",
+      "system": "platform",
+      "title": "Operational safeguards",
+      "designRoute": "#/system/platform/settings",
+      "actualSystemEntry": "/platform",
+      "screenLevelCompletion": "NOT_YET_INDIVIDUALLY_ACCEPTED",
+      "notes": "Existing operations may cover parts of this contract; shared shell is not screen-level completion."
+    },
+    {
+      "id": "mobile.sign-in",
+      "system": "admin-mobile",
+      "title": "Unified sign-in",
+      "designRoute": "#/mobile/sign-in",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.home",
+      "system": "admin-mobile",
+      "title": "Your operational brief",
+      "designRoute": "#/mobile/home",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.systems",
+      "system": "admin-mobile",
+      "title": "Authorized systems",
+      "designRoute": "#/mobile/systems",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.inbox",
+      "system": "admin-mobile",
+      "title": "Operational inbox",
+      "designRoute": "#/mobile/inbox",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.task",
+      "system": "admin-mobile",
+      "title": "Task detail",
+      "designRoute": "#/mobile/task",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.review",
+      "system": "admin-mobile",
+      "title": "Review & confirmation",
+      "designRoute": "#/mobile/review",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.scan",
+      "system": "admin-mobile",
+      "title": "Receive / scan concept",
+      "designRoute": "#/mobile/scan",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.record",
+      "system": "admin-mobile",
+      "title": "Compact record",
+      "designRoute": "#/mobile/record",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.activity",
+      "system": "admin-mobile",
+      "title": "My activity",
+      "designRoute": "#/mobile/activity",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.security",
+      "system": "admin-mobile",
+      "title": "Account & sessions",
+      "designRoute": "#/mobile/security",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.denied",
+      "system": "admin-mobile",
+      "title": "Access changed",
+      "designRoute": "#/mobile/denied",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    },
+    {
+      "id": "mobile.web-handoff",
+      "system": "admin-mobile",
+      "title": "Continue securely on Web",
+      "designRoute": "#/mobile/web-handoff",
+      "screenLevelCompletion": "NATIVE_TASK_SCREEN_NOT_ACCEPTED",
+      "notes": "Initial Android hybrid source is not acceptance of all twelve native task workflows."
+    }
+  ]
+}

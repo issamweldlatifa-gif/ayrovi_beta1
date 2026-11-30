@@ -1,0 +1,36 @@
+{
+  "kind": "ADMIN_APK_BUILD_PREREQUISITES_ONLY",
+  "nativeBuildExecuted": false,
+  "apkProduced": false,
+  "liveHostVerified": false,
+  "productionAcceptance": false,
+  "origin": null,
+  "checks": [
+    {
+      "name": "Explicit HTTPS Admin origin",
+      "status": "BLOCKED",
+      "detail": "Public origin only; no guessed host or embedded credentials. Live origin/build parity must be verified separately."
+    },
+    {
+      "name": "JDK 17 or newer",
+      "status": "BLOCKED",
+      "detail": "Java not available"
+    },
+    {
+      "name": "Android platform 36",
+      "status": "BLOCKED",
+      "detail": "Uses explicit ANDROID_HOME / ANDROID_SDK_ROOT; does not install or modify SDKs."
+    },
+    {
+      "name": "Android build tools 36",
+      "status": "BLOCKED",
+      "detail": "Android SDK build-tools;36.0.0 required for the prepared build job."
+    },
+    {
+      "name": "Existing repository Gradle wrapper",
+      "status": "PASS",
+      "detail": "Reuses existing wrapper; no customer Android source changes."
+    }
+  ],
+  "blocked": 4
+}

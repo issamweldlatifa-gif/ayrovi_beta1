@@ -1,0 +1,106 @@
+{
+  "scope": "SOURCE_TEXT_AND_XML_INSPECTION_ONLY_NOT_NATIVE_EXECUTION",
+  "nativeCompilationExecuted": false,
+  "apkProduced": false,
+  "deviceAcceptance": false,
+  "hostVerified": false,
+  "checks": [
+    {
+      "name": "Only Internet permission declared",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Cleartext and backups disabled",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Only dedicated launcher activity exported; no deep-link filter",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "TLS cancels and no native JavaScript bridge declared",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "WebView debugging, file/content access, mixed content and third-party cookies disabled",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Main documents use system-path policy; no arbitrary origin-only document allowance",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Native form resubmission is refused rather than replayed",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "HTTP/TLS error cannot be overwritten as successful document finish",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Distinct Admin and testing packages; WebView debug remains disabled",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Registry still has exactly sixteen unique system keys",
+      "status": "PASS_SOURCE_ONLY"
+    },
+    {
+      "name": "Official launcher artwork copied byte-identically",
+      "status": "PASS_SOURCE_ONLY"
+    }
+  ],
+  "officialArtwork": [
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "identical": true
+    },
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-ldpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-ldpi/ic_launcher.png",
+      "identical": true
+    },
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "identical": true
+    },
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "identical": true
+    },
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "identical": true
+    },
+    {
+      "path": "apps/admin-android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "source": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "identical": true
+    }
+  ],
+  "inputSha256": {
+    "apps/admin-android/.gitignore": "47594d66624f411133d67fb0c280f1f0a15785c3f04af987822018c67b693d57",
+    "apps/admin-android/README.md": "7472277a87c846d2281c9120deb4c74e0ab61669c1d73d2d26a813010a423ecd",
+    "apps/admin-android/app/build.gradle": "9ad08054614ed9371222d32cd2aee444a56a27b495e2560fb3dae08954f70c96",
+    "apps/admin-android/app/src/main/AndroidManifest.xml": "b1e2c3200c91d26fed86ebd96ca4b3c014e3b8e8b48d14c6b22817b0bb8df2bf",
+    "apps/admin-android/app/src/main/java/app/zayrovi/admin/AdminActivity.java": "37e6a922a4c512a951de9aa14b5c77931191a6a8687d4bb8cf1d1937456581fe",
+    "apps/admin-android/app/src/main/res/mipmap-hdpi/ic_launcher.png": "5a83c90d3ecc6cad44c7c1ee291455a8c844cd974e2767243a065c13f9a54896",
+    "apps/admin-android/app/src/main/res/mipmap-ldpi/ic_launcher.png": "559edda9df18325413df976227a65257c2e6cf8a9df457c2a6cb841b868f3c76",
+    "apps/admin-android/app/src/main/res/mipmap-mdpi/ic_launcher.png": "60e9a497dd8ed9620653caa85ead4fb5ee2450017ef0e9bbc156fc7aa55881d2",
+    "apps/admin-android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": "c96127d1602c707cd0656f05c70d69b65d4f03d403f10dfb3a7e1224d4d52ac0",
+    "apps/admin-android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "99c59ef9ddee21ab83de1381689c5ed605206cd37e37857713fb5c340eded1cf",
+    "apps/admin-android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "7118357956c4f78c355979c9cbfca322662bc264b40e1ad053f323aa98c2b46c",
+    "apps/admin-android/app/src/main/res/values/styles.xml": "49c9e12d65795eef0f7875a89d0bbf4815fdf84b3e4955b153dc4da78f0875ae",
+    "apps/admin-android/build.gradle": "d477395d9a7258396f1637cbecee83a172a596662709dbef5c5b8f3357141821",
+    "apps/admin-android/gradle.properties": "a941af85af0d2f6b7ad43b7012fa7af6d9a15de4c38318c2ca3a9e81cf6fb4d8",
+    "apps/admin-android/gradlew": "d49febf0470ce0d3482a57d7df093d20d880c46218614dffee020e6ac49c01ed",
+    "apps/admin-android/settings.gradle": "c03a76f6bb84790d50447ac5e5c53f63239d1e0f19b15679e5ea534f46b72045",
+    "docs/design/zayrovi-experience-dossier/content/design-tokens.json": "a0d92c1e9b0ff8a733f35b29488c8119cecdd5bc6b919ae6264a3fbd81df21a9",
+    "scripts/architecture/check_admin_android_source.py": "5ba538cd73c2377571a057d7f6201a2c086fbfba6b5c83ef7d20fb818fbcd274",
+    "shared/independentSystems.ts": "3dd280822831551cc26e7ed23b14867e41c4d9764bead1618603edc296b4d494"
+  }
+}

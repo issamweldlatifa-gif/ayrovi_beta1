@@ -284,6 +284,8 @@ export interface ErpPermissionRouteOptions {
   resourceType?: string | null;
   /** When true, a missing ERP grant does not deny: legacy decides (default true). */
   permissive?: boolean;
+  /** Opt-in sequencing only: do not write session activity before the permission decision. */
+  deferSessionActivity?: boolean;
 }
 
 declare global {
@@ -305,7 +307,7 @@ export function requireErpPermission(db: QatafoDatabase, options: ErpPermissionR
   const moduleName = options.module ?? 'core';
   const actionName = options.action ?? 'read';
   return (req: Request, res: Response, next: NextFunction) => {
-    const identity = resolveAdmin(db, req);
+    const identity = resolveAdmin(db, req, { touchSession: !options.deferSessionActivity });
     if (!identity) return res.status(401).json({ success: false, error: 'Session administrateur invalide ou expirée.' });
     if (options.legacy && !hasPermission(identity.role, options.legacy)) {
       return res.status(403).json({ success: false, error: 'Vous ne disposez pas de cette permission.' });
@@ -321,6 +323,9 @@ export function requireErpPermission(db: QatafoDatabase, options: ErpPermissionR
       });
       return res.status(403).json({ success: false, code: 'ERP_PERMISSION_DENIED', error: 'Permission ERP insuffisante pour cette action.' });
     }
+    // Catalogue opts in: session activity follows successful authorization. Existing
+    // callers retain their original resolution/touch ordering and permission policy.
+    if (options.deferSessionActivity) resolveAdmin(db, req);
     (req as Request & { admin?: unknown }).admin = identity;
     req.erpEmployee = employee;
     req.erpAuditContext = { employee, requestId: (req as Request & { requestId?: string }).requestId ?? null, sessionId: identity.id, userAgent: identity.csrfToken ? String(req.headers['user-agent'] || '').slice(0, 300) : null };

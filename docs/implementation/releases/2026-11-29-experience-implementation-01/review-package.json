@@ -1,0 +1,11 @@
+{
+  "kind": "PARTIAL_ENGINEERING_REVIEW_NOT_DEPLOYMENT_OR_APK",
+  "path": "build-out/experience-implementation-20261129-01/ZAYROVI-Experience-Implementation-01-Review.zip",
+  "sha256": "289b84ec30c2206d2c58e7296c4fa5273119d1c55b60d91cd274ac2f20583fac",
+  "bytes": 920237,
+  "files": 79,
+  "archiveVerified": true,
+  "apkIncluded": false,
+  "runtimeDataIncluded": false,
+  "standaloneOrDeployable": false
+}

@@ -2,9 +2,10 @@ import { publicCatalogStockConfirmed } from './publicSearch';
 /**
  * ZAYROVI Catalogue (P2.1) — back-office API.
  *
- * Mounted at `/api/admin/catalogue` inside the existing admin router, so it inherits the
- * session cookie (`Path=/api/admin`) and nothing here is reachable anonymously. Every
- * route composes two existing guards instead of a new one: `requireAdmin(db)` for the
+ * Mounted at `/api/admin/catalogue` inside the existing admin router; the cookie's
+ * Path is NOT an authorization guard. Every declared route (including health)
+ * explicitly composes the existing guards before any Catalogue bootstrap:
+ * `requireAdmin(db)` for the
  * session + the CSRF rule on writes, then the ERP permission engine for
  * `catalog:<action>` on the right resource (refusal audited, see erp-core/permissions).
  *
@@ -17,7 +18,7 @@ import { publicCatalogStockConfirmed } from './publicSearch';
  * archives. Media references are the only rows that truly disappear, and they never touch
  * the file itself.
  */
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request, type Response, type NextFunction } from 'express';
 import type { QatafoDatabase } from '../db/database';
 import type { AdminIdentity } from '../admin/auth';
 import { can } from '../erp-core/permissions';
@@ -65,17 +66,23 @@ function answer(res: Response, result: { ok: boolean; value?: unknown; code?: st
 export function createCatalogueRouter(db: QatafoDatabase): Router {
   const router = Router();
 
-  // Same boot-on-demand convention as the ERP Core router: whoever mounts the module
-  // gets the schema, the numbering rows and the permission seed, exactly once, and a
-  // failure here must never take the back office down (the constructor already tried).
+  // No router-wide boot: the caller must pass BOTH the session/CSRF guard and
+  // this route's action/resource permission before schema/grant/sequence writes.
+  // In particular a missing grant must not bootstrap itself into an authorization.
   let booted = false;
-  router.use((req, _res, next) => {
-    if (booted || req.path === '/health') return next();
-    booted = true;
-    try { bootstrapCatalogue(db); } catch { /* schema already ensured at boot */ }
-    return next();
-  });
-  router.get('/health', (_req, res) => {
+  const requireReadyCatalogue = (action: string, resourceType: string) => [
+    ...requireCatalogue(db, action, resourceType),
+    (_req: Request, _res: Response, next: NextFunction) => {
+      if (!booted) {
+        booted = true;
+        try { bootstrapCatalogue(db); } catch { /* preserve existing best-effort lazy boot */ }
+      }
+      next();
+    },
+  ];
+  // Preserve the diagnostic payload and explicit bootstrap/error report, but only
+  // for the same product read permission as the Catalogue product list.
+  router.get('/health', ...requireCatalogue(db, 'read', 'product'), (_req, res) => {
     const report = (() => { try { return bootstrapCatalogue(db); } catch (error: any) { return { error: String(error?.message || error) }; } })();
     res.json({ success: true, data: { module: 'catalog', ...report } });
   });
@@ -93,7 +100,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
   };
 
   // ---------- Products ----------
-  router.get('/products', ...requireCatalogue(db, 'read', 'product'), (req, res) => {
+  router.get('/products', ...requireReadyCatalogue('read', 'product'), (req, res) => {
     const data = listProducts(db, {
       search: req.query.search, status: req.query.status, brandId: req.query.brand_id,
       categoryId: req.query.category_id, includeArchived: req.query.include_archived,
@@ -102,7 +109,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     res.json({ success: true, ...data });
   });
 
-  router.get('/products/:id', ...requireCatalogue(db, 'read', 'product'), (req, res) => {
+  router.get('/products/:id', ...requireReadyCatalogue('read', 'product'), (req, res) => {
     const product = getProduct(db, req.params.id);
     if (!product) return answer(res, { ok: false, code: CATALOGUE_ERRORS.PRODUCT_NOT_FOUND, message: 'Produit introuvable.' });
     res.json({
@@ -122,7 +129,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     });
   });
 
-  router.post('/products', ...requireCatalogue(db, 'create', 'product'), (req: CatalogueRequest, res) => {
+  router.post('/products', ...requireReadyCatalogue('create', 'product'), (req: CatalogueRequest, res) => {
     const result = createProduct(db, req.body, {
       actor: actorOf(req), context: catalogueContext(db, req), mayPublish: mayPublish(req),
     });
@@ -130,7 +137,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     res.status(201).json({ success: true, data: result.value });
   });
 
-  router.put('/products/:id', ...requireCatalogue(db, 'update', 'product'), (req: CatalogueRequest, res) => {
+  router.put('/products/:id', ...requireReadyCatalogue('update', 'product'), (req: CatalogueRequest, res) => {
     const result = updateProduct(db, req.params.id, req.body, {
       actor: actorOf(req), context: catalogueContext(db, req), mayPublish: mayPublish(req),
     });
@@ -138,7 +145,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
   });
 
   /** Archive, never delete (see products.ts). */
-  router.delete('/products/:id', ...requireCatalogue(db, 'delete', 'product'), (req: CatalogueRequest, res) => {
+  router.delete('/products/:id', ...requireReadyCatalogue('delete', 'product'), (req: CatalogueRequest, res) => {
     const result = archiveProduct(db, req.params.id, {
       actor: actorOf(req), context: catalogueContext(db, req), reason: typeof req.query.reason === 'string' ? req.query.reason : undefined,
     });
@@ -158,7 +165,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     return product;
   };
 
-  router.get('/content-products', ...requireCatalogue(db, 'read', 'product'), (req, res) => {
+  router.get('/content-products', ...requireReadyCatalogue('read', 'product'), (req, res) => {
     const data = listProducts(db, {
       search: req.query.search, status: req.query.status, visibility: 'CONTENT',
       includeArchived: req.query.include_archived, page: req.query.page, pageSize: req.query.page_size,
@@ -171,7 +178,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     res.json({ success: true, data: rows, pagination: data.pagination });
   });
 
-  router.get('/content-products/:id', ...requireCatalogue(db, 'read', 'product'), (req, res) => {
+  router.get('/content-products/:id', ...requireReadyCatalogue('read', 'product'), (req, res) => {
     const product = contentProductOr404(res, req.params.id);
     if (!product) return;
     res.json({
@@ -185,7 +192,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     });
   });
 
-  router.post('/content-products', ...requireCatalogue(db, 'create', 'product'), (req: CatalogueRequest, res) => {
+  router.post('/content-products', ...requireReadyCatalogue('create', 'product'), (req: CatalogueRequest, res) => {
     const result = createProduct(db, req.body, {
       actor: actorOf(req), context: catalogueContext(db, req), mayPublish: mayPublish(req), visibility: 'CONTENT',
     });
@@ -194,7 +201,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     res.status(201).json({ success: true, data: getProduct(db, result.value.id) ?? result.value });
   });
 
-  router.put('/content-products/:id', ...requireCatalogue(db, 'update', 'product'), (req: CatalogueRequest, res) => {
+  router.put('/content-products/:id', ...requireReadyCatalogue('update', 'product'), (req: CatalogueRequest, res) => {
     if (!contentProductOr404(res, req.params.id)) return;
     const result = updateProduct(db, req.params.id, req.body, {
       actor: actorOf(req), context: catalogueContext(db, req), mayPublish: mayPublish(req),
@@ -203,7 +210,7 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     return answer(res, result.ok ? { ok: true, value: getProduct(db, req.params.id) ?? result.value } : result);
   });
 
-  router.delete('/content-products/:id', ...requireCatalogue(db, 'delete', 'product'), (req: CatalogueRequest, res) => {
+  router.delete('/content-products/:id', ...requireReadyCatalogue('delete', 'product'), (req: CatalogueRequest, res) => {
     if (!contentProductOr404(res, req.params.id)) return;
     const result = archiveProduct(db, req.params.id, {
       actor: actorOf(req), context: catalogueContext(db, req), reason: typeof req.query.reason === 'string' ? req.query.reason : undefined,
@@ -211,55 +218,55 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     return answer(res, result);
   });
 
-  router.get('/products/:id/variants', ...requireCatalogue(db, 'read', 'variant'), (req, res) => {
+  router.get('/products/:id/variants', ...requireReadyCatalogue('read', 'variant'), (req, res) => {
     const product = getProduct(db, req.params.id);
     if (!product) return answer(res, { ok: false, code: CATALOGUE_ERRORS.PRODUCT_NOT_FOUND, message: 'Produit introuvable.' });
     res.json({ success: true, data: listVariants(db, product.id) });
   });
 
-  router.post('/products/:id/variants', ...requireCatalogue(db, 'create', 'variant'), (req: CatalogueRequest, res) => {
+  router.post('/products/:id/variants', ...requireReadyCatalogue('create', 'variant'), (req: CatalogueRequest, res) => {
     const result = createVariant(db, req.params.id, req.body, { actor: actorOf(req), context: catalogueContext(db, req) });
     if (!result.ok) return answer(res, result);
     res.status(201).json({ success: true, data: result.value });
   });
 
-  router.get('/variants/:id', ...requireCatalogue(db, 'read', 'variant'), (req, res) => {
+  router.get('/variants/:id', ...requireReadyCatalogue('read', 'variant'), (req, res) => {
     const variant = getVariant(db, req.params.id);
     if (!variant) return answer(res, { ok: false, code: CATALOGUE_ERRORS.NOT_FOUND, message: 'Variante introuvable.' });
     res.json({ success: true, data: variant });
   });
 
-  router.put('/variants/:id', ...requireCatalogue(db, 'update', 'variant'), (req: CatalogueRequest, res) => {
+  router.put('/variants/:id', ...requireReadyCatalogue('update', 'variant'), (req: CatalogueRequest, res) => {
     return answer(res, updateVariant(db, req.params.id, req.body, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
-  router.delete('/variants/:id', ...requireCatalogue(db, 'delete', 'variant'), (req: CatalogueRequest, res) => {
+  router.delete('/variants/:id', ...requireReadyCatalogue('delete', 'variant'), (req: CatalogueRequest, res) => {
     return answer(res, archiveVariant(db, req.params.id, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
   // ---------- Media ----------
-  router.get('/products/:id/media', ...requireCatalogue(db, 'read', 'product_media'), (req, res) => {
+  router.get('/products/:id/media', ...requireReadyCatalogue('read', 'product_media'), (req, res) => {
     const product = getProduct(db, req.params.id);
     if (!product) return answer(res, { ok: false, code: CATALOGUE_ERRORS.PRODUCT_NOT_FOUND, message: 'Produit introuvable.' });
     res.json({ success: true, data: listMedia(db, product.id) });
   });
 
-  router.post('/products/:id/media', ...requireCatalogue(db, 'create', 'product_media'), (req: CatalogueRequest, res) => {
+  router.post('/products/:id/media', ...requireReadyCatalogue('create', 'product_media'), (req: CatalogueRequest, res) => {
     const result = addMedia(db, req.params.id, req.body, { actor: actorOf(req), context: catalogueContext(db, req) });
     if (!result.ok) return answer(res, result);
     res.status(201).json({ success: true, data: result.value });
   });
 
-  router.put('/media/:id/primary', ...requireCatalogue(db, 'update', 'product_media'), (req: CatalogueRequest, res) => {
+  router.put('/media/:id/primary', ...requireReadyCatalogue('update', 'product_media'), (req: CatalogueRequest, res) => {
     return answer(res, makeMediaPrimary(db, req.params.id, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
-  router.delete('/media/:id', ...requireCatalogue(db, 'delete', 'product_media'), (req: CatalogueRequest, res) => {
+  router.delete('/media/:id', ...requireReadyCatalogue('delete', 'product_media'), (req: CatalogueRequest, res) => {
     return answer(res, removeMedia(db, req.params.id, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
   // ---------- Categories ----------
-  router.get('/categories', ...requireCatalogue(db, 'read', 'category'), (req, res) => {
+  router.get('/categories', ...requireReadyCatalogue('read', 'category'), (req, res) => {
     const tree = categoryTree(db);
     if (String(req.query.shape ?? '').toLowerCase() === 'tree') {
       return res.json({ success: true, data: { flat: tree.flat, tree: tree.tree } });
@@ -267,13 +274,13 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
     res.json({ success: true, data: listCategories(db, { status: req.query.status, includeArchived: req.query.include_archived !== undefined }) });
   });
 
-  router.get('/categories/:id', ...requireCatalogue(db, 'read', 'category'), (req, res) => {
+  router.get('/categories/:id', ...requireReadyCatalogue('read', 'category'), (req, res) => {
     const category = getCategory(db, req.params.id);
     if (!category) return answer(res, { ok: false, code: CATALOGUE_ERRORS.CATEGORY_NOT_FOUND, message: 'Catégorie introuvable.' });
     res.json({ success: true, data: category });
   });
 
-  router.post('/categories', ...requireCatalogue(db, 'create', 'category'), (req: CatalogueRequest, res) => {
+  router.post('/categories', ...requireReadyCatalogue('create', 'category'), (req: CatalogueRequest, res) => {
     const result = createCategory(db, req.body, { actor: actorOf(req), context: catalogueContext(db, req) });
     if (!result.ok) return answer(res, result);
     res.status(201).json({ success: true, data: result.value });
@@ -283,61 +290,61 @@ export function createCatalogueRouter(db: QatafoDatabase): Router {
    * Installe l'arbre international (données) — action EXPLICITE du back-office,
    * jamais au démarrage. Idempotent : ce qui existe n'est ni renommé ni déplacé.
    */
-  router.post('/categories/seed', ...requireCatalogue(db, 'create', 'category'), (req: CatalogueRequest, res) => {
+  router.post('/categories/seed', ...requireReadyCatalogue('create', 'category'), (req: CatalogueRequest, res) => {
     const report = seedInternationalCategories(db, { actor: actorOf(req), context: catalogueContext(db, req) });
     res.status(201).json({ success: true, data: report });
   });
 
-  router.put('/categories/:id', ...requireCatalogue(db, 'update', 'category'), (req: CatalogueRequest, res) => {
+  router.put('/categories/:id', ...requireReadyCatalogue('update', 'category'), (req: CatalogueRequest, res) => {
     return answer(res, updateCategory(db, req.params.id, req.body, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
-  router.delete('/categories/:id', ...requireCatalogue(db, 'delete', 'category'), (req: CatalogueRequest, res) => {
+  router.delete('/categories/:id', ...requireReadyCatalogue('delete', 'category'), (req: CatalogueRequest, res) => {
     return answer(res, archiveCategory(db, req.params.id, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
   // ---------- Brands ----------
-  router.get('/brands', ...requireCatalogue(db, 'read', 'brand'), (req, res) => {
+  router.get('/brands', ...requireReadyCatalogue('read', 'brand'), (req, res) => {
     const data = listBrands(db, { search: req.query.search, status: req.query.status, page: req.query.page, pageSize: req.query.page_size });
     res.json({ success: true, ...data });
   });
 
-  router.get('/brands/:id', ...requireCatalogue(db, 'read', 'brand'), (req, res) => {
+  router.get('/brands/:id', ...requireReadyCatalogue('read', 'brand'), (req, res) => {
     const brand = getBrand(db, req.params.id);
     if (!brand) return answer(res, { ok: false, code: CATALOGUE_ERRORS.BRAND_NOT_FOUND, message: 'Marque introuvable.' });
     res.json({ success: true, data: brand });
   });
 
-  router.post('/brands', ...requireCatalogue(db, 'create', 'brand'), (req: CatalogueRequest, res) => {
+  router.post('/brands', ...requireReadyCatalogue('create', 'brand'), (req: CatalogueRequest, res) => {
     const result = createBrand(db, req.body, { actor: actorOf(req), context: catalogueContext(db, req) });
     if (!result.ok) return answer(res, result);
     res.status(201).json({ success: true, data: result.value });
   });
 
-  router.put('/brands/:id', ...requireCatalogue(db, 'update', 'brand'), (req: CatalogueRequest, res) => {
+  router.put('/brands/:id', ...requireReadyCatalogue('update', 'brand'), (req: CatalogueRequest, res) => {
     return answer(res, updateBrand(db, req.params.id, req.body, { actor: actorOf(req), context: catalogueContext(db, req) }));
   });
 
   // ---------- Attributes (declared, minimal, extensible) ----------
-  router.get('/attributes', ...requireCatalogue(db, 'read', 'product_attribute'), (req, res) => {
+  router.get('/attributes', ...requireReadyCatalogue('read', 'product_attribute'), (req, res) => {
     const appliesTo = String(req.query.applies_to ?? '');
     res.json({ success: true, data: listAttributes(db, appliesTo === 'product' || appliesTo === 'variant' ? appliesTo : undefined) });
   });
 
   /** Installe la matrice d'attributs (données) — explicite, idempotent. */
-  router.post('/attributes/seed', ...requireCatalogue(db, 'create', 'product_attribute'), (req: CatalogueRequest, res) => {
+  router.post('/attributes/seed', ...requireReadyCatalogue('create', 'product_attribute'), (req: CatalogueRequest, res) => {
     const report = seedAttributeMatrix(db, { actor: actorOf(req), context: catalogueContext(db, req) });
     res.status(201).json({ success: true, data: report });
   });
 
-  router.post('/attributes', ...requireCatalogue(db, 'create', 'product_attribute'), (req: CatalogueRequest, res) => {
+  router.post('/attributes', ...requireReadyCatalogue('create', 'product_attribute'), (req: CatalogueRequest, res) => {
     const result = createAttribute(db, req.body, actorOf(req));
     if (!result.ok) return answer(res, result);
     res.status(201).json({ success: true, data: result.value });
   });
 
   // ---------- Vocabulary for the UI (no invented statuses) ----------
-  router.get('/meta', ...requireCatalogue(db, 'read', 'product'), (req, res) => {
+  router.get('/meta', ...requireReadyCatalogue('read', 'product'), (req, res) => {
     // A display hint only: which buttons to grey out. The decision itself is never made
     // here — every write route re-checks through requireCatalogue, so a tampered client
     // cannot gain anything from this payload.

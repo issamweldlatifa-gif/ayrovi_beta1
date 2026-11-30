@@ -1,0 +1,56 @@
+import { randomBytes } from 'node:crypto';
+import type { Response } from 'express';
+import { INDEPENDENT_SYSTEMS, systemCapabilities } from '../../shared/independentSystems';
+import { operationalMarkup, operationalScript } from './operationalUi';
+import { governanceMarkup,governanceScript } from './governanceUi';
+import { systemPresentation } from './presentation';
+import { adminLaunchpadMarkup, adminLaunchpadScript, adminLaunchpadStyles } from './adminLaunchpad';
+import { EXPERIENCE_OFFICIAL_MARK, EXPERIENCE_SYSTEM_VISUALS } from '../../shared/experienceDesign.generated';
+
+/** Real API-connected progressive workspace with the approved visual baseline.
+ * No synthetic dashboard data, automatic grants, customer UI or legacy removal. */
+export function systemPage(res: Response, system: typeof INDEPENDENT_SYSTEMS[number], login: boolean) {
+  const nonce = randomBytes(18).toString('base64url');
+  const config = JSON.stringify({ key: system.key, login, systems: INDEPENDENT_SYSTEMS.map(s => ({ ...s, capabilities: systemCapabilities(s.key), icon: EXPERIENCE_SYSTEM_VISUALS[s.key].icon })) }).replace(/</g, '\\u003c');
+  res.set({ 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; img-src data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'` });
+  res.type('html').send(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZAYROVI ${system.name}</title>
+<style nonce="${nonce}">${systemPresentation}${system.key==='admin'?adminLaunchpadStyles:''}</style>
+<body data-system="${system.key}"><a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<header><a class="system-brand" href="/${system.key}"><img src="${EXPERIENCE_OFFICIAL_MARK}" alt="ZAYROVI"><div><strong dir="ltr">ZAYROVI / ${system.name}</strong><small>هوية مشتركة · وصول خاص بالنظام</small></div></a><button id="logout" class="hidden" type="button">تسجيل الخروج من هذا النظام</button></header>
+<main id="main"><div id="notice" role="status" aria-live="polite"></div>
+<section id="signin" class="login hidden"><span class="tag">${system.id} · دخول ${system.name}</span><h1>مساحة عمل متخصصة.<br>وصول صريح، لا صلاحيات ضمنية.</h1><p>${system.purpose}</p><form id="login-form"><label>البريد المهني<input type="email" name="email" autocomplete="username" required maxlength="254"></label><label>كلمة المرور<input type="password" name="password" autocomplete="current-password" required maxlength="1024"></label><label>رمز التحقق، إن كان مفعّلاً<input name="otp" autocomplete="one-time-code" maxlength="32"></label><button>تسجيل الدخول إلى ${system.name}</button></form><p class="muted">الحساب نفسه لا يمنح عضوية تلقائية هنا. اطلب من مسؤول الهوية منح الوصول لهذا النظام.</p></section>
+<div id="workspace" class="hidden"><div class="workspace-layout"><aside class="workspace-nav" aria-label="أنظمة الهوية الحالية"><h2>أنظمتك المعيّنة</h2><p>عضويات صريحة فقط. كل وجهة تتطلب جلستها وصلاحياتها الخاصة.</p><nav id="assigned-systems" aria-label="التنقل بين الأنظمة المعيّنة"></nav><p class="stage-note">التنقل لا يمنح صلاحية ولا ينقل ملكية البيانات.</p></aside><div class="workspace-content"><section class="workspace-summary"><span class="tag" id="mode"></span><h1>${system.name}</h1><p>${system.purpose}</p><div class="grid"><div><small>المسؤولية المعتمدة</small><p>${system.owns}</p></div><div><small>اعتمادات القراءة</small><p>${system.reads}</p></div></div><p id="identity"></p><p class="session-boundary">الدخول لهذا النظام لا يمنح وصولاً تلقائياً لأي نظام آخر. جميع العمليات تتثبت من الصلاحية على الخادم.</p></section>
+${system.key==='admin'?adminLaunchpadMarkup:''}
+${operationalMarkup(system.key)}
+${system.key==='admin'?governanceMarkup:''}
+<section id="catalogue" class="hidden"><div class="toolbar"><h2>تعريفات المنتجات</h2><input id="search" aria-label="البحث عن منتج" placeholder="اسم، رمز منتج أو SKU"><button id="find">بحث</button></div><p class="muted">تجربة مقارنة للقراءة فقط. السعر إسقاط من المصدر القائم؛ لا تعديل أسعار أو حجز مخزون من هنا.</p><div class="scroll"><table><thead><tr><th>الرمز والاسم</th><th>الماركة / الفئة</th><th>الحالة</th><th>السعر القائم</th><th>التفاصيل</th></tr></thead><tbody id="products"></tbody></table></div><p id="pagination"></p><div class="toolbar"><button id="prev">السابق</button><button id="next">التالي</button></div><pre id="detail"></pre></section>
+<section id="governance" class="hidden"><h2>عضويات الأنظمة</h2><p>تعديل العضوية يلغي جلسات هذا المستخدم في النظام المعني فوراً. لا يغيّر دوره القديم أو يمنحه سلطة مجال غير موجودة.</p><p>ابحث عن المستخدم في سجل المراجعة واختره صراحة قبل تحميل العضوية أو تعديلها.</p><form id="membership-form"><h2>منح أو تعديل وصول صريح</h2><label>المستخدم<select id="member-user" required><option value="">اختر مستخدماً من سجل المراجعة</option></select></label><label>النظام<select id="member-system"></select></label><label>القدرات المحددة<input id="member-capabilities" required></label><label><input type="checkbox" id="member-active" checked> عضوية نشطة</label><label>سبب التعديل<textarea id="member-reason" required minlength="5" maxlength="500"></textarea></label><button>حفظ العضوية وتسجيل التدقيق</button></form></section>
+<section id="not-migrated" class="hidden"><h2>حد الوصول جاهز؛ عمليات المجال لم تُنقل بعد</h2><p>هذه ليست لوحة تشغيل مكتملة أو دليلاً على استقلال النظام. لن تُعرض أرقام تجريبية أو عمليات غير منفذة. تستمر الوظائف القديمة عبر الواجهة القائمة حتى اجتياز بوابات نقل كل وظيفة.</p></section>
+<section><small>انتقال تدريجي، دون حذف البديل القديم.</small><p><a href="/admin/legacy">فتح الإدارة القديمة للتوافق — تتطلب جلستها وصلاحياتها الخاصة</a></p></section></div></div></div></main>
+<script nonce="${nonce}">const config=${config};
+const el=id=>document.getElementById(id), show=id=>el(id).classList.remove('hidden');
+function say(text,tone='info'){const notice=el('notice');notice.textContent=text;notice.dataset.tone=tone;notice.setAttribute('role',tone==='error'?'alert':'status');}
+let csrf='',page=1,lastPage=1;
+function assignedSystems(keys){
+ const selected=new Set(Array.isArray(keys)?keys:[]),nav=el('assigned-systems');nav.replaceChildren();
+ for(const system of config.systems){if(!selected.has(system.key))continue;const a=document.createElement('a');a.className='system-destination';a.dataset.system=system.key;a.href='/'+system.key;if(system.key===config.key)a.setAttribute('aria-current','page');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',system.icon);svg.append(path);const label=document.createElement('span');label.textContent=system.name;const code=document.createElement('small');code.textContent=system.id;a.append(svg,label,code);nav.append(a);}
+}
+async function api(path,options={}){const r=await fetch('/api/systems/'+config.key+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json','x-csrf-token':csrf,...options.headers}});const body=await r.json();if(!r.ok){const error=new Error(body.code||'تعذّر تنفيذ الطلب');error.status=r.status;throw error;}return body.data;}
+function cell(row,text){const td=document.createElement('td');td.textContent=text==null?'—':String(text);row.append(td);return td;}
+function failed(error){
+ if(error.status===401&&!config.login){csrf='';el('workspace').classList.add('hidden');el('logout').classList.add('hidden');location.replace('/'+config.key+'/login');return;}
+ say(error.message==='SYSTEM_SESSION_REQUIRED'?'الجلسة غير متاحة أو ألغيت. سجّل الدخول مجدداً.':error.status===403?'العملية غير مسموحة لهويتك الحالية. '+error.message:error.message,'error');
+}
+el('login-form').onsubmit=async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;say('جارٍ التحقق…');try{await api('/auth/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(event.target)))});location.assign('/'+config.key);}catch(error){failed(error);}finally{button.disabled=false;}};
+el('logout').onclick=async()=>{try{await api('/auth/logout',{method:'POST',body:'{}'});location.assign('/'+config.key+'/login');}catch(error){failed(error);}};
+async function products(){say('جارٍ تحميل التعريفات…');try{const result=await api('/catalogue/products?page='+page+'&search='+encodeURIComponent(el('search').value));el('products').replaceChildren();for(const p of result.items){const row=document.createElement('tr');cell(row,(p.code||p.id)+' · '+p.name);cell(row,(p.brand||'—')+' / '+(p.category||'—'));cell(row,p.status);cell(row,p.price.amount);const button=document.createElement('button');button.textContent='عرض';button.onclick=async()=>{try{el('detail').textContent=JSON.stringify(await api('/catalogue/products/'+encodeURIComponent(p.id)),null,2);}catch(error){failed(error);}};cell(row,'').append(button);el('products').append(row);}lastPage=result.pagination.totalPages;el('pagination').textContent='الصفحة '+page+' / '+lastPage+' · '+result.pagination.total+' منتج';el('prev').disabled=page<=1;el('next').disabled=page>=lastPage;say(result.items.length?'':'لا توجد منتجات مطابقة.');}catch(error){failed(error);}}
+el('find').onclick=()=>{page=1;products();};el('prev').onclick=()=>{if(page>1){page--;products();}};el('next').onclick=()=>{if(page<lastPage){page++;products();}};
+// Fail closed until the revisioned, retry-safe governance editor is initialized.
+el('membership-form').onsubmit=event=>{event.preventDefault();say('انتظر تحميل محرر الوصول.');};
+${operationalScript(system.key)}
+${system.key==='admin'?governanceScript+adminLaunchpadScript:''}
+(async()=>{if(config.login){show('signin');return;}try{const me=await api('/auth/me');csrf=me.csrfToken;assignedSystems(me.memberships);show('workspace');show('logout');el('identity').textContent='المستخدم: '+me.user.name;el('mode').textContent=config.key==='catalogue'?'عمليات التعريفات · نقل تدريجي محمي':config.key==='admin'?'إدارة وصول فعلية':['crm','cms'].includes(config.key)?'عمليات مجال فعلية · نطاق النقل موضح أدناه':'أساس الوصول — النقل التشغيلي غير مكتمل';if(config.key==='catalogue'){await initOperationalWorkspace(me);show('catalogue');await products();}else if(config.key==='admin'){initAdminLaunchpad(me);show('governance');if(!me.capabilities.includes('access:manage'))el('membership-form').classList.add('hidden');for(const s of config.systems){const option=document.createElement('option');option.value=s.key;option.textContent=s.name;el('member-system').append(option);}await initGovernanceReview(me);enableLaunchpadManagement(me.capabilities.includes('access:read')&&me.capabilities.includes('access:manage'));}else if(['crm','cms'].includes(config.key)){await initOperationalWorkspace(me);}else show('not-migrated');}catch(error){if(error.message==='SYSTEM_SESSION_REQUIRED'){location.replace('/'+config.key+'/login');return;}failed(error);}})();
+</script></body></html>`);
+}

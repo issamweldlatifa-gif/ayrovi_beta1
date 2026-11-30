@@ -1,0 +1,7 @@
+{
+  "purpose": "frozen pre-Order02 legacy behavior specimen; comparison only",
+  "source": "src/admin/routes.ts",
+  "sourceSha256": "23f3a9fe5ec5ccd5e5497842129a49c01edb4d022400253665c4ccbabad52e9c",
+  "sanitizerAndDatesBlockSha256": "48caa8c624fb70b27e570da11e2cf3c970f9e97eb98a95cf695216897d3ba9f9",
+  "specimenSha256": "812b360e123922dd4042507fafec335c9dbb53ea1b83b1d8397e9c10cb9e78f3"
+}

@@ -1,3 +1,4 @@
+import { storyMediaSafe } from '../services/storyMediaSafety';
 import path from 'node:path';
 import { dataDirectory, isPublicUploadPath } from '../erp-core/storage';
 import type { QatafoDatabase } from '../db/database';
@@ -27,7 +28,7 @@ export function readShareCard(db: Reader, kind: ShareKind, id: string, now: stri
   const row = selectCard(db, kind, id, now);
   return row && {
     title: row.title.slice(0, 200), title_ar: row.title_ar?.slice(0, 200),
-    description: row.description?.slice(0, 500), description_ar: row.description_ar?.slice(0, 500), image: cardImage(row.image),
+    description: row.description?.slice(0, 500), description_ar: row.description_ar?.slice(0, 500), image: kind === 'story' && !storyMediaSafe(row.image) ? '' : cardImage(row.image),
   };
 }
 

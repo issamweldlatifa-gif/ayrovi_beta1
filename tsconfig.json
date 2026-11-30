@@ -4,6 +4,8 @@
     "module": "commonjs",
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "allowJs": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,

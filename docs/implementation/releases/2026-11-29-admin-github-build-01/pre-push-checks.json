@@ -1,0 +1,28 @@
+{
+  "branch": "arena/073fce74-ayrovi-beta1",
+  "startingHead": "10cca7a34ff01e4982772a976744d856f1ac387c",
+  "reviewedRemoteParent": "227f38de481a2f71c39b9660ad0cbec9f75e2b34",
+  "remoteCommitsPreserved": 79,
+  "reconciliation": "Single-parent implementation commit over reviewed remote tip; only server.ts differed among its 99 changed paths, with additive import/default-off mount. No merge/reset/force push or worktree overwrite.",
+  "changedBytes": 1282435,
+  "secretPatternFindings": [],
+  "credentialsUsedOrStored": false,
+  "customerNativeChangedInCandidate": false,
+  "largeGeneratedDossierArtifactsStaged": false,
+  "workflowYaml": "PASS: parsed with yaml 2.8.2 in ignored tooling cache; unique keys, exact current branch, read-only token, assemble and lint assertions",
+  "sourceInspection": "PASS: python scripts/architecture/check_admin_android_source.py (source only, no local SDK)",
+  "approvedTokens": "PASS: node scripts/build-experience-design.mjs --check",
+  "whitespaceCheck": {
+    "exitCode": 2,
+    "preexistingNonblockingPaths": [
+      "docs/implementation/independent-systems/2026-11-29-g1/evidence/reviewed-excerpts.md",
+      "docs/implementation/independent-systems/2026-11-29-g2-g3-access-foundation/REPORT-AR.md",
+      "src/cms/publicationLifecycle.ts"
+    ],
+    "policy": "Historical exact excerpts/Markdown hard breaks and tested source EOF left unchanged; not represented as a clean whitespace check."
+  },
+  "productionDeploymentAuthorizedByThisPush": false,
+  "renderSkip": "Commit includes [skip render], not [skip ci]",
+  "apkBuiltLocally": false,
+  "changedPathCount": 124
+}

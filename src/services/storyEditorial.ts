@@ -1,3 +1,4 @@
+import { storyMediaReferencesSafe } from './storyMediaSafety';
 import type { QatafoDatabase } from '../db/database';
 import { isStoryId, normalizeStoryEditorial, readStoryEditorial, storyEditorialProductIds } from '../../shared/storyEditorial';
 import { effectiveProductIds, invalidLinkedProducts, MAX_CONTENT_PRODUCTS, normalizeContentProductIds, publicProductsForContent, readContentProductIds } from './contentProducts';
@@ -36,7 +37,7 @@ export function readPublishedStoryEditorial(db: QatafoDatabase, id: unknown, now
   const row = isStoryId(id) ? db.get<any>(`SELECT id,title,title_ar,description,description_ar,media_type,media_url,
     publish_at,expires_at,editorial_json,content_mode,product_id FROM stories
     WHERE id=? AND status='PUBLISHED' AND publish_at<=? AND (expires_at IS NULL OR expires_at>?)`, id, now, now) : null;
-  if (!row) return null;
+  if (!row || !storyMediaReferencesSafe(row)) return null;
   const { editorial_json, content_mode: _mode, product_id: _product, ...story } = row;
   const products = publicProductsForContent(db, 'story', row);
   const references = products.length ? db.all<{ id: string; compare_at_price: number }>(
