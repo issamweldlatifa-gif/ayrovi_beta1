@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — تقرير Phase 4b + 6 (صيغة §16)</title>
+<style>
+:root{--ink:#182033;--muted:#667085;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--red:#b42318;--rbg:#fff0ef;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#1728f5 70%);color:#fff;padding:30px;border-radius:20px}.hero h1{font-size:25px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin:16px 0}
+h2{font-size:19px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 12px}h3{font-size:16px;color:#4321c9;margin:16px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:9px 10px;color:#34405b}td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}.t-red{background:#fff0ef;color:#b42318}
+.notice{padding:13px 17px;border-radius:12px;margin:13px 0;border-right:5px solid #d69b2b;background:#fff5dd}.notice.green{background:#eaf5ee;border-color:#236044}.notice.blue{background:#edf2ff;border-color:#3156d8}
+.footer{text-align:center;color:#7d8493;padding:22px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>تقرير التنفيذ — Phase 4b + Phase 6 (صيغة §16)</h1>
+<p style="margin:6px 0 0;font-size:14px;opacity:.93">ZADM-UIX-EXEC-01 · 30/11/2026 — التقرير يسجّل <b>المنجز فعلياً</b> مع مسارات وcommits ونتائج فحص حقيقية. لا Completed/Verified بلا دليل.</p>
+<div class="meta"><span>Phase 4b ✓</span><span>Phase 6 ✓</span><span>commits: f0fab52 · 5c6ff4b · 1ace48e</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="card">
+<h2>1 — منجز فعلياً في هذه الدفعة</h2>
+<div class="tw"><table>
+<tr><th>البند</th><th>النوع</th><th>الدليل الفعلي</th></tr>
+<tr><td><b>إصلاح G1 (D-09)</b> — <code>catalog:read</code> إذن مسمّى</td><td>Code fix</td><td><code>src/admin/permissions.ts</code> (نوع + منح SUPER_ADMIN/ADMIN فقط) · <code>src/erp-core/permissions.ts</code> (خريطة seed) · اختبار الحارس 16→17 · <b>89/89 PASS</b> (back-office-foundation + admin-permission-boundaries + zayrovi) — الفشل التاريخي الوحيد أُصلح</td></tr>
+<tr><td><b>قوقعة /console</b> (D-10) — Gouvernance centrale</td><td>Code جديد additive</td><td><code>client/src/console/ConsoleApp.tsx</code> + <code>console.css</code> — skin أسود/كوبالت، 13 قسم (8 read-only على endpoints موجودة + 5 Not enabled ببواباتها)، login نفس الجلسة + TOTP، drawer الأذونات المقيدة 403 = Restreint (سلوك حقيقي)، dispatch في <code>admin-main.tsx</code> بلا أي مساس بـAdminApp</td></tr>
+<tr><td>توجيه /console في السطوح</td><td>Code</td><td><code>web/runtime/routes.mjs</code> (/console, /console-build → admin) · <code>tests/web-surfaces.test.ts</code> (+4 paths) · <code>src/server.ts</code> (CSP isAdminSurface يشمل console — frame DENY نفسه)</td></tr>
+<tr><td>ربط tokens في المكان</td><td>Code additive</td><td><code>management-tokens.css</code> + <code>console-tokens.css</code> محمّلين في admin bundle (A-5: لا استهلاك من كود قائم — البناء مرّ بنجاح)</td></tr>
+<tr><td><b>Prototype تفاعلي v1.0</b></td><td>Design deliverable</td><td><code>docs/design/command-uix/ZADM-UIX_Interactive_Prototype_v1.0.html</code> — شنتان mg/cn · 7 شاشات · 8 حالات عرض · 6 viewports · RTL toggle · keyboard/Escape/focus-restore · reduced-motion · بيانات synthetic · صفر network (فحص آلي)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>2 — اختبارات فعلية (أمرت ونُفّذت الآن)</h2>
+<div class="tw"><table>
+<tr><th>الفحص</th><th>النتيجة</th></tr>
+<tr><td><code>vitest</code> — back-office-foundation + admin-permission-boundaries + zayrovi</td><td><span class="tag t-ok">89/89 PASS</span> (قبل الإصلاح: 88/89 — الفشل كان G1)</td></tr>
+<tr><td><code>vitest</code> — web-surfaces + admin-office-design + back-office-shell + foundation + permission-boundaries</td><td><span class="tag t-ok">87/87 PASS</span> (بعد إضافة /console)</td></tr>
+<tr><td><code>tsc -p tsconfig.client.json --noEmit</code></td><td><span class="tag t-ok">PASS</span> (exit 0)</td></tr>
+<tr><td><code>tsc --noEmit</code> (جذر)</td><td><span class="tag t-warn">خطأ واحد pre-existing</span> — <code>tests/independent-systems-foundation.test.ts</code> يستورد JSON غير موجود (فشل معروف من قائمة الجذر الثمانية، لا علاقة لهذه الدفعة)</td></tr>
+<tr><td><code>npm run build:admin</code></td><td><span class="tag t-ok">PASS</span> — admin.html 0.53kB · JS 923KB · CSS 426KB (تحذير chunk-size معلوم، غير حاجز)</td></tr>
+<tr><td>Prototype: HTML parser + JS syntax (node Function) + secrets scan + network scan</td><td><span class="tag t-ok">PASS ×4</span> — صفر network، matches «secret» الوحيدة هي كلمة فرنسية في النص</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>3 — commits ومسارات</h2>
+<div class="tw"><table>
+<tr><th>Commit</th><th>المحتوى</th></tr>
+<tr><td><code>f0fab52</code></td><td>fix(admin): G1 closure — catalog:read (D-09 ratified)</td></tr>
+<tr><td><code>5c6ff4b</code></td><td>feat(console): governance shell on /console (D-10) + tokens binding + routes/CSP</td></tr>
+<tr><td><code>1ace48e</code></td><td>docs(uix): Phase 4b interactive prototype v1.0</td></tr>
+</table></div>
+<p>المسارات: <code>client/src/console/</code> · <code>client/src/design/{management,console}-tokens.css</code> · <code>docs/design/command-uix/</code> (6 تسليمات HTML)</p>
+</div>
+
+<div class="card">
+<h2>4 — تصميم vs تنفيذ (تمييز صريح)</h2>
+<div class="tw"><table>
+<tr><th>الطبقة</th><th>الحالة</th></tr>
+<tr><td>Design tokens + Design System Pack + Spec Pack + Freeze</td><td><span class="tag t-ok">تصميم مجمد v1.0</span> — معتمد بموافقة صريحة 30/11</td></tr>
+<tr><td>/console shell + tokens loading + routes + G1 fix</td><td><span class="tag t-ok">تنفيذ حقيقي في الكود</span> — مختبر ومبني</td></tr>
+<tr><td>الأقسام الـ5 Not enabled في console (memberships/policy/changes/integrations/devices)</td><td><span class="tag t-blue">تصميم مجمد — بوابات IAM/D-04/D-05</span> معروضة ك بطاقات سبب، بلا أزرار وهمية</td></tr>
+<tr><td>Prototype + Showcase</td><td><span class="tag t-warn">prototype فقط</span> — أرقام synthetic، ليست إنتاج</td></tr>
+<tr><td>Phase 7 (شاشة-بشاشة restyle Management) + Phase 8/9 (IAM/migration D-11)</td><td><span class="tag t-red">غير منفذ</span> — ترتيب الأمر؛ 8/9 تبقى ببواباتها الداخلية (تصميم migration + dry-run قبل أي schema)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>5 — قرارات مفتوحة / مخاطر / التالي</h2>
+<h3>قرارات بانتظار تأكيد (العمل يكمل حولها)</h3>
+<p>D-11 (أدوار مخصصة — بوابة migration مع dry-run) · مواصفة IAM الكاملة (Phase 8) · Dossier D01–D12 بنود المنتج/الأمن المستقلة · مسار موبايل الأدمن (12 proposal — تصميم جاهز، بناء native لاحق في دفعة مستقلة).</p>
+<h3>مخاطر مسجلة</h3>
+<div class="tw"><table>
+<tr><th>الخطر</th><th>الحالة</th></tr>
+<tr><td>chunk 923KB في admin bundle (ConsoleApp أضاف حجم)</td><td>معلوم، غير حاجز — code-splitting مطلوب لاحقاً (تحسين، لا حظر)</td></tr>
+<tr><td>صفحة console تخدم بنفس admin.html (dispatch بالمسار)</td><td>مقصود (بدون build entry جديد) — CSP/XFO نفسها، noindex نفسه عبر surface admin</td></tr>
+<tr><td>employees/organization تحتاج users:write → معظم الأدوار ترى Restreint</td><td>سلوك صحيح حسب gates — لا فتح صلاحيات</td></tr>
+</table></div>
+<h3>الخطوة الجاية فوراً (بلا توقف)</h3>
+<p><b>Phase 7</b>: تنفيذ الشاشات شاشة-بشاشة بترتيب الاعتماديات — ربط skin Management فعلياً على مكونات المكتب (admin.css طبقة additive) بدءاً بالـOverview والـCollections، مع صفحات الاختبار الحالية (admin-office-design 4) كحارس نفعي لكل دفعة. ثم Phase 8 (مواصفة IAM كمستند تصميم).</p>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · تقرير §16 — Phase 4b + 6 · 30/11/2026 · بلا أسرار</div>
+</div>
+</body>
+</html>
