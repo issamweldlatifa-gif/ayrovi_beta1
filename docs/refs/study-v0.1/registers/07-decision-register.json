@@ -1,0 +1,24 @@
+[
+  {
+    "id": "DEC-024",
+    "subject": "إعداد دراسة إعادة تصميم الإدارة نحو أنظمة مستقلة",
+    "approval": "APPROVED_STUDY_ONLY",
+    "implementation": "DOCUMENTARY_STUDY_PRODUCED",
+    "verification": "STATIC_DOCUMENTS_ONLY",
+    "owner": "ZAYROVI Owner",
+    "source": "AUTHORITY-AR.md",
+    "supersedes": "Prior one-portal recommendation as study target only; no historical record rewritten",
+    "pending": "Detailed architecture, designs, auth/session policy, routes, implementation and closure all need separate approval"
+  },
+  {
+    "id": "DEC-025",
+    "subject": "16 نظاماً بمداخل وبنى مستقلة وخدمات هوية مشتركة على خادم واحد",
+    "approval": "PROPOSED_NOT_APPROVED",
+    "implementation": "NOT_IMPLEMENTED",
+    "verification": "DESIGN_REVIEW_PENDING; NO_RUNTIME_TEST",
+    "owner": "ZAYROVI Owner",
+    "source": "chapters/03-target-systems.md; chapters/06-entry-and-identity.md",
+    "supersedes": "No approved architecture silently replaced",
+    "pending": "Owner to review architecture in stages; neither portal direction nor study implies approval of all details"
+  }
+]

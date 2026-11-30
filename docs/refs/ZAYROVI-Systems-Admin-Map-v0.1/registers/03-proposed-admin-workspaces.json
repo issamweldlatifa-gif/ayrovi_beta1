@@ -1,0 +1,162 @@
+[
+  {
+    "workspace_id": "WS01",
+    "proposed_label": "لوحة القيادة",
+    "systems": "SYS18",
+    "existing_sections_to_reuse": "dashboard",
+    "boundary": "مؤشرات وروابط وقوائم متابعة مشتقة، لا كتابة مال/مخزون",
+    "current_coverage_gap": "موجودة؛ توسعة المقاييس موثقة لا منفذة",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS02",
+    "proposed_label": "التجارة والطلبات والتسعير",
+    "systems": "SYS03",
+    "existing_sections_to_reuse": "orders; pricing; promos",
+    "boundary": "قواعد الطلب والعرض؛ إجراءات المال والتنفيذ تستدعى من مالكيها",
+    "current_coverage_gap": "موجودة موزعة؛ حدود الحالات تحتاج مراجعة مستقلة",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS03",
+    "proposed_label": "المالية والمدفوعات",
+    "systems": "SYS04",
+    "existing_sections_to_reuse": "reports; orders (payment proofs/actions)",
+    "boundary": "سجل التحصيل والمراجعة والمطابقة والاسترداد وفق التفويض",
+    "current_coverage_gap": "جزئي؛ لا ledger أو settlement كامل مثبت",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS04",
+    "proposed_label": "الكتالوج",
+    "systems": "SYS02",
+    "existing_sections_to_reuse": "catalogue-products; catalogue-categories; catalogue-brands",
+    "boundary": "هوية المنتج والمتغير والتصنيف؛ أسعار/stock عروض مرتبطة لا ملكية",
+    "current_coverage_gap": "موجودة؛ تحفظ الروابط القديمة بدل حذفها",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS05",
+    "proposed_label": "المخزون",
+    "systems": "SYS05",
+    "existing_sections_to_reuse": "inventory; inventory-movements; inventory-stocktakes",
+    "boundary": "متاح/محجوز وحركات وجرد؛ استقبال أوامر مخولة",
+    "current_coverage_gap": "موجودة؛ لا تعاد كميات منفصلة في AYWEBS",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS06",
+    "proposed_label": "المشتريات والموردون",
+    "systems": "SYS06",
+    "existing_sections_to_reuse": "purchasing; purchasing-orders; purchasing-receipts",
+    "boundary": "أوامر شراء وموافقات واستلام جزئي وتنسيق Inventory",
+    "current_coverage_gap": "موجودة؛ فصلها عن طلب بيع العميل",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS07",
+    "proposed_label": "الوصول والتجهيز والتسليم",
+    "systems": "SYS07 SYS08",
+    "existing_sections_to_reuse": "arrival-ingestion; orders (delivery view)",
+    "boundary": "تبويبات مستقلة للمستندات/الوصول وللتجهيز/الشحن؛ لا دمج حالات",
+    "current_coverage_gap": "تجميع مقترح لمسارين مميزين؛ لا نظام WHS خارجي تابع",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS08",
+    "proposed_label": "العملاء والعلاقات والدعم",
+    "systems": "SYS09",
+    "existing_sections_to_reuse": "customers; crm-dashboard; crm-parties; crm-contacts; crm-activities; crm-tasks; crm-issues; assistant-support",
+    "boundary": "ربط الحساب والمستلم والعلاقة وفق DEC-020؛ إظهار الطلب لا امتلاك ماله",
+    "current_coverage_gap": "موجودة؛ فصل arrival عن معنى CRM 360 في التسمية",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS09",
+    "proposed_label": "الاكتشاف ومحركات البحث",
+    "systems": "SYS10 SYS11 SYS12 SYS13 SYS14",
+    "existing_sections_to_reuse": "discovery-sources; discovery-markets; lens-lab; lens-requests; ai-discovery",
+    "boundary": "تبويبات مستقلة للمحركات، مصادر وكلفة وأخطاء؛ لا دمج تنفيذها",
+    "current_coverage_gap": "تغطية متفاوتة؛ تشغيل sourcing request الخادمي غير مثبت",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS10",
+    "proposed_label": "عمليات AYWEBS",
+    "systems": "SYS15",
+    "existing_sections_to_reuse": "aywebs-purchases; dashboard panel",
+    "boundary": "الالتقاط والمتجر والمراجعة والشراء والاستثناءات وروابط الطلبات",
+    "current_coverage_gap": "موجودة جزئياً؛ API أوسع من UI؛ الشحن/التجميع مؤجلان",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS11",
+    "proposed_label": "المحتوى والمجلة والتجارة الاجتماعية",
+    "systems": "SYS16",
+    "existing_sections_to_reuse": "news; magazine-agent; social; stories; hero; lens-section; arrivals; promotions; interface; design",
+    "boundary": "النشر والمراجعة وروابط المنتجات؛ لا checkout جديد أو Ads ضمني",
+    "current_coverage_gap": "موجودة جزئياً؛ Live ليس قدرة مثبتة",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS12",
+    "proposed_label": "التجار — مستقبلية",
+    "systems": "SYS23",
+    "existing_sections_to_reuse": "No dedicated verified workspace",
+    "boundary": "مساحة مقترحة مشروطة بتحديد التاجر والعقود والعزل والتسوية",
+    "current_coverage_gap": "مقدمات موجودة؛ مساحة متكاملة مقترحة لا رابط مفعل",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS13",
+    "proposed_label": "الإعلانات — مستقبلية",
+    "systems": "SYS24",
+    "existing_sections_to_reuse": "Promotional content precursors only",
+    "boundary": "فصل المدفوع والتحريري وقياس وفوترة بعد قرار مستقل",
+    "current_coverage_gap": "مساحة مقترحة؛ ليست تسمية جديدة لpromotions",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS14",
+    "proposed_label": "البيانات والذكاء — مظلة تنقل",
+    "systems": "SYS17 SYS18 SYS21 SYS22",
+    "existing_sections_to_reuse": "ai-discovery; lens-lab; reports; assistant (partial)",
+    "boundary": "وحدات فرعية مستقلة Analytics / AI Core / ZPIC / ZDRE؛ لا نقل ملكيات",
+    "current_coverage_gap": "اقتراح تجميع تنقل فقط؛ ZPIC مخطط وZDRE غير موجود بالنطاق",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS15",
+    "proposed_label": "الهوية والمؤسسة والحوكمة",
+    "systems": "SYS01 SYS20",
+    "existing_sections_to_reuse": "users; erp-permissions; erp-employees; erp-organization; erp-audit; audit; erp-environment",
+    "boundary": "حسابات وأدوار وتدقيق ومؤسسة؛ لا تفويض نشر تلقائي",
+    "current_coverage_gap": "موجودة؛ لا تفترض أن سجلات ERP تعين أشخاص WP00",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  },
+  {
+    "workspace_id": "WS16",
+    "proposed_label": "التشغيل وخدمات المنصة",
+    "systems": "SYS19 SYS20",
+    "existing_sections_to_reuse": "settings; erp-events; operational panels",
+    "boundary": "مهام وإشعارات وملفات ومراقبة ونسخ؛ الفصل عن business configuration",
+    "current_coverage_gap": "جزئي؛ read-only تشخيص لا يطلق backup أو provider مدفوع",
+    "proposal_status": "PROPOSED_NOT_IMPLEMENTED",
+    "url_policy": "No new URL reserved or created. Existing /admin?section= identifiers remain; any URL change requires separate contract/compatibility approval."
+  }
+]

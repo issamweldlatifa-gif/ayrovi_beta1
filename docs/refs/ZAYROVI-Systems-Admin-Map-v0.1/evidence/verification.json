@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-11-29T21:32:36.318020+00:00",
+  "authorization": "DEC-022 — mapping only",
+  "proposal_approval": "DEC-023 PROPOSED",
+  "group_3_order_payment_fulfillment_approval": "NOT APPROVED",
+  "current_declared_workspace_groups": 6,
+  "systems": 24,
+  "proposed_workspaces": 16,
+  "exchange_rows": 16,
+  "review_questions_pending": 5,
+  "source_files_indexed": 38,
+  "svg_xml_and_html_inline_diagrams": 2,
+  "json_csv_equal": true,
+  "system_workspace_data_evidence_references_valid": true,
+  "html_fragment_links_valid": true,
+  "html_external_assets_scripts": false,
+  "preexisting_paths_preserved": 4423,
+  "preexisting_source_and_governance_changes": [],
+  "git_index_head_branch_tracked_diff_unchanged": true,
+  "new_namespace": "docs/governance/wp00/2026-11-29-systems-admin-map-v0.1",
+  "application_or_database_executed": false,
+  "http_provider_or_production_tests": false,
+  "dependencies_installed": false,
+  "source_ui_routes_schema_or_hosting_changed": false,
+  "runtime_permission_verification": false,
+  "browser_visual_check": false,
+  "limits": [
+    "Targeted static source review only, not complete semantic reread or runtime audit.",
+    "workspace declarations are not role-visible live navigation.",
+    "Logical target diagram is proposed organization, not deployed services or new paths.",
+    "No approval inferred for group 3 or full map/closure."
+  ]
+}

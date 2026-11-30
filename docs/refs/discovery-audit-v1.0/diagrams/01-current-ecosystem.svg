@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1120" viewBox="0 0 1560 1120">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#6b7c99" stroke-width="1.5"/></marker></defs>
+<rect width="1560" height="1120" fill="#f3f6fb"/>
+<text x="55" y="58" font-family="DejaVu Sans" font-size="29" fill="#14243c" font-weight="bold">ZAYROVI | Current ecosystem — source-backed view</text>
+<text x="55" y="91" font-family="DejaVu Sans" font-size="16" fill="#536783">Content snapshot 227f38de… | inspection 29 Nov 2026 | source structure, not production verification</text>
+<rect x="55" y="130" width="340" height="133" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="162" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">CUSTOMER ENTRY POINTS</text>
+<text x="74" y="189" font-family="DejaVu Sans" font-size="15" fill="#263d59">Expo / React Native mobile</text>
+<text x="74" y="213" font-family="DejaVu Sans" font-size="15" fill="#263d59">Legacy React customer SPA</text>
+<text x="74" y="237" font-family="DejaVu Sans" font-size="15" fill="#263d59">Older Capacitor Android shell</text>
+<rect x="435" y="130" width="340" height="133" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="454" y="162" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">PUBLIC WEB</text>
+<text x="454" y="189" font-family="DejaVu Sans" font-size="15" fill="#263d59">FR / AR landing build</text>
+<text x="454" y="213" font-family="DejaVu Sans" font-size="15" fill="#263d59">Optional share pages</text>
+<text x="454" y="237" font-family="DejaVu Sans" font-size="15" fill="#263d59">Separate web runtime code</text>
+<rect x="815" y="130" width="340" height="133" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="834" y="162" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">OPERATIONS ENTRY POINT</text>
+<text x="834" y="189" font-family="DejaVu Sans" font-size="15" fill="#263d59">React Admin / Back Office</text>
+<text x="834" y="213" font-family="DejaVu Sans" font-size="15" fill="#263d59">Resource registry + domain pages</text>
+<text x="834" y="237" font-family="DejaVu Sans" font-size="15" fill="#263d59">Admin identity / permissions</text>
+<rect x="1195" y="130" width="310" height="133" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="1214" y="162" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">EXTERNAL STATUS</text>
+<text x="1214" y="189" font-family="DejaVu Sans" font-size="15" fill="#263d59">Providers: configured? unknown</text>
+<text x="1214" y="213" font-family="DejaVu Sans" font-size="15" fill="#263d59">WHS receiver: unverified</text>
+<text x="1214" y="237" font-family="DejaVu Sans" font-size="15" fill="#263d59">Deployment: not contacted</text>
+<path d="M225,263 L225,316" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M985,263 L985,316" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M605,263 L605,316" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="613.0" y="281.5" font-family="DejaVu Sans" font-size="13" fill="#536783">optional share API</text>
+<rect x="55" y="316" width="1450" height="91" rx="12" fill="#dce7f8" stroke="#8ea9d0" stroke-width="2"/>
+<text x="74" y="348" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">ONE EXPRESS COMPOSITION / SHARED SQLITE ACCESS</text>
+<text x="74" y="375" font-family="DejaVu Sans" font-size="15" fill="#263d59">src/server.ts: middleware, route mounts, database/bootstrap, schedulers; modular monolith, not six deployed services</text>
+<rect x="55" y="446" width="340" height="142" rx="12" fill="#ffffff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="478" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">COMMERCE / FINANCE</text>
+<text x="74" y="505" font-family="DejaVu Sans" font-size="15" fill="#263d59">Cart, pricing / FX, quote trust</text>
+<text x="74" y="529" font-family="DejaVu Sans" font-size="15" fill="#263d59">Orders, deposit, transactions</text>
+<text x="74" y="553" font-family="DejaVu Sans" font-size="15" fill="#263d59">State/settlement gaps FP-02–06</text>
+<rect x="425" y="446" width="340" height="142" rx="12" fill="#ffffff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="444" y="478" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">DISCOVERY EXPERIENCES</text>
+<text x="444" y="505" font-family="DejaVu Sans" font-size="15" fill="#263d59">Lens / OCR / enrichment</text>
+<text x="444" y="529" font-family="DejaVu Sans" font-size="15" fill="#263d59">AYWEBS capture / direct shopping</text>
+<text x="444" y="553" font-family="DejaVu Sans" font-size="15" fill="#263d59">Z Sourcing + older SBASE APIs</text>
+<rect x="795" y="446" width="340" height="142" rx="12" fill="#ffffff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="814" y="478" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">OPERATIONS DOMAINS</text>
+<text x="814" y="505" font-family="DejaVu Sans" font-size="15" fill="#263d59">Catalogue / Inventory / Purchasing</text>
+<text x="814" y="529" font-family="DejaVu Sans" font-size="15" fill="#263d59">CRM 360 / Arrival ingestion</text>
+<text x="814" y="553" font-family="DejaVu Sans" font-size="15" fill="#263d59">ERP foundation / CMS / Social</text>
+<rect x="1165" y="446" width="340" height="142" rx="12" fill="#ffffff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="1184" y="478" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">AI CORE + ASSISTANT</text>
+<text x="1184" y="505" font-family="DejaVu Sans" font-size="15" fill="#263d59">Active Responses: Anthropic</text>
+<text x="1184" y="529" font-family="DejaVu Sans" font-size="15" fill="#263d59">Candidate OpenAI registered</text>
+<text x="1184" y="553" font-family="DejaVu Sans" font-size="15" fill="#263d59">Tools / legacy voice boundaries</text>
+<path d="M225,407 L225,446" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M595,407 L595,446" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M965,407 L965,446" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1335,407 L1335,446" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="628" width="710" height="122" rx="12" fill="#e9f5f0" stroke="#9ecbb9" stroke-width="2"/>
+<text x="74" y="660" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">SHARED CAPABILITIES — DISTRIBUTED, PARTIAL</text>
+<text x="74" y="687" font-family="DejaVu Sans" font-size="15" fill="#263d59">Customer/admin auth; private/public storage; media helpers; notifications</text>
+<text x="74" y="711" font-family="DejaVu Sans" font-size="15" fill="#263d59">Funnel + domain events; process metrics; backup/restore scripts</text>
+<rect x="795" y="628" width="710" height="122" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="814" y="660" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">ADAPTERS / EXTERNAL SYSTEMS — NOT LIVE-TESTED</text>
+<text x="814" y="687" font-family="DejaVu Sans" font-size="15" fill="#263d59">SerpApi, shared BrightData scraper, Nexscope, Apify, AI/speech providers</text>
+<text x="814" y="711" font-family="DejaVu Sans" font-size="15" fill="#263d59">Stripe test-only, OAuth/SMS/mail/FCM, FX, DHL tracking, external WHS</text>
+<path d="M595,588 L595,628" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1335,588 L1335,628" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="794" width="710" height="137" rx="12" fill="#e9f5f0" stroke="#9ecbb9" stroke-width="2"/>
+<text x="74" y="826" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">DATA PLANE</text>
+<text x="74" y="853" font-family="DejaVu Sans" font-size="15" fill="#263d59">SQLite: domain namespaces; legacy shared database facade</text>
+<text x="74" y="877" font-family="DejaVu Sans" font-size="15" fill="#263d59">Filesystem: public uploads / private docs / originals / caches</text>
+<text x="74" y="901" font-family="DejaVu Sans" font-size="15" fill="#263d59">Device-local sourcing drafts are not received server requests</text>
+<rect x="795" y="794" width="710" height="137" rx="12" fill="#fff0f0" stroke="#d1a3a3" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="814" y="826" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">CANDIDATES / DEFERRED — NOT BUILT AS FULL SYSTEMS</text>
+<text x="814" y="853" font-family="DejaVu Sans" font-size="15" fill="#263d59">ZPIC unified pipeline: documented + scattered precursors</text>
+<text x="814" y="877" font-family="DejaVu Sans" font-size="15" fill="#263d59">ZDRE independent runtime: NOT FOUND in inspected scope</text>
+<text x="814" y="901" font-family="DejaVu Sans" font-size="15" fill="#263d59">AYWEBS WHS/shipping: 501; accounting/loyalty/gift: planned/demo</text>
+<path d="M410,750 L410,794" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="55" y="1058" font-family="DejaVu Sans" font-size="14" fill="#536783">Solid boxes/arrows: source-backed composition or adapter path, not an assertion of successful behavior.</text>
+<text x="55" y="1081" font-family="DejaVu Sans" font-size="14" fill="#536783">See report sections 2–10 and source IDs S01–S99. Other repositories/branches/production remain explicitly unverified.</text>
+</svg>

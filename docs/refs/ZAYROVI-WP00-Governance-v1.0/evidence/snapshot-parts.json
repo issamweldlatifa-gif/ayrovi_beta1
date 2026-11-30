@@ -1,0 +1,54 @@
+[
+  {
+    "part": 1,
+    "file": "ZAYROVI-Audit-Baseline-20261129-part-01-of-04.zip",
+    "bytes": 43153427,
+    "sha256": "2c3b28a7709f05875d67def88d51e34414a30405ecdb05e108248bc0213a822b",
+    "file_count": 1168,
+    "drive_id": "1a7sjz4LgihO8-H092Cg_UGcnf9Rfwwgq",
+    "drive_view_url": "https://drive.google.com/file/d/1a7sjz4LgihO8-H092Cg_UGcnf9Rfwwgq/view?usp=drivesdk",
+    "availability": "UPLOADED; returned size and MD5 matched local bytes",
+    "drive_download_url": "https://drive.google.com/uc?id=1a7sjz4LgihO8-H092Cg_UGcnf9Rfwwgq&export=download",
+    "drive_returned_md5": "1f6038c7690672e2b99d604963a758ee",
+    "local_md5": "1f6038c7690672e2b99d604963a758ee"
+  },
+  {
+    "part": 2,
+    "file": "ZAYROVI-Audit-Baseline-20261129-part-02-of-04.zip",
+    "bytes": 44298493,
+    "sha256": "03d509b1c96624df07c474ba7c8ddf40ce68eae0b13d8564a57bbb68c2a8836a",
+    "file_count": 989,
+    "drive_id": "1b5pku6xRLWxLa4CevYKlOcV2qIE9qFW-",
+    "drive_view_url": "https://drive.google.com/file/d/1b5pku6xRLWxLa4CevYKlOcV2qIE9qFW-/view?usp=drivesdk",
+    "availability": "UPLOADED; returned size and MD5 matched local bytes",
+    "drive_download_url": "https://drive.google.com/uc?id=1b5pku6xRLWxLa4CevYKlOcV2qIE9qFW-&export=download",
+    "drive_returned_md5": "a333ff38fe2ef4eb03a9bcf9f71d3925",
+    "local_md5": "a333ff38fe2ef4eb03a9bcf9f71d3925"
+  },
+  {
+    "part": 3,
+    "file": "ZAYROVI-Audit-Baseline-20261129-part-03-of-04.zip",
+    "bytes": 42068109,
+    "sha256": "e1c9dab65d027a0db5a6256fd233e147e775d4e558a43b7c501a80d100e38de5",
+    "file_count": 466,
+    "drive_id": "1UJp5AZqWvl-7kcgIFThLoNzKnE6_Y3jU",
+    "drive_view_url": "https://drive.google.com/file/d/1UJp5AZqWvl-7kcgIFThLoNzKnE6_Y3jU/view?usp=drivesdk",
+    "availability": "UPLOADED; returned size and MD5 matched local bytes",
+    "drive_download_url": "https://drive.google.com/uc?id=1UJp5AZqWvl-7kcgIFThLoNzKnE6_Y3jU&export=download",
+    "drive_returned_md5": "cc6372632a8fadecceac305bf94b66be",
+    "local_md5": "cc6372632a8fadecceac305bf94b66be"
+  },
+  {
+    "part": 4,
+    "file": "ZAYROVI-Audit-Baseline-20261129-part-04-of-04.zip",
+    "bytes": 34678585,
+    "sha256": "0860a2bd83d6507b665e6a9807be97dfb964f695951f827aa64a682a0c42f3f0",
+    "file_count": 1722,
+    "drive_id": "1LkgHi0V24syMd38SNjlu05cEoUTtyKEA",
+    "drive_view_url": "https://drive.google.com/file/d/1LkgHi0V24syMd38SNjlu05cEoUTtyKEA/view?usp=drivesdk",
+    "availability": "UPLOADED; returned size and MD5 matched local bytes",
+    "drive_download_url": "https://drive.google.com/uc?id=1LkgHi0V24syMd38SNjlu05cEoUTtyKEA&export=download",
+    "drive_returned_md5": "360799daed1209f2836fa9537adb9e04",
+    "local_md5": "360799daed1209f2836fa9537adb9e04"
+  }
+]

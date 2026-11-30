@@ -1,0 +1,103 @@
+{
+  "reports": {
+    "run-01": {
+      "tests": 245,
+      "passed": 245,
+      "failed": 0,
+      "files": 17,
+      "success": true,
+      "report_sha256": "c007a3258ecf73d0862a830be1e46ecf07f9b060935acb4821fe6b646ebe7c71"
+    },
+    "run-02": {
+      "tests": 251,
+      "passed": 250,
+      "failed": 1,
+      "files": 17,
+      "success": false,
+      "report_sha256": "224451267e7b16d3c9f61162d7f485f74e43c8d6c8e7bc44309889a32cec5c5a",
+      "failure_disposition": "Synthetic employee account inserted after constructor, so next constructor correctly backfilled employee sequence. Fixture now calls existing backfill before measuring. Production constructor untouched; failed evidence retained."
+    },
+    "run-03": {
+      "tests": 252,
+      "passed": 252,
+      "failed": 0,
+      "files": 17,
+      "success": true,
+      "report_sha256": "83a720d49552c7eae9ee31686eb9acaeec1ea2fb6cbe88417ad1c8df6a91314a"
+    },
+    "run-04": {
+      "tests": 257,
+      "passed": 257,
+      "failed": 0,
+      "files": 17,
+      "success": true,
+      "report_sha256": "d76bbf167670fe73ebea57db5b9585b35689b6937c63aa8879dc9c951170046c"
+    },
+    "run-05": {
+      "tests": 260,
+      "passed": 260,
+      "failed": 0,
+      "files": 17,
+      "success": true,
+      "report_sha256": "b0abddb82e397c74e801fe8b4e5754df25935549e13a5c2d7d20732b0096fab9"
+    },
+    "run-06": {
+      "tests": 260,
+      "passed": 260,
+      "failed": 0,
+      "files": 17,
+      "success": true,
+      "report_sha256": "c6e2a5c0ddfd8df6de0c9dccdee28198304121aec9d67ec20d25e1957b4ab3ee"
+    },
+    "catalogue-regression-01": {
+      "tests": 328,
+      "passed": 328,
+      "failed": 0,
+      "files": 19,
+      "success": true,
+      "report_sha256": "caee11a964d3afe2db5c35b93355843270c010ebada7052ba254c158165d70c4"
+    },
+    "consumer-regression-02": {
+      "tests": 138,
+      "passed": 138,
+      "failed": 0,
+      "files": 15,
+      "success": true,
+      "report_sha256": "ff9dcd4a39f08b694a9a1883c4939a0142d532a07994ee82d59435698ad458b1"
+    },
+    "catalogue-regression-02": {
+      "tests": 328,
+      "passed": 328,
+      "failed": 0,
+      "files": 19,
+      "success": true,
+      "report_sha256": "59280e2f78f239e21919998b346e48c6846cb01f261843c04eff53044aff0eea"
+    }
+  },
+  "final_profiles": [
+    "run-06",
+    "catalogue-regression-02",
+    "consumer-regression-02"
+  ],
+  "overlapping_profiles_do_not_sum": true,
+  "python_unittest": {
+    "passed": 25,
+    "log_sha256": "025285f8d1832091f3cdfd028b5ef7534472488c0680ca3b7c730cd057da32f8"
+  },
+  "typescript": {
+    "passed": true,
+    "command": "tsc --noEmit --allowImportingTsExtensions --pretty false",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "server_build": {
+    "passed": true,
+    "command": "npm run build:server",
+    "log_sha256": "0ee76a91ee5cadacd113532ad1a3304fb45d64f44d2bec2bd49e53f2c81d02ed"
+  },
+  "git_diff_check_authorized_tracked_paths": "PASS",
+  "synthetic_only": true,
+  "deployed": false,
+  "real_browser_tested": false,
+  "representative_recovery_tested": false,
+  "public_behavior_real_runtime_verified": false
+}

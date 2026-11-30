@@ -1,0 +1,17 @@
+﻿system_id,name,entry,login,target_status,actual_runtime_status,actual_entry,current_scope,domain_changes
+IS01,ZAYROVI Control,/control,/control/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS02,ZAYROVI Commerce,/commerce,/commerce/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS03,ZAYROVI Finance,/finance,/finance/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS04,ZAYROVI Catalogue,/catalogue,/catalogue/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS05,ZAYROVI Inventory,/inventory,/inventory/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS06,ZAYROVI Purchasing,/purchasing,/purchasing/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS07,ZAYROVI Logistics,/logistics,/logistics/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS08,ZAYROVI CRM,/crm,/crm/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS09,ZAYROVI Discovery,/discovery,/discovery/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS10,ZAYROVI AYWEBS Operations,/aywebs-ops,/aywebs-ops/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS11,ZAYROVI CMS,/cms,/cms/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS12,ZAYROVI Merchant Operations,/merchant-ops,/merchant-ops/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Boundary preparation only,NONE
+IS13,ZAYROVI Ads Operations,/ads-ops,/ads-ops/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Boundary preparation only,NONE
+IS14,ZAYROVI Intelligence,/intelligence,/intelligence/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS15,ZAYROVI Administration,/admin,/admin/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE
+IS16,ZAYROVI Platform Operations,/platform,/platform/login,APPROVED_TARGET_DEC_026,NOT_SEPARATED_NOT_VERIFIED,NOT_IMPLEMENTED_BY_G1,Existing capability inventory; no function moved,NONE

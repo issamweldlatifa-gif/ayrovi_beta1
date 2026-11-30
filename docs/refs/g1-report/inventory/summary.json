@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "source-files": 523,
+    "imports": 2268,
+    "route-candidates": 639,
+    "sql-candidates": 2692,
+    "named-functions": 3041,
+    "side-effect-candidates": 728
+  },
+  "runtime_verified": false,
+  "live_database_inspected": false,
+  "limitations": [
+    "Regex may match comments and non-SQL text; no automatic ownership/permission verdict.",
+    "Dynamic routes, generic resource loops, aliases and inherited middleware require review.",
+    "Named function declarations are not a full function inventory.",
+    "No application imports, DB constructor, environment, secrets, provider or HTTP execution."
+  ]
+}

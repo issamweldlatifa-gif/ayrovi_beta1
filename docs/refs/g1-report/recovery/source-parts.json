@@ -1,0 +1,54 @@
+[
+  {
+    "local_restore_filename": "source-part-01.zip",
+    "drive_name": "ZAYROVI-Independent-Systems-G1-Baseline-20261129-part-01-of-04.zip",
+    "drive_id": "1OvsiKQtL7U3Pm0K7h0Kdl2Ir_afPCZGk",
+    "drive_view_url": "https://drive.google.com/file/d/1OvsiKQtL7U3Pm0K7h0Kdl2Ir_afPCZGk/view?usp=drivesdk",
+    "bytes": 46554281,
+    "sha256": "c5243be3ed6e8aa2d836434c07c281df865a800203abb7f4774c86e23c1e8cc2",
+    "returned_md5": "1992399dd78ef007627a9d35998ff92a",
+    "shared": false,
+    "local_size_and_md5_match": true,
+    "cloud_redownload_tested": false,
+    "local_staging": "Created this task only; may be removed after verified private transfer to avoid large generated Git/snapshot artifacts. Download parts and rename to local_restore_filename when restoring."
+  },
+  {
+    "local_restore_filename": "source-part-02.zip",
+    "drive_name": "ZAYROVI-Independent-Systems-G1-Baseline-20261129-part-02-of-04.zip",
+    "drive_id": "1YLMS36gfvEzBaJxRPaz_fFLy_ioQsYR-",
+    "drive_view_url": "https://drive.google.com/file/d/1YLMS36gfvEzBaJxRPaz_fFLy_ioQsYR-/view?usp=drivesdk",
+    "bytes": 46277953,
+    "sha256": "0716a25666dc53bae657ce1a8ff4ebb3c1afb607468b1c9c5a06fdae7b200418",
+    "returned_md5": "6a06800d67a8038220109d5b96aebade",
+    "shared": false,
+    "local_size_and_md5_match": true,
+    "cloud_redownload_tested": false,
+    "local_staging": "Created this task only; may be removed after verified private transfer to avoid large generated Git/snapshot artifacts. Download parts and rename to local_restore_filename when restoring."
+  },
+  {
+    "local_restore_filename": "source-part-03.zip",
+    "drive_name": "ZAYROVI-Independent-Systems-G1-Baseline-20261129-part-03-of-04.zip",
+    "drive_id": "1EdFMzf_Tn-HC4kh7ffoYI3z9-92Zd1oE",
+    "drive_view_url": "https://drive.google.com/file/d/1EdFMzf_Tn-HC4kh7ffoYI3z9-92Zd1oE/view?usp=drivesdk",
+    "bytes": 46212163,
+    "sha256": "cd00908790c105f4302e9256fd75173c12ab63083a8fbaf263d471e369ceaf26",
+    "returned_md5": "ae1103f541ef1ffed5ee329b026540c5",
+    "shared": false,
+    "local_size_and_md5_match": true,
+    "cloud_redownload_tested": false,
+    "local_staging": "Created this task only; may be removed after verified private transfer to avoid large generated Git/snapshot artifacts. Download parts and rename to local_restore_filename when restoring."
+  },
+  {
+    "local_restore_filename": "source-part-04.zip",
+    "drive_name": "ZAYROVI-Independent-Systems-G1-Baseline-20261129-part-04-of-04.zip",
+    "drive_id": "1K0HXH6EZVRkHAXoVmpbGARLxADy1mnRV",
+    "drive_view_url": "https://drive.google.com/file/d/1K0HXH6EZVRkHAXoVmpbGARLxADy1mnRV/view?usp=drivesdk",
+    "bytes": 26949413,
+    "sha256": "2eb60df094ca5fc90e722fc87127191f03474b126872c1ed23eb75b0d57a65ea",
+    "returned_md5": "85c4f7c7be96a0b258beacaf16371343",
+    "shared": false,
+    "local_size_and_md5_match": true,
+    "cloud_redownload_tested": false,
+    "local_staging": "Created this task only; may be removed after verified private transfer to avoid large generated Git/snapshot artifacts. Download parts and rename to local_restore_filename when restoring."
+  }
+]

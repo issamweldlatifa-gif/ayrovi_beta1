@@ -1,0 +1,578 @@
+﻿file,suite,status,risk_markers,note
+apps/mobile/tests/accessibility.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/account-devices-email-2026-11-12.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/account.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/api-base.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/api.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/assistant.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-add-error-2026-10-25.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-add-to-cart-budget-2026-10-20.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-add-to-cart-flow-2026-10-20.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-aliexpress-live-stability.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-aliexpress-sheet-v2.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-capture-injection.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-group-merge-2026-10-26.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-last-visit.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-local-sheet-2026-10-20.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-mobile-web-2026-10-29.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-price-fallback-2026-10-26.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-product-surface.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-selection-quote-2026-10-23.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-sheet-depth-2026-10-23.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-shein-sheet-v2.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-spa-loading-2026-10-26.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-store-sheet-mode.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-variant-image-2026-10-26.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-variant-matrix-cache.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-variant-page-2026-10-20.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-wordmark-identity.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs-zalando-quote-parity-2026-10-26.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebs.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/aywebsPhase.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/blackFriday.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/brand-colors.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/captureFallback.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/captureFlow.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/cart-unified-view-2026-10-23.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/cart.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/catalog.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/checkout.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/chrome.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/clean-keyboard.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/commentSort.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/comments-keyboard-2026-11-11.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/copy.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/delivery-address.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/design-system.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/device-acceptance.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/device-feedback-2026-11-14.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/device-test-2026-11-15.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/editorial-categories.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/error-boundary-coverage.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/footer.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/format-money.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/gift-card-preview.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/googleOutcome.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/gradle-heap-2026-11-15.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/hero-artwork-palette.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/hero-backdrop.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/heroCarousel.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/heroCarouselLogic.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/heroDemo.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/home-fallback.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/homeCover.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/hooks-order.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/i18n.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/interaction-redesign-2026-11-14.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/journey.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lastAccount.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/layoutLogic.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-abort.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-api.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-camera-contract.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-cart-status.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-detection-and-stream.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-experience-contract.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-focus-geometry.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-home.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-keyboard-2026-10-28.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-media.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-on-device-detection.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-order.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-product-enrichment.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-searching-card.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-selection.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-session.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-sheet.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-title-filter-2026-10-28.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-to-browser-2026-10-23.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lens-view.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/lensStream.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/links.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/loadingSpinner.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/loyalty-demo.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/motion-stability-2026-11-12.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/native-upload.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/navigation-back.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/navigation-motion.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/notifications-link.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ocerex-api.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ocerex-events.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ocerex-flow.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/official-cart-and-reservation-2026-10-29.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/one-blue-button-2026-11-14.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/option-colour.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/order-presentation.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/origin.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/payments.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/preflight.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/pricing.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/product-tile-geometry-2026-11-13.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/productFiche.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/providers.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/publication-look-api.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/publication-video-queue.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/publication-visual-scope.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/queryRetry.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reactions-model.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/readiness.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reel-caption.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reel-video-web.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reelPlaybackTiming.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reelRail.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reelTray.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/reference-publication-layout.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/relativeTime.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sections.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/security-dependency-bridge.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/security-verify.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/server-readiness.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/session-storage-fallback.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/session.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sheet-modal-motion.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sheet-physics.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/social-commerce-cache.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/social.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sonim-and-tabs-nav.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sonim-context.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/sonim-session.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/store-logo-stability.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/store-logos.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/storeEntry.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/storeShopping.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/storesCatalog.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/stories-gallery-layout.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/storiesShowcase.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/tokens.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/accountHub.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/accountSecurity.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/appSettings.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/appSheet.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsAddSheet.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsAliExpressBrowser.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsChoiceSheet.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsInteractiveMerchant.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsReadOnlySheet.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsSheetChoiceValues.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsTab.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/aywebsVariantOptionChips.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/blackFriday.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/brandEntrance.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/brandLogo.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/buttonSystem.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/cartScreen.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/checkoutDelivery.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/cleanCamera.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/cleanKeyboard.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/cleanRecording.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/commentSortMenu.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/contentCache.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/deepLinkRouting.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/errorBoundary.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/footer.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/giftCards.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/heroCarousel.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/highlights.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/homeCover.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/homeCoverDemo.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/homeTabs.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/keyboardAvoider.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/legalScreen.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lensCamera.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lensOnDeviceDetection.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lensProduct.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lensResults.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lensSelection.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/linkedProduct.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/loadingScreen.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/loadingSpinner.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/lookSelection.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/loyalty.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/motion.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/navigationGlyphs.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/officialCartAndReservation.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/officialPublisher.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/ordersAccount.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/personalAccount.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/productScreen.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/productTile.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/publications.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reactionMarks.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelCachedHandoff.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelPlaybackStatus.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelPreferences.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelPreviewActivity.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelPreviewTouch.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelReplyBar.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelTray.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelsShopSection.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/reelsViewer.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/returns.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/savedBoards.ui.test.tsx,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/sessionId.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/sessionResume.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/shellMenu.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/signInEmailCode.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/socialCommerce.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/sonimScreen.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storeBrowser.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storeLogos.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storesScreen.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storiesGallery.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storiesSection.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storyEditorial.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/storyViewerReactions.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/tabsBar.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/variantMatrixSheet.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/zayroviNews.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/ui/zsourcing.ui.test.tsx,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/variant-labels-2026-10-28.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/variantChoice.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/watch-shop-api.test.ts,mobile,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+apps/mobile/tests/webNavigation.test.ts,mobile,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+src/zayrovix/services/lensDeadline.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+src/zayrovix/services/lensStreamClient.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+src/zayrovix/services/productEnrichment.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+src/zayrovix/services/productLinkAdmission.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-bootstrap-security.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-console-upgrade.test.tsx,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-desk.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-media-upload.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-office-design.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-permission-boundaries.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-product-integration-ui.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-read-gates.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-sidebar-wrap-2026-11-13.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-two-factor-console.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-two-factor.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-unified-workspaces.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/admin-workbench.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/adversarial-customer-isolation.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/adversarial-inputs.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ai-architecture-boundaries.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ai-core.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ai-shadow-readiness.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/amazon-product-extraction.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/android-app-links.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/android-shell.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/apple-app-links.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-ai-compatibility.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-category-classification.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-ingestion.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-inline-customer-ui.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-migration.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-operational-fields.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/arrival-warehouse-dispatch.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/article-card-contract.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-attachments.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-composer-events.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-composer-policy.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-conversation-history.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-history-presentation.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-image-preparation.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-text-actions.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-tool-security.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-vision.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant-voice-note.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/assistant.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/audit-gate.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/authenticated-rate-key.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-aliexpress-v2-end-to-end.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-choice-sheet-2026-10-23.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-currency-domains.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-link-2026-10-18.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-recovered-mobile.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-variant-contract.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-amazon-variant-quotes-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-analytics.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-attribute-alignment-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-availability-fallback.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-amazon-zalando-2026-10-25.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-bundles-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-control-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-reader-registry-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-script.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-store-stats.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-strike-2026-10-20.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-capture-unified-envelope-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-catalogue-precise-rejection-2026-10-25.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-catalogue-wave.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-foundation.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-live-device-fixes-2026-10-29.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-luxury-sheet-ae-temu-2026-10-29.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-mobile-web-cross-store-2026-10-29.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-native-reader-routing.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-optional-image.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-page-kind-2026-10-23.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-post-payment-flow.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-post-payment-policy.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-price-integrity.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-published-fields-ui.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-purchase-queue-logic.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-reader-fingerprint.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-resolve-cache.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-resolve-swr.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-selection-capture-2026-11-19.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-selection-shein-temu-ae-2026-11-19.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-sheet-price-2026-10-23.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-shein-temu-adapter-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-shein-v2-end-to-end.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-shopify-platform-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-shopping-journey.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-signed-quote.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-size-picker-2026-10-25.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-store-capabilities.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-store-fixtures.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-store-registry.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-ui-remarks.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-ulta-post-add-modal-2026-10-29.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-unified-cart.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-variant-depth-2026-10-23.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-variant-price-2026-10-23.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-variant-price-matrix-benchmark.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-variant-quotes.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-variant-ui-values-2026-10-28.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-webview-capture.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-woocommerce-platform-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-zalando-color-scope-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-zalando-isolation.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/aywebs-zalando-size-price-2026-10-26.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/back-office-foundation.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/back-office-notification-target.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/back-office-organisation.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/back-office-shell.test.tsx,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/back-office-shortcuts.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/black-friday.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/brand-blue-migration.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/brand-colors-web.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/brand-identity.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/brand-logo-v9.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/brightdata-provider.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/cache-root-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/card-native.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/cart-catalog-price.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/cart-line-identity.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/cart-price-trust.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/catalogue-foundation.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/catalogue-publications.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/catalogue-seed-categories.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/checkout-flow-responsive.test.tsx,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/checkout-order-rules.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/checkout-renders.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/checkout-routing.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/clean-appearance.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/client-product-enrichment.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/color-contrast.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/commerce-core-mixed-cart-e2e.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/content-products.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/crm-customer-integration.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/crm-foundation.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/crm-indexation.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/crm-ui-render.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-account-security-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-account-settings.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-auth-audit-2026-11-11.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-auth-review.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-email-code.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-mobile-session.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-native-oauth-handoff.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-notification-migration.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/customer-password-recovery.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/database-reopen-preservation.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/delivery-modes.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/dependency-compatibility.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/deployment-identity.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/description-hygiene.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/design-primitives.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/design-tokens.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/design-zalando.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/dhl-tracking.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/disk-cache.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-brief.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-comments.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-commerce-policy.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-conversation-scroll.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-feature-identity.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-icon-routing.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-integration.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-lens-drag.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-product-integrity.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-system.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/editorial-voice-ui.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/environment-native-sqlite.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/erp-core-foundation.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/facebook-migration.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/favorites-hearts-2026-11-16.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/fiche-draft.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/fiche-geometry-parity.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/fiche-labels.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/finance-gift-card-lab.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/finance-register.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/footer-payments.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/former-brand-migration.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/funnel-analytics.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/fx-rates.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/gallery-capture.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/global-discovery.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/hardening.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/hero-carousel-admin-flow.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/hero-carousel.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/hero-slide-drafts-logic.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/hero-slide-drafts.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/home-content-cms.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/home-cover.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/homepage-navigation.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/http-timeouts-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/icon-architecture-guard.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/icon-system.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/image-composition.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/image-isolation.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/image-work.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/interface-config.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/inventory-foundation.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/invoice-qr.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/jina-reader.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-camera-entry.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-card-favorites.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-engine-unified.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-feature.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-live-lifecycle.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-live-stock.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-live.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-localize-reliability.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-pipeline-cache-key.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-product-discovery-route.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-product-localization.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-recognition-cache.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-reference-parity.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-results-interaction.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-results.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-selection-geometry.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-serpapi-links.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-signals.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-source-facts.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-stream-deadline.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-text.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-trace-persistence.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens-ui-phase0.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/lens.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/magazine-agent.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/mailer.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/media-links.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/merchant-availability.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/merchant-trust.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/mobile-status-vocabulary.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/native-network-security.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/navigation-history.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/navigation-reference-contract.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ocerex-price-camera.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ocerex-ui.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ocerex.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/official-catalogue-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/official-catalogue-images-2026-11-13.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/official-stories.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/ops-metrics-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/order-notification.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/otp.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/owner-reels.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/page-signals.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/payment-method-configuration.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/payment-methods-tunisia.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/performance-audit.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/performance-probe.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/photoroom-isolation.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/preference-timing.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/price-watch.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/pricing-config-repair.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/pricing.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-card-v2.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-condition.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-enrichment.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-page-currency-evidence.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-page-live-stock.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-selection.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-sheet.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-size-ui.test.tsx,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/product-variants.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/production-config.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/promo-engine.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-additions.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-cutover.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-homepage.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-navigation.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-product-fiche.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-product-reads.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-seo.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-share.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-social-reads.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/public-upload-policy.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-content.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-feed-settings.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-feed.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-preference-boundary.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-reference-layouts.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-upgrade.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/publication-visible-showcase.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/purchasing-foundation.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/push.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/quiet-card.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/quote-security.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/rate-limit.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/reel-publisher-follow.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/refund-device-invoice.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/retired-publication-admin.test.tsx,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/retired-publication-templates.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/run-schema-safety.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/safe-url.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/sbase-apify-flag.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/sbase-budget.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/sbase.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/schema-inspection.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/schema-review.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/scraper-extended-fields.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/scraper-money-integrity.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/scraper-probe-race.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/scraper-unresolved-identity.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/segmentation.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/shared-card-stock-and-catalog.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/shipment-dispatch.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/shop-checkout-screen.test.tsx,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/shop-v2.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/shoppable-content.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-commerce-cart.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-commerce-feed.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-engagement-reads.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-interaction-boundary.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-paging.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-reactions-love.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social-totals-2026-11-12.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/social.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/space-acheter.test.tsx,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/sqlite-backup-restore.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/store-brand-logos-integrity.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/stories-showcase.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/story-alerts.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/story-editorial.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/stripe-diagnostics.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/stripe-gateway.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/stripe-webhook-signature.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/team-connections.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/temporary-products.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/title-match.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/variant-policy.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/voice-chat-controller.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/voice-input-capture.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/voice-output.test.ts,root,Test Exists but Not Verified,network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/voice-transport.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/web-account-devices-email-2026-11-12.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/web-surfaces.test.ts,root,Test Exists but Not Verified,,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zalando-demo-catalogue.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovi-highlights.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovi-news.test.ts,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovi-rebrand.test.ts,root,Test Exists but Not Verified,database/bootstrap,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovi.test.ts,root,Test Exists but Not Verified,database/bootstrap;server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovix-detect.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovix-gallery.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovix-navigation.test.tsx,root,Test Exists but Not Verified,server import,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zayrovix.test.ts,root,Test Exists but Not Verified,server import;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations
+tests/zsourcing.test.ts,root,Test Exists but Not Verified,database/bootstrap;network/mock,not run: dependencies absent; no install authorized; setup may write files and DB constructor performs migrations

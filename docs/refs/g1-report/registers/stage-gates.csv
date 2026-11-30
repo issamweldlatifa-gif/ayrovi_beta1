@@ -1,0 +1,8 @@
+﻿id,scope,status,evidence_or_next_action
+G1-SOURCE,"Source worktree content baseline, restore and pre-existing protection",PASS_LOCAL,4514 actual source files + 9 absences restored; 4518 pre-task paths preserved; old governance sealed.
+G1-TOOLING,Executable capture/restore/inventory tooling,PASS_SYNTHETIC_TESTS,"25 Python stdlib tests; synthetic SQLite committed WAL, full row multiset incl BLOB/NULL/duplicates, file link fixture, two reopens; no app boot."
+G1-INVENTORY,All domains candidate index and current screen disposition,PARTIAL_REVIEW,523 source files indexed; 56 sections mapped; literal route/SQL/import/function scans not runtime semantic graph; Catalogue critical paths targeted.
+G1-RUNTIME,Representative application DB/files and app boot/recovery,NOT_VERIFIED,"No local data/uploads/DB/node_modules. No production access, backup or application restore performed. Synthetic recovery is not application recovery."
+G2,Contracts and boundaries,NOT_STARTED,"Next: finalize pilot manifest, isolated dependency/test environment, read contracts without policy changes. No function relocation until critical dependencies verified."
+G3-G8,"Identity, routing, pilot, systems separation and extraction readiness",NOT_STARTED,Target approved; no new URL/session/UI/system independence implemented by G1.
+RELEASE,Production release/migration/deletion,NO_GO,No release authority or production recovery evidence; no production actions performed.

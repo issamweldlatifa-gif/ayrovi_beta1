@@ -1,0 +1,50 @@
+[
+  {
+    "workspace_key": "overview",
+    "label_ar": "نظرة عامة",
+    "declared_sections": "dashboard",
+    "written_urls": "/admin?section=dashboard",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  },
+  {
+    "workspace_key": "crm",
+    "label_ar": "العملاء والعلاقات",
+    "declared_sections": "crm-dashboard; customers; crm-parties; crm-contacts; crm-activities; crm-tasks; crm-issues; assistant-support; lens-requests; arrival-ingestion",
+    "written_urls": "/admin?section=crm-dashboard; /admin?section=customers; /admin?section=crm-parties; /admin?section=crm-contacts; /admin?section=crm-activities; /admin?section=crm-tasks; /admin?section=crm-issues; /admin?section=assistant-support; /admin?section=lens-requests; /admin?section=arrival-ingestion",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  },
+  {
+    "workspace_key": "erp",
+    "label_ar": "المبيعات والموارد",
+    "declared_sections": "orders; aywebs-purchases; catalogue-products; catalogue-categories; catalogue-brands; inventory; inventory-movements; inventory-stocktakes; purchasing; purchasing-orders; purchasing-receipts; pricing; promos; erp-employees; erp-organization",
+    "written_urls": "/admin?section=orders; /admin?section=aywebs-purchases; /admin?section=catalogue-products; /admin?section=catalogue-categories; /admin?section=catalogue-brands; /admin?section=inventory; /admin?section=inventory-movements; /admin?section=inventory-stocktakes; /admin?section=purchasing; /admin?section=purchasing-orders; /admin?section=purchasing-receipts; /admin?section=pricing; /admin?section=promos; /admin?section=erp-employees; /admin?section=erp-organization",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  },
+  {
+    "workspace_key": "finance",
+    "label_ar": "المالية والرقابة",
+    "declared_sections": "reports",
+    "written_urls": "/admin?section=reports",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  },
+  {
+    "workspace_key": "cms",
+    "label_ar": "المحتوى والمظهر",
+    "declared_sections": "zayrovi-news; zayrovi-highlights; news; magazine-agent; social; stories; hero; home-featured; home-sections; public-nav; lens-section; arrivals; promotions; interface; design; products; brands",
+    "written_urls": "/admin?section=zayrovi-news; /admin?section=zayrovi-highlights; /admin?section=news; /admin?section=magazine-agent; /admin?section=social; /admin?section=stories; /admin?section=hero; /admin?section=home-featured; /admin?section=home-sections; /admin?section=public-nav; /admin?section=lens-section; /admin?section=arrivals; /admin?section=promotions; /admin?section=interface; /admin?section=design; /admin?section=products; /admin?section=brands",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  },
+  {
+    "workspace_key": "admin",
+    "label_ar": "الإدارة والصلاحيات",
+    "declared_sections": "users; erp-permissions; erp-audit; audit; erp-events; erp-environment; settings; assistant; discovery-sources; discovery-markets; lens-lab; ai-discovery",
+    "written_urls": "/admin?section=users; /admin?section=erp-permissions; /admin?section=erp-audit; /admin?section=audit; /admin?section=erp-events; /admin?section=erp-environment; /admin?section=settings; /admin?section=assistant; /admin?section=discovery-sources; /admin?section=discovery-markets; /admin?section=lens-lab; /admin?section=ai-discovery",
+    "observation": "Client presentation grouping only; role-specific visibility/rendering/HTTP not verified",
+    "evidence": "M06 M07 M09"
+  }
+]

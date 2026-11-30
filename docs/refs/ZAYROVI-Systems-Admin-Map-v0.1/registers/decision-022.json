@@ -1,0 +1,27 @@
+{
+  "decision_id": "DEC-022",
+  "recorded_date": "2026-11-29",
+  "subject": "إذن رسم خريطة الأنظمة ومساحات إدارتها",
+  "decision_owner": "ZAYROVI Owner",
+  "problem": "الحاجة لصورة كلية تفصل الأنظمة عن مجموعات عرض الإدارة قبل استكمال مراجعة الملكية",
+  "options": [
+    "Map current source and propose logical workspaces",
+    "Change admin directly — not authorized"
+  ],
+  "approved_decision": "Draw the current systems/admin mapping and submit a proposed organization for owner review; no implementation authorization",
+  "category": "DOCUMENTATION_EXECUTION_AUTHORIZATION",
+  "lifecycle_state": "IMPLEMENTED & VERIFIED",
+  "approval_status": "APPROVED_FOR_MAPPING_ONLY",
+  "implementation_status": "DOCUMENTARY_MAP_DELIVERED",
+  "verification_status": "STATIC_EVIDENCE_AND_DOCUMENT_STRUCTURE_ONLY",
+  "justification": "تفويض صريح للرسم",
+  "expected_impact": "قرار معماري/تنظيمي مفهوم لاحقاً دون تجاوز الأمر",
+  "risks": "الخلط بين إذن إعداد المقترح واعتماد تفاصيله أو تنفيذ واجهات",
+  "authority_reference": "../evidence/AUTHORITY.md",
+  "related_documents_tasks": [
+    "../REPORT-AR.md",
+    "03-proposed-admin-workspaces.json",
+    "05-owner-review-questions.json"
+  ],
+  "supersedes": "NONE"
+}

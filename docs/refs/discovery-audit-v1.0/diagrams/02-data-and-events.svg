@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1120" viewBox="0 0 1560 1120">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#6b7c99" stroke-width="1.5"/></marker></defs>
+<rect width="1560" height="1120" fill="#f3f6fb"/>
+<text x="55" y="58" font-family="DejaVu Sans" font-size="29" fill="#14243c" font-weight="bold">ZAYROVI | Current data ownership and event paths</text>
+<text x="55" y="91" font-family="DejaVu Sans" font-size="16" fill="#536783">A shared SQLite store is not shared authority over every entity. Dashed path means unverified or missing handoff.</text>
+<rect x="55" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">IDENTITY / RELATIONSHIP</text>
+<text x="74" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">customer_accounts + sessions = login</text>
+<text x="74" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">customers = legacy shipping/contact</text>
+<text x="74" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">crm360_parties = relationship identity</text>
+<rect x="565" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="584" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">COMMERCE AUTHORITY</text>
+<text x="584" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">cart_items; pricing_config; signed trust</text>
+<text x="584" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">orders / order_items / payments</text>
+<text x="584" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">payment_transactions / proofs / refunds</text>
+<rect x="1075" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="1094" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">AYWEBS AUTHORITY</text>
+<text x="1094" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">ayweb_cart_items; ayweb_orders</text>
+<text x="1094" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">ayweb_payments; domain events</text>
+<text x="1094" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">Separate business lifecycle</text>
+<path d="M485,211 L565,211" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="533.0" y="203.0" font-family="DejaVu Sans" font-size="13" fill="#536783">account</text>
+<path d="M1075,250 L995,250" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="1043.0" y="242.0" font-family="DejaVu Sans" font-size="13" fill="#536783">cart link</text>
+<rect x="55" y="352" width="430" height="142" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="384" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">CATALOGUE / STOCK / BUYING</text>
+<text x="74" y="411" font-family="DejaVu Sans" font-size="15" fill="#263d59">products + catalogue_variants</text>
+<text x="74" y="435" font-family="DejaVu Sans" font-size="15" fill="#263d59">inventory_items + append-only moves</text>
+<text x="74" y="459" font-family="DejaVu Sans" font-size="15" fill="#263d59">approved PO → receipts → stock</text>
+<rect x="565" y="352" width="430" height="142" rx="12" fill="#dce7f8" stroke="#8ea9d0" stroke-width="2"/>
+<text x="584" y="384" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">SHARED SQL / TRANSACTIONS</text>
+<text x="584" y="411" font-family="DejaVu Sans" font-size="15" fill="#263d59">QatafoDatabase + domain modules</text>
+<text x="584" y="435" font-family="DejaVu Sans" font-size="15" fill="#263d59">SAVEPOINT / constraints / snapshots</text>
+<text x="584" y="459" font-family="DejaVu Sans" font-size="15" fill="#263d59">No database opened by this audit</text>
+<rect x="1075" y="352" width="430" height="142" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="1094" y="384" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">ARRIVAL / CRM OPERATIONS</text>
+<text x="1094" y="411" font-family="DejaVu Sans" font-size="15" fill="#263d59">sources / extraction jobs / products</text>
+<text x="1094" y="435" font-family="DejaVu Sans" font-size="15" fill="#263d59">arrival + shipment dispatch records</text>
+<text x="1094" y="459" font-family="DejaVu Sans" font-size="15" fill="#263d59">HTTPS sender → external WHS unknown</text>
+<path d="M780,285 L780,352" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M485,422 L565,422" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1075,422 L995,422" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1290,285 L1290,352" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="560" width="430" height="142" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="592" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">CONTENT / SOCIAL</text>
+<text x="74" y="619" font-family="DejaVu Sans" font-size="15" fill="#263d59">stories / reels / publications</text>
+<text x="74" y="643" font-family="DejaVu Sans" font-size="15" fill="#263d59">content_products + preferences</text>
+<text x="74" y="667" font-family="DejaVu Sans" font-size="15" fill="#263d59">published projections → shoppable feed</text>
+<rect x="565" y="560" width="430" height="142" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="584" y="592" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">EVENTS / DELIVERY</text>
+<text x="584" y="619" font-family="DejaVu Sans" font-size="15" fill="#263d59">ERP: SQL event attempt + local handlers</text>
+<text x="584" y="643" font-family="DejaVu Sans" font-size="15" fill="#263d59">Analytics: funnel + per-domain events</text>
+<text x="584" y="667" font-family="DejaVu Sans" font-size="15" fill="#263d59">Auth mail durable jobs; push polling</text>
+<rect x="1075" y="560" width="430" height="142" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="1094" y="592" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">FILES / CACHE / AI METADATA</text>
+<text x="1094" y="619" font-family="DejaVu Sans" font-size="15" fill="#263d59">Private docs + public media + originals</text>
+<text x="1094" y="643" font-family="DejaVu Sans" font-size="15" fill="#263d59">Bounded disk/process caches</text>
+<text x="1094" y="667" font-family="DejaVu Sans" font-size="15" fill="#263d59">Sanitized AI shadow/tool audit records</text>
+<path d="M485,630 L565,630" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M780,494 L780,560" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1290,494 L1290,560" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="776" width="430" height="147" rx="12" fill="#fff0f0" stroke="#d1a3a3" stroke-width="2"/>
+<text x="74" y="808" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">Z SOURCING DEVICE DRAFT</text>
+<text x="74" y="835" font-family="DejaVu Sans" font-size="15" fill="#263d59">AsyncStorage DRAFT / PENDING_REVIEW</text>
+<text x="74" y="859" font-family="DejaVu Sans" font-size="15" fill="#263d59">Local write errors may be suppressed</text>
+<text x="74" y="883" font-family="DejaVu Sans" font-size="15" fill="#263d59">No server acknowledgement demonstrated</text>
+<rect x="565" y="776" width="430" height="147" rx="12" fill="#fff0f0" stroke="#d1a3a3" stroke-width="2"/>
+<text x="584" y="808" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">NO UNIVERSAL OUTBOX GUARANTEE</text>
+<text x="584" y="835" font-family="DejaVu Sans" font-size="15" fill="#263d59">ERP callback delivery has no ack/replay</text>
+<text x="584" y="859" font-family="DejaVu Sans" font-size="15" fill="#263d59">Order-created does not equal paid</text>
+<text x="584" y="883" font-family="DejaVu Sans" font-size="15" fill="#263d59">One order aggregate ≠ multi-fulfillment</text>
+<rect x="1075" y="776" width="430" height="147" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="1094" y="808" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">BACKUP / RESTORE BOUNDARY</text>
+<text x="1094" y="835" font-family="DejaVu Sans" font-size="15" fill="#263d59">SQLite backup + optional S3-compatible</text>
+<text x="1094" y="859" font-family="DejaVu Sans" font-size="15" fill="#263d59">Restore script excludes uploads/app boot</text>
+<text x="1094" y="883" font-family="DejaVu Sans" font-size="15" fill="#263d59">Actual recoverability: UNVERIFIED</text>
+<path d="M485,850 L565,850" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="533.0" y="842.0" font-family="DejaVu Sans" font-size="13" fill="#536783">missing server request</text>
+<path d="M1290,702 L1290,776" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="55" y="1058" font-family="DejaVu Sans" font-size="14" fill="#536783">References: S02/S09/S10/S15/S29/S33/S35/S40/S42/S54/S58/S64/S65/S99.</text>
+<text x="55" y="1081" font-family="DejaVu Sans" font-size="14" fill="#536783">Static DDL inventory is not a live production schema or record count. No customer data, DB or secrets included.</text>
+</svg>

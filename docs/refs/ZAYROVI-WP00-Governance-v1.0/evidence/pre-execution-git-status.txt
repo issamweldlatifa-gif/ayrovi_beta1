@@ -1,0 +1,99 @@
+ M .env.example
+ M .gitignore
+ M apps/mobile/APK_SIZES.md
+ M apps/mobile/app.json
+ M apps/mobile/app/(tabs)/_layout.tsx
+ D apps/mobile/app/(tabs)/sbase.tsx
+ D apps/mobile/app/sbase/item.tsx
+ M apps/mobile/package.json
+ M apps/mobile/src/api/cart.ts
+ D apps/mobile/src/api/sbase.ts
+ M apps/mobile/src/design/TabNavIcons.tsx
+ D apps/mobile/src/features/sbase/SbaseItemScreen.tsx
+ D apps/mobile/src/features/sbase/SbaseScreens.tsx
+ D apps/mobile/src/features/sbase/sbaseLogic.ts
+ M apps/mobile/src/i18n/ar.ts
+ M apps/mobile/src/i18n/fr.ts
+ M apps/mobile/tests/brand-colors.test.ts
+ M apps/mobile/tests/copy.test.ts
+ M apps/mobile/tests/design-system.test.ts
+ D apps/mobile/tests/sbase.test.ts
+ M apps/mobile/tests/sonim-and-tabs-nav.test.ts
+ D apps/mobile/tests/ui/sbase.ui.test.tsx
+ M apps/mobile/tests/ui/tabsBar.ui.test.tsx
+ M docs/design/mobile/sbase.md
+ D src/sbase/client.ts
+ M src/sbase/descriptors.ts
+ M src/sbase/detail.ts
+ M src/sbase/extract.ts
+ M src/sbase/image.ts
+ M src/sbase/routes.ts
+ M src/server.ts
+ M tests/sbase.test.ts
+ M vitest.config.mts
+?? .github/workflows/zsourcing-live-probe.yml
+?? apps/mobile/app/(tabs)/zsourcing.tsx
+?? apps/mobile/app/zsourcing/cart.tsx
+?? apps/mobile/app/zsourcing/item.tsx
+?? apps/mobile/plugins/mlkit-pin.js
+?? apps/mobile/src/api/zsourcing.ts
+?? apps/mobile/src/features/zsourcing/SwipeGallery.tsx
+?? apps/mobile/src/features/zsourcing/ZsourcingCartScreen.tsx
+?? apps/mobile/src/features/zsourcing/ZsourcingItemScreen.tsx
+?? apps/mobile/src/features/zsourcing/ZsourcingProductCard.tsx
+?? apps/mobile/src/features/zsourcing/ZsourcingSearchScreen.tsx
+?? apps/mobile/src/features/zsourcing/model.ts
+?? apps/mobile/src/features/zsourcing/searchHistory.ts
+?? apps/mobile/src/features/zsourcing/sourcingCart.ts
+?? apps/mobile/src/features/zsourcing/zsT.ts
+?? apps/mobile/src/features/zsourcing/zsTheme.ts
+?? apps/mobile/tests/ui/zsourcing.ui.test.tsx
+?? docs/design/commerce-core-deposit-lifecycle-v0.2.md
+?? docs/design/commerce-core-design.md
+?? docs/design/commerce-core.md
+?? docs/design/sbase-actors-study.md
+?? docs/design/sbase-sourcing-identity.md
+?? docs/design/soorce-artifacts/api-search-probe2-samples.json
+?? docs/design/soorce-artifacts/api-search-response-sample.json
+?? docs/design/soorce-artifacts/capture-runbook.md
+?? docs/design/soorce-investigation.md
+?? docs/design/zpim/D11-soorce-middleware-investigation.md
+?? docs/design/zpim/D12-acquisition-methods-api-comparison.md
+?? docs/design/zpim/D13-product-data-processing-architecture.md
+?? docs/design/zpim/D14-zpim-middleware-design.md
+?? docs/design/zpim/D15-sbase-zpim-integration-map.md
+?? docs/design/zpim/D16-commerce-core-boundaries.md
+?? docs/design/zpim/D17-cost-reliability-scalability.md
+?? docs/design/zpim/D18-recommended-sbase-architecture.md
+?? docs/design/zpim/D19-zayrovi-architecture-audit.md
+?? docs/design/zpim/D20-zpic-final-design-execution-plan.md
+?? docs/design/zpim/D21-data-ownership-dependency-map.md
+?? docs/design/zpim/D22-p1a-scope-budget-guard.md
+?? docs/design/zpim/GLOSSARY-systems-definition.md
+?? docs/design/zpim/README.md
+?? docs/design/zsourcing/IMPLEMENTATION-LOG.md
+?? docs/design/zsourcing/LIVE-EVIDENCE.md
+?? docs/design/zsourcing/SBASE-READINESS.md
+?? docs/design/zsourcing/V3-MERGE-SPEC.md
+?? docs/design/zsourcing/mockups/_template.html
+?? docs/design/zsourcing/mockups/_template2.html
+?? docs/design/zsourcing/mockups/design-alibaba-v2.html
+?? docs/design/zsourcing/mockups/design-proposals.html
+?? docs/design/zsourcing/mockups/z-sourcing-v3-data-example.json
+?? docs/design/zsourcing/mockups/z-sourcing-v3.html
+?? scripts/sbase-yiwugo-bench.mts
+?? src/sbase/apify.ts
+?? src/sbase/budget.ts
+?? src/sbase/errors.ts
+?? src/zsourcing/detail.ts
+?? src/zsourcing/fx.ts
+?? src/zsourcing/mcp.ts
+?? src/zsourcing/nexscope.ts
+?? src/zsourcing/routes.ts
+?? src/zsourcing/translation.ts
+?? src/zsourcing/types.ts
+?? tests/commerce-core-mixed-cart-e2e.test.ts
+?? tests/sbase-apify-flag.test.ts
+?? tests/sbase-budget.test.ts
+?? tests/zsourcing-live-probe.mjs
+?? tests/zsourcing.test.ts

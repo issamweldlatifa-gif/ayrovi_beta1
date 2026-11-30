@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260">
+
+<defs>
+  <style>
+    .title{font: bold 34px Arial,sans-serif;fill:#14213d}
+    .sub{font: 18px Arial,sans-serif;fill:#45556f}
+    .head{font:bold 22px Arial,sans-serif;fill:#14213d}
+    .body{font:17px Arial,sans-serif;fill:#25324a}
+    .small{font:15px Arial,sans-serif;fill:#53627a}
+    .box{fill:#f7f9fc;stroke:#526783;stroke-width:2.5;rx:18;ry:18;stroke-dasharray:10 7}
+    .core{fill:#eaf1fb;stroke:#28558c;stroke-width:3;rx:18;ry:18;stroke-dasharray:10 7}
+    .experience{fill:#eef8f3;stroke:#38765b;stroke-width:2.5;rx:18;ry:18;stroke-dasharray:10 7}
+    .ops{fill:#fff6e9;stroke:#a66b20;stroke-width:2.5;rx:18;ry:18;stroke-dasharray:10 7}
+    .infra{fill:#f3effb;stroke:#71539a;stroke-width:2.5;rx:18;ry:18;stroke-dasharray:10 7}
+    .arrow{stroke:#65748b;stroke-width:3;fill:none;marker-end:url(#arr)}
+    .dotted{stroke-dasharray:8 7}
+  </style>
+  <marker id="arr" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#65748b"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="1800" height="1260" fill="#ffffff"/>
+<text x="900" y="58" text-anchor="middle" class="title">ZAYROVI — Full Platform Discovery Map</text>
+<text x="900" y="92" text-anchor="middle" class="sub">Initial conceptual map • components and implementation status must be verified from project evidence</text>
+<rect x="55" y="130" width="1690" height="145" class="experience"/>
+<text x="900" y="165" text-anchor="middle" class="head">CUSTOMER &amp; MERCHANT EXPERIENCE LAYER</text>
+<rect x="90" y="185" width="300" height="62" class="box"/>
+<text x="240.0" y="224" text-anchor="middle" class="body">Mobile App</text>
+<rect x="420" y="185" width="300" height="62" class="box"/>
+<text x="570.0" y="224" text-anchor="middle" class="body">Website</text>
+<rect x="750" y="185" width="300" height="62" class="box"/>
+<text x="900.0" y="224" text-anchor="middle" class="body">Social Commerce</text>
+<rect x="1080" y="185" width="300" height="62" class="box"/>
+<text x="1230.0" y="224" text-anchor="middle" class="body">Merchant / Admin Interfaces</text>
+<rect x="1410" y="185" width="290" height="62" class="box"/>
+<text x="1555.0" y="224" text-anchor="middle" class="body">Support &amp; Service Touchpoints</text>
+<text x="900" y="325" text-anchor="middle" class="head">CORE SYSTEM CANDIDATES — VERIFY EXISTENCE, BOUNDARIES &amp; MATURITY</text>
+<rect x="65" y="355" width="510" height="145" class="core"/>
+<text x="320.0" y="403" text-anchor="middle" class="head">Commerce Core</text>
+<text x="320.0" y="443" text-anchor="middle" class="body">Cart • Checkout • Orders • Pricing • Payment coordination</text>
+<rect x="645" y="355" width="510" height="145" class="core"/>
+<text x="900.0" y="403" text-anchor="middle" class="head">Product Intelligence Core (ZPIC)</text>
+<text x="900.0" y="443" text-anchor="middle" class="body">Product data • Normalization • Quality • Catalog intelligence</text>
+<rect x="1225" y="355" width="510" height="145" class="core"/>
+<text x="1480.0" y="403" text-anchor="middle" class="head">AI Core</text>
+<text x="1480.0" y="443" text-anchor="middle" class="body">Agents • Model orchestration • Tools • AI workflows</text>
+<rect x="65" y="535" width="510" height="145" class="core"/>
+<text x="320.0" y="583" text-anchor="middle" class="head">Analytics</text>
+<text x="320.0" y="623" text-anchor="middle" class="body">Events • Metrics • Funnels • Reporting</text>
+<rect x="645" y="535" width="510" height="145" class="core"/>
+<text x="900.0" y="583" text-anchor="middle" class="head">ZDRE</text>
+<text x="900.0" y="623" text-anchor="middle" class="body">Data / recommendation responsibilities to be discovered</text>
+<rect x="1225" y="535" width="510" height="145" class="core"/>
+<text x="1480.0" y="583" text-anchor="middle" class="head">Platform Services</text>
+<text x="1480.0" y="623" text-anchor="middle" class="body">Identity • Security • Shared APIs • Events • Observability</text>
+<text x="900" y="730" text-anchor="middle" class="head">PRODUCT, COMMERCE &amp; OPERATIONAL DOMAINS TO DISCOVER</text>
+<rect x="65" y="760" width="390" height="135" class="box"/>
+<text x="260.0" y="808" text-anchor="middle" class="head">Discovery &amp; Search</text>
+<text x="260.0" y="848" text-anchor="middle" class="body">Z Lens • search entry points</text>
+<rect x="500" y="760" width="390" height="135" class="box"/>
+<text x="695.0" y="808" text-anchor="middle" class="head">Sourcing &amp; Shopping</text>
+<text x="695.0" y="848" text-anchor="middle" class="body">Z Sourcing • AYWEBS • supplier adapters</text>
+<rect x="935" y="760" width="390" height="135" class="box"/>
+<text x="1130.0" y="808" text-anchor="middle" class="head">Merchant &amp; Social Commerce</text>
+<text x="1130.0" y="848" text-anchor="middle" class="body">Publications • Ads • merchant journeys</text>
+<rect x="1370" y="760" width="365" height="135" class="box"/>
+<text x="1552.5" y="808" text-anchor="middle" class="head">Procurement &amp; Brokerage</text>
+<text x="1552.5" y="848" text-anchor="middle" class="body">Import • supplier workflows</text>
+<rect x="180" y="950" width="430" height="135" class="ops"/>
+<text x="395.0" y="998" text-anchor="middle" class="head">Operations &amp; Management</text>
+<text x="395.0" y="1038" text-anchor="middle" class="body">CRM • CMS • ERP • Administration</text>
+<rect x="685" y="950" width="430" height="135" class="ops"/>
+<text x="900.0" y="998" text-anchor="middle" class="head">Fulfillment &amp; Warehousing</text>
+<text x="900.0" y="1038" text-anchor="middle" class="body">WHS • Inventory • Packaging • Preparation</text>
+<rect x="1190" y="950" width="430" height="135" class="ops"/>
+<text x="1405.0" y="998" text-anchor="middle" class="head">Logistics &amp; Delivery</text>
+<text x="1405.0" y="1038" text-anchor="middle" class="body">Shipping • Tracking • Delivery services</text>
+<rect x="55" y="1130" width="1690" height="90" class="infra"/>
+<text x="900" y="1167" text-anchor="middle" class="head">FOUNDATION &amp; SHARED INFRASTRUCTURE — VERIFY ACTUAL IMPLEMENTATION</text>
+<text x="900" y="1198" text-anchor="middle" class="body">Repositories • Databases • Storage • Hosting • CI/CD • Secrets &amp; Configuration • Monitoring • Backups • External Providers</text>
+<path d="M240 275 L240 345" class="arrow dotted"/>
+<path d="M570 275 L570 345" class="arrow dotted"/>
+<path d="M900 275 L900 345" class="arrow dotted"/>
+<path d="M1230 275 L1230 345" class="arrow dotted"/>
+<path d="M1550 275 L1550 345" class="arrow dotted"/>
+<path d="M320 680 L320 748" class="arrow dotted"/>
+<path d="M900 680 L900 748" class="arrow dotted"/>
+<path d="M1480 680 L1480 748" class="arrow dotted"/>
+<path d="M900 895 L900 940" class="arrow dotted"/>
+<path d="M900 1085 L900 1120" class="arrow dotted"/>
+<text x="900" y="1248" text-anchor="middle" class="small">Dashed outlines and arrows indicate discovery candidates / conceptual relationships, not verified implementation or confirmed data flows.</text>
+</svg>

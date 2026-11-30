@@ -1,0 +1,17 @@
+{
+  "verified_utc": "2026-11-29T17:39:17.161775+00:00",
+  "baseline_paths": 4354,
+  "present_file_hashes_verified": 4345,
+  "preexisting_absent_paths_verified": 9,
+  "application_file_changes": [],
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "git_status_unchanged": true,
+  "no_dependency_install": true,
+  "database_opened_by_audit": false,
+  "application_imported_or_started": false,
+  "migration_executed": false,
+  "live_provider_or_production_requests": false,
+  "git_write_operations": false,
+  "output_directory_ignored": true
+}

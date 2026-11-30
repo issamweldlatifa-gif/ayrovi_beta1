@@ -1,0 +1,28 @@
+{
+  "decision_id": "DEC-023",
+  "recorded_date": "2026-11-29",
+  "subject": "تقسيم منطقي للأنظمة و16 مساحة إدارة تحت بوابة موحدة",
+  "decision_owner": "ZAYROVI Owner",
+  "problem": "التجميع الحالي ليس حدود بيانات/أعمال منضبطة بذاته",
+  "options": [
+    "Keep current grouping unchanged",
+    "One portal with domain workspaces — recommendation",
+    "Separate apps/services — requires proven need and separate approval"
+  ],
+  "approved_decision": "NOT APPROVED — proposed logical map and grouping only",
+  "category": "PROPOSED_ARCHITECTURE_AND_ADMIN_ORGANIZATION",
+  "lifecycle_state": "PROPOSED",
+  "approval_status": "PROPOSED",
+  "implementation_status": "DRAWN_NOT_IMPLEMENTED",
+  "verification_status": "OWNER_REVIEW_PENDING; NO_RUNTIME_TEST",
+  "justification": "تعزيز استقلال المسؤولية دون إعادة بناء أو تقسيم بنية مسبق",
+  "expected_impact": "بوابة موحدة بمساحات مفهومة وعقود لا تكرار مصادر حقيقة",
+  "risks": "نقل ملكية من مكان شاشة، أو زعم جاهزية خدمة من اسمها، أو بناء UI دون تكليف",
+  "authority_reference": "../evidence/AUTHORITY.md",
+  "related_documents_tasks": [
+    "../REPORT-AR.md",
+    "02-systems-and-admin-coverage.json",
+    "03-proposed-admin-workspaces.json"
+  ],
+  "supersedes": "NONE"
+}

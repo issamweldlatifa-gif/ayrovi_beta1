@@ -1,0 +1,497 @@
+{
+  "S01": {
+    "path": "src/server.ts",
+    "sha256": "289e9d2dd9cddc0dad440418e3565c333d3c14028efaf99184ec897c3ff86116",
+    "matches": true
+  },
+  "S02": {
+    "path": "src/db/database.ts",
+    "sha256": "f980acc0e3b9b30b54387cac04a78fb4540b21e0e9c9e2060af9cf48274ab9c6",
+    "matches": true
+  },
+  "S03": {
+    "path": "src/admin/routes.ts",
+    "sha256": "0758ee98aa37798c11dc002bba0e4c980cb58577799e6161f3dd7316aa2d2447",
+    "matches": true
+  },
+  "S04": {
+    "path": "src/customer/routes.ts",
+    "sha256": "11efc6461fe1400e2e65c6ee245de316c5431ea60a7559a359d633d91e325925",
+    "matches": true
+  },
+  "S05": {
+    "path": "src/services/paymentGateway.ts",
+    "sha256": "2fcdaca1841802b3d591354d3abc8ce9f4eddaf3422e7bbb0768d0a06d34f940",
+    "matches": true
+  },
+  "S06": {
+    "path": "src/services/pricing.ts",
+    "sha256": "e952d6e8cda906c2ba3973a08547f88985209e49a41fb070c0ecfe3fcda1e036",
+    "matches": true
+  },
+  "S07": {
+    "path": "src/services/cartQuote.ts",
+    "sha256": "64088949c5c5fb905fbb0eb02862a943cb2072fcf967f962261dba71d19bde33",
+    "matches": true
+  },
+  "S08": {
+    "path": "src/services/cartPriceTrust.ts",
+    "sha256": "0ba4a3479258d89c72bd8505d76c369308eae78d14298bf4fab71bea1f249b35",
+    "matches": true
+  },
+  "S09": {
+    "path": "src/aywebs/zayroviBridge.ts",
+    "sha256": "1c164867991f7815ed7aa87a8c07394d2797dea19f49148d0c2f9cbc1797b3b3",
+    "matches": true
+  },
+  "S10": {
+    "path": "src/aywebs/schema.ts",
+    "sha256": "0258e215446d110310fdc92ae2778c81356b6e880db475e600f86432b4332707",
+    "matches": true
+  },
+  "S11": {
+    "path": "src/aywebs/routes.ts",
+    "sha256": "8c820708ab4f2641e56a6ce4494e9a2726b36ee1d953906098dc90c93751a4e5",
+    "matches": true
+  },
+  "S12": {
+    "path": "src/zsourcing/routes.ts",
+    "sha256": "c2b03eb6a3ddcc481d46d62b5dc48af0147b577e1ddeeea5bc144966d33fd438",
+    "matches": true
+  },
+  "S13": {
+    "path": "src/zsourcing/mcp.ts",
+    "sha256": "cdee0c9836dbed95b2739c45d2d76e3226894ae3f878c556de5a6c1bcaca01bc",
+    "matches": true
+  },
+  "S14": {
+    "path": "src/zsourcing/nexscope.ts",
+    "sha256": "98697928aea363bf3c6378bdd88a6cbb9c94d32738517cd5ec59f1de791e6791",
+    "matches": true
+  },
+  "S15": {
+    "path": "apps/mobile/src/features/zsourcing/sourcingCart.ts",
+    "sha256": "44bbf011fbb1010547ebad737f027334da4bab15152e2c3e1242ac87bd01ed67",
+    "matches": true
+  },
+  "S16": {
+    "path": "src/sbase/routes.ts",
+    "sha256": "e5ff65c8f7c1f81dfff439a7b1efcfef30fc11657096bb4416ad977cb19442e1",
+    "matches": true
+  },
+  "S17": {
+    "path": "src/sbase/budget.ts",
+    "sha256": "0905ea514c6337df50e018d766304ef40fcd8491eaf3974e67a446c332b50b0a",
+    "matches": true
+  },
+  "S18": {
+    "path": "src/ai-core/core.ts",
+    "sha256": "7cdda01c0b155261945c16c651c71dcef01bdeb948802b600ba81113ba427196",
+    "matches": true
+  },
+  "S19": {
+    "path": "src/ai-core/policy.ts",
+    "sha256": "59f082cfe2b3f29cbe8c52426b00f047ace0c047226599a0fc269bf3e890de8d",
+    "matches": true
+  },
+  "S20": {
+    "path": "src/ai-core/adapters/openai/OpenAIRealtimeAdapter.ts",
+    "sha256": "63e85f2fc1bb73e845228412808e516a77e9ffdf1d40d523bcd8faab9e03fc87",
+    "matches": true
+  },
+  "S21": {
+    "path": "src/assistant/toolGateway.ts",
+    "sha256": "5a061364b93fd763c7a0f651d7390c045dfe64792d30c0d2c851c873ec957a03",
+    "matches": true
+  },
+  "S22": {
+    "path": "src/assistant/service.ts",
+    "sha256": "cf2c1121f57e99a19c36f92e89d99e396758b5f2f1e80539169bd4ad8d8d9774",
+    "matches": true
+  },
+  "S23": {
+    "path": "src/zayrovix/services/lensPipeline.ts",
+    "sha256": "5524244a7fac7571eb2819fe9359c9e70ce7b4e5d471c5ed6699b2051b975a08",
+    "matches": true
+  },
+  "S24": {
+    "path": "src/zayrovix/services/lensEngine.ts",
+    "sha256": "b3c79fdc5165c1248f62941aacf5d654b485b02f3969525fc984108d38101642",
+    "matches": true
+  },
+  "S25": {
+    "path": "src/zayrovix/services/visualSearch.ts",
+    "sha256": "18446935b4dab013d9ca89148f5d916a17529bde444c87ac932738e10735016d",
+    "matches": true
+  },
+  "S26": {
+    "path": "src/zayrovix/services/productEnrichment.ts",
+    "sha256": "f43b0c2169ba49cae85de711c7ec81cf87bd455506111634389fd9310119ef00",
+    "matches": true
+  },
+  "S27": {
+    "path": "src/zayrovix/priceQuote.ts",
+    "sha256": "17db102388c0f7c049d0b056ee31fd9cfd0e846bd61b63256cd319ffe2ea8712",
+    "matches": true
+  },
+  "S28": {
+    "path": "src/aywebs/quoteToken.ts",
+    "sha256": "f3a214cedddce2b452bd58e82115517bfbbaba87bd4c0bdd3d08ffe47897f213",
+    "matches": true
+  },
+  "S29": {
+    "path": "src/analytics/funnel.ts",
+    "sha256": "92c803f705208d27910db354710f0d642a7e58e03950159a75189dff142a0412",
+    "matches": true
+  },
+  "S30": {
+    "path": "src/analytics/preferenceTiming.ts",
+    "sha256": "456d8f9021de388183490a4fcd7e29b85ddb734bf63ac05610efdf3d38d7d071",
+    "matches": true
+  },
+  "S31": {
+    "path": "src/erp-core/modules.ts",
+    "sha256": "56d915cfdbeb00b1ebec170c761a4017987c165dfa09742027a286123282a3d3",
+    "matches": true
+  },
+  "S32": {
+    "path": "src/erp-core/bootstrap.ts",
+    "sha256": "f6f9ca9c90f3e18db81568ad773860111c510ad7bdcdaace8cdc105f3bbc6373",
+    "matches": true
+  },
+  "S33": {
+    "path": "src/erp-core/events.ts",
+    "sha256": "66030ecfefbb257cb1872792255519d25d910e4831561f42f78d9f904c624751",
+    "matches": true
+  },
+  "S34": {
+    "path": "src/erp-core/permissions.ts",
+    "sha256": "29f651fcb59d00176a578d5ca69f01e2a8a55abdf977d31f0a88f4a344031c97",
+    "matches": true
+  },
+  "S35": {
+    "path": "src/crm/bootstrap.ts",
+    "sha256": "8da96238ebd57562a9c1e5fd12573b96dab1328470d8b1167745d679313f1034",
+    "matches": true
+  },
+  "S36": {
+    "path": "src/crm/routes.ts",
+    "sha256": "f9c28e76bf5b69ed0d17bf19bf6a9244777a9acaa8d525d61562031785cf09f5",
+    "matches": true
+  },
+  "S37": {
+    "path": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "sha256": "003569ebffdbd8b3ca0dbf6a8a1f993b38212eb91013a4aca5914cd7f49bbc5f",
+    "matches": true
+  },
+  "S38": {
+    "path": "src/arrival-ingestion/shipmentDispatchService.ts",
+    "sha256": "7ccbed9631b95123f9cdb2f8e05cb4812899758a37610eb84fd5bcc94ca55edc",
+    "matches": true
+  },
+  "S39": {
+    "path": "src/arrival-ingestion/aiExtractionService.ts",
+    "sha256": "e1321474fc34c30db4480815b66ad871f3d4297f7b2de0d2aa1728c5c03b0fb0",
+    "matches": true
+  },
+  "S40": {
+    "path": "src/purchasing/receipts.ts",
+    "sha256": "6d4d9144c68bf61d16a29f275721befba88499ac506c08db99d5fc53aa8be4c5",
+    "matches": true
+  },
+  "S41": {
+    "path": "src/purchasing/orders.ts",
+    "sha256": "73ba040ce6ce627f9872f615c45875038c90e52294c97d2f2506be9e925b9829",
+    "matches": true
+  },
+  "S42": {
+    "path": "src/inventory/stock.ts",
+    "sha256": "e97b22440f49b435a9ab29fa55b78f918a9e27c87f41fbb3e84565bc3ead1fb6",
+    "matches": true
+  },
+  "S43": {
+    "path": "src/catalogue/localSale.ts",
+    "sha256": "84b064b583185e3fd0cd829cebba9d09e3331e4889f9a449693f8f9229463ab1",
+    "matches": true
+  },
+  "S44": {
+    "path": "src/catalogue/bootstrap.ts",
+    "sha256": "bd5593bba90303aa1b136f48751be70d0bb0be229bab556d26b719f00fa2965e",
+    "matches": true
+  },
+  "S45": {
+    "path": "src/inventory/bootstrap.ts",
+    "sha256": "82d134d44e4362acdec545c01d2bb6a9b9e80fe283e1495f90419f92c1dc9c11",
+    "matches": true
+  },
+  "S46": {
+    "path": "src/purchasing/bootstrap.ts",
+    "sha256": "2b2c720b026d8cf89f1869e4afb2741d98471a8b3a0744d52536401dc26a0b7f",
+    "matches": true
+  },
+  "S47": {
+    "path": "src/shipping/dhlRoutes.ts",
+    "sha256": "bb63cf0a6bed4cbca5b0f92c7f38f488f69f74480f5d8246bb09b545009bcf45",
+    "matches": true
+  },
+  "S48": {
+    "path": "src/finance/transactionRegister.ts",
+    "sha256": "f56e948d00c8c717bb83364541a6e22f5b2d0ce691eead4904191dcfdff61dc1",
+    "matches": true
+  },
+  "S49": {
+    "path": "src/finance/giftCardLab.ts",
+    "sha256": "89b2cb1335d70ed4dcfb538a6ccf195273e53c84bb679678bc79bf4cf9cd4d0c",
+    "matches": true
+  },
+  "S50": {
+    "path": "src/public/routes.ts",
+    "sha256": "d059375b608575a4ee58088743f93652eeb3e365d7271403438b930b5f7b4061",
+    "matches": true
+  },
+  "S51": {
+    "path": "src/social-commerce/feed.ts",
+    "sha256": "f73cf433a999e6a8fae43e1dfc106738fd5bda0f8ccbec9c64a27bd3fdb4c62b",
+    "matches": true
+  },
+  "S52": {
+    "path": "src/magazine/publicSocialReads.ts",
+    "sha256": "70cac4d44ace1460a38bf532a0fd7d5af2b5b4674191941b345f3a40a682d2f8",
+    "matches": true
+  },
+  "S53": {
+    "path": "src/back-office/resources.ts",
+    "sha256": "8ab18ac213be5ef1c4e0e4f78668ed85ae1d52633fac14c5063c76554db7b96c",
+    "matches": true
+  },
+  "S54": {
+    "path": "src/customer/auth.ts",
+    "sha256": "42bb667c58519240def62b69504228e407adf77ab8c882e02129e0a47fb17a06",
+    "matches": true
+  },
+  "S55": {
+    "path": "src/admin/auth.ts",
+    "sha256": "9b51d7fb9895a9a93c73a0c53b6f259c896cc52510efcbab7ba918cc24311cad",
+    "matches": true
+  },
+  "S56": {
+    "path": "src/config/productionConfig.ts",
+    "sha256": "59fefc7875df92b3833d0f8956e4e2287fbc7b32bdb3f9eedcb75e91b06c16bb",
+    "matches": true
+  },
+  "S57": {
+    "path": "src/services/safeUrl.ts",
+    "sha256": "75c4efa79431ddf47f7b5d838f3a487221e65f1c2247e5f0a256f127f9f57b7e",
+    "matches": true
+  },
+  "S58": {
+    "path": "src/documents/fileAccess.ts",
+    "sha256": "b305eff686e73bbd22c6017453445e6199c6234ebc26008aed02bf077d495507",
+    "matches": true
+  },
+  "S59": {
+    "path": "src/erp-core/storage.ts",
+    "sha256": "81bbebbdd73eedcdc25d2e31a1ea14a82287213bee1e73600d342841ecbcffb5",
+    "matches": true
+  },
+  "S60": {
+    "path": "src/services/imageWork.ts",
+    "sha256": "8f544612610dcc6a7d2595a63478e0875fcaf39407b52ebd0070dd2af94720f1",
+    "matches": true
+  },
+  "S61": {
+    "path": "src/services/opsMetrics.ts",
+    "sha256": "30f7096603bf41415a92165e8369f1d425e24e4443c3ba4bd95a1f1179b09804",
+    "matches": true
+  },
+  "S62": {
+    "path": "src/services/pushDispatch.ts",
+    "sha256": "f55d64b9897a084a3d8f9f846119bdeea3f4b01032500de51613c2692e30a125",
+    "matches": true
+  },
+  "S63": {
+    "path": "src/customer/accountMail.ts",
+    "sha256": "639c95176b31b96b6f33b3fa9545ddc110fa07b1539fb2a032ad6896b17c3bff",
+    "matches": true
+  },
+  "S64": {
+    "path": "scripts/backup-sqlite.mjs",
+    "sha256": "6116e9d3eb7db8eaa77afaab39d53039eb842fe0412ca7b9c9093c6ffe66b2d1",
+    "matches": true
+  },
+  "S65": {
+    "path": "scripts/verify-sqlite-backup.mjs",
+    "sha256": "e0c6e6ea0d40589f99655e3e060adce55d2be2bab2f8f966b9990efbb57a49c7",
+    "matches": true
+  },
+  "S66": {
+    "path": "render.yaml",
+    "sha256": "a73ab6bcc5d1c80b128d27105ae4ad4965b48924b62284777cb5a9710de72ba6",
+    "matches": true
+  },
+  "S67": {
+    "path": "web/runtime/start.mjs",
+    "sha256": "981a3dc4ad8be88f81f08172df2b6b62f2c1f5e8792d70f42dbbb03654096603",
+    "matches": true
+  },
+  "S68": {
+    "path": "web/landing/build.mjs",
+    "sha256": "f753d7a774b30d8d0d00d3afc07d9e670b5925288f90fa821102e12e9cec44ce",
+    "matches": true
+  },
+  "S69": {
+    "path": "apps/mobile/package.json",
+    "sha256": "e37077fb288b72b94df086f69969762be41d05a730027e3381ab415e14d42fd4",
+    "matches": true
+  },
+  "S70": {
+    "path": "apps/mobile/src/api/config.ts",
+    "sha256": "671647649298e6a161b20f3575033b31d575fd78acca44d0fdd4982963090245",
+    "matches": true
+  },
+  "S71": {
+    "path": "package.json",
+    "sha256": "521da8f1b0fac1807ce79edc9eafe8210076dbf9ba7e3b707d7a582cbb3e475e",
+    "matches": true
+  },
+  "S72": {
+    "path": "vitest.config.mts",
+    "sha256": "c782a48b52e87bc3d8ae54d8d788e64d6b13ecee61b3afc63d9893584178425e",
+    "matches": true
+  },
+  "S73": {
+    "path": ".github/workflows/ci.yml",
+    "sha256": "7a93ae92191550968382f802a09722fd6f08eb55d437d1b0cb8412aa615643dd",
+    "matches": true
+  },
+  "S74": {
+    "path": "AGENTS.md",
+    "sha256": "774025c249121a4f8d28babdfd605aeb472ba0555b3a3fe7f8e6c9ada9a5fc2e",
+    "matches": true
+  },
+  "S75": {
+    "path": "docs/design/zpim/D20-zpic-final-design-execution-plan.md",
+    "sha256": "77736495ce342eaae682511ff8ddc12c536ff8db83739dea2426c423aefd449c",
+    "matches": true
+  },
+  "S76": {
+    "path": "docs/design/commerce-core-deposit-lifecycle-v0.2.md",
+    "sha256": "f7a0a5ee4d1bccf53b97f42188b0bae5876bc00f9866e65b4bf4ec4fc2e7f99f",
+    "matches": true
+  },
+  "S77": {
+    "path": "docs/architecture/PUBLIC_WEB_SURFACES_AR.md",
+    "sha256": "b4c2fb72d36089dbef27dc0753e6a94b819f9127422b95a72682ff3cb179d133",
+    "matches": true
+  },
+  "S78": {
+    "path": "apps/mobile/src/features/loyalty/loyaltyDemo.ts",
+    "sha256": "6c76546084e8bf3544ddfdf7180e71c93d4d7851defa061de28b329d6d8b7c9d",
+    "matches": true
+  },
+  "S79": {
+    "path": "apps/mobile/src/features/giftCards/GiftScreens.tsx",
+    "sha256": "6332a334f7ff582e7bd13bcd9dfc72cb638e5e03ca9ddb9097284f5997d15508",
+    "matches": true
+  },
+  "S80": {
+    "path": "apps/mobile/src/features/returns/ReturnsScreens.tsx",
+    "sha256": "12f5d0af9f3877684888550d5bd36ccba2e27e19d3aa963137cc348d307544f8",
+    "matches": true
+  },
+  "S81": {
+    "path": "src/ocerex/pipeline.ts",
+    "sha256": "167a3c20c555b0f9c0421cd16cfec572f2640b381b9839d1800f5035852113cc",
+    "matches": true
+  },
+  "S82": {
+    "path": "src/ai-core/shadow.ts",
+    "sha256": "12ecb5d8089b963f60b63f125659af6869088a2b1d4a4a35c01e6555a7dda279",
+    "matches": true
+  },
+  "S83": {
+    "path": "src/connections/routes.ts",
+    "sha256": "273bcc880c02a61cc93a47ab3eef636c763d44ca8d7954a3bedb8f987600f82b",
+    "matches": true
+  },
+  "S84": {
+    "path": "tests/commerce-core-mixed-cart-e2e.test.ts",
+    "sha256": "1f7d632010ec37219a46a802c15483559ab93fa5d0b9ec0147f78b57f12afb58",
+    "matches": true
+  },
+  "S85": {
+    "path": "src/services/fxRates.ts",
+    "sha256": "27d1b024729aef04841051a5f40685a60e5f0f4a42e55cc6a557c1d11434d3be",
+    "matches": true
+  },
+  "S86": {
+    "path": "src/scraper/brightData.ts",
+    "sha256": "7c85f83d310848fd59bb1da680ad4e06784a9a2ee58499daa19f53f6abb3e443",
+    "matches": true
+  },
+  "S87": {
+    "path": "src/finance/routes.ts",
+    "sha256": "08a5297f833d47bade01a6a43ae198edf86239b65d019a56ef5015fac2b9b534",
+    "matches": true
+  },
+  "S88": {
+    "path": "src/assistant/tools.ts",
+    "sha256": "74df78576cfbc978d18d3b812ef2f4978723a0136bd8117fe96adc3660a734e2",
+    "matches": true
+  },
+  "S89": {
+    "path": "src/erp-core/audit.ts",
+    "sha256": "25b9c43508a6a35bb133d51425582ae6d36b7af87b148fd89dd4e7a931603284",
+    "matches": true
+  },
+  "S90": {
+    "path": "src/social-commerce/cart.ts",
+    "sha256": "8817877e677011ddc532fbf046e14c9a53b301921e894d5901f7d236d4f8d5ee",
+    "matches": true
+  },
+  "S91": {
+    "path": "src/aywebs/cart.ts",
+    "sha256": "4f387fde73ff63c493b6e81c4f8f0a2cd15c8dd3b723462f3abb844f6f760078",
+    "matches": true
+  },
+  "S92": {
+    "path": "docs/architecture/DATABASE_STRUCTURE_INVENTORY_AR.md",
+    "sha256": "92683f19c00363134241a29605065ece58e246eed4c2b2685f662154acb3f208",
+    "matches": true
+  },
+  "S93": {
+    "path": "docs/architecture/DEVELOPMENT_AND_EVOLUTION_AR.md",
+    "sha256": "7143384d8c4cb8e64356d97bbc1e3a7f7101f30e334532f258252dace6ae3d9f",
+    "matches": true
+  },
+  "S94": {
+    "path": "apps/mobile/app/(tabs)/_layout.tsx",
+    "sha256": "aa6597628b1e9b47cdee1c58b2fdaaebabd7c030617686eb2011697564b72e3b",
+    "matches": true
+  },
+  "S95": {
+    "path": "src/zsourcing/fx.ts",
+    "sha256": "dc9ace3438969a3171a02bbf8b103ab7aec478969abd5fdf8a9c2bdb8553e972",
+    "matches": true
+  },
+  "S96": {
+    "path": "src/zsourcing/translation.ts",
+    "sha256": "f38078eab90ae702854c4a27162ea9850c8814dcc3bdcf3f08c8e7319e74d6da",
+    "matches": true
+  },
+  "S97": {
+    "path": "src/scraper/scraper.ts",
+    "sha256": "a6be1611df8874451dbea14554dbff5c6a9a764404d02861cb504eeea235e58b",
+    "matches": true
+  },
+  "S98": {
+    "path": "src/aywebs/adapters/base.ts",
+    "sha256": "7bb17e676006e6963b01b38586d80bd2d678b519af31606b2905f4291a3faa25",
+    "matches": true
+  },
+  "S99": {
+    "path": "src/ai-observability/sqliteShadowSink.ts",
+    "sha256": "673c5fd584ad741aad3bcfef6bedbb24dbaa3be08c74ff42c834a0a18dd03322",
+    "matches": true
+  }
+}

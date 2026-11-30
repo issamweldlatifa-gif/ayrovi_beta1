@@ -1,0 +1,146 @@
+[
+  {
+    "activity": "Vision/strategy/major architecture",
+    "Owner": "A",
+    "Developer": "C",
+    "Domain_Owner": "C",
+    "Technical_Owner": "R",
+    "Release_Manager": "I",
+    "authority_note": "المالك يقرر؛ TO يحضر التوصية ولا يعتمدها بدلاً عنه"
+  },
+  {
+    "activity": "Business/financial/security policy with material impact",
+    "Owner": "A",
+    "Developer": "C",
+    "Domain_Owner": "R",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "لا تغيير مالي بموجب توصية تقنية"
+  },
+  {
+    "activity": "Approve work-package scope",
+    "Owner": "A",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "تفويض WP00 فقط في هذا التسليم"
+  },
+  {
+    "activity": "Implement routine approved technical scope",
+    "Owner": "I",
+    "Developer": "A/R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "المطور مسؤول داخل المعتمد لا يتجاوز السياسة"
+  },
+  {
+    "activity": "Domain rules and business acceptance proposal",
+    "Owner": "A",
+    "Developer": "C",
+    "Domain_Owner": "R",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "DO غير مسمى؛ يطلب تعيينه أو قرار المالك ولا يدعي تفويضه"
+  },
+  {
+    "activity": "Technical contract review within approved architecture",
+    "Owner": "I",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "A",
+    "Release_Manager": "C",
+    "authority_note": "TO غير مسمى؛ التصعيد للمالك للحصول على تعيين/مراجعة لا توقيع ذاتي"
+  },
+  {
+    "activity": "Perform/document technical tests",
+    "Owner": "I",
+    "Developer": "A/R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "اختبارات المطور لا تستبدل قبول المالك"
+  },
+  {
+    "activity": "Parallel-work preflight and preservation",
+    "Owner": "I",
+    "Developer": "A/R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "يتوقف فقط النطاق المتعارض ويبلغ دون overwrite"
+  },
+  {
+    "activity": "Review integration scope and evidence",
+    "Owner": "I",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "A",
+    "Release_Manager": "C",
+    "authority_note": "لا merge أو commit تلقائي؛ يعين المالك المراجع عند شغور TO"
+  },
+  {
+    "activity": "Prepare release manifest/runbook",
+    "Owner": "I",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "A",
+    "authority_note": "غياب RM يمنع ادعاء إصدار مجهز ومعتمد؛ يرفع التعيين"
+  },
+  {
+    "activity": "Authorize live release / rollback with data impact",
+    "Owner": "A",
+    "Developer": "C",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "R",
+    "authority_note": "إذن المالك أو مفوض موثق للعملية والبيئة؛ لا استثناء طوارئ مفترض"
+  },
+  {
+    "activity": "Execute explicitly authorized release",
+    "Owner": "I",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "A",
+    "authority_note": "RM يلزم تعيينه وتسجيل تفويضه؛ WP00 لا ينفذ نشرًا"
+  },
+  {
+    "activity": "Approve data ownership map",
+    "Owner": "A",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "توقيع DEC-016 مطلوب ولم يصدر"
+  },
+  {
+    "activity": "Appoint domain/technical/release roles",
+    "Owner": "A/R",
+    "Developer": "I",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "لا أسماء جديدة من المطور"
+  },
+  {
+    "activity": "Maintain decision/evidence register",
+    "Owner": "A",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "C",
+    "authority_note": "التحديث التقني لا يمنح صلاحية اعتماد القرارات"
+  },
+  {
+    "activity": "Accept final WP00 closure",
+    "Owner": "A",
+    "Developer": "R",
+    "Domain_Owner": "C",
+    "Technical_Owner": "C",
+    "Release_Manager": "I",
+    "authority_note": "المطور يسلّم الدليل؛ لا يوقع نيابة عن المالك"
+  }
+]

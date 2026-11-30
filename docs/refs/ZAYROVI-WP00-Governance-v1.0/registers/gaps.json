@@ -1,0 +1,56 @@
+[
+  {
+    "gap_id": "GAP-01",
+    "subject": "خريطة البيانات غير موقعة",
+    "state": "OPEN",
+    "owner": "ZAYROVI Owner",
+    "action": "مراجعة DATA-01..DATA-31 وتوقيع SIGN-DATA-001 أو طلب تعديل",
+    "blocks": "Formal data-map approval and full verified closure",
+    "reference": "DEC-016"
+  },
+  {
+    "gap_id": "GAP-02",
+    "subject": "التعيينات التفصيلية غير مقدمة",
+    "state": "OPEN",
+    "owner": "ZAYROVI Owner",
+    "action": "تسمية Domain/Technical Owners وRelease Manager أو قبول سجل الشواغر مع حدود واضحة",
+    "blocks": "Delegated domain/technical approval and release execution; not production of the registers",
+    "reference": "DEC-017"
+  },
+  {
+    "gap_id": "GAP-03",
+    "subject": "السياسات موثقة ولم تجرب كإصدار حي",
+    "state": "OPEN",
+    "owner": "Future assigned Release Manager",
+    "action": "عند إصدار مأذون لاحقاً يختبر مسار المراجعة/النشر/الرجوع والتعافي في نطاقه",
+    "blocks": "Claim of operational release readiness; not authorization to start another WP",
+    "reference": "DEC-008"
+  },
+  {
+    "gap_id": "GAP-04",
+    "subject": "إغلاق WP00 الرسمي",
+    "state": "OPEN",
+    "owner": "ZAYROVI Owner",
+    "action": "مراجعة الحزمة وبصمتها والأدلة والفجوات والتوقيع أو الإعادة",
+    "blocks": "Claim that owner accepted/closed WP00",
+    "reference": "DEC-018"
+  },
+  {
+    "gap_id": "GAP-05",
+    "subject": "حدود snapshot",
+    "state": "DISCLOSED",
+    "owner": "Governance custodian to be appointed",
+    "action": "نسخ الملفات المصدرية محفوظة؛ أسرار/بيانات تشغيل/Git credentials خارج نطاق التدقيق؛ صلاحيات الملفات التاريخية غير مثبتة في manifest القديم",
+    "blocks": "Claim of full production/environment or historical filesystem-metadata backup",
+    "reference": "01-REFERENCE-BASELINE.md"
+  },
+  {
+    "gap_id": "GAP-06",
+    "subject": "لا إنفاذ runtime جديد لخريطة الملكية",
+    "state": "DISCLOSED",
+    "owner": "Future domain/technical owners",
+    "action": "أي تعديل SQL/ACL/API يقترح تحت حزمة مستقلة بعد اعتماد الخريطة",
+    "blocks": "Claim that competing write paths are corrected by WP00 docs",
+    "reference": "06-DATA-OWNERSHIP.md"
+  }
+]

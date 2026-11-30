@@ -1,0 +1,146 @@
+[
+  {
+    "decision_id": "DEC-001",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-SCOPE-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-002",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-BASELINE-REVIEW",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-003",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-004",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-005",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-006",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-007",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-008",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "APPROVED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-009",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IN PROGRESS",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-010",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-011",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-012",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-013",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-014",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "APPROVED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-FINANCIAL-REVIEW",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-015",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "IMPLEMENTED & VERIFIED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-REPOSITORY-GUIDANCE",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-016",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "PROPOSED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-017",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "PROPOSED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  },
+  {
+    "decision_id": "DEC-018",
+    "event_date": "2026-11-29",
+    "event_type": "INITIAL_REGISTER_ENTRY",
+    "state_recorded": "PROPOSED",
+    "approval_reference": "evidence/owner-authority.md#AUTH-WP00-20261129",
+    "note": "Records existing direction and current evidence; not a newly signed approval or invented historical transition."
+  }
+]

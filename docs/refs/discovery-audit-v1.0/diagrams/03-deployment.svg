@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1120" viewBox="0 0 1560 1120">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#6b7c99" stroke-width="1.5"/></marker></defs>
+<rect width="1560" height="1120" fill="#f3f6fb"/>
+<text x="55" y="58" font-family="DejaVu Sans" font-size="29" fill="#14243c" font-weight="bold">ZAYROVI | Declared build, deployment and operations</text>
+<text x="55" y="91" font-family="DejaVu Sans" font-size="16" fill="#536783">Manifest and runtime-code evidence only. No live hosting / DNS / deployment / device / provider verification.</text>
+<rect x="55" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">ROOT BUILD / CI</text>
+<text x="74" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">npm scripts: Vite + landing + esbuild</text>
+<text x="74" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">Root Vitest + security/browser checks</text>
+<text x="74" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">Current general CI: FAILURE</text>
+<rect x="565" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="584" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">EXPO MOBILE PIPELINE</text>
+<text x="584" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">Separate package / native dependencies</text>
+<text x="584" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">Mobile CI + APK/AAB workflows</text>
+<text x="584" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">Remote mobile check: SUCCESS</text>
+<rect x="1075" y="140" width="430" height="145" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2"/>
+<text x="1094" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">CAPACITOR SHELL PIPELINE</text>
+<text x="1094" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">Root web build + Android Gradle</text>
+<text x="1094" y="223" font-family="DejaVu Sans" font-size="15" fill="#263d59">Separate from Expo React Native</text>
+<text x="1094" y="247" font-family="DejaVu Sans" font-size="15" fill="#263d59">Remote android-shell: SUCCESS</text>
+<path d="M270,285 L270,360" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="278.0" y="314.5" font-family="DejaVu Sans" font-size="13" fill="#536783">build/start</text>
+<path d="M780,285 L780,360" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="788.0" y="314.5" font-family="DejaVu Sans" font-size="13" fill="#536783">HTTP calls</text>
+<path d="M1290,285 L1290,360" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="1298.0" y="314.5" font-family="DejaVu Sans" font-size="13" fill="#536783">HTTP calls</text>
+<rect x="55" y="360" width="1450" height="126" rx="12" fill="#dce7f8" stroke="#8ea9d0" stroke-width="2"/>
+<text x="74" y="392" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">render.yaml — DECLARED TOPOLOGY</text>
+<text x="74" y="419" font-family="DejaVu Sans" font-size="15" fill="#263d59">One Node web service; Frankfurt/starter; persistent disk 1 GB; /api/ready health path</text>
+<text x="74" y="443" font-family="DejaVu Sans" font-size="15" fill="#263d59">DATABASE_PATH on data disk; cache root outside persistent disk; credentials are env placeholders, not proof of configuration</text>
+<rect x="55" y="548" width="430" height="160" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="74" y="580" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">API PROCESS</text>
+<text x="74" y="607" font-family="DejaVu Sans" font-size="15" fill="#263d59">Express routes + SQLite connection</text>
+<text x="74" y="631" font-family="DejaVu Sans" font-size="15" fill="#263d59">in-process limits / caches / callbacks</text>
+<text x="74" y="655" font-family="DejaVu Sans" font-size="15" fill="#263d59">push, auth-mail, FX, price-watch jobs</text>
+<text x="74" y="679" font-family="DejaVu Sans" font-size="15" fill="#263d59">backup scheduler / metrics / cleanup</text>
+<rect x="565" y="548" width="430" height="160" rx="12" fill="#e9f5f0" stroke="#c6d3e5" stroke-width="2"/>
+<text x="584" y="580" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">PERSISTENCE / OPTIONAL BACKUP</text>
+<text x="584" y="607" font-family="DejaVu Sans" font-size="15" fill="#263d59">SQLite WAL / private docs / uploads</text>
+<text x="584" y="631" font-family="DejaVu Sans" font-size="15" fill="#263d59">Local originals and generated files</text>
+<text x="584" y="655" font-family="DejaVu Sans" font-size="15" fill="#263d59">Backup script → optional external S3</text>
+<text x="584" y="679" font-family="DejaVu Sans" font-size="15" fill="#263d59">No demonstrated full recovery drill</text>
+<rect x="1075" y="548" width="430" height="160" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="1094" y="580" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">WEB RUNTIMES IN REPOSITORY</text>
+<text x="1094" y="607" font-family="DejaVu Sans" font-size="15" fill="#263d59">landing/admin/preview modes</text>
+<text x="1094" y="631" font-family="DejaVu Sans" font-size="15" fill="#263d59">Production preview-proxy forbidden</text>
+<text x="1094" y="655" font-family="DejaVu Sans" font-size="15" fill="#263d59">Separate routes / cookies / API origin</text>
+<text x="1094" y="679" font-family="DejaVu Sans" font-size="15" fill="#263d59">Actual cutover: UNVERIFIED</text>
+<path d="M270,486 L270,548" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M780,486 L780,548" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1290,486 L1290,548" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="55" y="787" width="710" height="143" rx="12" fill="#fff0f0" stroke="#d1a3a3" stroke-width="2"/>
+<text x="74" y="819" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">SCALING / ALERTING BOUNDARY</text>
+<text x="74" y="846" font-family="DejaVu Sans" font-size="15" fill="#263d59">No configuration-only promise of multi-instance safety</text>
+<text x="74" y="870" font-family="DejaVu Sans" font-size="15" fill="#263d59">Local SQLite/files/process state need measured coordination</text>
+<text x="74" y="894" font-family="DejaVu Sans" font-size="15" fill="#263d59">Metrics endpoint present; external scraping/alerts not observed</text>
+<rect x="795" y="787" width="710" height="143" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2"/>
+<text x="814" y="819" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">TEST / APPROVAL BOUNDARY</text>
+<text x="814" y="846" font-family="DejaVu Sans" font-size="15" fill="#263d59">This audit: 8 syntax checks only; no dependencies installed</text>
+<text x="814" y="870" font-family="DejaVu Sans" font-size="15" fill="#263d59">577 test files indexed; no new behavioral test pass count</text>
+<text x="814" y="894" font-family="DejaVu Sans" font-size="15" fill="#263d59">No DB bootstrap, migrations, live provider calls or hosting changes</text>
+<text x="55" y="1058" font-family="DejaVu Sans" font-size="14" fill="#536783">References S01/S60/S61/S64/S65/S66/S67/S69/S71/S72/S73/S77 and GitHub check-run evidence.</text>
+<text x="55" y="1081" font-family="DejaVu Sans" font-size="14" fill="#536783">A successful CI check is not proof of deployment, device acceptance, load capacity, provider configuration or production readiness.</text>
+</svg>

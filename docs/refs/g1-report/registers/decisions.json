@@ -1,0 +1,14 @@
+[
+  {
+    "id": "DEC-026",
+    "subject": "اعتماد خريطة الأنظمة الـ16 وإذن التنفيذ المرحلي G1..G8",
+    "owner": "ZAYROVI Owner",
+    "approval": "APPROVED_TARGET_AND_INCREMENTAL_EXECUTION",
+    "source": "AUTHORITY-AR.md — owner message in current conversation",
+    "related_prior": "DEC-025 target architecture now adopted at general/16-system level; old record not edited",
+    "implementation": "G1_IN_PROGRESS; G2_G8_NOT_STARTED",
+    "verification": "SOURCE_RECOVERY_AND_TOOLING_TESTS_ONLY",
+    "production_release": "NOT_AUTHORIZED_BY_THIS_DELIVERY",
+    "pending": "Per-group implementation evidence, security/policy material decisions, production recovery and release authority as applicable"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "snapshot_id": "AUDIT-20261129T172353Z",
+    "parent": "NONE",
+    "captured_at": "2026-11-29T17:23:53.550209+00:00",
+    "scope": "4345 included file bytes and 9 absences; complete audit manifest",
+    "content_manifest": "evidence/audit-baseline.original.json",
+    "manifest_sha256": "fb99264f0e2d972f78d77d2803f215f75a22489227be215182063e2758e13bac",
+    "archives": "evidence/snapshot-parts.json",
+    "status": "BYTE_PRESERVED_AND_VERIFIED; not runtime restore"
+  },
+  {
+    "snapshot_id": "WP00-GOV-20261129-v1.0",
+    "parent": "AUDIT-20261129T172353Z",
+    "captured_at": "2026-11-29T20:42:38.934355+00:00",
+    "scope": "append-only governance additions; original files unchanged",
+    "content_manifest": "manifest.sha256 (excludes itself)",
+    "manifest_sha256": "Published separately with final ZIP receipt to avoid recursive self-hash",
+    "archives": "WP00 governance delivery ZIP; source snapshot separate",
+    "status": "DOCUMENTARY_DELIVERY; OWNER_CLOSURE_PENDING"
+  }
+]

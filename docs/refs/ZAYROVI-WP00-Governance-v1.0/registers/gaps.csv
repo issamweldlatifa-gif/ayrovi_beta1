@@ -1,0 +1,7 @@
+﻿gap_id,subject,state,owner,action,blocks,reference
+GAP-01,خريطة البيانات غير موقعة,OPEN,ZAYROVI Owner,مراجعة DATA-01..DATA-31 وتوقيع SIGN-DATA-001 أو طلب تعديل,Formal data-map approval and full verified closure,DEC-016
+GAP-02,التعيينات التفصيلية غير مقدمة,OPEN,ZAYROVI Owner,تسمية Domain/Technical Owners وRelease Manager أو قبول سجل الشواغر مع حدود واضحة,Delegated domain/technical approval and release execution; not production of the registers,DEC-017
+GAP-03,السياسات موثقة ولم تجرب كإصدار حي,OPEN,Future assigned Release Manager,عند إصدار مأذون لاحقاً يختبر مسار المراجعة/النشر/الرجوع والتعافي في نطاقه,Claim of operational release readiness; not authorization to start another WP,DEC-008
+GAP-04,إغلاق WP00 الرسمي,OPEN,ZAYROVI Owner,مراجعة الحزمة وبصمتها والأدلة والفجوات والتوقيع أو الإعادة,Claim that owner accepted/closed WP00,DEC-018
+GAP-05,حدود snapshot,DISCLOSED,Governance custodian to be appointed,نسخ الملفات المصدرية محفوظة؛ أسرار/بيانات تشغيل/Git credentials خارج نطاق التدقيق؛ صلاحيات الملفات التاريخية غير مثبتة في manifest القديم,Claim of full production/environment or historical filesystem-metadata backup,01-REFERENCE-BASELINE.md
+GAP-06,لا إنفاذ runtime جديد لخريطة الملكية,DISCLOSED,Future domain/technical owners,أي تعديل SQL/ACL/API يقترح تحت حزمة مستقلة بعد اعتماد الخريطة,Claim that competing write paths are corrected by WP00 docs,06-DATA-OWNERSHIP.md

@@ -1,0 +1,1145 @@
+[
+  {
+    "source": "src/admin/routes.ts",
+    "line": 562,
+    "verb": "POST",
+    "relative_path": "/auth/login",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 613,
+    "verb": "GET",
+    "relative_path": "/auth/me",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 624,
+    "verb": "USE",
+    "relative_path": "/arrival-ingestion",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 626,
+    "verb": "USE",
+    "relative_path": "/core",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 629,
+    "verb": "USE",
+    "relative_path": "/catalogue",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 632,
+    "verb": "USE",
+    "relative_path": "/inventory",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 636,
+    "verb": "USE",
+    "relative_path": "/purchasing",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 638,
+    "verb": "USE",
+    "relative_path": "/aywebs",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 642,
+    "verb": "USE",
+    "relative_path": "/crm",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 643,
+    "verb": "USE",
+    "relative_path": "/finance",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 644,
+    "verb": "USE",
+    "relative_path": "/connections",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 648,
+    "verb": "USE",
+    "relative_path": "/back-office",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 703,
+    "verb": "GET",
+    "relative_path": "/lens-performance",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 707,
+    "verb": "GET",
+    "relative_path": "/lens-hero",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 711,
+    "verb": "PUT",
+    "relative_path": "/lens-hero",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 831,
+    "verb": "GET",
+    "relative_path": "/zayrovi-highlights",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 835,
+    "verb": "GET",
+    "relative_path": "/zayrovi-highlights/reels",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 838,
+    "verb": "PUT",
+    "relative_path": "/zayrovi-highlights",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 849,
+    "verb": "GET",
+    "relative_path": "/zayrovi-news",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 853,
+    "verb": "GET",
+    "relative_path": "/zayrovi-news/sources",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 858,
+    "verb": "PUT",
+    "relative_path": "/zayrovi-news",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 869,
+    "verb": "GET",
+    "relative_path": "/home-black-friday",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 874,
+    "verb": "GET",
+    "relative_path": "/home-black-friday/products",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 878,
+    "verb": "PUT",
+    "relative_path": "/home-black-friday/products/:id/price",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 888,
+    "verb": "PUT",
+    "relative_path": "/home-black-friday",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 901,
+    "verb": "GET",
+    "relative_path": "/stories-showcase",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 911,
+    "verb": "PUT",
+    "relative_path": "/stories-showcase",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 990,
+    "verb": "GET",
+    "relative_path": "/hero-slides/manage",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1002,
+    "verb": "GET",
+    "relative_path": "/hero-slides/preview",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1007,
+    "verb": "POST",
+    "relative_path": "/hero-slides/drafts",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1017,
+    "verb": "PUT",
+    "relative_path": "/hero-slides/drafts/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1030,
+    "verb": "POST",
+    "relative_path": "/hero-slides/drafts/:id/discard",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1043,
+    "verb": "DELETE",
+    "relative_path": "/hero-slides/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1058,
+    "verb": "POST",
+    "relative_path": "/hero-slides/reorder",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1076,
+    "verb": "POST",
+    "relative_path": "/hero-slides/discard-all",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1084,
+    "verb": "POST",
+    "relative_path": "/hero-slides/publish",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1149,
+    "verb": "GET",
+    "relative_path": "/home-blocks",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1154,
+    "verb": "PUT",
+    "relative_path": "/home-blocks",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1196,
+    "verb": "GET",
+    "relative_path": "/home-cover",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1200,
+    "verb": "PUT",
+    "relative_path": "/home-cover",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1235,
+    "verb": "GET",
+    "relative_path": "/hero-carousel-settings",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1239,
+    "verb": "PUT",
+    "relative_path": "/hero-carousel-settings",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1258,
+    "verb": "POST",
+    "relative_path": "/auth/logout",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1266,
+    "verb": "POST",
+    "relative_path": "/auth/change-password",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1280,
+    "verb": "GET",
+    "relative_path": "/dashboard",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1317,
+    "verb": "GET",
+    "relative_path": "/aywebs/analytics",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1322,
+    "verb": "GET",
+    "relative_path": "/funnel",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1326,
+    "verb": "GET",
+    "relative_path": "/zayrovix-reviews",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1338,
+    "verb": "GET",
+    "relative_path": "/zayrovix-reviews/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1344,
+    "verb": "PUT",
+    "relative_path": "/zayrovix-reviews/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1389,
+    "verb": "GET",
+    "relative_path": "/assistant-support",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1413,
+    "verb": "GET",
+    "relative_path": "/assistant-support/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1425,
+    "verb": "POST",
+    "relative_path": "/lens-lab/run",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1447,
+    "verb": "GET",
+    "relative_path": "/lens-lab/history",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1456,
+    "verb": "POST",
+    "relative_path": "/lens-lab/:id/evaluate",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1491,
+    "verb": "GET",
+    "relative_path": "/publication-feed-settings",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1495,
+    "verb": "PUT",
+    "relative_path": "/publication-feed-settings",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1505,
+    "verb": "GET",
+    "relative_path": "/publication-insights",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1519,
+    "verb": "GET",
+    "relative_path": "/social-commerce/edition",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1523,
+    "verb": "PUT",
+    "relative_path": "/social-commerce/edition",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1530,
+    "verb": "GET",
+    "relative_path": "/publications",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1531,
+    "verb": "POST",
+    "relative_path": "/publications",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1566,
+    "verb": "PUT",
+    "relative_path": "/publications/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1601,
+    "verb": "DELETE",
+    "relative_path": "/publications/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1608,
+    "verb": "GET",
+    "relative_path": "/reels",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1609,
+    "verb": "POST",
+    "relative_path": "/reels",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1636,
+    "verb": "PUT",
+    "relative_path": "/reels/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1664,
+    "verb": "DELETE",
+    "relative_path": "/reels/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1671,
+    "verb": "GET",
+    "relative_path": "/story-publishers",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1675,
+    "verb": "POST",
+    "relative_path": "/story-publishers",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1689,
+    "verb": "PUT",
+    "relative_path": "/story-publishers/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1700,
+    "verb": "DELETE",
+    "relative_path": "/story-publishers/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1708,
+    "verb": "GET",
+    "relative_path": "/stories-stats",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1719,
+    "verb": "GET",
+    "relative_path": "/magazine-agent/status",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1729,
+    "verb": "GET",
+    "relative_path": "/magazine-drafts",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1737,
+    "verb": "GET",
+    "relative_path": "/magazine-drafts/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1743,
+    "verb": "POST",
+    "relative_path": "/magazine-agent/generate",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1787,
+    "verb": "PUT",
+    "relative_path": "/magazine-drafts/:id/save",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1803,
+    "verb": "PUT",
+    "relative_path": "/magazine-drafts/:id/prepare",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1826,
+    "verb": "DELETE",
+    "relative_path": "/magazine-drafts/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1834,
+    "verb": "GET",
+    "relative_path": "/ai-discovery",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1840,
+    "verb": "POST",
+    "relative_path": "/ai-suggestions/approve",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1853,
+    "verb": "PUT",
+    "relative_path": "/assistant-support/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1981,
+    "verb": "GET",
+    "relative_path": "/orders",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2005,
+    "verb": "GET",
+    "relative_path": "/orders/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2027,
+    "verb": "PUT",
+    "relative_path": "/orders/:id/status",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2071,
+    "verb": "PUT",
+    "relative_path": "/orders/:id/payment",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2092,
+    "verb": "POST",
+    "relative_path": "/orders/:id/refunds",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2130,
+    "verb": "GET",
+    "relative_path": "/orders/:id/deposit-proof",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2134,
+    "verb": "GET",
+    "relative_path": "/payment-proofs/:id/file",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2139,
+    "verb": "GET",
+    "relative_path": "/payment-proofs/pending",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2148,
+    "verb": "POST",
+    "relative_path": "/orders/:id/deposit/review",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2169,
+    "verb": "PUT",
+    "relative_path": "/orders/:id/delivery",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2242,
+    "verb": "GET",
+    "relative_path": "/notifications",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2248,
+    "verb": "POST",
+    "relative_path": "/notifications/:id/read",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2252,
+    "verb": "POST",
+    "relative_path": "/notifications/read-all",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2259,
+    "verb": "GET",
+    "relative_path": "/reports/finance",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2267,
+    "verb": "GET",
+    "relative_path": "/expenses",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2273,
+    "verb": "GET",
+    "relative_path": "/zayrovix/stats",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2287,
+    "verb": "POST",
+    "relative_path": "/expenses",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2299,
+    "verb": "DELETE",
+    "relative_path": "/expenses/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2308,
+    "verb": "GET",
+    "relative_path": "/orders/:id/invoice",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2320,
+    "verb": "POST",
+    "relative_path": "/orders/:id/invoice/issue",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2336,
+    "verb": "POST",
+    "relative_path": "/orders/:id/invoice/resend",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2374,
+    "verb": "GET",
+    "relative_path": "/customers",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2391,
+    "verb": "GET",
+    "relative_path": "/customers/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2402,
+    "verb": "GET",
+    "relative_path": "/customer-accounts",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2435,
+    "verb": "GET",
+    "relative_path": "/customer-accounts/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2464,
+    "verb": "PUT",
+    "relative_path": "/customer-accounts/:id/status",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2488,
+    "verb": "DELETE",
+    "relative_path": "/customer-accounts/:id/devices/:handle",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2505,
+    "verb": "GET",
+    "relative_path": "/pricing",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2508,
+    "verb": "PUT",
+    "relative_path": "/pricing",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2587,
+    "verb": "POST",
+    "relative_path": "/pricing/fx-refresh",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2614,
+    "verb": "GET",
+    "relative_path": "/promos",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2629,
+    "verb": "PUT",
+    "relative_path": "/promos/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2657,
+    "verb": "POST",
+    "relative_path": "/promos",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2685,
+    "verb": "DELETE",
+    "relative_path": "/promos/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2694,
+    "verb": "POST",
+    "relative_path": "/pricing/preview",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2713,
+    "verb": "GET",
+    "relative_path": "/settings",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2719,
+    "verb": "PUT",
+    "relative_path": "/settings/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2779,
+    "verb": "GET",
+    "relative_path": "/users",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2783,
+    "verb": "POST",
+    "relative_path": "/users",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2798,
+    "verb": "PUT",
+    "relative_path": "/users/:id",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2828,
+    "verb": "GET",
+    "relative_path": "/audit-logs",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2840,
+    "verb": "GET",
+    "relative_path": "/media-originals/:filename",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2846,
+    "verb": "POST",
+    "relative_path": "/uploads",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2903,
+    "verb": "GET",
+    "relative_path": "/reports/orders.csv",
+    "prefix": "/api/admin",
+    "classification": "CURRENT_LITERAL_DECLARATION_NOT_RUNTIME_VERIFIED",
+    "pre_move_gate": "Trace exact middleware, called services/SQL/files/side-effects/callers/transaction before assigning endpoint authority."
+  }
+]

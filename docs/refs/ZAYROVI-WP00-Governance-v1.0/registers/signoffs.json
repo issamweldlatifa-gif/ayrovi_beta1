@@ -1,0 +1,35 @@
+[
+  {
+    "signoff_id": "SIGN-DATA-001",
+    "subject": "Data ownership map v1.0",
+    "decision": "DEC-016",
+    "authority": "ZAYROVI Owner",
+    "status": "PENDING",
+    "signature": "NOT PROVIDED",
+    "signed_date": "NOT PROVIDED",
+    "artifact_to_sign": "manifest.sha256 of this version plus registers/data-ownership.json",
+    "conditions": "Approve or amend per row; no runtime authorization implied"
+  },
+  {
+    "signoff_id": "SIGN-ROLES-001",
+    "subject": "Domain/Technical/Release appointments",
+    "decision": "DEC-017",
+    "authority": "ZAYROVI Owner",
+    "status": "PENDING",
+    "signature": "NOT PROVIDED",
+    "signed_date": "NOT PROVIDED",
+    "artifact_to_sign": "registers/role-assignments.json and registers/domains.json",
+    "conditions": "No named assignees invented"
+  },
+  {
+    "signoff_id": "SIGN-CLOSE-001",
+    "subject": "Formal closure of WP00",
+    "decision": "DEC-018",
+    "authority": "ZAYROVI Owner",
+    "status": "PENDING",
+    "signature": "NOT PROVIDED",
+    "signed_date": "NOT PROVIDED",
+    "artifact_to_sign": "00-COMPLETION-REPORT.md plus manifest.sha256",
+    "conditions": "Review verified documentary scope and explicitly accept gaps or require remediation"
+  }
+]

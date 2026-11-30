@@ -1,0 +1,47 @@
+[
+  {
+    "role_id": "OWNER",
+    "role": "Owner",
+    "assignee": "ZAYROVI Owner — personal name not supplied",
+    "assignment_status": "KNOWN_AUTHORITY_ROLE",
+    "authority": "الرؤية والاستراتيجية والسياسات والقرارات الكبرى والإغلاق والتفويض",
+    "scope": "ZAYROVI within ayrovi_beta1",
+    "source": "AUTH-WP00-20261129"
+  },
+  {
+    "role_id": "DEV",
+    "role": "Developer",
+    "assignee": "Current executing agent/developer for WP00 only",
+    "assignment_status": "TEMPORARY",
+    "authority": "تنفيذ تقني وتوثيق واختبار داخل WP00؛ لا إدارة تشغيل مفوضة",
+    "scope": "WP00 current task only",
+    "source": "AUTH-WP00-20261129"
+  },
+  {
+    "role_id": "DO",
+    "role": "Domain Owner",
+    "assignee": "UNASSIGNED — per domain register",
+    "assignment_status": "UNASSIGNED",
+    "authority": "مسؤول معنى المجال وقواعده ضمن السياسات؛ لا تجاوز المالك",
+    "scope": "Requires owner appointment",
+    "source": "AUTH-WP00-20261129"
+  },
+  {
+    "role_id": "TO",
+    "role": "Technical Owner",
+    "assignee": "UNASSIGNED — per domain register",
+    "assignment_status": "UNASSIGNED",
+    "authority": "العقود والجودة والتنسيق التقني داخل المعمارية المعتمدة",
+    "scope": "Requires owner appointment",
+    "source": "AUTH-WP00-20261129"
+  },
+  {
+    "role_id": "RM",
+    "role": "Release Manager",
+    "assignee": "UNASSIGNED",
+    "assignment_status": "UNASSIGNED",
+    "authority": "تجهيز/تنسيق الإصدار، وتنفيذه فقط بتفويض محدد مسجل",
+    "scope": "No live release authority currently assigned in this record",
+    "source": "AUTH-WP00-20261129"
+  }
+]

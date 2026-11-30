@@ -1,0 +1,587 @@
+{
+  "source": "docs/architecture/proposals/2026-11-29-independent-systems-v0.1/registers/02-current-function-disposition.json",
+  "source_is_historical_not_runtime_proof": true,
+  "count": 56,
+  "entries": [
+    {
+      "section": "dashboard",
+      "existing_url": "/admin?section=dashboard",
+      "approved_primary_target": "IS01",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS01 aggregates only; existing AYWEBS controls go IS10; ops diagnostics go IS16.",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-dashboard",
+      "existing_url": "/admin?section=crm-dashboard",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "customers",
+      "existing_url": "/admin?section=customers",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS08 relationships/read model; IS02 recipient edits; IS15 account/security commands. DEC-020 remains binding.",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-parties",
+      "existing_url": "/admin?section=crm-parties",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "crm",
+      "endpoint": "/api/systems/crm/operations/parties",
+      "implemented_scope": "party create/update/archive/link",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-contacts",
+      "existing_url": "/admin?section=crm-contacts",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "crm",
+      "endpoint": "/api/systems/crm/operations/contacts",
+      "implemented_scope": "list and create only; editing/deleting remain legacy",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-activities",
+      "existing_url": "/admin?section=crm-activities",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "crm",
+      "endpoint": "/api/systems/crm/operations/activities",
+      "implemented_scope": "list/create only; other activity commands remain legacy",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-tasks",
+      "existing_url": "/admin?section=crm-tasks",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "crm",
+      "endpoint": "/api/systems/crm/operations/tasks",
+      "implemented_scope": "task create/update/transition and follow-up",
+      "cutover_complete": false
+    },
+    {
+      "section": "crm-issues",
+      "existing_url": "/admin?section=crm-issues",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "assistant-support",
+      "existing_url": "/admin?section=assistant-support",
+      "approved_primary_target": "IS08",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "lens-requests",
+      "existing_url": "/admin?section=lens-requests",
+      "approved_primary_target": "IS09",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "arrival-ingestion",
+      "existing_url": "/admin?section=arrival-ingestion",
+      "approved_primary_target": "IS07",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "orders",
+      "existing_url": "/admin?section=orders",
+      "approved_primary_target": "IS02",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS02 owns order; IS03 payment commands; IS07 delivery commands. Same old page must be split by action, not wholesale moved.",
+      "cutover_complete": false
+    },
+    {
+      "section": "aywebs-purchases",
+      "existing_url": "/admin?section=aywebs-purchases",
+      "approved_primary_target": "IS10",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "catalogue-products",
+      "existing_url": "/admin?section=catalogue-products",
+      "approved_primary_target": "IS04",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "catalogue",
+      "endpoint": "/api/systems/catalogue/operations/products",
+      "implemented_scope": "product create/update/status/archive; variants/media/attributes",
+      "cutover_complete": false
+    },
+    {
+      "section": "catalogue-categories",
+      "existing_url": "/admin?section=catalogue-categories",
+      "approved_primary_target": "IS04",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "catalogue",
+      "endpoint": "/api/systems/catalogue/operations/categories",
+      "implemented_scope": "category create/update/archive",
+      "cutover_complete": false
+    },
+    {
+      "section": "catalogue-brands",
+      "existing_url": "/admin?section=catalogue-brands",
+      "approved_primary_target": "IS04",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "catalogue",
+      "endpoint": "/api/systems/catalogue/operations/brands",
+      "implemented_scope": "brand create/update/archive",
+      "cutover_complete": false
+    },
+    {
+      "section": "inventory",
+      "existing_url": "/admin?section=inventory",
+      "approved_primary_target": "IS05",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "inventory-movements",
+      "existing_url": "/admin?section=inventory-movements",
+      "approved_primary_target": "IS05",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "inventory-stocktakes",
+      "existing_url": "/admin?section=inventory-stocktakes",
+      "approved_primary_target": "IS05",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "purchasing",
+      "existing_url": "/admin?section=purchasing",
+      "approved_primary_target": "IS06",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "purchasing-orders",
+      "existing_url": "/admin?section=purchasing-orders",
+      "approved_primary_target": "IS06",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "purchasing-receipts",
+      "existing_url": "/admin?section=purchasing-receipts",
+      "approved_primary_target": "IS06",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "pricing",
+      "existing_url": "/admin?section=pricing",
+      "approved_primary_target": "IS02",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "promos",
+      "existing_url": "/admin?section=promos",
+      "approved_primary_target": "IS02",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-employees",
+      "existing_url": "/admin?section=erp-employees",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-organization",
+      "existing_url": "/admin?section=erp-organization",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "reports",
+      "existing_url": "/admin?section=reports",
+      "approved_primary_target": "IS03",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS03 finance reports/register/specimens; IS01 receives authorized aggregates only.",
+      "cutover_complete": false
+    },
+    {
+      "section": "zayrovi-news",
+      "existing_url": "/admin?section=zayrovi-news",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "zayrovi-highlights",
+      "existing_url": "/admin?section=zayrovi-highlights",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "news",
+      "existing_url": "/admin?section=news",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "cms",
+      "endpoint": "/api/systems/cms/operations/news",
+      "implemented_scope": "draft/edit/schedule/publish/draft/archive; same public identities",
+      "cutover_complete": false
+    },
+    {
+      "section": "magazine-agent",
+      "existing_url": "/admin?section=magazine-agent",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "social",
+      "existing_url": "/admin?section=social",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "stories",
+      "existing_url": "/admin?section=stories",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "hero",
+      "existing_url": "/admin?section=hero",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "home-featured",
+      "existing_url": "/admin?section=home-featured",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "home-sections",
+      "existing_url": "/admin?section=home-sections",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "public-nav",
+      "existing_url": "/admin?section=public-nav",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "lens-section",
+      "existing_url": "/admin?section=lens-section",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "arrivals",
+      "existing_url": "/admin?section=arrivals",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "promotions",
+      "existing_url": "/admin?section=promotions",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "interface",
+      "existing_url": "/admin?section=interface",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "design",
+      "existing_url": "/admin?section=design",
+      "approved_primary_target": "IS11",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "products",
+      "existing_url": "/admin?section=products",
+      "approved_primary_target": "IS04",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "catalogue",
+      "endpoint": "/api/systems/catalogue/operations/products",
+      "implemented_scope": "definition operations only; legacy mixed pricing fields excluded",
+      "cutover_complete": false
+    },
+    {
+      "section": "brands",
+      "existing_url": "/admin?section=brands",
+      "approved_primary_target": "IS04",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+      "system": "catalogue",
+      "endpoint": "/api/systems/catalogue/operations/brands",
+      "implemented_scope": "brand create/update/archive; existing canonical rows retained",
+      "cutover_complete": false
+    },
+    {
+      "section": "users",
+      "existing_url": "/admin?section=users",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-permissions",
+      "existing_url": "/admin?section=erp-permissions",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-audit",
+      "existing_url": "/admin?section=erp-audit",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "audit",
+      "existing_url": "/admin?section=audit",
+      "approved_primary_target": "IS15",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-events",
+      "existing_url": "/admin?section=erp-events",
+      "approved_primary_target": "IS16",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS16 transport diagnostics; IS15 audit view; domain owns semantic business event.",
+      "cutover_complete": false
+    },
+    {
+      "section": "erp-environment",
+      "existing_url": "/admin?section=erp-environment",
+      "approved_primary_target": "IS16",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS16 runtime diagnostics; IS15 registry/governance. No release permission implicit.",
+      "cutover_complete": false
+    },
+    {
+      "section": "settings",
+      "existing_url": "/admin?section=settings",
+      "approved_primary_target": "IS16",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS16 technical keys only; IS11 appearance; IS02 pricing; IS09 engine limits; IS15 IAM policy. KEY-LEVEL INVENTORY REQUIRED.",
+      "cutover_complete": false
+    },
+    {
+      "section": "assistant",
+      "existing_url": "/admin?section=assistant",
+      "approved_primary_target": "IS14",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS14 knowledge/policies; IS08 tickets; current exact action dependencies require trace.",
+      "cutover_complete": false
+    },
+    {
+      "section": "discovery-sources",
+      "existing_url": "/admin?section=discovery-sources",
+      "approved_primary_target": "IS09",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "discovery-markets",
+      "existing_url": "/admin?section=discovery-markets",
+      "approved_primary_target": "IS09",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+      "cutover_complete": false
+    },
+    {
+      "section": "lens-lab",
+      "existing_url": "/admin?section=lens-lab",
+      "approved_primary_target": "IS09",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS09 owns engine experiment; IS14 receives licensed evaluation only.",
+      "cutover_complete": false
+    },
+    {
+      "section": "ai-discovery",
+      "existing_url": "/admin?section=ai-discovery",
+      "approved_primary_target": "IS14",
+      "legacy_retained": true,
+      "legacy_runtime_all_actions_verified": false,
+      "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+      "remaining": "IS14 evaluation/observability; IS09 engine-native operations. Final per-endpoint review required.",
+      "cutover_complete": false
+    }
+  ]
+}

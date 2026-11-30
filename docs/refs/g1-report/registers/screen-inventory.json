@@ -1,0 +1,562 @@
+[
+  {
+    "section": "dashboard",
+    "current_url": "/admin?section=dashboard",
+    "target": "IS01",
+    "target_entry": "/control",
+    "split_requirements": "IS01 aggregates only; existing AYWEBS controls go IS10; ops diagnostics go IS16.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-dashboard",
+    "current_url": "/admin?section=crm-dashboard",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "customers",
+    "current_url": "/admin?section=customers",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "IS08 relationships/read model; IS02 recipient edits; IS15 account/security commands. DEC-020 remains binding.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-parties",
+    "current_url": "/admin?section=crm-parties",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-contacts",
+    "current_url": "/admin?section=crm-contacts",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-activities",
+    "current_url": "/admin?section=crm-activities",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-tasks",
+    "current_url": "/admin?section=crm-tasks",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "crm-issues",
+    "current_url": "/admin?section=crm-issues",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "assistant-support",
+    "current_url": "/admin?section=assistant-support",
+    "target": "IS08",
+    "target_entry": "/crm",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "lens-requests",
+    "current_url": "/admin?section=lens-requests",
+    "target": "IS09",
+    "target_entry": "/discovery",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "arrival-ingestion",
+    "current_url": "/admin?section=arrival-ingestion",
+    "target": "IS07",
+    "target_entry": "/logistics",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "orders",
+    "current_url": "/admin?section=orders",
+    "target": "IS02",
+    "target_entry": "/commerce",
+    "split_requirements": "IS02 owns order; IS03 payment commands; IS07 delivery commands. Same old page must be split by action, not wholesale moved.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "aywebs-purchases",
+    "current_url": "/admin?section=aywebs-purchases",
+    "target": "IS10",
+    "target_entry": "/aywebs-ops",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "catalogue-products",
+    "current_url": "/admin?section=catalogue-products",
+    "target": "IS04",
+    "target_entry": "/catalogue",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "catalogue-categories",
+    "current_url": "/admin?section=catalogue-categories",
+    "target": "IS04",
+    "target_entry": "/catalogue",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "catalogue-brands",
+    "current_url": "/admin?section=catalogue-brands",
+    "target": "IS04",
+    "target_entry": "/catalogue",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "inventory",
+    "current_url": "/admin?section=inventory",
+    "target": "IS05",
+    "target_entry": "/inventory",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "inventory-movements",
+    "current_url": "/admin?section=inventory-movements",
+    "target": "IS05",
+    "target_entry": "/inventory",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "inventory-stocktakes",
+    "current_url": "/admin?section=inventory-stocktakes",
+    "target": "IS05",
+    "target_entry": "/inventory",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "purchasing",
+    "current_url": "/admin?section=purchasing",
+    "target": "IS06",
+    "target_entry": "/purchasing",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "purchasing-orders",
+    "current_url": "/admin?section=purchasing-orders",
+    "target": "IS06",
+    "target_entry": "/purchasing",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "purchasing-receipts",
+    "current_url": "/admin?section=purchasing-receipts",
+    "target": "IS06",
+    "target_entry": "/purchasing",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "pricing",
+    "current_url": "/admin?section=pricing",
+    "target": "IS02",
+    "target_entry": "/commerce",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "promos",
+    "current_url": "/admin?section=promos",
+    "target": "IS02",
+    "target_entry": "/commerce",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-employees",
+    "current_url": "/admin?section=erp-employees",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-organization",
+    "current_url": "/admin?section=erp-organization",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "reports",
+    "current_url": "/admin?section=reports",
+    "target": "IS03",
+    "target_entry": "/finance",
+    "split_requirements": "IS03 finance reports/register/specimens; IS01 receives authorized aggregates only.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "zayrovi-news",
+    "current_url": "/admin?section=zayrovi-news",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "zayrovi-highlights",
+    "current_url": "/admin?section=zayrovi-highlights",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "news",
+    "current_url": "/admin?section=news",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "magazine-agent",
+    "current_url": "/admin?section=magazine-agent",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "social",
+    "current_url": "/admin?section=social",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "stories",
+    "current_url": "/admin?section=stories",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "hero",
+    "current_url": "/admin?section=hero",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "home-featured",
+    "current_url": "/admin?section=home-featured",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "home-sections",
+    "current_url": "/admin?section=home-sections",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "public-nav",
+    "current_url": "/admin?section=public-nav",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "lens-section",
+    "current_url": "/admin?section=lens-section",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "arrivals",
+    "current_url": "/admin?section=arrivals",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "promotions",
+    "current_url": "/admin?section=promotions",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "interface",
+    "current_url": "/admin?section=interface",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "design",
+    "current_url": "/admin?section=design",
+    "target": "IS11",
+    "target_entry": "/cms",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "products",
+    "current_url": "/admin?section=products",
+    "target": "IS04",
+    "target_entry": "/catalogue",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "brands",
+    "current_url": "/admin?section=brands",
+    "target": "IS04",
+    "target_entry": "/catalogue",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "users",
+    "current_url": "/admin?section=users",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-permissions",
+    "current_url": "/admin?section=erp-permissions",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-audit",
+    "current_url": "/admin?section=erp-audit",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "audit",
+    "current_url": "/admin?section=audit",
+    "target": "IS15",
+    "target_entry": "/admin",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-events",
+    "current_url": "/admin?section=erp-events",
+    "target": "IS16",
+    "target_entry": "/platform",
+    "split_requirements": "IS16 transport diagnostics; IS15 audit view; domain owns semantic business event.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "erp-environment",
+    "current_url": "/admin?section=erp-environment",
+    "target": "IS16",
+    "target_entry": "/platform",
+    "split_requirements": "IS16 runtime diagnostics; IS15 registry/governance. No release permission implicit.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "settings",
+    "current_url": "/admin?section=settings",
+    "target": "IS16",
+    "target_entry": "/platform",
+    "split_requirements": "IS16 technical keys only; IS11 appearance; IS02 pricing; IS09 engine limits; IS15 IAM policy. KEY-LEVEL INVENTORY REQUIRED.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "assistant",
+    "current_url": "/admin?section=assistant",
+    "target": "IS14",
+    "target_entry": "/intelligence",
+    "split_requirements": "IS14 knowledge/policies; IS08 tickets; current exact action dependencies require trace.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "discovery-sources",
+    "current_url": "/admin?section=discovery-sources",
+    "target": "IS09",
+    "target_entry": "/discovery",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "discovery-markets",
+    "current_url": "/admin?section=discovery-markets",
+    "target": "IS09",
+    "target_entry": "/discovery",
+    "split_requirements": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "lens-lab",
+    "current_url": "/admin?section=lens-lab",
+    "target": "IS09",
+    "target_entry": "/discovery",
+    "split_requirements": "IS09 owns engine experiment; IS14 receives licensed evaluation only.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  },
+  {
+    "section": "ai-discovery",
+    "current_url": "/admin?section=ai-discovery",
+    "target": "IS14",
+    "target_entry": "/intelligence",
+    "split_requirements": "IS14 evaluation/observability; IS09 engine-native operations. Final per-endpoint review required.",
+    "current_status": "NOT_MOVED",
+    "evidence": "client/src/admin/back-office/workspaces.ts; AdminApp.tsx; prior study static mapping",
+    "review": "Mapping is not endpoint permission or data writer certification"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "edge_id": "LINK-01",
+    "source": "SYS01",
+    "target": "SYS03",
+    "contract": "Actor/account identity",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "هوية عميل/جلسة مع حدود الصلاحيات",
+    "evidence": "M16 M20"
+  },
+  {
+    "edge_id": "LINK-02",
+    "source": "SYS03",
+    "target": "SYS05",
+    "contract": "Reserve/release",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "ربط تجارة/stock موجود؛ لا إثبات جميع سيناريوهات التعارض",
+    "evidence": "M16 M18"
+  },
+  {
+    "edge_id": "LINK-03",
+    "source": "SYS06",
+    "target": "SYS05",
+    "contract": "Goods receipt / stock movement",
+    "evidence_status": "OBSERVED_CODE",
+    "meaning_and_limit": "استلام جزئي وحركة مرجعية",
+    "evidence": "M17 M18"
+  },
+  {
+    "edge_id": "LINK-04",
+    "source": "SYS15",
+    "target": "SYS03",
+    "contract": "AYWEBS cart bridge",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "الجسر لا يعني دورة طلب/دفع موحدة",
+    "evidence": "M13"
+  },
+  {
+    "edge_id": "LINK-05",
+    "source": "SYS13",
+    "target": "SYS03",
+    "contract": "Pricing rules read",
+    "evidence_status": "OBSERVED_CODE",
+    "meaning_and_limit": "قراءة getPricingRules لا نقل ملكية السعر",
+    "evidence": "M01"
+  },
+  {
+    "edge_id": "LINK-06",
+    "source": "SYS04",
+    "target": "SYS03",
+    "contract": "Payment fact / state transition contract",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "فصل حقيقة الدفع عن حالة الطلب؛ حدود المجموعة الثالثة لم تعتمد",
+    "evidence": "M16"
+  },
+  {
+    "edge_id": "LINK-07",
+    "source": "SYS03",
+    "target": "SYS08",
+    "contract": "Fulfillment request / execution status",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "عقد مستقل لا تغيير حالات قائم",
+    "evidence": "M09"
+  },
+  {
+    "edge_id": "LINK-08",
+    "source": "SYS07",
+    "target": "SYS06",
+    "contract": "Reviewed receipt coordination",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "الوصول ليس استلام مخزون معتمداً تلقائياً",
+    "evidence": "M17 M23"
+  },
+  {
+    "edge_id": "LINK-09",
+    "source": "SYS16",
+    "target": "SYS02",
+    "contract": "Published product reference",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "روابط محتوى/منتج، لا كتالوج موازٍ",
+    "evidence": "M26 M03"
+  },
+  {
+    "edge_id": "LINK-10",
+    "source": "SYS03",
+    "target": "SYS18",
+    "contract": "Lifecycle analytics",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "الأحداث القائمة تنتهي جزئياً عند إنشاء الطلب؛ توسيع paid/delivered مقترح",
+    "evidence": "M15"
+  },
+  {
+    "edge_id": "LINK-11",
+    "source": "SYS19",
+    "target": "SYS18",
+    "contract": "ERP events delivery",
+    "evidence_status": "OBSERVED_PARTIAL",
+    "meaning_and_limit": "تسجيل best effort وcallbacks؛ ليس outbox موثوقاً",
+    "evidence": "M14"
+  },
+  {
+    "edge_id": "LINK-12",
+    "source": "SYS11",
+    "target": "SYS21",
+    "contract": "ProductIntel provenance contract",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "ZPIC لا يبتلع المحرك أو مزوده",
+    "evidence": "M27"
+  },
+  {
+    "edge_id": "LINK-13",
+    "source": "SYS12",
+    "target": "SYS21",
+    "contract": "ProductIntel provenance contract",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "مصدر/وقت/ثقة، لا نقل المزود",
+    "evidence": "M27"
+  },
+  {
+    "edge_id": "LINK-14",
+    "source": "SYS15",
+    "target": "SYS21",
+    "contract": "ProductIntel provenance contract",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "لا ثقة سعر تجاري من طبقة الذكاء",
+    "evidence": "M27"
+  },
+  {
+    "edge_id": "LINK-15",
+    "source": "SYS18",
+    "target": "SYS22",
+    "contract": "Evaluated ranking inputs",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "بيانات موثوقة وتقييم وخصوصية قبل التوصية",
+    "evidence": "M26 M27"
+  },
+  {
+    "edge_id": "LINK-16",
+    "source": "SYS09",
+    "target": "SYS03",
+    "contract": "Authorized order read/link",
+    "evidence_status": "PROPOSED",
+    "meaning_and_limit": "قراءة سياق ودعم دون كتابة مالية مباشرة",
+    "evidence": "M19 M16"
+  }
+]

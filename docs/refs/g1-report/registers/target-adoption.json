@@ -1,0 +1,178 @@
+[
+  {
+    "system_id": "IS01",
+    "name": "ZAYROVI Control",
+    "entry": "/control",
+    "login": "/control/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS02",
+    "name": "ZAYROVI Commerce",
+    "entry": "/commerce",
+    "login": "/commerce/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS03",
+    "name": "ZAYROVI Finance",
+    "entry": "/finance",
+    "login": "/finance/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS04",
+    "name": "ZAYROVI Catalogue",
+    "entry": "/catalogue",
+    "login": "/catalogue/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS05",
+    "name": "ZAYROVI Inventory",
+    "entry": "/inventory",
+    "login": "/inventory/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS06",
+    "name": "ZAYROVI Purchasing",
+    "entry": "/purchasing",
+    "login": "/purchasing/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS07",
+    "name": "ZAYROVI Logistics",
+    "entry": "/logistics",
+    "login": "/logistics/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS08",
+    "name": "ZAYROVI CRM",
+    "entry": "/crm",
+    "login": "/crm/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS09",
+    "name": "ZAYROVI Discovery",
+    "entry": "/discovery",
+    "login": "/discovery/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS10",
+    "name": "ZAYROVI AYWEBS Operations",
+    "entry": "/aywebs-ops",
+    "login": "/aywebs-ops/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS11",
+    "name": "ZAYROVI CMS",
+    "entry": "/cms",
+    "login": "/cms/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS12",
+    "name": "ZAYROVI Merchant Operations",
+    "entry": "/merchant-ops",
+    "login": "/merchant-ops/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Boundary preparation only",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS13",
+    "name": "ZAYROVI Ads Operations",
+    "entry": "/ads-ops",
+    "login": "/ads-ops/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Boundary preparation only",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS14",
+    "name": "ZAYROVI Intelligence",
+    "entry": "/intelligence",
+    "login": "/intelligence/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS15",
+    "name": "ZAYROVI Administration",
+    "entry": "/admin",
+    "login": "/admin/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  },
+  {
+    "system_id": "IS16",
+    "name": "ZAYROVI Platform Operations",
+    "entry": "/platform",
+    "login": "/platform/login",
+    "target_status": "APPROVED_TARGET_DEC_026",
+    "actual_runtime_status": "NOT_SEPARATED_NOT_VERIFIED",
+    "actual_entry": "NOT_IMPLEMENTED_BY_G1",
+    "current_scope": "Existing capability inventory; no function moved",
+    "domain_changes": "NONE"
+  }
+]

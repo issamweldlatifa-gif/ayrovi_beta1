@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Q01",
+    "question": "نعتمد بوابة إدارة واحدة بمساحات مجالات منضبطة، دون تطبيقات/خوادم مستقلة حالياً؟",
+    "recommendation": "Yes, modular application plus workspaces; topology unchanged",
+    "status": "PENDING_OWNER_APPROVAL"
+  },
+  {
+    "id": "Q02",
+    "question": "نعتمد تجميع المساحات الـ16 كتقسيم نقاش، مع صلاحية تعديل التجميع دون تغيير ملكية الأنظمة؟",
+    "recommendation": "Review WS01..WS16 in small groups; no mandatory new sidebar items now",
+    "status": "PENDING_OWNER_APPROVAL"
+  },
+  {
+    "id": "Q03",
+    "question": "نفصل تسمية وعرض CRM 360 عن الوصول اللوجستي، ونوضح التسعير التجاري مقابل تنظيم الكتالوج؟",
+    "recommendation": "Logical distinction first; no rename/route change yet",
+    "status": "PENDING_OWNER_APPROVAL"
+  },
+  {
+    "id": "Q04",
+    "question": "نُبقي روابط ?section= الحالية، وأي clean URLs لاحقة تحتاج عقداً واختبارات توافق وتصريح واجهات؟",
+    "recommendation": "Preserve current URLs; paths are not domain authority",
+    "status": "PENDING_OWNER_APPROVAL"
+  },
+  {
+    "id": "Q05",
+    "question": "نستأنف مراجعة حدود الطلب/الدفع/التنفيذ بعد مناقشة الخريطة؟",
+    "recommendation": "Yes, separately; prior group 3 is not approved by map drawing permission",
+    "status": "PENDING_OWNER_APPROVAL"
+  }
+]

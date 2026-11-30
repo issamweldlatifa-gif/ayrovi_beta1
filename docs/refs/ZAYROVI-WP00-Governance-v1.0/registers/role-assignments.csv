@@ -1,0 +1,6 @@
+﻿role_id,role,assignee,assignment_status,authority,scope,source
+OWNER,Owner,ZAYROVI Owner — personal name not supplied,KNOWN_AUTHORITY_ROLE,الرؤية والاستراتيجية والسياسات والقرارات الكبرى والإغلاق والتفويض,ZAYROVI within ayrovi_beta1,AUTH-WP00-20261129
+DEV,Developer,Current executing agent/developer for WP00 only,TEMPORARY,تنفيذ تقني وتوثيق واختبار داخل WP00؛ لا إدارة تشغيل مفوضة,WP00 current task only,AUTH-WP00-20261129
+DO,Domain Owner,UNASSIGNED — per domain register,UNASSIGNED,مسؤول معنى المجال وقواعده ضمن السياسات؛ لا تجاوز المالك,Requires owner appointment,AUTH-WP00-20261129
+TO,Technical Owner,UNASSIGNED — per domain register,UNASSIGNED,العقود والجودة والتنسيق التقني داخل المعمارية المعتمدة,Requires owner appointment,AUTH-WP00-20261129
+RM,Release Manager,UNASSIGNED,UNASSIGNED,تجهيز/تنسيق الإصدار، وتنفيذه فقط بتفويض محدد مسجل,No live release authority currently assigned in this record,AUTH-WP00-20261129

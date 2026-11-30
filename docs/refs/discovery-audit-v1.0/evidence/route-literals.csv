@@ -1,0 +1,640 @@
+﻿file,line,receiver,method,local_path,classification,limitation
+src/admin/routes.ts,562,router,POST,/auth/login,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,613,router,GET,/auth/me,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,624,router,USE,/arrival-ingestion,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,626,router,USE,/core,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,629,router,USE,/catalogue,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,632,router,USE,/inventory,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,636,router,USE,/purchasing,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,638,router,USE,/aywebs,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,642,router,USE,/crm,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,643,router,USE,/finance,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,644,router,USE,/connections,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,648,router,USE,/back-office,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,703,router,GET,/lens-performance,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,707,router,GET,/lens-hero,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,711,router,PUT,/lens-hero,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,831,router,GET,/zayrovi-highlights,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,835,router,GET,/zayrovi-highlights/reels,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,838,router,PUT,/zayrovi-highlights,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,849,router,GET,/zayrovi-news,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,853,router,GET,/zayrovi-news/sources,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,858,router,PUT,/zayrovi-news,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,869,router,GET,/home-black-friday,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,874,router,GET,/home-black-friday/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,878,router,PUT,/home-black-friday/products/:id/price,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,888,router,PUT,/home-black-friday,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,901,router,GET,/stories-showcase,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,911,router,PUT,/stories-showcase,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,990,router,GET,/hero-slides/manage,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1002,router,GET,/hero-slides/preview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1007,router,POST,/hero-slides/drafts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1017,router,PUT,/hero-slides/drafts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1030,router,POST,/hero-slides/drafts/:id/discard,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1043,router,DELETE,/hero-slides/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1058,router,POST,/hero-slides/reorder,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1076,router,POST,/hero-slides/discard-all,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1084,router,POST,/hero-slides/publish,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1149,router,GET,/home-blocks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1154,router,PUT,/home-blocks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1196,router,GET,/home-cover,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1200,router,PUT,/home-cover,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1235,router,GET,/hero-carousel-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1239,router,PUT,/hero-carousel-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1258,router,POST,/auth/logout,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1266,router,POST,/auth/change-password,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1280,router,GET,/dashboard,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1317,router,GET,/aywebs/analytics,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1322,router,GET,/funnel,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1326,router,GET,/zayrovix-reviews,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1338,router,GET,/zayrovix-reviews/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1344,router,PUT,/zayrovix-reviews/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1389,router,GET,/assistant-support,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1413,router,GET,/assistant-support/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1425,router,POST,/lens-lab/run,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1447,router,GET,/lens-lab/history,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1456,router,POST,/lens-lab/:id/evaluate,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1491,router,GET,/publication-feed-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1495,router,PUT,/publication-feed-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1505,router,GET,/publication-insights,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1519,router,GET,/social-commerce/edition,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1523,router,PUT,/social-commerce/edition,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1530,router,GET,/publications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1531,router,POST,/publications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1566,router,PUT,/publications/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1601,router,DELETE,/publications/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1608,router,GET,/reels,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1609,router,POST,/reels,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1636,router,PUT,/reels/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1664,router,DELETE,/reels/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1671,router,GET,/story-publishers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1675,router,POST,/story-publishers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1689,router,PUT,/story-publishers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1700,router,DELETE,/story-publishers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1708,router,GET,/stories-stats,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1719,router,GET,/magazine-agent/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1729,router,GET,/magazine-drafts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1737,router,GET,/magazine-drafts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1743,router,POST,/magazine-agent/generate,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1787,router,PUT,/magazine-drafts/:id/save,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1803,router,PUT,/magazine-drafts/:id/prepare,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1826,router,DELETE,/magazine-drafts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1834,router,GET,/ai-discovery,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1840,router,POST,/ai-suggestions/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1853,router,PUT,/assistant-support/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,1981,router,GET,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2005,router,GET,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2027,router,PUT,/orders/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2071,router,PUT,/orders/:id/payment,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2092,router,POST,/orders/:id/refunds,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2130,router,GET,/orders/:id/deposit-proof,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2134,router,GET,/payment-proofs/:id/file,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2139,router,GET,/payment-proofs/pending,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2148,router,POST,/orders/:id/deposit/review,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2169,router,PUT,/orders/:id/delivery,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2242,router,GET,/notifications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2248,router,POST,/notifications/:id/read,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2252,router,POST,/notifications/read-all,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2259,router,GET,/reports/finance,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2267,router,GET,/expenses,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2273,router,GET,/zayrovix/stats,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2287,router,POST,/expenses,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2299,router,DELETE,/expenses/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2308,router,GET,/orders/:id/invoice,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2320,router,POST,/orders/:id/invoice/issue,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2336,router,POST,/orders/:id/invoice/resend,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2374,router,GET,/customers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2391,router,GET,/customers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2402,router,GET,/customer-accounts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2435,router,GET,/customer-accounts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2464,router,PUT,/customer-accounts/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2488,router,DELETE,/customer-accounts/:id/devices/:handle,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2505,router,GET,/pricing,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2508,router,PUT,/pricing,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2587,router,POST,/pricing/fx-refresh,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2614,router,GET,/promos,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2629,router,PUT,/promos/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2657,router,POST,/promos,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2685,router,DELETE,/promos/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2694,router,POST,/pricing/preview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2713,router,GET,/settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2719,router,PUT,/settings/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2779,router,GET,/users,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2783,router,POST,/users,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2798,router,PUT,/users/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2828,router,GET,/audit-logs,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2840,router,GET,/media-originals/:filename,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2846,router,POST,/uploads,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/routes.ts,2903,router,GET,/reports/orders.csv,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,87,router,USE,/auth/2fa,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,98,router,GET,/auth/2fa,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,104,router,POST,/auth/2fa/setup,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,114,router,POST,/auth/2fa/enable,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,139,router,POST,/auth/2fa/recovery,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/admin/twoFactor.ts,151,router,POST,/auth/2fa/disable,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,103,router,POST,/extract-image,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,155,router,POST,/scrape,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,205,router,POST,/cart/items,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,362,router,POST,/cart/catalog,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,405,router,POST,/cart/catalog/look,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,427,router,GET,/cart/items,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,479,router,DELETE,/cart/items/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,497,router,PATCH,/cart/items/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/api/routes.ts,533,router,POST,/checkout,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,74,router,GET,/ai/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,106,router,GET,/stores,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,110,router,POST,/stores,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,114,router,PATCH,/stores/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,122,router,GET,/categories,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,136,router,POST,/categories,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,143,router,POST,/categories/import,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,150,router,PATCH,/categories/:code,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,156,router,GET,/customers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,160,router,GET,/arrivals,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,166,router,POST,/arrivals,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,170,router,GET,/arrivals/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,174,router,POST,/arrivals/:id/clients,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,184,router,POST,/arrivals/:id/confirm,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,192,router,GET,/arrivals/:id/warehouse-config,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,211,router,GET,/clients/:id/warehouse-dispatch,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,216,router,POST,/clients/:id/send-to-warehouse,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,243,router,GET,/arrivals/:id/shipments,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,249,router,POST,/arrivals/:id/shipments,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,256,router,GET,/shipments/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,261,router,PATCH,/shipments/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,266,router,POST,/shipments/:id/confirm,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,271,router,GET,/shipments/:id/dispatch,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,275,router,POST,/shipments/:id/send-to-warehouse,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,298,router,PATCH,/clients/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,308,router,DELETE,/clients/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,322,router,POST,/clients/:id/stores,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,332,router,DELETE,/clients/:id/stores/:assignmentId,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,356,router,POST,/clients/:id/sources,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,357,router,POST,/clients/:id/stores/:assignmentId/sources,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,359,router,GET,/sources/:id/content,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,367,router,POST,/sources/:id/extractions,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,372,router,GET,/jobs/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,376,router,GET,/clients/:id/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,381,router,GET,/clients/:id/stores/:assignmentId/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,385,router,POST,/clients/:id/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,389,router,POST,/clients/:id/products/approve-all,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,396,router,POST,/clients/:id/stores/:assignmentId/products/approve-all,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,400,router,PATCH,/products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,404,router,POST,/products/:id/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,411,router,POST,/clients/:id/classify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,423,router,POST,/products/:id/classify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,435,router,PATCH,/products/:id/category,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,445,router,DELETE,/products/:id/category,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/arrival-ingestion/routes.ts,451,router,GET,/products/:id/image,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/assistant/routes.ts,124,router,GET,/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/assistant/routes.ts,305,router,POST,/chat,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,111,router,GET,/overview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,153,router,GET,/stores,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,175,router,GET,/capture/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,197,router,PUT,/capture/controls/:storeId,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,224,router,PUT,/capture/principles/:storeId,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,228,router,GET,/adapters,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,233,router,GET,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,248,router,GET,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,269,router,POST,/orders/:id/purchase/start,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,279,router,POST,/orders/:id/purchase/confirm,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,290,router,POST,/orders/:id/purchase/fail,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,307,router,POST,/orders/:id/transition,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,321,router,GET,/payments,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,352,router,POST,/payments/:id/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,367,router,GET,/purchase-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,379,router,GET,/purchase-requests/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,393,router,POST,/purchase-requests/:id/decide,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,408,router,GET,/store-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,414,router,POST,/store-requests/:id/decide,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,427,router,GET,/exceptions,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,447,router,GET,/audit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,453,router,GET,/events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,476,router,GET,/warehouse,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,477,router,GET,/consolidation,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/adminRoutes.ts,478,router,GET,/shipping,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,258,router,GET,/stores,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,282,router,GET,/stores/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,288,router,GET,/stores/:id/capabilities,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,309,router,GET,/home,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,364,router,GET,/session,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,391,router,POST,/session/context,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,411,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,482,router,GET,/metrics,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,491,router,POST,/events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,519,router,POST,/page/analyze,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,595,router,GET,/capture/script.js,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,619,router,POST,/product/resolve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,728,router,POST,/product/variants,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,768,router,GET,/product/:id/availability,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,801,router,POST,/capture,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,910,router,POST,/price-quote,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,942,router,GET,/cart,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,950,router,POST,/cart/items,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1051,router,PATCH,/cart/items/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1085,router,DELETE,/cart/items/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1110,router,POST,/cart/items/:id/accept-price,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1123,router,POST,/cart/verify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1135,router,POST,/cart/bridge-to-zayrovi,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1173,router,POST,/checkout/preview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1188,router,POST,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1227,router,GET,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1238,router,GET,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1252,router,POST,/orders/:id/submit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1268,router,GET,/payments/methods,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1280,router,POST,/payments/intents,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1292,router,POST,/payments/confirm,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1304,router,POST,/orders/:id/payments/transfer-proof,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1343,router,POST,/purchase-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1362,router,GET,/purchase-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1373,router,GET,/purchase-requests/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1384,router,POST,/store-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1400,router,GET,/store-requests,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1419,router,GET,/warehouse,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1420,router,GET,/warehouse/items/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1421,router,POST,/warehouse/items/:id/consolidate,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1422,router,POST,/shipping/quote,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1423,router,POST,/shipping/request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/aywebs/routes.ts,1424,router,POST,/shipping/pay,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,113,router,GET,/context,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,139,router,GET,/navigation,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,144,router,GET,/resources,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,164,router,GET,/resources/:key,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,186,router,GET,/search,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/back-office/routes.ts,209,router,GET,/self-test,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,78,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,96,router,GET,/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,105,router,GET,/products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,125,router,POST,/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,133,router,PUT,/products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,141,router,DELETE,/products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,161,router,GET,/content-products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,174,router,GET,/content-products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,188,router,POST,/content-products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,197,router,PUT,/content-products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,206,router,DELETE,/content-products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,214,router,GET,/products/:id/variants,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,220,router,POST,/products/:id/variants,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,226,router,GET,/variants/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,232,router,PUT,/variants/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,236,router,DELETE,/variants/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,241,router,GET,/products/:id/media,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,247,router,POST,/products/:id/media,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,253,router,PUT,/media/:id/primary,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,257,router,DELETE,/media/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,262,router,GET,/categories,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,270,router,GET,/categories/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,276,router,POST,/categories,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,286,router,POST,/categories/seed,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,291,router,PUT,/categories/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,295,router,DELETE,/categories/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,300,router,GET,/brands,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,305,router,GET,/brands/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,311,router,POST,/brands,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,317,router,PUT,/brands/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,322,router,GET,/attributes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,328,router,POST,/attributes/seed,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,333,router,POST,/attributes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/catalogue/routes.ts,340,router,GET,/meta,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/connections/routes.ts,38,router,GET,/access,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/connections/routes.ts,39,router,GET,/teams/:team,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/connections/routes.ts,46,router,POST,/teams/:team/:provider,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/connections/routes.ts,69,router,GET,/members,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/connections/routes.ts,77,router,PUT,/members/:id/:team,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,86,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,97,router,GET,/meta,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,123,router,GET,/parties,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,127,router,GET,/parties/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,131,router,POST,/parties,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,138,router,PUT,/parties/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,144,router,POST,/parties/:id/archive,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,148,router,GET,/parties/:id/next-action,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,156,router,GET,/parties/:id/timeline,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,165,router,GET,/parties/:id/relationships,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,173,router,POST,/parties/:id/relationships,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,177,router,DELETE,/relationships/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,183,router,POST,/parties/:id/links,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,189,router,DELETE,/links/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,195,router,GET,/contacts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,199,router,POST,/contacts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,203,router,PUT,/contacts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,207,router,DELETE,/contacts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,213,router,GET,/activities,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,217,router,POST,/activities,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,221,router,PUT,/activities/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,225,router,POST,/activities/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,231,router,GET,/tasks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,235,router,POST,/tasks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,239,router,PUT,/tasks/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,243,router,POST,/tasks/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,249,router,GET,/notes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,253,router,POST,/notes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,257,router,PUT,/notes/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,261,router,DELETE,/notes/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,267,router,GET,/issues,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,271,router,POST,/issues,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,275,router,PUT,/issues/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,279,router,POST,/issues/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,285,router,GET,/issues/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,293,router,GET,/communications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,297,router,POST,/communications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,303,router,POST,/parties/duplicates,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/crm/routes.ts,310,router,GET,/dashboard,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSecurity.ts,112,router,GET,/account/sessions,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSecurity.ts,127,router,DELETE,/account/sessions/:handle,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSecurity.ts,139,router,POST,/auth/logout-all,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSecurity.ts,157,router,POST,/account/email/verification/request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSecurity.ts,202,router,POST,/account/email/verification/confirm,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSettings.ts,15,router,USE,/account,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSettings.ts,17,router,POST,/account/avatar,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSettings.ts,36,router,DELETE,/account/avatar,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/accountSettings.ts,41,router,POST,/account/security/password,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/passwordRecovery.ts,43,router,USE,/auth/password,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/passwordRecovery.ts,63,router,POST,/auth/password/request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/passwordRecovery.ts,92,router,POST,/auth/password/check,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/passwordRecovery.ts,98,router,POST,/auth/password/reset,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,453,router,GET,/payments/konnect/webhook,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,468,router,GET,/payments/stripe/webhook,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,491,router,POST,/payments/stripe/webhook,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,529,router,GET,/auth/config,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,548,router,GET,/auth/me,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,567,router,POST,/auth/otp/request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,612,router,POST,/auth/otp/verify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,679,router,POST,/auth/email/lookup,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,692,router,POST,/auth/email-code/request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,740,router,POST,/auth/email-code/verify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,871,router,POST,/auth/email/register,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,872,router,POST,/auth/register,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,873,router,POST,/register,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,916,router,POST,/auth/email/login,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,917,router,POST,/auth/login,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,918,router,POST,/login,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,920,router,GET,/auth/apple/start,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,952,router,POST,/auth/apple/callback,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,962,router,GET,/auth/apple/callback,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1114,router,GET,/auth/google/start,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1139,router,GET,/auth/google/callback,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1203,router,POST,/auth/native/claim,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1241,router,POST,/auth/google/native,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1302,router,GET,/auth/facebook/start,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1324,router,GET,/auth/facebook/callback,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1436,router,POST,/auth/logout,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1442,router,DELETE,/account,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1465,router,GET,/account/overview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1495,router,PUT,/account/profile,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1512,router,PATCH,/account/profile,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1521,router,GET,/account/addresses,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1526,router,POST,/account/addresses,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1544,router,PUT,/account/addresses/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1562,router,DELETE,/account/addresses/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1574,router,GET,/account/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1585,router,GET,/account/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1630,router,POST,/account/orders/:id/deposit/method,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1653,router,POST,/account/orders/:id/payments/card/initiate,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1693,router,GET,/account/orders/:id/payments/card/verify,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1719,router,GET,/account/payments,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1730,router,GET,/account/invoices,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1736,router,GET,/account/tracking,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1744,router,GET,/account/security,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1756,router,GET,/account/preferences,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1764,router,PUT,/account/preferences,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1790,router,POST,/account/orders/:id/deposit-proof,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1838,router,GET,/account/orders/:id/invoice,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1862,router,POST,/account/orders/:id/invoice/link,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1876,router,GET,/public/invoices/:invoiceId/:token,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1901,router,GET,/account/favorites,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1906,router,POST,/account/favorites,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1936,router,DELETE,/account/favorites/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1942,router,GET,/account/notifications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1949,router,PUT,/account/notifications/read,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,1972,router,POST,/account/devices,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/customer/routes.ts,2005,router,DELETE,/account/devices,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,78,router,USE,/boot-self-test,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,89,router,GET,/modules,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,96,router,GET,/environment,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,118,router,GET,/environment/self-test,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,143,router,GET,/employees,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,155,router,GET,/employees/me,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,160,router,GET,/employees/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,166,router,PATCH,/employees/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,181,router,GET,/organization,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,187,router,POST,/organization/units,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,201,router,GET,/permissions/me,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,206,router,POST,/permissions/check,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,220,router,POST,/permissions/seed,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,227,router,GET,/audit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,242,router,GET,/audit/coverage,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,248,router,GET,/events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,255,router,GET,/events/summary,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,280,router,GET,/sequences,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/erp-core/routes.ts,284,router,POST,/sequences/preview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/finance/giftCardLab.ts,27,router,GET,/,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/finance/giftCardLab.ts,32,router,POST,/,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/finance/giftCardLab.ts,47,router,POST,/:id/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/finance/routes.ts,11,router,USE,/gift-card-specimens,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/finance/routes.ts,12,router,GET,/transactions,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,90,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,116,router,GET,/meta,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,137,router,GET,/stock,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,141,router,GET,/stock/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,147,router,POST,/stock,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,179,router,PUT,/stock/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,180,router,PATCH,/stock/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,182,router,DELETE,/stock/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,187,router,GET,/movements,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,192,router,POST,/movements,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,205,router,GET,/stocktakes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,209,router,GET,/stocktakes/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,215,router,POST,/stocktakes,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,228,router,PUT,/stocktakes/:id/lines/:lineId,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,240,router,POST,/stocktakes/:id/submit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,245,router,POST,/stocktakes/:id/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,249,router,POST,/stocktakes/:id/reject,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,265,router,PUT,/movements/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,266,router,PATCH,/movements/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/inventory/routes.ts,267,router,DELETE,/movements/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/ocerex/routes.ts,69,router,POST,/events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/ocerex/routes.ts,83,router,POST,/analyze,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/ocerex/routes.ts,125,router,POST,/calculate,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/ocerex/routes.ts,172,router,POST,/resolve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/ocerex/routes.ts,217,router,POST,/commit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/homepage.ts,42,router,GET,/ar,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/homepage.ts,43,router,GET,/ar/,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/homepage.ts,44,router,USE,/site-assets,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/homepage.ts,47,router,GET,/sitemap.xml,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/homepage.ts,51,router,GET,/robots.txt,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,237,router,GET,/share/:kind/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,247,router,GET,/commerce-config,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,255,router,GET,/media/isolated,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,285,router,GET,/media/card,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,378,router,GET,/media/img,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,420,router,POST,/pricing/cart-line,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,441,router,POST,/pricing/preview,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,457,router,GET,/hero-slides,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,468,router,GET,/home-cover,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,489,router,GET,/hero-carousel-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,506,router,POST,/hero-events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,530,router,GET,/navigation,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,551,router,GET,/lens-hero,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,587,router,GET,/home-blocks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,593,router,GET,/brands,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,599,router,GET,/arrivals,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,605,router,GET,/catalog-search,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,612,router,GET,/products,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,630,router,GET,/products/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,700,router,GET,/home-black-friday,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,705,router,GET,/promotions,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,715,router,GET,/stories,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,727,router,GET,/stories/:id/editorial,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,736,router,GET,/stories-showcase,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,751,router,GET,/zayrovi-highlights,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,756,router,GET,/zayrovi-news,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,761,router,GET,/news,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,774,router,GET,/home,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,787,router,GET,/assistant-context,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,822,router,GET,/social/commerce-feed,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,834,router,GET,/social/publication-blocks,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,838,router,GET,/social/publication-blocks/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,843,router,GET,/social/publication-feed-settings,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,849,router,GET,/social/publication-feed,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,933,router,GET,/social/publishers/:id/follow,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,940,router,PUT,/social/publishers/:id/follow,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,946,router,PUT,/social/publications/:id/preferences,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,952,router,GET,/social/publications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,962,router,GET,/social/reels,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,981,router,POST,/social/reels/:id/view,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,982,router,POST,/social/reels/:id/like,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,984,router,GET,/story-publishers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,990,router,GET,/social/counts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,1002,router,GET,/social/comments,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,1011,router,POST,/social/interact,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/public/routes.ts,1030,router,POST,/assistant-feedback,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,116,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,142,router,GET,/meta,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,179,router,GET,/suppliers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,183,router,GET,/suppliers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,187,router,POST,/suppliers,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,191,router,PUT,/suppliers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,195,router,PATCH,/suppliers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,199,router,POST,/suppliers/:id/status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,208,router,DELETE,/suppliers/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,213,router,GET,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,217,router,GET,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,221,router,POST,/orders,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,225,router,PUT,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,229,router,PATCH,/orders/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,234,router,POST,/orders/:id/lines,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,238,router,POST,/orders/:id/submit,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,242,router,POST,/orders/:id/approve,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,246,router,POST,/orders/:id/reject,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,250,router,POST,/orders/:id/cancel,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,255,router,GET,/receipts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,259,router,GET,/receipts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,266,router,POST,/orders/:orderId/receipts,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,275,router,PUT,/receipts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,279,router,PATCH,/receipts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,284,router,POST,/receipts/:id/post,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,288,router,POST,/receipts/:id/discard,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/purchasing/routes.ts,292,router,DELETE,/receipts/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/sbase/routes.ts,283,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/sbase/routes.ts,297,router,GET,/sources,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/sbase/routes.ts,323,router,POST,/search,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/sbase/routes.ts,388,router,POST,/item,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/sbase/routes.ts,466,router,POST,/image,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,175,app,USE,/api/admin/auth/login,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,179,app,USE,/api/admin/magazine-agent/generate,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,180,app,USE,/api/admin/arrival-ingestion/sources,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,196,app,USE,/api/customer/auth/otp/request,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,197,app,USE,/api/customer/auth/otp/request,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,218,app,USE,/api/customer/auth/otp/verify,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,219,app,USE,/api/customer/auth/google,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,220,app,USE,/api/customer/auth/facebook,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,221,app,USE,/api/customer/auth/apple,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,226,app,USE,/api/customer/auth/native/claim,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,229,app,USE,/api/customer/auth/google/native,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,230,app,USE,/api/checkout,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,231,app,USE,/api/customer/account/orders,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,234,app,USE,/api/customer/payments/konnect/webhook,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,235,app,USE,/api/customer/payments/stripe/webhook,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,236,app,USE,/api/extract-image,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,237,app,USE,/api/ocerex,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,238,app,USE,/api/scrape,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,239,app,USE,/api/v1/aywebs/capture,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,240,app,USE,/api/v1/aywebs/product/resolve,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,241,app,USE,/api/v1/aywebs/product/variants,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,242,app,USE,/api/v1/aywebs/page/analyze,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,243,app,USE,/api/v1/aywebs/price-quote,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,244,app,USE,/api/v1/aywebs/events,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,246,app,USE,/api/v1/aywebs/cart,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,247,app,USE,/api/v1/aywebs/checkout,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,248,app,USE,/api/v1/aywebs/orders,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,249,app,USE,/api/v1/aywebs/payments,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,250,app,USE,/api/v1/aywebs/purchase-requests,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,251,app,USE,/api/v1/aywebs/store-requests,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,252,app,USE,/api/public/assistant-feedback,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,253,app,USE,/api/assistant/chat,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,265,app,USE,/api/public/media,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,266,app,USE,/api/public/hero-events,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,279,app,USE,/api/sbase/search,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,280,app,USE,/api/sbase/image,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,281,app,USE,/api/sbase/sources,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,284,app,USE,/api/zsourcing,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,306,app,USE,/api/zayrovix,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,337,app,USE,/api/public/social,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,357,app,USE,/api/admin/uploads,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,365,app,USE,/api/customer/auth/otp/request,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,373,app,USE,/api/customer/auth/otp/verify,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,440,app,USE,/reset-password,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,468,app,GET,/sitemap.xml,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,487,app,GET,/.well-known/assetlinks.json,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,537,app,USE,/uploads,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,556,app,USE,/media,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,566,app,USE,/api,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,573,app,USE,/api/checkout,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,578,app,GET,/api/admin/ops/metrics,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,587,app,GET,/api/ops/metrics,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,598,app,USE,/api/admin,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,599,app,USE,/api/zayrovix,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,600,app,USE,/api/ocerex,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,601,app,USE,/api/customer,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,602,app,USE,/api/assistant,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,603,app,USE,/api/voice,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,604,app,USE,/api/public,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,605,app,USE,/api/v1/aywebs,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,612,app,USE,/api/sbase,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,626,app,USE,/api,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,628,app,USE,/api/zsourcing,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,631,app,USE,/api/zsourcing/mcp,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,641,app,GET,/api/payments/gateway-status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,647,app,GET,/api/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,657,app,GET,/api/ready,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,701,app,USE,/api,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,719,app,GET,/publications,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/server.ts,726,app,GET,*,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/shipping/dhlRoutes.ts,22,router,POST,/orders/:id/dhl-status,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,237,router,POST,/localize,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,263,router,GET,/history,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,271,router,POST,/live-events,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,285,router,POST,/analyze-image,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,605,router,POST,/detect,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,667,router,POST,/analyze-url,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,749,router,POST,/analyze-code,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,773,router,POST,/analyze-barcode,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,797,router,POST,/analyze-text,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,823,router,POST,/watch,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,840,router,GET,/watch,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,846,router,DELETE,/watch/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,854,router,POST,/review-request,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,890,router,GET,/review-request/:id,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,910,router,POST,/live-stock,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zayrovix/routes.ts,938,router,POST,/choose,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zsourcing/mcp.ts,146,router,GET,/health,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zsourcing/mcp.ts,159,router,POST,/,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zsourcing/routes.ts,46,router,POST,/search,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zsourcing/routes.ts,82,router,POST,/image,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+src/zsourcing/routes.ts,118,router,POST,/item,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+web/runtime/start.mjs,66,app,GET,/healthz,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+web/runtime/start.mjs,68,app,USE,/admin-build/assets,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+web/runtime/start.mjs,73,app,USE,/site-assets,mount/middleware,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+web/runtime/start.mjs,75,app,GET,/,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review
+web/runtime/start.mjs,76,app,GET,/ar,literal route candidate,regex may include comments; arrays/dynamic/generated routes omitted; auth and prefixes require semantic review

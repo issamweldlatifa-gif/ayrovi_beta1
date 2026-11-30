@@ -1,0 +1,222 @@
+[
+  {
+    "contract_id": "CT01",
+    "producer": "IS15",
+    "consumer": "ALL",
+    "contract": "Identity/session & membership",
+    "mode": "sync",
+    "minimum_fields": "Actor, systemId, audience, scopes, org, auth_time, expiry, policyVersion",
+    "reliability_and_failure": "Fail closed for missing/revoked grants; local validated session with bounded lifetime; admin control-plane outage never becomes allow-all",
+    "authority_and_privacy": "No password/token in URL; system-specific CSRF; central IAM is a real dependency",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT02",
+    "producer": "IS02",
+    "consumer": "IS04",
+    "contract": "Read approved product revision",
+    "mode": "query",
+    "minimum_fields": "productId, variantId, revision, publicationState",
+    "reliability_and_failure": "Fail quote safely on unknown identity; historical order snapshot remains readable",
+    "authority_and_privacy": "Do not infer stock or price from product",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT03",
+    "producer": "IS02",
+    "consumer": "IS03",
+    "contract": "Payment intent and confirmed fact",
+    "mode": "command+event",
+    "minimum_fields": "orderId, orderVersion, amountMinor, currency, operationId",
+    "reliability_and_failure": "Idempotency; verify amount/currency/intent before state transition; no blind paid=true",
+    "authority_and_privacy": "Policy and state machine require separate owner approval",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT04",
+    "producer": "IS02",
+    "consumer": "IS05",
+    "contract": "Reserve/release available stock",
+    "mode": "command",
+    "minimum_fields": "orderId, lineId, sku, quantity, location, reservationKey, version",
+    "reliability_and_failure": "Atomic concurrency gate; bounded reservation lifetime by policy; no shared stock SQL",
+    "authority_and_privacy": "Reservation implementation not certified here",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT05",
+    "producer": "IS06",
+    "consumer": "IS05",
+    "contract": "Post goods receipt / stock movements",
+    "mode": "atomic-local initially",
+    "minimum_fields": "receiptId, lines, quantities, quality, externalRef, idempotencyKey",
+    "reliability_and_failure": "Preserve current SAVEPOINT behavior; future extraction needs pending/confirmed workflow and reconciliation before remote adapter",
+    "authority_and_privacy": "Cannot replace local transaction with unsafe HTTP pair",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT06",
+    "producer": "IS07",
+    "consumer": "IS06",
+    "contract": "Link reviewed arrival to receipt",
+    "mode": "query+command",
+    "minimum_fields": "arrivalRef, documentRevision, receiptDraftRef",
+    "reliability_and_failure": "Human review; do not count OCR as received stock",
+    "authority_and_privacy": "Receipt remains Purchasing-owned",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT07",
+    "producer": "IS02",
+    "consumer": "IS07",
+    "contract": "Fulfillment request / tracking fact",
+    "mode": "command+event",
+    "minimum_fields": "orderRef, authorizedLines, recipientSnapshotRef, shipmentRef",
+    "reliability_and_failure": "Eligibility policy approved first; no delivery claim from queue ack; compensate/cancel explicitly",
+    "authority_and_privacy": "Recipient minimum data only; current mixed-page actions remain until verified",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT08",
+    "producer": "IS10",
+    "consumer": "IS02",
+    "contract": "Acquisition/cart/order bridge",
+    "mode": "command+query",
+    "minimum_fields": "acquisitionId, nativeCartId, sourceSnapshot, quoteRef, orderRef",
+    "reliability_and_failure": "Stable links, idempotency and reconciliation; do not invent common PAID truth",
+    "authority_and_privacy": "Native AYWEBS state preserved until conflict ledger approved",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT09",
+    "producer": "IS10",
+    "consumer": "IS03",
+    "contract": "Link acquisition funding/payment reference",
+    "mode": "command+query",
+    "minimum_fields": "nativePaymentRef, sharedPaymentRef, amountMinor, currency",
+    "reliability_and_failure": "One reconciliation rule per fact; conflict goes exception queue",
+    "authority_and_privacy": "No duplicate charge/refund; test-only providers retained",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT10",
+    "producer": "IS08",
+    "consumer": "IS02",
+    "contract": "Authorized order context",
+    "mode": "query",
+    "minimum_fields": "partyLink, accountRef, orderRef, allowedFields",
+    "reliability_and_failure": "Mask PII, deny by scope, unavailable context does not destroy CRM tasks",
+    "authority_and_privacy": "CRM never edits payment/order truth directly",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT11",
+    "producer": "IS11",
+    "consumer": "IS04",
+    "contract": "Published product link",
+    "mode": "query",
+    "minimum_fields": "contentId, productId, productRevision",
+    "reliability_and_failure": "Missing product shown unavailable; no automatic publication",
+    "authority_and_privacy": "Content price is not binding quote",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT12",
+    "producer": "IS09",
+    "consumer": "IS02",
+    "contract": "Source snapshot to trusted quote",
+    "mode": "query+command",
+    "minimum_fields": "engine, sourceId, checkedAt, sourcePrice, availabilityEvidence, quoteRef",
+    "reliability_and_failure": "Stale/absent evidence requires refresh/review not fabricated stock",
+    "authority_and_privacy": "Search result does not approve catalogue product",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT13",
+    "producer": "IS09",
+    "consumer": "IS14",
+    "contract": "ProductIntel / evaluation input",
+    "mode": "event+query",
+    "minimum_fields": "engineRef, provenance, confidence, observedAt, permittedFields",
+    "reliability_and_failure": "Versioned candidate interface; engines retain provider implementations",
+    "authority_and_privacy": "No mandatory ZPIC runtime dependency for current search",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT14",
+    "producer": "IS12",
+    "consumer": "IS04",
+    "contract": "Merchant offer review / catalogue link",
+    "mode": "command+query",
+    "minimum_fields": "merchantId, offerId, productLink, approvalVersion",
+    "reliability_and_failure": "Future contract: no offer self-approval or owner overwrite",
+    "authority_and_privacy": "Candidate only",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT15",
+    "producer": "IS13",
+    "consumer": "IS11",
+    "contract": "Sponsored placement request",
+    "mode": "command+query",
+    "minimum_fields": "campaignId, creativeRevision, placementId, disclosure",
+    "reliability_and_failure": "Future contract: consent and policy; fail closed on missing approval",
+    "authority_and_privacy": "Do not relabel ordinary CMS promotion as billed ad",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT16",
+    "producer": "IS13",
+    "consumer": "IS03",
+    "contract": "Campaign receivable / settlement reference",
+    "mode": "command+event",
+    "minimum_fields": "campaignId, invoiceRef, amountMinor, currency",
+    "reliability_and_failure": "Future financial policy and reconciliation first",
+    "authority_and_privacy": "No direct charge or payout authorized",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT17",
+    "producer": "ALL",
+    "consumer": "IS01",
+    "contract": "Executive read projection feed",
+    "mode": "event+query",
+    "minimum_fields": "eventId, producer, schemaVersion, occurredAt, minimalMetricFields",
+    "reliability_and_failure": "Last-updated + stale indicator; replay idempotent; no cross-domain SQL joins in final target",
+    "authority_and_privacy": "No broad PII export; rebuildable projections not system of record",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT18",
+    "producer": "ALL",
+    "consumer": "IS15",
+    "contract": "Security/business audit append",
+    "mode": "append",
+    "minimum_fields": "actorRef, systemId, action, resourceRef, outcome, correlationId",
+    "reliability_and_failure": "Critical writes need atomic local audit intent or fail; replicate centrally with reconciliation",
+    "authority_and_privacy": "Mask before/after secrets; identity admins cannot erase business audit",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT19",
+    "producer": "ALL",
+    "consumer": "IS16",
+    "contract": "Job/file/notification delivery",
+    "mode": "command",
+    "minimum_fields": "operationId, ownerSystem, resourceRef, purpose, policyRef",
+    "reliability_and_failure": "Bounded retries/DLQ; domain-signed authorization context; no blanket service-user permissions",
+    "authority_and_privacy": "Storage/hosting unchanged; domain decides authorization and retention",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  },
+  {
+    "contract_id": "CT20",
+    "producer": "IS16",
+    "consumer": "ALL",
+    "contract": "Transport delivery / retry receipt",
+    "mode": "event",
+    "minimum_fields": "deliveryId, eventId, attempt, outcome, nextAttemptAt",
+    "reliability_and_failure": "At-least-once delivery + consumer deduplication, no exactly-once claim",
+    "authority_and_privacy": "Transport success is not business completion",
+    "status": "PROPOSED_NOT_IMPLEMENTED"
+  }
+]

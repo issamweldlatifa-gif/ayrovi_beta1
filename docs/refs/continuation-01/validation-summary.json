@@ -1,0 +1,366 @@
+{
+  "baselinePackage": "ZAYROVI-Independent-Systems-Domain-Operations-20261129",
+  "branch": "arena/073fce74-ayrovi-beta1",
+  "head": "10cca7a34ff01e4982772a976744d856f1ac387c",
+  "implementedIncrementOnly": true,
+  "deployed": false,
+  "productionVerified": false,
+  "releaseDecision": "NO-GO: representative host data/files/recovery, capacity, runtime identity and live rollback gates incomplete",
+  "profiles": {
+    "run-08": {
+      "passed": 278,
+      "failed": 0,
+      "testFiles": 17,
+      "overlappingProfilesDoNotSum": true,
+      "results": "build-out/independent-systems-continuation-01/run-08/vitest-results.json",
+      "resultsSha256": "8db024c194d6d7c2006572fed26d2438b8b07ff60079f2d627d224b278c33ad2",
+      "receiptSha256": "6044126f274a4ca5cd77558f07647edb4e33e8a712e71ad5a3cc4f116406028e"
+    },
+    "consumers-05": {
+      "passed": 138,
+      "failed": 0,
+      "testFiles": 15,
+      "overlappingProfilesDoNotSum": true,
+      "results": "build-out/independent-systems-continuation-01/consumers-05/vitest-results.json",
+      "resultsSha256": "1c51768cf9c7c7d6d22d97d74db23e22c755d417ef71c69eab4477ebce23aba0",
+      "receiptSha256": "d0d37f133b3761edbc34d955f2bc972053f4987ea13ee85bf175f65b79a2e280"
+    },
+    "catalogue-05": {
+      "passed": 328,
+      "failed": 0,
+      "testFiles": 19,
+      "overlappingProfilesDoNotSum": true,
+      "results": "build-out/independent-systems-continuation-01/catalogue-05/vitest-results.json",
+      "resultsSha256": "d74993b8b09bc65d0619303275dc291565320bb0e8213ef7238cd78eb50a4148",
+      "receiptSha256": "8d25f852afe2c8b0f459857ff590c2052c65d17a226278fec6d4f51498960b5a"
+    },
+    "browser-08": {
+      "passed": 3,
+      "failed": 0,
+      "testFiles": 1,
+      "overlappingProfilesDoNotSum": true,
+      "results": "build-out/independent-systems-continuation-01/browser-08/vitest-results.json",
+      "resultsSha256": "94378d9d787cae5b52645077e161ea3980fbce7dec24cd960c5c1d2ed9b21452",
+      "receiptSha256": "275332810a92cd5336a0faf8c83a35f97e67906ae5b593ed9cce1f506aa99714"
+    },
+    "recovery-03": {
+      "passed": 2,
+      "failed": 0,
+      "testFiles": 1,
+      "overlappingProfilesDoNotSum": true,
+      "results": "build-out/independent-systems-continuation-01/recovery-03/vitest-results.json",
+      "resultsSha256": "4c36c598264ee263c632f3f0184427c6c92bec4cec47238784df58449116b372",
+      "receiptSha256": "f39e0cc1c51b8b4a073032de8b5c2c675c1cccf6ad72a76f15fa3948da01607c"
+    }
+  },
+  "python": {
+    "passed": 27,
+    "log": "python-final-03.log"
+  },
+  "typecheck": {
+    "serverAndTests": {
+      "exit": 0,
+      "log": "typecheck-final-04.log"
+    },
+    "client": {
+      "exit": 0,
+      "log": "typecheck-client-final.log"
+    }
+  },
+  "build": {
+    "exit": 0,
+    "log": "build-full-final.log",
+    "warnings": [
+      "Existing large client chunks (>500kB); not a capacity acceptance"
+    ]
+  },
+  "compiledBundle": {
+    "off": {
+      "success": true,
+      "syntheticOnly": true,
+      "bundleSha256": "d246ae495fbab43b98c539ece5562e710e7131bf522be83183fb089f3009b825",
+      "node": "v22.22.3",
+      "feature": "off",
+      "systemsChecked": 16,
+      "actualCompiledSpa": true,
+      "legacyAdminCompatibility": true,
+      "publicCmsReadContracts": true,
+      "adminAuthenticationGate": true,
+      "privateUploadDenial": true,
+      "automaticMemberships": false,
+      "externalProvidersTested": false,
+      "realRuntime": false,
+      "deploymentIdentity": {
+        "status": "ready",
+        "database": "ok",
+        "version": "unknown",
+        "commit": "local",
+        "branch": "unknown"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0
+    },
+    "on": {
+      "success": true,
+      "syntheticOnly": true,
+      "bundleSha256": "d246ae495fbab43b98c539ece5562e710e7131bf522be83183fb089f3009b825",
+      "node": "v22.22.3",
+      "feature": "on",
+      "systemsChecked": 16,
+      "actualCompiledSpa": true,
+      "legacyAdminCompatibility": true,
+      "publicCmsReadContracts": true,
+      "adminAuthenticationGate": true,
+      "privateUploadDenial": true,
+      "automaticMemberships": false,
+      "externalProvidersTested": false,
+      "realRuntime": false,
+      "deploymentIdentity": {
+        "status": "ready",
+        "database": "ok",
+        "version": "unknown",
+        "commit": "local",
+        "branch": "unknown"
+      },
+      "integrity": "ok",
+      "foreignKeyViolations": 0
+    }
+  },
+  "browser": {
+    "syntheticOnly": true,
+    "selfSignedHttps": true,
+    "physicalMobileDevice": false,
+    "realRuntime": false,
+    "tlsTerminatedAtSyntheticProxy": true,
+    "trustedProxyHops": 1,
+    "checks": [
+      {
+        "viewport": "1365x900",
+        "domainWrites": [
+          "catalogue.product.create",
+          "crm.party.create",
+          "crm.contact.create",
+          "cms.reel.create"
+        ],
+        "governanceSessionReview": true,
+        "secureHttpOnlyPathScopedCookie": true,
+        "crossSystemDenial": true,
+        "proxyOriginForgeryDenied": true,
+        "inlineCspBlocked": true,
+        "keyboardFocus": true,
+        "noHorizontalOverflow": true,
+        "pageErrors": []
+      },
+      {
+        "viewport": "390x844 touch emulation",
+        "domainWrites": [
+          "catalogue.product.create",
+          "crm.party.create",
+          "crm.contact.create",
+          "cms.reel.create"
+        ],
+        "governanceSessionReview": true,
+        "secureHttpOnlyPathScopedCookie": true,
+        "crossSystemDenial": true,
+        "proxyOriginForgeryDenied": true,
+        "inlineCspBlocked": true,
+        "keyboardFocus": true,
+        "noHorizontalOverflow": true,
+        "pageErrors": []
+      },
+      {
+        "committedResponseLossBrowserRetry": true,
+        "oneDefinition": true
+      }
+    ],
+    "browserVersion": "158.0.8127.0",
+    "webSecurityDisabled": false,
+    "sourceRoot": "/home/user/ayrovi_beta1/.cache/independent-systems-continuation-01/worktree"
+  },
+  "recoveryAndContention": {
+    "syntheticOnly": true,
+    "realRuntime": false,
+    "productionAcceptance": false,
+    "restoredOverLiveDatabase": false,
+    "checks": [
+      {
+        "backupScript": true,
+        "backupVerificationScript": true,
+        "fileBacked": true,
+        "walCommittedRowsRecovered": true,
+        "restoredReopens": 2,
+        "receiptReplayWithoutDuplicate": true,
+        "fileManifest": {
+          "files": 1,
+          "bytes": 108,
+          "sha256": "7bb3465dfdad6b710b21843e0b438f6b9b210173127661f4efdf61a17efd6874"
+        },
+        "sourceNewerTransactionsPreserved": true,
+        "newerSourceCommandsRequiringReconciliation": 1,
+        "backupSha256": "45eb4704a1613c1fec95c26b50ad308c7a291d85f6d0dd0abc99ce46e96a12eb",
+        "integrity": "ok",
+        "foreignKeyViolations": 0
+      },
+      {
+        "contentionModel": "same-process HTTP/SQLite serialization; NOT multi-process or production capacity",
+        "simultaneousSameKeyRequests": 12,
+        "committedSameKeyWrites": 1,
+        "sameRevisionRequests": 12,
+        "staleWritersRejected": 11,
+        "readRequests": 160,
+        "parallelReadClients": 8,
+        "pageSize": 10,
+        "elapsedMs": 327.34012299999995,
+        "p50Ms": 15.02395099999967,
+        "p95Ms": 22.48709000000008,
+        "maxMs": 23.04071299999987,
+        "rssBefore": 188923904,
+        "rssAfter": 190410752,
+        "cpuUserMicroseconds": 339568,
+        "cpuSystemMicroseconds": 20687,
+        "eventLoopP95Ms": 17.907711,
+        "productionLatencySloEstablished": false
+      }
+    ]
+  },
+  "failedHistoricalRuns": [
+    {
+      "run": "browser-01",
+      "passed": 0,
+      "failed": 0,
+      "failedSuites": [
+        {
+          "file": "independent-systems-browser.test.ts",
+          "tests": [],
+          "suiteMessage": "G1_EXTERNAL_NETWORK_BLOCKED:dns"
+        }
+      ]
+    },
+    {
+      "run": "browser-02",
+      "passed": 0,
+      "failed": 0,
+      "failedSuites": [
+        {
+          "file": "independent-systems-browser.test.ts",
+          "tests": [],
+          "suiteMessage": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disabl"
+        }
+      ]
+    },
+    {
+      "run": "browser-03",
+      "passed": 1,
+      "failed": 2,
+      "failedSuites": [
+        {
+          "file": "independent-systems-browser.test.ts",
+          "tests": [
+            "real mobile viewport Catalogue → CRM → Reels → access governance under CSP",
+            "actual browser retry after a committed response is lost does not duplicate the command"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "catalogue-02",
+      "passed": 327,
+      "failed": 1,
+      "failedSuites": [
+        {
+          "file": "erp-core-foundation.test.ts",
+          "tests": [
+            "ERP Core foundation (P0 + P1) P0.1 — public media vs private documents public media keeps its exact URL shape (hero images are not broken by the guard)"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "recovery-01",
+      "passed": 0,
+      "failed": 2,
+      "failedSuites": [
+        {
+          "file": "independent-systems-recovery.test.ts",
+          "tests": [
+            "backs up committed WAL + file bytes, reopens only a new restore target, and reconciles newer source commands without overwriting them",
+            "serves bounded reads during same-process contention and commits one same-key command and one same-revision writer"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "recovery-02",
+      "passed": 1,
+      "failed": 1,
+      "failedSuites": [
+        {
+          "file": "independent-systems-recovery.test.ts",
+          "tests": [
+            "backs up committed WAL + file bytes, reopens only a new restore target, and reconciles newer source commands without overwriting them"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "run-01",
+      "passed": 268,
+      "failed": 1,
+      "failedSuites": [
+        {
+          "file": "independent-systems-foundation.test.ts",
+          "tests": [
+            "Administration UI loads real memberships and can grant access through its scoped protected API"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "run-02",
+      "passed": 273,
+      "failed": 1,
+      "failedSuites": [
+        {
+          "file": "independent-systems-foundation.test.ts",
+          "tests": [
+            "Administration UI loads real memberships and can grant access through its scoped protected API"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "run-03",
+      "passed": 271,
+      "failed": 3,
+      "failedSuites": [
+        {
+          "file": "independent-systems-foundation.test.ts",
+          "tests": [
+            "membership grant, affected-session revocation and audit are one transaction on audit failure",
+            "additive access schema preserves existing business rows through two real file reopens, with indexed child FKs",
+            "all 56 inventoried legacy section URLs retain the existing SPA document, not the new governance page"
+          ],
+          "suiteMessage": ""
+        }
+      ]
+    },
+    {
+      "run": "run-05",
+      "passed": 211,
+      "failed": 0,
+      "failedSuites": [
+        {
+          "file": "independent-system-operations.test.ts",
+          "tests": [],
+          "suiteMessage": "Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mExpected `,` or `)` but found `;`\n - `,` or `)` expected in tests/independent-system-operations.test.ts at 58006..58007\n     \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m tests/independent-system-operations.test.ts:386:225 \u001b[38;5;246m]\u001b[0m\n     \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m386 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249mc\u001b[0m\u001b[38;5;249mo\u001b[0m\u001b[38;5;249mn\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249m=\u001b[0m\u001b[38;5;249ma\u001b["
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿Scope,Status,Evidence,Result
+Local JavaScript syntax checks,Tested Successfully,evidence/safe-syntax-checks.json,"8/8 node --check exit 0; syntax only, no execution/import/DB"
+Local application behavioral tests,Not Tested,evidence/baseline.json; evidence/test-register.csv,577 test/spec files indexed (not test-case count); no node_modules; install forbidden; no Vitest/tsc/device execution
+Existing root/mobile suites,Test Exists but Not Verified,evidence/test-register.csv,File inventory with risk markers; each file not newly executed
+Remote CI local HEAD 10cca7a…,Test Failed / partial successes,evidence/github-head-checks.json; evidence/github-head-failed-annotations.json,general typecheck-test FAILURE; mobile check SUCCESS; android-shell SUCCESS; no claim all individual tests passed
+Remote CI content snapshot 227f38de…,Test Failed / partial successes,evidence/github-content-checks.json,general FAILURE; mobile SUCCESS; android-shell SUCCESS; code snapshot matches present source files
+Prior Commerce audit local 123 cases / 18 probes / 2 tsc,UNVERIFIED historical execution artifacts in this checkout,conversation handoff summary only; original report/evidence files absent locally,Not rerun; do not add to new pass count; source content comparison is independently verified
+DB/HTTP/provider/payment/WHS/device/production,Not Tested,read-only execution boundary; S01 S02 S72,"No DB opened, migration, server start, provider request, purchase/shipping/payment, device build or live scan"
+New cross-system full lifecycle/recovery/load acceptance,Not Tested,07-Master-Development-Roadmap.csv,No new application test written or executed; No Test Exists must not be inferred globally from an unsearched scenario

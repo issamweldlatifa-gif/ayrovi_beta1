@@ -1,0 +1,5826 @@
+[
+  {
+    "source": "apps/mobile/src/api/assistant.ts",
+    "line": 105,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/client.ts",
+    "line": 147,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/client.ts",
+    "line": 222,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/client.ts",
+    "line": 327,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/lensStream.ts",
+    "line": 217,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/lensStream.ts",
+    "line": 268,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/lensStream.ts",
+    "line": 349,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/nativeUpload.ts",
+    "line": 57,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/nativeUpload.ts",
+    "line": 66,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/providers.ts",
+    "line": 146,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "apps/mobile/src/api/storyEditorial.ts",
+    "line": 57,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 465,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 612,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 781,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 881,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 945,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 946,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/AdminApp.tsx",
+    "line": 163,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ArrivalIngestionPage.tsx",
+    "line": 657,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ArrivalIngestionPage.tsx",
+    "line": 662,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/BlackFridayStudio.tsx",
+    "line": 32,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/CrmPages.tsx",
+    "line": 84,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/HeroSettingsPanel.tsx",
+    "line": 41,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/HeroSlidesManagePage.tsx",
+    "line": 161,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/HomeFeaturedPage.tsx",
+    "line": 59,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/HomeSectionsPage.tsx",
+    "line": 34,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/LensSectionPage.tsx",
+    "line": 92,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/OpsCapacityPanel.tsx",
+    "line": 65,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ProductIntegration.tsx",
+    "line": 147,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ProductIntegration.tsx",
+    "line": 162,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ZayroviHighlightsStudio.tsx",
+    "line": 29,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/ZayroviNewsStudio.tsx",
+    "line": 27,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/api.ts",
+    "line": 29,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/back-office/BackOfficeSearch.tsx",
+    "line": 52,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/back-office/NotificationsBell.tsx",
+    "line": 26,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/back-office/ResourceWorkspace.tsx",
+    "line": 191,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/csv.ts",
+    "line": 57,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "client/src/admin/editorialBrief.ts",
+    "line": 52,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/app-e2e.mjs",
+    "line": 69,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/assetlinks.mjs",
+    "line": 137,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/assetlinks.mjs",
+    "line": 138,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/assetlinks.mjs",
+    "line": 152,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/audit-gate.mjs",
+    "line": 22,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/audit-image-usage.mjs",
+    "line": 13,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/audit-image-usage.mjs",
+    "line": 37,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/audit-image-usage.mjs",
+    "line": 68,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/aywebs-latency-probe.mjs",
+    "line": 77,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/aywebs-latency-probe.mjs",
+    "line": 114,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/aywebs-store-probe.mjs",
+    "line": 76,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/aywebs-store-probe.mjs",
+    "line": 77,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/backup-sqlite.mjs",
+    "line": 19,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/backup-sqlite.mjs",
+    "line": 90,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/backup-sqlite.mjs",
+    "line": 109,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-aywebs-capture-bundles.mjs",
+    "line": 404,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-aywebs-capture-bundles.mjs",
+    "line": 411,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 17,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 55,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 64,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 106,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 112,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 113,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 114,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 118,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 119,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 123,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 125,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 126,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 146,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 147,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 184,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-brand-assets.mjs",
+    "line": 186,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 4,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 5,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 67,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 68,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 69,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 79,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 79,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/build-editorial-design.mjs",
+    "line": 79,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/bump_icons.mjs",
+    "line": 35,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/bump_icons.mjs",
+    "line": 38,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/bump_icons2.mjs",
+    "line": 27,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/bump_icons2.mjs",
+    "line": 31,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-android-shell.mjs",
+    "line": 48,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 83,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 103,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 108,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 110,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 112,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 114,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-brand-identity.mjs",
+    "line": 115,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-icon-contract.mjs",
+    "line": 5,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-icon-contract.mjs",
+    "line": 62,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-stripe.mjs",
+    "line": 98,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-stripe.mjs",
+    "line": 32,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-stripe.mjs",
+    "line": 100,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-zayrovi-typography.mjs",
+    "line": 63,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/check-zayrovi-typography.mjs",
+    "line": 27,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/icon-diff.mjs",
+    "line": 46,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/icon-sheet.mjs",
+    "line": 50,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/inventory-customer-design.mjs",
+    "line": 11,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/inventory-customer-design.mjs",
+    "line": 38,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/inventory-customer-design.mjs",
+    "line": 44,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/inventory-customer-design.mjs",
+    "line": 46,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/inventory-customer-design.mjs",
+    "line": 46,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/lens-probe.ts",
+    "line": 47,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/lens-probe.ts",
+    "line": 80,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/lens-probe.ts",
+    "line": 86,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/lens-probe.ts",
+    "line": 141,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/lens-probe.ts",
+    "line": 143,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 157,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 159,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 160,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 231,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 260,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 74,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/load-test.mjs",
+    "line": 134,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/model-report.mjs",
+    "line": 289,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/model-report.mjs",
+    "line": 293,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/performance-probe.mjs",
+    "line": 20,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/performance-probe.mjs",
+    "line": 48,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/performance-probe.mjs",
+    "line": 53,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/performance-probe.mjs",
+    "line": 24,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 65,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 97,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 322,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 458,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 504,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "scripts/pg-capacity-bench.mjs",
+    "line": 429,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/auth.ts",
+    "line": 100,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/auth.ts",
+    "line": 123,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/auth.ts",
+    "line": 188,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/auth.ts",
+    "line": 195,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/permissions.ts",
+    "line": 52,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2123,
+    "kind": "FILE_ACCESS",
+    "symbol": "servePrivateDocument",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2312,
+    "kind": "FILE_ACCESS",
+    "symbol": "servePrivateDocument",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2883,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2885,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2891,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2892,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 839,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 859,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 879,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1207,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1926,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1953,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2051,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2218,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2469,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2497,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2542,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2818,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2353,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 703,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 707,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 711,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 831,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 835,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 838,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 849,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 853,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 858,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 869,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 874,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 878,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 888,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 901,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 911,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 990,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1002,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1007,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1017,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1030,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1043,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1058,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1076,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1084,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1149,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1154,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1196,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1200,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1235,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1239,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1258,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1266,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1280,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1282,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1317,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1322,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1326,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1338,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1344,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1389,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1413,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1425,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1447,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1456,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1491,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1495,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1505,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1519,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1523,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1530,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1531,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1566,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1601,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1608,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1609,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1636,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1664,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1671,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1675,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1689,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1700,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1708,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1719,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1729,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1737,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1743,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1787,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1803,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1826,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1834,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1840,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1853,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1881,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1906,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1914,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1941,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1971,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 1981,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2005,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2027,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2071,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2092,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2130,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2134,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2139,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2148,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2169,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2242,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2248,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2252,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2259,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2267,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2273,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2287,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2299,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2308,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2320,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2336,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2374,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2391,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2402,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2435,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2464,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2488,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2505,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2508,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2587,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2614,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2629,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2657,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2685,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2694,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2713,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2719,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2779,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2783,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2798,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2828,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2840,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2846,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/routes.ts",
+    "line": 2903,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 123,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 160,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 11,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 98,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 104,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 114,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 139,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/admin/twoFactor.ts",
+    "line": 151,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/ai-core/adapters/anthropic/AnthropicAdapter.ts",
+    "line": 348,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS14",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/ai-core/adapters/openai/OpenAIResponsesAdapter.ts",
+    "line": 236,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS14",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/api/routes.ts",
+    "line": 377,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/api/routes.ts",
+    "line": 409,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 160,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 181,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 222,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 247,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 267,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 291,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalClientService.ts",
+    "line": 321,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalService.ts",
+    "line": 82,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalService.ts",
+    "line": 344,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalSourceService.ts",
+    "line": 128,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalStoreService.ts",
+    "line": 57,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/arrivalStoreService.ts",
+    "line": 109,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/categoryClassificationService.ts",
+    "line": 355,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/categoryMasterService.ts",
+    "line": 170,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/categoryMasterService.ts",
+    "line": 208,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/categoryMasterService.ts",
+    "line": 234,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractedProductService.ts",
+    "line": 265,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractedProductService.ts",
+    "line": 302,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractedProductService.ts",
+    "line": 325,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractedProductService.ts",
+    "line": 347,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractedProductService.ts",
+    "line": 377,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractionJobService.ts",
+    "line": 247,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractionJobService.ts",
+    "line": 151,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractionJobService.ts",
+    "line": 222,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractionJobService.ts",
+    "line": 511,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/extractionJobService.ts",
+    "line": 573,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 74,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 106,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 110,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 114,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 122,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 136,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 143,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 150,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 156,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 160,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 166,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 170,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 174,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 184,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 192,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 211,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 216,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 243,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 249,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 256,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 261,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 266,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 271,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 275,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 298,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 308,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 322,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 332,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 356,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 357,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 359,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 367,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 372,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 376,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 381,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 385,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 389,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 396,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 400,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 404,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 411,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 423,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 435,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 445,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/routes.ts",
+    "line": 451,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentDispatchService.ts",
+    "line": 140,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentDispatchService.ts",
+    "line": 182,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentDispatchService.ts",
+    "line": 197,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentDispatchService.ts",
+    "line": 152,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentService.ts",
+    "line": 190,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentService.ts",
+    "line": 210,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/shipmentService.ts",
+    "line": 273,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 127,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 139,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 141,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 158,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 326,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/sourceImportService.ts",
+    "line": 327,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/storeProfiles.ts",
+    "line": 51,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "line": 234,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "line": 279,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "line": 307,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "line": 247,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/assistant/geminiLive.ts",
+    "line": 306,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/assistant/routes.ts",
+    "line": 190,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/assistant/routes.ts",
+    "line": 263,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/assistant/routes.ts",
+    "line": 287,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/assistant/toolGateway.ts",
+    "line": 406,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/adminRoutes.ts",
+    "line": 47,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/adminRoutes.ts",
+    "line": 74,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/cart.ts",
+    "line": 562,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/orders.ts",
+    "line": 165,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/permissions.ts",
+    "line": 9,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/aywebs/readGate.ts",
+    "line": 102,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS10",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/navigation.ts",
+    "line": 67,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 100,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 113,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 139,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 144,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 148,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 164,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 186,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/routes.ts",
+    "line": 209,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/back-office/search.ts",
+    "line": 90,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/brands.ts",
+    "line": 185,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/media.ts",
+    "line": 98,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/media.ts",
+    "line": 125,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 8,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 9,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 10,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 53,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 55,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/permissions.ts",
+    "line": 56,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/products.ts",
+    "line": 348,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/products.ts",
+    "line": 383,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 7,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 96,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 105,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 125,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 133,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 141,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 161,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 174,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 188,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 197,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 206,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 214,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 220,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 226,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 232,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 236,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 241,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 247,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 253,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 257,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 262,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 270,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 276,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 286,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 291,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 295,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 300,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 305,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 311,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 317,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 322,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 328,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 333,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/routes.ts",
+    "line": 340,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireCatalogue",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/variants.ts",
+    "line": 134,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/catalogue/variants.ts",
+    "line": 164,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS04",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/connections/routes.ts",
+    "line": 57,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/connections/routes.ts",
+    "line": 87,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/connections/routes.ts",
+    "line": 12,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/connections/routes.ts",
+    "line": 30,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/activities.ts",
+    "line": 133,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/activities.ts",
+    "line": 162,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/activities.ts",
+    "line": 193,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/audit.ts",
+    "line": 10,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/issues.ts",
+    "line": 106,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/issues.ts",
+    "line": 144,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/issues.ts",
+    "line": 186,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/issues.ts",
+    "line": 226,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/notes.ts",
+    "line": 54,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/notes.ts",
+    "line": 74,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/notes.ts",
+    "line": 89,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 316,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 393,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 412,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 488,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 523,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 549,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 610,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 641,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/parties.ts",
+    "line": 663,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/permissions.ts",
+    "line": 8,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/permissions.ts",
+    "line": 9,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/permissions.ts",
+    "line": 70,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/permissions.ts",
+    "line": 71,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/routes.ts",
+    "line": 5,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/routes.ts",
+    "line": 97,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/tasks.ts",
+    "line": 153,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/tasks.ts",
+    "line": 194,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/crm/tasks.ts",
+    "line": 234,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS08",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/accountMail.ts",
+    "line": 87,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/accountSecurity.ts",
+    "line": 142,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/accountSecurity.ts",
+    "line": 220,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/accountSecurity.ts",
+    "line": 184,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/accountSettings.ts",
+    "line": 53,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/otp.ts",
+    "line": 53,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/otp.ts",
+    "line": 87,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/passwordRecovery.ts",
+    "line": 14,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/passwordRecovery.ts",
+    "line": 71,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/passwordRecovery.ts",
+    "line": 103,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1811,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1847,
+    "kind": "FILE_ACCESS",
+    "symbol": "servePrivateDocument",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1892,
+    "kind": "FILE_ACCESS",
+    "symbol": "servePrivateDocument",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 275,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 346,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 782,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 800,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 845,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1447,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1534,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1552,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 722,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 979,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1153,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1167,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1252,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1345,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1360,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1370,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/customer/routes.ts",
+    "line": 1824,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/customerFavoritesMigration.ts",
+    "line": 35,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 354,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 429,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 564,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 762,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2322,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2374,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2466,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2527,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2564,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2687,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2727,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2790,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 2887,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 3448,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 3455,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 3516,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 3697,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 3730,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4016,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4074,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4101,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4138,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4149,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4160,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4189,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4217,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4250,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/database.ts",
+    "line": 4278,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/formerBrandMigration.ts",
+    "line": 107,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/formerBrandMigration.ts",
+    "line": 225,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/savepoint.ts",
+    "line": 4,
+    "kind": "TRANSACTION",
+    "symbol": "SAVEPOINT",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/savepoint.ts",
+    "line": 14,
+    "kind": "TRANSACTION",
+    "symbol": "SAVEPOINT",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/db/socialTotals.ts",
+    "line": 66,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/documents/fileAccess.ts",
+    "line": 37,
+    "kind": "FILE_ACCESS",
+    "symbol": "servePrivateDocument",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/documents/fileAccess.ts",
+    "line": 83,
+    "kind": "FILE_ACCESS",
+    "symbol": "createReadStream",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 6,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 14,
+    "kind": "AUTHORIZATION",
+    "symbol": "canEmployee",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 14,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 125,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 196,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 204,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 209,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 243,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 272,
+    "kind": "AUTHORIZATION",
+    "symbol": "canEmployee",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 304,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/permissions.ts",
+    "line": 310,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 89,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 96,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 118,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 143,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 155,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 160,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 166,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 181,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 187,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 201,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 206,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 220,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 227,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 242,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 248,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 255,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 280,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/routes.ts",
+    "line": 284,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/erp-core/storage.ts",
+    "line": 57,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/giftCardLab.ts",
+    "line": 40,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/giftCardLab.ts",
+    "line": 57,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/giftCardLab.ts",
+    "line": 27,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/giftCardLab.ts",
+    "line": 32,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/giftCardLab.ts",
+    "line": 47,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/routes.ts",
+    "line": 15,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/routes.ts",
+    "line": 18,
+    "kind": "AUTHORIZATION",
+    "symbol": "hasPermission",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/finance/transactionRegister.ts",
+    "line": 25,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS03",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/permissions.ts",
+    "line": 10,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/permissions.ts",
+    "line": 11,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/permissions.ts",
+    "line": 64,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/permissions.ts",
+    "line": 65,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/routes.ts",
+    "line": 6,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/stock.ts",
+    "line": 14,
+    "kind": "TRANSACTION",
+    "symbol": "SAVEPOINT",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/stock.ts",
+    "line": 188,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/stock.ts",
+    "line": 328,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/stocktakes.ts",
+    "line": 51,
+    "kind": "TRANSACTION",
+    "symbol": "SAVEPOINT",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/inventory/stocktakes.ts",
+    "line": 206,
+    "kind": "TRANSACTION",
+    "symbol": "SAVEPOINT",
+    "system_candidate": "IS05",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/cataloguePublications.ts",
+    "line": 42,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/cataloguePublications.ts",
+    "line": 79,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/installOwnerReels.ts",
+    "line": 34,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/installOwnerReels.ts",
+    "line": 42,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/publicationPreferences.ts",
+    "line": 12,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/publicationPreferences.ts",
+    "line": 32,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 731,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 784,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 888,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 555,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 586,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/service.ts",
+    "line": 617,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/magazine/socialInteractions.ts",
+    "line": 81,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/ocerex/routes.ts",
+    "line": 186,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/public/homepage.ts",
+    "line": 22,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/public/routes.ts",
+    "line": 398,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/public/routes.ts",
+    "line": 406,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/audit.ts",
+    "line": 8,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/orders.ts",
+    "line": 238,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/orders.ts",
+    "line": 301,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/orders.ts",
+    "line": 370,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/permissions.ts",
+    "line": 7,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/permissions.ts",
+    "line": 8,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/permissions.ts",
+    "line": 54,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/permissions.ts",
+    "line": 55,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireErpPermission",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/receipts.ts",
+    "line": 222,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/receipts.ts",
+    "line": 264,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/receipts.ts",
+    "line": 323,
+    "kind": "TRANSACTION",
+    "symbol": "withSavepoint",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/purchasing/routes.ts",
+    "line": 6,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS06",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/sbase/apify.ts",
+    "line": 256,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/sbase/apify.ts",
+    "line": 282,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/sbase/apify.ts",
+    "line": 619,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/sbase/apify.ts",
+    "line": 176,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/sbase/budget.ts",
+    "line": 80,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/scraper/brightData.ts",
+    "line": 50,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/scraper/probeRace.ts",
+    "line": 113,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/scraper/probeRace.ts",
+    "line": 159,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 141,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 400,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 408,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 744,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 783,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 785,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 791,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 820,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 534,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 402,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "dispatchPushNotifications",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/server.ts",
+    "line": 578,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/brandDocuments.ts",
+    "line": 8,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/brandDocuments.ts",
+    "line": 9,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/cardNative.ts",
+    "line": 226,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/cardNative.ts",
+    "line": 257,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/cardNative.ts",
+    "line": 261,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/cardNative.ts",
+    "line": 277,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/cardNative.ts",
+    "line": 287,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/diskCache.ts",
+    "line": 45,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/fxRates.ts",
+    "line": 217,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/fxRates.ts",
+    "line": 219,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/heroImageStore.ts",
+    "line": 95,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/heroImageStore.ts",
+    "line": 101,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/heroPalette.ts",
+    "line": 303,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageComposition.ts",
+    "line": 428,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageComposition.ts",
+    "line": 432,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageComposition.ts",
+    "line": 450,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageComposition.ts",
+    "line": 464,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageComposition.ts",
+    "line": 477,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageIsolation.ts",
+    "line": 400,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageIsolation.ts",
+    "line": 406,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageIsolation.ts",
+    "line": 424,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageIsolation.ts",
+    "line": 428,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageIsolation.ts",
+    "line": 447,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageWork.ts",
+    "line": 29,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageWork.ts",
+    "line": 51,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/imageWork.ts",
+    "line": 54,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/invoice.ts",
+    "line": 37,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/invoice.ts",
+    "line": 299,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/lensMedia.ts",
+    "line": 59,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/lensMedia.ts",
+    "line": 61,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/mailer.ts",
+    "line": 49,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/mailer.ts",
+    "line": 36,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "sendMail",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/mailer.ts",
+    "line": 55,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/mailer.ts",
+    "line": 68,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/mailer.ts",
+    "line": 81,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/opsMetrics.ts",
+    "line": 470,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/opsMetrics.ts",
+    "line": 77,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/paymentGateway.ts",
+    "line": 119,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/paymentGateway.ts",
+    "line": 121,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/push.ts",
+    "line": 171,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/pushDispatch.ts",
+    "line": 154,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "dispatchPushNotifications",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/segmentation.ts",
+    "line": 51,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/simplePdf.ts",
+    "line": 23,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/simplePdf.ts",
+    "line": 82,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/storyAlerts.ts",
+    "line": 15,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/services/vision.ts",
+    "line": 81,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/shipping/dhlRoutes.ts",
+    "line": 22,
+    "kind": "AUTHORIZATION",
+    "symbol": "requireAdmin",
+    "system_candidate": "IS07",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/social-commerce/cart.ts",
+    "line": 26,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/social-commerce/editions.ts",
+    "line": 24,
+    "kind": "TRANSACTION",
+    "symbol": "transaction",
+    "system_candidate": "IS11",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/ai.ts",
+    "line": 388,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensDeadline.ts",
+    "line": 31,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensEngine.ts",
+    "line": 101,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 135,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 104,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 110,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 122,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 124,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 144,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 153,
+    "kind": "FILE_ACCESS",
+    "symbol": "unlinkSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 154,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 185,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 199,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensRecognitionCache.ts",
+    "line": 200,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/lensSignals.ts",
+    "line": 49,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/priceWatch.ts",
+    "line": 162,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/priceWatch.ts",
+    "line": 164,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setInterval",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 374,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 122,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 134,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 135,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 297,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productEnrichment.ts",
+    "line": 318,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/productLocalization.ts",
+    "line": 117,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/search.ts",
+    "line": 372,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/search.ts",
+    "line": 458,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 78,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 90,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 91,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 255,
+    "kind": "FILE_ACCESS",
+    "symbol": "mkdirSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 256,
+    "kind": "FILE_ACCESS",
+    "symbol": "writeFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 263,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 274,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/variantAvailability.ts",
+    "line": 146,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/visualSearch.ts",
+    "line": 98,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/visualSearch.ts",
+    "line": 288,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zayrovix/services/visualSearch.ts",
+    "line": 315,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zsourcing/nexscope.ts",
+    "line": 206,
+    "kind": "TIMER_OR_SCHEDULER",
+    "symbol": "setTimeout",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "src/zsourcing/nexscope.ts",
+    "line": 71,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "IS09",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "web/runtime/start.mjs",
+    "line": 24,
+    "kind": "FILE_ACCESS",
+    "symbol": "readFileSync",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  },
+  {
+    "source": "web/runtime/start.mjs",
+    "line": 86,
+    "kind": "NETWORK_OR_PROVIDER",
+    "symbol": "fetch",
+    "system_candidate": "MIXED_OR_SUPPORT_REVIEW_REQUIRED",
+    "status": "STATIC_HINT_REQUIRES_CONTEXT_REVIEW"
+  }
+]

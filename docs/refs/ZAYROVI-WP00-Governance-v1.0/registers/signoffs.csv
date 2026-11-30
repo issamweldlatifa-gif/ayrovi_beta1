@@ -1,0 +1,4 @@
+﻿signoff_id,subject,decision,authority,status,signature,signed_date,artifact_to_sign,conditions
+SIGN-DATA-001,Data ownership map v1.0,DEC-016,ZAYROVI Owner,PENDING,NOT PROVIDED,NOT PROVIDED,manifest.sha256 of this version plus registers/data-ownership.json,Approve or amend per row; no runtime authorization implied
+SIGN-ROLES-001,Domain/Technical/Release appointments,DEC-017,ZAYROVI Owner,PENDING,NOT PROVIDED,NOT PROVIDED,registers/role-assignments.json and registers/domains.json,No named assignees invented
+SIGN-CLOSE-001,Formal closure of WP00,DEC-018,ZAYROVI Owner,PENDING,NOT PROVIDED,NOT PROVIDED,00-COMPLETION-REPORT.md plus manifest.sha256,Review verified documentary scope and explicitly accept gaps or require remediation

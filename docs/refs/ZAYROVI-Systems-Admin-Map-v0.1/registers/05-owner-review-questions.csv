@@ -1,0 +1,6 @@
+﻿id,question,recommendation,status
+Q01,نعتمد بوابة إدارة واحدة بمساحات مجالات منضبطة، دون تطبيقات/خوادم مستقلة حالياً؟,"Yes, modular application plus workspaces; topology unchanged",PENDING_OWNER_APPROVAL
+Q02,نعتمد تجميع المساحات الـ16 كتقسيم نقاش، مع صلاحية تعديل التجميع دون تغيير ملكية الأنظمة؟,Review WS01..WS16 in small groups; no mandatory new sidebar items now,PENDING_OWNER_APPROVAL
+Q03,نفصل تسمية وعرض CRM 360 عن الوصول اللوجستي، ونوضح التسعير التجاري مقابل تنظيم الكتالوج؟,Logical distinction first; no rename/route change yet,PENDING_OWNER_APPROVAL
+Q04,نُبقي روابط ?section= الحالية، وأي clean URLs لاحقة تحتاج عقداً واختبارات توافق وتصريح واجهات؟,Preserve current URLs; paths are not domain authority,PENDING_OWNER_APPROVAL
+Q05,نستأنف مراجعة حدود الطلب/الدفع/التنفيذ بعد مناقشة الخريطة؟,"Yes, separately; prior group 3 is not approved by map drawing permission",PENDING_OWNER_APPROVAL

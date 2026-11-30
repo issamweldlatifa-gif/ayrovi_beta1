@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1120" viewBox="0 0 1560 1120">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#6b7c99" stroke-width="1.5"/></marker></defs>
+<rect width="1560" height="1120" fill="#f3f6fb"/>
+<text x="55" y="58" font-family="DejaVu Sans" font-size="29" fill="#14243c" font-weight="bold">ZAYROVI | Proposed target boundaries — NOT IMPLEMENTED</text>
+<text x="55" y="91" font-family="DejaVu Sans" font-size="16" fill="#536783">Incremental modular monolith. Every box/arrow below is a recommendation, not a delivery claim.</text>
+<rect x="55" y="140" width="1450" height="105" rx="12" fill="#e9efff" stroke="#c6d3e5" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="74" y="172" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">PRODUCTS / ENTRY POINTS</text>
+<text x="74" y="199" font-family="DejaVu Sans" font-size="15" fill="#263d59">Mobile customer experiences | public landing/share | operations admin | independent discovery journeys</text>
+<rect x="55" y="315" width="340" height="169" rx="12" fill="#edf2ff" stroke="#c6d3e5" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="74" y="347" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">DISCOVERY PRODUCTS</text>
+<text x="74" y="374" font-family="DejaVu Sans" font-size="15" fill="#263d59">Lens owns visual journey</text>
+<text x="74" y="398" font-family="DejaVu Sans" font-size="15" fill="#263d59">AYWEBS owns merchant capture</text>
+<text x="74" y="422" font-family="DejaVu Sans" font-size="15" fill="#263d59">Sourcing owns wholesale semantics</text>
+<text x="74" y="446" font-family="DejaVu Sans" font-size="15" fill="#263d59">Keep provider boundaries explicit</text>
+<rect x="425" y="315" width="340" height="169" rx="12" fill="#edf2ff" stroke="#c6d3e5" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="444" y="347" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">COMMERCE COMMANDS</text>
+<text x="444" y="374" font-family="DejaVu Sans" font-size="15" fill="#263d59">Quote trust + pricing rules</text>
+<text x="444" y="398" font-family="DejaVu Sans" font-size="15" fill="#263d59">Order / deposit / settlement</text>
+<text x="444" y="422" font-family="DejaVu Sans" font-size="15" fill="#263d59">Idempotency + lifecycle decisions</text>
+<text x="444" y="446" font-family="DejaVu Sans" font-size="15" fill="#263d59">Fulfillment contracts, not UI logic</text>
+<rect x="795" y="315" width="340" height="169" rx="12" fill="#edf2ff" stroke="#c6d3e5" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="814" y="347" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">OPERATIONS DOMAINS</text>
+<text x="814" y="374" font-family="DejaVu Sans" font-size="15" fill="#263d59">Catalogue / Stock / Purchasing</text>
+<text x="814" y="398" font-family="DejaVu Sans" font-size="15" fill="#263d59">CRM / Arrivals / WHS contracts</text>
+<text x="814" y="422" font-family="DejaVu Sans" font-size="15" fill="#263d59">Content / Social / Support</text>
+<text x="814" y="446" font-family="DejaVu Sans" font-size="15" fill="#263d59">Named ownership and permissions</text>
+<rect x="1165" y="315" width="340" height="169" rx="12" fill="#edf2ff" stroke="#c6d3e5" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="1184" y="347" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">AI CORE</text>
+<text x="1184" y="374" font-family="DejaVu Sans" font-size="15" fill="#263d59">Provider-neutral capabilities</text>
+<text x="1184" y="398" font-family="DejaVu Sans" font-size="15" fill="#263d59">Workload / lane / tool policy</text>
+<text x="1184" y="422" font-family="DejaVu Sans" font-size="15" fill="#263d59">Approved candidate evaluation</text>
+<text x="1184" y="446" font-family="DejaVu Sans" font-size="15" fill="#263d59">No ownership of business money</text>
+<path d="M225,245 L225,315" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<path d="M595,245 L595,315" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<path d="M965,245 L965,315" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<path d="M1335,245 L1335,315" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<rect x="55" y="555" width="460" height="157" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="74" y="587" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">ZPIC — PROPOSED INTELLIGENCE</text>
+<text x="74" y="614" font-family="DejaVu Sans" font-size="15" fill="#263d59">ProductIntel + field provenance + normalization</text>
+<text x="74" y="638" font-family="DejaVu Sans" font-size="15" fill="#263d59">Connector/raw/cache policies by source</text>
+<text x="74" y="662" font-family="DejaVu Sans" font-size="15" fill="#263d59">Consumers pull/push through explicit contracts</text>
+<text x="74" y="686" font-family="DejaVu Sans" font-size="15" fill="#263d59">Not an owner of quote signing or engines</text>
+<rect x="550" y="555" width="460" height="157" rx="12" fill="#fff5e7" stroke="#e0b677" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="569" y="587" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">EVENTS / ANALYTICS / ZDRE</text>
+<text x="569" y="614" font-family="DejaVu Sans" font-size="15" fill="#263d59">Durable critical delivery where justified</text>
+<text x="569" y="638" font-family="DejaVu Sans" font-size="15" fill="#263d59">Versioned domain events + retention/consent</text>
+<text x="569" y="662" font-family="DejaVu Sans" font-size="15" fill="#263d59">Analytics lifecycle / reconciliation semantics</text>
+<text x="569" y="686" font-family="DejaVu Sans" font-size="15" fill="#263d59">ZDRE ranking evaluated against a baseline</text>
+<rect x="1045" y="555" width="460" height="157" rx="12" fill="#e9f5f0" stroke="#9ecbb9" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="1064" y="587" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">PLATFORM / OPERATIONS</text>
+<text x="1064" y="614" font-family="DejaVu Sans" font-size="15" fill="#263d59">Identity; media; private/public file boundaries</text>
+<text x="1064" y="638" font-family="DejaVu Sans" font-size="15" fill="#263d59">Notifications; job claims; operational metrics</text>
+<text x="1064" y="662" font-family="DejaVu Sans" font-size="15" fill="#263d59">Backup + SQL/media/application restore plan</text>
+<text x="1064" y="686" font-family="DejaVu Sans" font-size="15" fill="#263d59">Measured capacity; no speculative migration</text>
+<path d="M225,484 L225,555" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="233.0" y="511.5" font-family="DejaVu Sans" font-size="13" fill="#536783">contract</text>
+<path d="M595,484 L700,555" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="655.5" y="511.5" font-family="DejaVu Sans" font-size="13" fill="#536783">events</text>
+<path d="M965,484 L900,555" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="940.5" y="511.5" font-family="DejaVu Sans" font-size="13" fill="#536783">events</text>
+<path d="M1335,484 L1335,555" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="1343.0" y="511.5" font-family="DejaVu Sans" font-size="13" fill="#536783">capabilities</text>
+<rect x="55" y="792" width="1450" height="143" rx="12" fill="#dce7f8" stroke="#8ea9d0" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="74" y="824" font-family="DejaVu Sans" font-size="18" fill="#14243c" font-weight="bold">DOMAIN-OWNED DATA / ACCEPTANCE GATES</text>
+<text x="74" y="851" font-family="DejaVu Sans" font-size="15" fill="#263d59">Preserve SQLite/filesystem hosting now; contain SQL by domain progressively; maintain existing auth/pricing/stock invariants</text>
+<text x="74" y="875" font-family="DejaVu Sans" font-size="15" fill="#263d59">WP00 approval → financial decisions / isolated test plan / CI → commerce+sourcing+WHS contracts → durable events+analytics</text>
+<text x="74" y="899" font-family="DejaVu Sans" font-size="15" fill="#263d59">Later: ZPIC contract increments, evaluated recommendations, RMA/ledger/gift/merchant scope by separate owner orders</text>
+<path d="M285,712 L285,792" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<path d="M780,712 L780,792" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<path d="M1275,712 L1275,792" stroke="#6b7c99" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7,5"/>
+<text x="55" y="1058" font-family="DejaVu Sans" font-size="14" fill="#536783">No rewrite, microservice split, PostgreSQL/S3 migration, provider activation or implementation is authorized by this diagram.</text>
+<text x="55" y="1081" font-family="DejaVu Sans" font-size="14" fill="#536783">See report sections 12–15, work packages WP00–WP15, and existing owner constraints S74/S93.</text>
+</svg>

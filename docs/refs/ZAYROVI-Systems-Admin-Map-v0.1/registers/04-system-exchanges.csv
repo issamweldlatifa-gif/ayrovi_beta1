@@ -1,0 +1,17 @@
+﻿edge_id,source,target,contract,evidence_status,meaning_and_limit,evidence
+LINK-01,SYS01,SYS03,Actor/account identity,OBSERVED_PARTIAL,هوية عميل/جلسة مع حدود الصلاحيات,M16 M20
+LINK-02,SYS03,SYS05,Reserve/release,OBSERVED_PARTIAL,ربط تجارة/stock موجود؛ لا إثبات جميع سيناريوهات التعارض,M16 M18
+LINK-03,SYS06,SYS05,Goods receipt / stock movement,OBSERVED_CODE,استلام جزئي وحركة مرجعية,M17 M18
+LINK-04,SYS15,SYS03,AYWEBS cart bridge,OBSERVED_PARTIAL,الجسر لا يعني دورة طلب/دفع موحدة,M13
+LINK-05,SYS13,SYS03,Pricing rules read,OBSERVED_CODE,قراءة getPricingRules لا نقل ملكية السعر,M01
+LINK-06,SYS04,SYS03,Payment fact / state transition contract,PROPOSED,فصل حقيقة الدفع عن حالة الطلب؛ حدود المجموعة الثالثة لم تعتمد,M16
+LINK-07,SYS03,SYS08,Fulfillment request / execution status,PROPOSED,عقد مستقل لا تغيير حالات قائم,M09
+LINK-08,SYS07,SYS06,Reviewed receipt coordination,PROPOSED,الوصول ليس استلام مخزون معتمداً تلقائياً,M17 M23
+LINK-09,SYS16,SYS02,Published product reference,OBSERVED_PARTIAL,روابط محتوى/منتج، لا كتالوج موازٍ,M26 M03
+LINK-10,SYS03,SYS18,Lifecycle analytics,OBSERVED_PARTIAL,الأحداث القائمة تنتهي جزئياً عند إنشاء الطلب؛ توسيع paid/delivered مقترح,M15
+LINK-11,SYS19,SYS18,ERP events delivery,OBSERVED_PARTIAL,تسجيل best effort وcallbacks؛ ليس outbox موثوقاً,M14
+LINK-12,SYS11,SYS21,ProductIntel provenance contract,PROPOSED,ZPIC لا يبتلع المحرك أو مزوده,M27
+LINK-13,SYS12,SYS21,ProductIntel provenance contract,PROPOSED,مصدر/وقت/ثقة، لا نقل المزود,M27
+LINK-14,SYS15,SYS21,ProductIntel provenance contract,PROPOSED,لا ثقة سعر تجاري من طبقة الذكاء,M27
+LINK-15,SYS18,SYS22,Evaluated ranking inputs,PROPOSED,بيانات موثوقة وتقييم وخصوصية قبل التوصية,M26 M27
+LINK-16,SYS09,SYS03,Authorized order read/link,PROPOSED,قراءة سياق ودعم دون كتابة مالية مباشرة,M19 M16

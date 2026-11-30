@@ -1,0 +1,17 @@
+﻿activity,Owner,Developer,Domain_Owner,Technical_Owner,Release_Manager,authority_note
+Vision/strategy/major architecture,A,C,C,R,I,المالك يقرر؛ TO يحضر التوصية ولا يعتمدها بدلاً عنه
+Business/financial/security policy with material impact,A,C,R,C,I,لا تغيير مالي بموجب توصية تقنية
+Approve work-package scope,A,R,C,C,I,تفويض WP00 فقط في هذا التسليم
+Implement routine approved technical scope,I,A/R,C,C,I,المطور مسؤول داخل المعتمد لا يتجاوز السياسة
+Domain rules and business acceptance proposal,A,C,R,C,I,DO غير مسمى؛ يطلب تعيينه أو قرار المالك ولا يدعي تفويضه
+Technical contract review within approved architecture,I,R,C,A,C,TO غير مسمى؛ التصعيد للمالك للحصول على تعيين/مراجعة لا توقيع ذاتي
+Perform/document technical tests,I,A/R,C,C,I,اختبارات المطور لا تستبدل قبول المالك
+Parallel-work preflight and preservation,I,A/R,C,C,I,يتوقف فقط النطاق المتعارض ويبلغ دون overwrite
+Review integration scope and evidence,I,R,C,A,C,لا merge أو commit تلقائي؛ يعين المالك المراجع عند شغور TO
+Prepare release manifest/runbook,I,R,C,C,A,غياب RM يمنع ادعاء إصدار مجهز ومعتمد؛ يرفع التعيين
+Authorize live release / rollback with data impact,A,C,C,C,R,إذن المالك أو مفوض موثق للعملية والبيئة؛ لا استثناء طوارئ مفترض
+Execute explicitly authorized release,I,R,C,C,A,RM يلزم تعيينه وتسجيل تفويضه؛ WP00 لا ينفذ نشرًا
+Approve data ownership map,A,R,C,C,I,توقيع DEC-016 مطلوب ولم يصدر
+Appoint domain/technical/release roles,A/R,I,C,C,I,لا أسماء جديدة من المطور
+Maintain decision/evidence register,A,R,C,C,C,التحديث التقني لا يمنح صلاحية اعتماد القرارات
+Accept final WP00 closure,A,R,C,C,I,المطور يسلّم الدليل؛ لا يوقع نيابة عن المالك

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-29",
+  "scope": "ayrovi_beta1 only",
+  "status": "PROPOSED — NOT APPROVED FOR IMPLEMENTATION",
+  "work_packages": 24,
+  "wp_cards": 24,
+  "html_navigation_targets_valid": true,
+  "html_external_dependencies": false,
+  "csv_rows_excluding_header": 24,
+  "unique_audit_sources_hashed": 77,
+  "all_selected_sources_match_prior_audit": true,
+  "git_preservation_checks": {
+    "branch": true,
+    "head": true,
+    "status": true,
+    "tracked_diff_sha256": true
+  },
+  "branch": "arena/073fce74-ayrovi-beta1",
+  "head": "10cca7a34ff01e4982772a976744d856f1ac387c",
+  "application_behavior_tests_run": false,
+  "dependency_installation": false,
+  "database_opened": false,
+  "production_or_provider_requests": false,
+  "limitations": [
+    "No browser visual rendering test available; HTML structural checks only.",
+    "Prior audit findings reused with explicit scope corrections and targeted static rereading.",
+    "Effort ranges apply to bounded next increments, not complete platform or calendar commitments."
+  ]
+}

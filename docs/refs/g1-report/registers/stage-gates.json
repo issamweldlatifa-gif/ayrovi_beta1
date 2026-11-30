@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G1-SOURCE",
+    "scope": "Source worktree content baseline, restore and pre-existing protection",
+    "status": "PASS_LOCAL",
+    "evidence_or_next_action": "4514 actual source files + 9 absences restored; 4518 pre-task paths preserved; old governance sealed."
+  },
+  {
+    "id": "G1-TOOLING",
+    "scope": "Executable capture/restore/inventory tooling",
+    "status": "PASS_SYNTHETIC_TESTS",
+    "evidence_or_next_action": "25 Python stdlib tests; synthetic SQLite committed WAL, full row multiset incl BLOB/NULL/duplicates, file link fixture, two reopens; no app boot."
+  },
+  {
+    "id": "G1-INVENTORY",
+    "scope": "All domains candidate index and current screen disposition",
+    "status": "PARTIAL_REVIEW",
+    "evidence_or_next_action": "523 source files indexed; 56 sections mapped; literal route/SQL/import/function scans not runtime semantic graph; Catalogue critical paths targeted."
+  },
+  {
+    "id": "G1-RUNTIME",
+    "scope": "Representative application DB/files and app boot/recovery",
+    "status": "NOT_VERIFIED",
+    "evidence_or_next_action": "No local data/uploads/DB/node_modules. No production access, backup or application restore performed. Synthetic recovery is not application recovery."
+  },
+  {
+    "id": "G2",
+    "scope": "Contracts and boundaries",
+    "status": "NOT_STARTED",
+    "evidence_or_next_action": "Next: finalize pilot manifest, isolated dependency/test environment, read contracts without policy changes. No function relocation until critical dependencies verified."
+  },
+  {
+    "id": "G3-G8",
+    "scope": "Identity, routing, pilot, systems separation and extraction readiness",
+    "status": "NOT_STARTED",
+    "evidence_or_next_action": "Target approved; no new URL/session/UI/system independence implemented by G1."
+  },
+  {
+    "id": "RELEASE",
+    "scope": "Production release/migration/deletion",
+    "status": "NO_GO",
+    "evidence_or_next_action": "No release authority or production recovery evidence; no production actions performed."
+  }
+]

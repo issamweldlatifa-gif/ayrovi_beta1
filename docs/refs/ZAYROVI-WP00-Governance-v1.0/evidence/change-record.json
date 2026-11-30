@@ -1,0 +1,17 @@
+{
+  "change_id": "CHANGE-WP00-20261129-001",
+  "parent_snapshot": "AUDIT-20261129T172353Z",
+  "new_snapshot": "WP00-GOV-20261129-v1.0",
+  "approved_scope": "new governance documents/registers/read-only verification tools only",
+  "modified_preexisting_files": [],
+  "deleted_preexisting_files": [],
+  "new_namespace": "docs/governance/wp00/2026-11-29-v1.0/",
+  "new_file_list_and_hashes": "manifest.sha256 (all delivery files except itself; avoids recursive self-hash)",
+  "git_head_unchanged": true,
+  "git_index_unchanged": true,
+  "branch_unchanged": true,
+  "prior_worktree_bytes_and_current_modes_unchanged": true,
+  "staged_changes_by_wp00": false,
+  "commit_push_merge": false,
+  "content_analysis": "Only additive governance documentation and evidence; no source bytes changed. No semantic inference from hash differences."
+}

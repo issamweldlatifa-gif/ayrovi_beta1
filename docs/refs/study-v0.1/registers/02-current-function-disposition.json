@@ -1,0 +1,562 @@
+[
+  {
+    "section": "dashboard",
+    "current_workspace": "overview",
+    "current_url": "/admin?section=dashboard",
+    "primary_target": "IS01",
+    "target_entry": "/control",
+    "split_or_dependency": "IS01 aggregates only; existing AYWEBS controls go IS10; ops diagnostics go IS16.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-dashboard",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-dashboard",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "customers",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=customers",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "IS08 relationships/read model; IS02 recipient edits; IS15 account/security commands. DEC-020 remains binding.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-parties",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-parties",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-contacts",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-contacts",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-activities",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-activities",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-tasks",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-tasks",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "crm-issues",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=crm-issues",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "assistant-support",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=assistant-support",
+    "primary_target": "IS08",
+    "target_entry": "/crm",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "lens-requests",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=lens-requests",
+    "primary_target": "IS09",
+    "target_entry": "/discovery",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "arrival-ingestion",
+    "current_workspace": "crm",
+    "current_url": "/admin?section=arrival-ingestion",
+    "primary_target": "IS07",
+    "target_entry": "/logistics",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "orders",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=orders",
+    "primary_target": "IS02",
+    "target_entry": "/commerce",
+    "split_or_dependency": "IS02 owns order; IS03 payment commands; IS07 delivery commands. Same old page must be split by action, not wholesale moved.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "aywebs-purchases",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=aywebs-purchases",
+    "primary_target": "IS10",
+    "target_entry": "/aywebs-ops",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "catalogue-products",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=catalogue-products",
+    "primary_target": "IS04",
+    "target_entry": "/catalogue",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "catalogue-categories",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=catalogue-categories",
+    "primary_target": "IS04",
+    "target_entry": "/catalogue",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "catalogue-brands",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=catalogue-brands",
+    "primary_target": "IS04",
+    "target_entry": "/catalogue",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "inventory",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=inventory",
+    "primary_target": "IS05",
+    "target_entry": "/inventory",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "inventory-movements",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=inventory-movements",
+    "primary_target": "IS05",
+    "target_entry": "/inventory",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "inventory-stocktakes",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=inventory-stocktakes",
+    "primary_target": "IS05",
+    "target_entry": "/inventory",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "purchasing",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=purchasing",
+    "primary_target": "IS06",
+    "target_entry": "/purchasing",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "purchasing-orders",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=purchasing-orders",
+    "primary_target": "IS06",
+    "target_entry": "/purchasing",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "purchasing-receipts",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=purchasing-receipts",
+    "primary_target": "IS06",
+    "target_entry": "/purchasing",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "pricing",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=pricing",
+    "primary_target": "IS02",
+    "target_entry": "/commerce",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "promos",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=promos",
+    "primary_target": "IS02",
+    "target_entry": "/commerce",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-employees",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=erp-employees",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-organization",
+    "current_workspace": "erp",
+    "current_url": "/admin?section=erp-organization",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "reports",
+    "current_workspace": "finance",
+    "current_url": "/admin?section=reports",
+    "primary_target": "IS03",
+    "target_entry": "/finance",
+    "split_or_dependency": "IS03 finance reports/register/specimens; IS01 receives authorized aggregates only.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "zayrovi-news",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=zayrovi-news",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "zayrovi-highlights",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=zayrovi-highlights",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "news",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=news",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "magazine-agent",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=magazine-agent",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "social",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=social",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "stories",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=stories",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "hero",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=hero",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "home-featured",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=home-featured",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "home-sections",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=home-sections",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "public-nav",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=public-nav",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "lens-section",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=lens-section",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "arrivals",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=arrivals",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "promotions",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=promotions",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "interface",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=interface",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "design",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=design",
+    "primary_target": "IS11",
+    "target_entry": "/cms",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "products",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=products",
+    "primary_target": "IS04",
+    "target_entry": "/catalogue",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "brands",
+    "current_workspace": "cms",
+    "current_url": "/admin?section=brands",
+    "primary_target": "IS04",
+    "target_entry": "/catalogue",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "users",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=users",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-permissions",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=erp-permissions",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-audit",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=erp-audit",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "audit",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=audit",
+    "primary_target": "IS15",
+    "target_entry": "/admin",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-events",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=erp-events",
+    "primary_target": "IS16",
+    "target_entry": "/platform",
+    "split_or_dependency": "IS16 transport diagnostics; IS15 audit view; domain owns semantic business event.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "erp-environment",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=erp-environment",
+    "primary_target": "IS16",
+    "target_entry": "/platform",
+    "split_or_dependency": "IS16 runtime diagnostics; IS15 registry/governance. No release permission implicit.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "settings",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=settings",
+    "primary_target": "IS16",
+    "target_entry": "/platform",
+    "split_or_dependency": "IS16 technical keys only; IS11 appearance; IS02 pricing; IS09 engine limits; IS15 IAM policy. KEY-LEVEL INVENTORY REQUIRED.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "assistant",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=assistant",
+    "primary_target": "IS14",
+    "target_entry": "/intelligence",
+    "split_or_dependency": "IS14 knowledge/policies; IS08 tickets; current exact action dependencies require trace.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "discovery-sources",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=discovery-sources",
+    "primary_target": "IS09",
+    "target_entry": "/discovery",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "discovery-markets",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=discovery-markets",
+    "primary_target": "IS09",
+    "target_entry": "/discovery",
+    "split_or_dependency": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "lens-lab",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=lens-lab",
+    "primary_target": "IS09",
+    "target_entry": "/discovery",
+    "split_or_dependency": "IS09 owns engine experiment; IS14 receives licensed evaluation only.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  },
+  {
+    "section": "ai-discovery",
+    "current_workspace": "admin",
+    "current_url": "/admin?section=ai-discovery",
+    "primary_target": "IS14",
+    "target_entry": "/intelligence",
+    "split_or_dependency": "IS14 evaluation/observability; IS09 engine-native operations. Final per-endpoint review required.",
+    "current_evidence": "E01 E02 E23; prior source excerpts",
+    "migration_status": "NOT_MOVED — action/SQL/permission/transaction/file manifest required before cutover"
+  }
+]

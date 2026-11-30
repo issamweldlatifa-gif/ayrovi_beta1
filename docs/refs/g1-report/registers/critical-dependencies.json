@@ -1,0 +1,134 @@
+[
+  {
+    "id": "DEP01",
+    "capability": "Catalogue read API",
+    "source": "src/catalogue/routes.ts",
+    "line_start": 69,
+    "line_end": 107,
+    "observed": "Mounted at src/admin/routes.ts:629 under /api/admin. Per-route read checks call requireCatalogue. Before route handlers lazy bootstrap may run.",
+    "implementation_constraint": "Do not mount whole old router as read-only new service; preserve auth+resource checks while separating boot from query.",
+    "applies_to": "G2/G3/G4",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP02",
+    "capability": "Health/boot side effects",
+    "source": "src/catalogue/routes.ts",
+    "line_start": 69,
+    "line_end": 82,
+    "observed": "GET health directly calls bootstrapCatalogue; generic middleware does likewise before handler. No local guard on health declaration. Upstream/security behavior not runtime-tested.",
+    "implementation_constraint": "Read-only pilot must not seed schema/grants or expose operational detail; trace all upstream guards and test unauthenticated/direct API before adding new surface. No silent current security change.",
+    "applies_to": "G2/G3",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP03",
+    "capability": "Product identity and mirrored fields",
+    "source": "src/catalogue/products.ts",
+    "line_start": 1,
+    "line_end": 42,
+    "observed": "Same products table consumed by legacy/public/cart/order/content; category/brand labels are transitional mirrors; prices still governed by existing pricing.",
+    "implementation_constraint": "No second product DB/table or changed price formula; preserve product IDs, visibility, final_price and order snapshots.",
+    "applies_to": "G2/G4",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP04",
+    "capability": "Public read and inventory discovery filters",
+    "source": "src/catalogue/publicSearch.ts",
+    "line_start": 29,
+    "line_end": 64,
+    "observed": "Search includes catalogue + brands/categories + inventory existence queries; confirmed flag is not reservation authority.",
+    "implementation_constraint": "Keep public/mobile response and stock availability semantics; query contract needed rather than foreign SQL in extraction target.",
+    "applies_to": "G2/G4",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP05",
+    "capability": "Cart and reservation coupling",
+    "source": "src/catalogue/localSale.ts",
+    "line_start": 81,
+    "line_end": 165,
+    "observed": "reserve/release calls Inventory movements idempotently and synchronizes products.stock_status; caller is order transaction in src/db/database.ts:3813 and cancellation admin/routes.ts:2058.",
+    "implementation_constraint": "No write pilot yet; move business responsibility via contracts preserving transaction and idempotency, not folder-only move.",
+    "applies_to": "G2/G5",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP06",
+    "capability": "Receipt and inventory atomicity",
+    "source": "src/purchasing/receipts.ts",
+    "line_start": 290,
+    "line_end": 385,
+    "observed": "withSavepoint encloses creation/movements and receipt/PO status; stock lookup crosses domain tables.",
+    "implementation_constraint": "No remote receipt/stock split without approved workflow; preserve current savepoint and operation reference keys.",
+    "applies_to": "G2/G5",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP07",
+    "capability": "Legacy permission authority",
+    "source": "src/erp-core/permissions.ts",
+    "line_start": 190,
+    "line_end": 235,
+    "observed": "legacy/canonical/SUPER_ADMIN allow can precede ERP rows; resource scopes and membership are not system sessions.",
+    "implementation_constraint": "New system audience and membership gates additive at boundary; legacy endpoint bypass and grant mapping must be tested; no implicit privilege inheritance.",
+    "applies_to": "G3",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP08",
+    "capability": "Single administrative cookie and CSRF namespace",
+    "source": "src/admin/auth.ts",
+    "line_start": 8,
+    "line_end": 58,
+    "observed": "One cookie path /api/admin; current client/src/admin/api.ts uses /api/admin and shared CSRF key.",
+    "implementation_constraint": "Separate session/audience/CSRF per system with common authority, do not copy cookie into new API blindly; global revoke/local logout semantics tested.",
+    "applies_to": "G3",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP09",
+    "capability": "File ownership vs byte serving",
+    "source": "src/documents/fileAccess.ts",
+    "line_start": 1,
+    "line_end": 95,
+    "observed": "Caller owns authorization; helper checks allowed private roots + audit; storage.ts roots may contain legacy absolute paths relative to DATABASE_PATH.",
+    "implementation_constraint": "No app-level global file grant, no public/privileged file mixing; semantic DB-file link manifest and byte restore before data migration.",
+    "applies_to": "G1/G2/G3",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP10",
+    "capability": "Public product read already has small read seam",
+    "source": "src/catalogue/publicProducts.ts",
+    "line_start": 1,
+    "line_end": 40,
+    "observed": "PublicProductQuery/readPublicProducts uses Pick<Database,all>; public HTTP mapping and prices remain outside it.",
+    "implementation_constraint": "Reuse existing seam and tests where appropriate; not a replacement of privileged staff read contracts.",
+    "applies_to": "G2/G4",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP11",
+    "capability": "Server bootstrap and background jobs",
+    "source": "src/server.ts",
+    "line_start": 377,
+    "line_end": 411,
+    "observed": "Server creates database and schedules dispatch/cleanup. Importing server for tests may bootstrap state and timers.",
+    "implementation_constraint": "Use hermetic isolated test env and disabled providers/jobs before existing app tests; do not import server in inventory tooling.",
+    "applies_to": "G1/G3/G4",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  },
+  {
+    "id": "DEP12",
+    "capability": "Backup source coverage",
+    "source": "scripts/backup-sqlite.mjs",
+    "line_start": 10,
+    "line_end": 61,
+    "observed": "Existing script backs up DB, intentionally purges Lens cache from copy, can upload and clean retention; it is not an attachments bundle.",
+    "implementation_constraint": "Do not execute with inherited live config. G1 new explicit tooling preserves rows/files on synthetic quiescent input only; production backup distinct.",
+    "applies_to": "G1",
+    "status": "STATIC_TARGETED_REVIEW; RUNTIME_CONFIRMATION_PENDING"
+  }
+]

@@ -1,0 +1,576 @@
+[
+  {
+    "id": "M01",
+    "path": "src/server.ts",
+    "sha256": "289e9d2dd9cddc0dad440418e3565c333d3c14028efaf99184ec897c3ff86116",
+    "lines": 851,
+    "reviewed_ranges": [
+      [
+        598,
+        605
+      ],
+      [
+        612,
+        631
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M02",
+    "path": "src/admin/routes.ts",
+    "sha256": "0758ee98aa37798c11dc002bba0e4c980cb58577799e6161f3dd7316aa2d2447",
+    "lines": 2916,
+    "reviewed_ranges": [
+      [
+        624,
+        648
+      ],
+      [
+        1280,
+        1318
+      ],
+      [
+        2259,
+        2270
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M03",
+    "path": "src/back-office/resources.ts",
+    "sha256": "8ab18ac213be5ef1c4e0e4f78668ed85ae1d52633fac14c5063c76554db7b96c",
+    "lines": 974,
+    "reviewed_ranges": [
+      [
+        16,
+        25
+      ],
+      [
+        59,
+        62
+      ],
+      [
+        520,
+        535
+      ],
+      [
+        600,
+        645
+      ],
+      [
+        756,
+        761
+      ],
+      [
+        862,
+        920
+      ],
+      [
+        925,
+        941
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M04",
+    "path": "src/back-office/navigation.ts",
+    "sha256": "4873cedee32ab9a5acd7941eab32a30af6c3004adb455a6ac8acba567bb569d7",
+    "lines": 132,
+    "reviewed_ranges": [
+      [
+        65,
+        115
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M05",
+    "path": "src/erp-core/modules.ts",
+    "sha256": "56d915cfdbeb00b1ebec170c761a4017987c165dfa09742027a286123282a3d3",
+    "lines": 159,
+    "reviewed_ranges": [
+      [
+        16,
+        76
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M06",
+    "path": "client/src/admin/back-office/workspaces.ts",
+    "sha256": "cf153016fdf70e2af4e1ced19082158a9b18fecb1cf3ca3b289f222a19b01804",
+    "lines": 68,
+    "reviewed_ranges": [
+      [
+        7,
+        40
+      ],
+      [
+        63,
+        68
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M07",
+    "path": "client/src/admin/back-office/BackOfficeShell.tsx",
+    "sha256": "15e1150713e96e1d1f025b84637b39d080fedbbac702b48ae957bced41fb609d",
+    "lines": 381,
+    "reviewed_ranges": [
+      [
+        60,
+        70
+      ],
+      [
+        106,
+        127
+      ],
+      [
+        292,
+        310
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M08",
+    "path": "client/src/admin/back-office/framework.tsx",
+    "sha256": "e040438fa15682802f18ee420155cd6a50aedc1fb9cb8f293179aabb9702dea9",
+    "lines": 260,
+    "reviewed_ranges": [
+      [
+        171,
+        182
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M09",
+    "path": "client/src/admin/AdminApp.tsx",
+    "sha256": "a1da1f3c3dcf478a6fc137e2a0f6a7690b68b85968d9cc9f0a63604eb7fa8833",
+    "lines": 1182,
+    "reviewed_ranges": [
+      [
+        1132,
+        1162
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M10",
+    "path": "client/src/admin/FinanceWorkspace.tsx",
+    "sha256": "a13f3d40cfb6c6c2fed2e8ad1873e6ce511dac43169db91566db2885ed03335e",
+    "lines": 77,
+    "reviewed_ranges": [
+      [
+        14,
+        40
+      ],
+      [
+        47,
+        57
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M11",
+    "path": "src/finance/routes.ts",
+    "sha256": "08a5297f833d47bade01a6a43ae198edf86239b65d019a56ef5015fac2b9b534",
+    "lines": 31,
+    "reviewed_ranges": [
+      [
+        9,
+        31
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M12",
+    "path": "src/aywebs/adminRoutes.ts",
+    "sha256": "d39ce12a10b91d68a04781d609a593623df237963ad041a1b0441fe4297de8d9",
+    "lines": 500,
+    "reviewed_ranges": [
+      [
+        111,
+        122
+      ],
+      [
+        233,
+        250
+      ],
+      [
+        269,
+        289
+      ],
+      [
+        453,
+        478
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M13",
+    "path": "src/aywebs/zayroviBridge.ts",
+    "sha256": "1c164867991f7815ed7aa87a8c07394d2797dea19f49148d0c2f9cbc1797b3b3",
+    "lines": 411,
+    "reviewed_ranges": [
+      [
+        1,
+        75
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M14",
+    "path": "src/erp-core/events.ts",
+    "sha256": "66030ecfefbb257cb1872792255519d25d910e4831561f42f78d9f904c624751",
+    "lines": 82,
+    "reviewed_ranges": [
+      [
+        1,
+        25
+      ],
+      [
+        53,
+        72
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M15",
+    "path": "src/analytics/funnel.ts",
+    "sha256": "92c803f705208d27910db354710f0d642a7e58e03950159a75189dff142a0412",
+    "lines": 262,
+    "reviewed_ranges": [
+      [
+        38,
+        57
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M16",
+    "path": "src/db/database.ts",
+    "sha256": "f980acc0e3b9b30b54387cac04a78fb4540b21e0e9c9e2060af9cf48274ab9c6",
+    "lines": 4319,
+    "reviewed_ranges": [
+      [
+        196,
+        246
+      ],
+      [
+        4144,
+        4183
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M17",
+    "path": "src/purchasing/receipts.ts",
+    "sha256": "6d4d9144c68bf61d16a29f275721befba88499ac506c08db99d5fc53aa8be4c5",
+    "lines": 430,
+    "reviewed_ranges": [
+      [
+        1,
+        70
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M18",
+    "path": "src/inventory/stock.ts",
+    "sha256": "e97b22440f49b435a9ab29fa55b78f918a9e27c87f41fbb3e84565bc3ead1fb6",
+    "lines": 394,
+    "reviewed_ranges": [
+      [
+        1,
+        85
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M19",
+    "path": "src/crm/routes.ts",
+    "sha256": "f9c28e76bf5b69ed0d17bf19bf6a9244777a9acaa8d525d61562031785cf09f5",
+    "lines": 316,
+    "reviewed_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M20",
+    "path": "src/customer/auth.ts",
+    "sha256": "42bb667c58519240def62b69504228e407adf77ab8c882e02129e0a47fb17a06",
+    "lines": 213,
+    "reviewed_ranges": [
+      [
+        1,
+        45
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M21",
+    "path": "src/catalogue/bootstrap.ts",
+    "sha256": "bd5593bba90303aa1b136f48751be70d0bb0be229bab556d26b719f00fa2965e",
+    "lines": 249,
+    "reviewed_ranges": [
+      [
+        1,
+        55
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M22",
+    "path": "apps/mobile/src/features/zsourcing/sourcingCart.ts",
+    "sha256": "44bbf011fbb1010547ebad737f027334da4bab15152e2c3e1242ac87bd01ed67",
+    "lines": 243,
+    "reviewed_ranges": [
+      [
+        1,
+        44
+      ],
+      [
+        226,
+        243
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M23",
+    "path": "src/arrival-ingestion/warehouseDispatchService.ts",
+    "sha256": "003569ebffdbd8b3ca0dbf6a8a1f993b38212eb91013a4aca5914cd7f49bbc5f",
+    "lines": 320,
+    "reviewed_ranges": [
+      [
+        1,
+        65
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M24",
+    "path": "src/shipping/dhlRoutes.ts",
+    "sha256": "bb63cf0a6bed4cbca5b0f92c7f38f488f69f74480f5d8246bb09b545009bcf45",
+    "lines": 51,
+    "reviewed_ranges": [
+      [
+        1,
+        51
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M25",
+    "path": "src/ai-core/core.ts",
+    "sha256": "7cdda01c0b155261945c16c651c71dcef01bdeb948802b600ba81113ba427196",
+    "lines": 129,
+    "reviewed_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M26",
+    "path": "src/social-commerce/feed.ts",
+    "sha256": "f73cf433a999e6a8fae43e1dfc106738fd5bda0f8ccbec9c64a27bd3fdb4c62b",
+    "lines": 170,
+    "reviewed_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M27",
+    "path": "docs/design/zpim/D20-zpic-final-design-execution-plan.md",
+    "sha256": "77736495ce342eaae682511ff8ddc12c536ff8db83739dea2426c423aefd449c",
+    "lines": 206,
+    "reviewed_ranges": [
+      [
+        1,
+        70
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M28",
+    "path": "AGENTS.md",
+    "sha256": "774025c249121a4f8d28babdfd605aeb472ba0555b3a3fe7f8e6c9ada9a5fc2e",
+    "lines": 30,
+    "reviewed_ranges": [
+      [
+        1,
+        30
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M29",
+    "path": "docs/architecture/DEVELOPMENT_AND_EVOLUTION_AR.md",
+    "sha256": "7143384d8c4cb8e64356d97bbc1e3a7f7101f30e334532f258252dace6ae3d9f",
+    "lines": 69,
+    "reviewed_ranges": [
+      [
+        1,
+        69
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M30",
+    "path": "web/runtime/routes.mjs",
+    "sha256": "ca5bf1558d23460af676189ff87cbb059f37b108bc90411387dc02ddd3ae862d",
+    "lines": 23,
+    "reviewed_ranges": [
+      [
+        8,
+        20
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M31",
+    "path": "src/back-office/routes.ts",
+    "sha256": "92d196cbba1bb392826818ba93735d4410b3e8f6b2f2e74269a1a57c63783334",
+    "lines": 255,
+    "reviewed_ranges": [
+      [
+        1,
+        17
+      ],
+      [
+        108,
+        149
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M32",
+    "path": "client/src/admin/api.ts",
+    "sha256": "b58201c8f37c624790275c619ea9dc699d6757ae86a35bececb2b0f53761dcb0",
+    "lines": 81,
+    "reviewed_ranges": [
+      [
+        21,
+        34
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M33",
+    "path": "src/zsourcing/routes.ts",
+    "sha256": "c2b03eb6a3ddcc481d46d62b5dc48af0147b577e1ddeeea5bc144966d33fd438",
+    "lines": 141,
+    "reviewed_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M34",
+    "path": "src/sbase/routes.ts",
+    "sha256": "e5ff65c8f7c1f81dfff439a7b1efcfef30fc11657096bb4416ad977cb19442e1",
+    "lines": 612,
+    "reviewed_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M35",
+    "path": "src/ocerex/pipeline.ts",
+    "sha256": "167a3c20c555b0f9c0421cd16cfec572f2640b381b9839d1800f5035852113cc",
+    "lines": 26,
+    "reviewed_ranges": [
+      [
+        1,
+        26
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M36",
+    "path": "src/zayrovix/services/lensPipeline.ts",
+    "sha256": "5524244a7fac7571eb2819fe9359c9e70ce7b4e5d471c5ed6699b2051b975a08",
+    "lines": 218,
+    "reviewed_ranges": [
+      [
+        1,
+        55
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M37",
+    "path": "src/services/pricing.ts",
+    "sha256": "e952d6e8cda906c2ba3973a08547f88985209e49a41fb070c0ecfe3fcda1e036",
+    "lines": 419,
+    "reviewed_ranges": [
+      [
+        1,
+        55
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  },
+  {
+    "id": "M38",
+    "path": "src/services/cartPriceTrust.ts",
+    "sha256": "0ba4a3479258d89c72bd8505d76c369308eae78d14298bf4fab71bea1f249b35",
+    "lines": 158,
+    "reviewed_ranges": [
+      [
+        1,
+        55
+      ]
+    ],
+    "review": "targeted static reading; no runtime verification"
+  }
+]

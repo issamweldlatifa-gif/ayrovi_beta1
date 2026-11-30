@@ -1,0 +1,157 @@
+{
+  "verified_at": "2026-11-29T20:42:42.503395+00:00",
+  "wp00_status": "IMPLEMENTED, NOT FULLY VERIFIED",
+  "authorization": "OWNER APPROVED FOR WP00 EXECUTION ONLY",
+  "owner_closure": "PENDING",
+  "data_map_signature": "PENDING",
+  "documentary_deliverables_produced": 9,
+  "historical_paths_checked": 4354,
+  "present_file_bytes_verified": 4345,
+  "absence_records_verified": 9,
+  "historical_content_differences": [],
+  "historical_modes_claimed": false,
+  "preexisting_worktree_files_and_modes_unchanged": true,
+  "head_branch_index_diff_unchanged": true,
+  "new_files_allowlist": "docs/governance/wp00/2026-11-29-v1.0/** only",
+  "prior_non_governance_status_lines_preserved": true,
+  "decisions": 18,
+  "raci_rows": 16,
+  "data_domains": 31,
+  "domain_rows": 31,
+  "requirement_rows": 80,
+  "gap_rows": 6,
+  "source_references_checked": 99,
+  "snapshot_archive_parts": {
+    "ZAYROVI-Audit-Baseline-20261129-part-01-of-04.zip": 1168,
+    "ZAYROVI-Audit-Baseline-20261129-part-02-of-04.zip": 989,
+    "ZAYROVI-Audit-Baseline-20261129-part-03-of-04.zip": 466,
+    "ZAYROVI-Audit-Baseline-20261129-part-04-of-04.zip": 1722
+  },
+  "snapshot_each_file_sha256_crc_verified": true,
+  "drive_transfer_returned_size_md5_match": true,
+  "drive_roundtrip_redownload_done": false,
+  "json_csv_identical": true,
+  "raci_exactly_one_A_each_row": true,
+  "no_invented_personnel": true,
+  "proposals_not_promoted": true,
+  "local_markdown_links_checked": 21,
+  "html_standalone_structure_checked": true,
+  "browser_visual_or_device_check": false,
+  "tests": [
+    {
+      "test": "historical_baseline_4354_paths",
+      "result": "PASS",
+      "command": "/usr/bin/python docs/governance/wp00/2026-11-29-v1.0/tools/verify_snapshot.py --root . --manifest docs/governance/wp00/2026-11-29-v1.0/evidence/audit-baseline.original.json",
+      "exit_code": 0
+    },
+    {
+      "test": "matching_bytes",
+      "result": "PASS",
+      "expected_exit": 0,
+      "actual_exit": 0
+    },
+    {
+      "test": "missing_file",
+      "result": "PASS",
+      "expected_exit": 1,
+      "actual_exit": 1
+    },
+    {
+      "test": "expected_absence",
+      "result": "PASS",
+      "expected_exit": 0,
+      "actual_exit": 0
+    },
+    {
+      "test": "unexpected_presence",
+      "result": "PASS",
+      "expected_exit": 1,
+      "actual_exit": 1
+    },
+    {
+      "test": "changed_bytes_no_behavior_claim",
+      "result": "PASS",
+      "expected_exit": 1,
+      "actual_exit": 1
+    },
+    {
+      "test": "line_ending_change_requires_content_review",
+      "result": "PASS",
+      "expected_exit": 1,
+      "actual_exit": 1
+    },
+    {
+      "test": "path_traversal_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "absolute_path_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "symlink_rejected_even_absent_target",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "parent_symlink_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "duplicate_entries_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "malformed_hash_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "package_matching",
+      "result": "PASS",
+      "expected_exit": 0,
+      "actual_exit": 0
+    },
+    {
+      "test": "package_tamper_detected",
+      "result": "PASS",
+      "expected_exit": 1,
+      "actual_exit": 1
+    },
+    {
+      "test": "package_traversal_rejected",
+      "result": "PASS",
+      "expected_exit": 2,
+      "actual_exit": 2
+    },
+    {
+      "test": "governance_tools_python_AST_parse",
+      "result": "PASS"
+    }
+  ],
+  "application_import_or_execution": false,
+  "application_behavior_tests": false,
+  "database_or_migration_execution": false,
+  "dependency_installation": false,
+  "hosting_or_deployment_change": false,
+  "real_payment_shipping_supplier_or_production_request": false,
+  "git_write_commit_push_merge": false,
+  "limitations": [
+    "Owner signature and formal closure pending.",
+    "Detailed role assignments UNASSIGNED; developer TEMPORARY for this task only.",
+    "Data ownership map is a submitted governance design, not enforced runtime permissions.",
+    "Release and integration procedures documented; not exercised as a live release.",
+    "Source snapshot excludes Git internals and runtime data; not full production disaster recovery.",
+    "No digital signature or tamper-proof/WORM retention system asserted."
+  ]
+}
