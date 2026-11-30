@@ -118,7 +118,8 @@ describe('BackOfficeShell — navigation pilotée par le registre', () => {
     expect(markup).not.toContain('bo-servicebar');
     expect(markup).toContain('Écrans — espaces de travail');
     expect(markup).toContain('Tableau de bord');
-    expect(markup).toContain('bo-group-cms');
+    // Carte v0.1 (30/11) : l'écran legacy « products » vit désormais dans l'espace Catalogue (WS04).
+    expect(markup).toContain('bo-group-catalogue');
     expect(markup).toContain('bo-group-admin');
     expect(markup).toContain('aria-current="page"');
     expect(markup).toContain('framework p2.0');
@@ -150,7 +151,8 @@ describe('BackOfficeShell — navigation pilotée par le registre', () => {
 
   it('ouvre directement l’espace parent d’un deep link sans filtre de domaine secondaire', () => {
     const markup = withLocation('?section=products', () => renderShell(() => <div>page</div>));
-    expect(markup).toContain('aria-expanded="true" aria-controls="bo-group-cms"');
+    // Carte v0.1 : l'espace parent de « products » est Catalogue (WS04), plus CMS.
+    expect(markup).toContain('aria-expanded="true" aria-controls="bo-group-catalogue"');
     expect(markup).not.toContain('Domaine du back office');
   });
 

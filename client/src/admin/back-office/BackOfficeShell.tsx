@@ -11,7 +11,7 @@ import { AccountSecurity } from './AccountSecurity';
 import { CommandPalette, GlobalSearch } from './BackOfficeSearch';
 import { sectionFromAdminPath, useBackOffice, type BackOfficeNavItem } from './framework';
 import { availableGoShortcuts, resolveShortcut } from './shortcuts';
-import { buildOfficeWorkspaces, officeItemLabel, officeText } from './workspaces';
+import { buildOfficeWorkspaces, officeItemLabel, officeText, TEAM_BY_WORKSPACE } from './workspaces';
 import { OfficeIcon } from '../../design/admin/OfficeIcon';
 import { ConnectedButton, TeamConnections, useConnectedAccess } from './TeamConnections';
 import type { ConnectedTeam } from '../../../../shared/teamConnections';
@@ -298,7 +298,7 @@ export const BackOfficeShell: React.FC<{
             <div className="bo-office-group" key={group.key} data-active={activeWorkspace?.key === group.key}>
               <button type="button" className="bo-office-module" aria-expanded={openWorkspace === group.key} aria-controls={`bo-group-${group.key}`}
                 aria-label={t(group.fr, group.ar)} title={t(group.fr, group.ar)} onClick={() => { if (compactRail) setCompactRail(false); setWorkspaceChoice({ section, key: compactRail || openWorkspace !== group.key ? group.key : null }); }}>
-                <OfficeIcon name={group.key} size="navigation" /><span>{t(group.fr, group.ar)}{['crm', 'erp', 'cms'].includes(group.key) && <> <small>{group.key.toUpperCase()}</small></>}</span><ChevronDown size={14} />
+                <OfficeIcon name={group.key} size="navigation" /><span>{t(group.fr, group.ar)}{['commerce', 'catalogue', 'crm', 'cms'].includes(group.key) && <> <small>{group.key.toUpperCase()}</small></>}</span><ChevronDown size={14} />
               </button>
               <ul id={`bo-group-${group.key}`} hidden={openWorkspace !== group.key}>
                 {group.items.filter(item => !isSecondaryOfficeScreen(item.section, item.canonicalOf)).map(item => <li key={item.section}>{renderNavButton(item)}</li>)}
@@ -306,7 +306,7 @@ export const BackOfficeShell: React.FC<{
                   <summary>{t('Outils historiques', 'أدوات قديمة')}</summary>
                   <ul>{group.items.filter(item => isSecondaryOfficeScreen(item.section, item.canonicalOf)).map(item => <li key={item.section}>{renderNavButton(item)}</li>)}</ul>
                 </details></li>}
-                {connectedAccess?.teams.some(team => team === group.key) && <li><ConnectedButton onClick={() => { setConnectedTeam(group.key as ConnectedTeam); setMobile(false); }} /></li>}
+                {connectedAccess?.teams.some(team => team === TEAM_BY_WORKSPACE[group.key]) && <li><ConnectedButton onClick={() => { const team = TEAM_BY_WORKSPACE[group.key]; if (team) { setConnectedTeam(team); setMobile(false); } }} /></li>}
               </ul>
             </div>
           ))}

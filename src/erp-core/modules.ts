@@ -72,6 +72,18 @@ export const ERP_MODULES: readonly ErpModuleDefinition[] = [
 
   { key: 'settings', label: 'Paramètres', section: 'SYSTEM', status: 'legacy', basePermission: 'settings:write', adminSection: 'settings' },
   { key: 'users', label: 'Comptes administrateur', section: 'SYSTEM', status: 'legacy', basePermission: 'users:write', adminSection: 'users', description: 'admin_users : comptes de connexion (conservés tels quels)' },
+
+  // ---- Organisation « 16 systèmes » (ordre MALK 30/11 — Experience-Dossier v1, IS01..IS16) ----
+  // Six écrans d'agrégation/cadre complétant l'organisation en seize systèmes AU-DESSUS des
+  // capacités existantes : aucune table nouvelle, aucun nom de permission nouveau, aucun
+  // chemin d'API inventé — chaque écran compose des points de terminaison déjà servis et
+  // déclare sa frontière honnête (D01 Control ; D07 Merchant ; D08 Ads).
+  { key: 'control', label: 'Control', section: 'SYSTEM', status: 'active', basePermission: 'dashboard:read', adminSection: 'control', description: 'IS01 — lecture exécutive agrégée : liens vers les systèmes propriétaires + files du jour ; ne marque aucun paiement, ne bouge aucun stock (D01)' },
+  { key: 'logistics-hub', label: 'Logistics', section: 'OPERATIONS', status: 'active', basePermission: 'commerce:read', adminSection: 'logistics', description: 'IS07 — documents d’arrivée, préparation et suivi interne : agrège les états existants ; l’état de livraison ne prouve pas le paiement' },
+  { key: 'merchant-ops', label: 'Merchant Ops', section: 'OPERATIONS', status: 'active', basePermission: 'settings:read', adminSection: 'merchant-ops', description: 'IS12/D07 — tableau de CADRE conceptuel : modèle marchand non approuvé (onboarding, KYB, commissions, payouts) ; affiche précurseurs réels + décisions attendues, aucun bouton factice' },
+  { key: 'ads-ops', label: 'Ads Ops', section: 'CONTENT', status: 'active', basePermission: 'settings:read', adminSection: 'ads-ops', description: 'IS13/D08 — tableau de CADRE conceptuel : plateforme publicitaire non approuvée (comptes, budgets, facturation, diffusion) ; précurseurs réels + décisions attendues' },
+  { key: 'intelligence-hub', label: 'Intelligence', section: 'SYSTEM', status: 'active', basePermission: 'ai:read', adminSection: 'intelligence', description: 'IS14 — parapluie des capacités AI et données documentées : les projections ne sont pas la vérité transactionnelle ; ZPIC/ZDRE restent documentés/planifiés (SYS21/SYS22)' },
+  { key: 'platform-ops', label: 'Platform Ops', section: 'SYSTEM', status: 'active', basePermission: 'settings:read', adminSection: 'platform-ops', description: 'IS16 — exploitation des services techniques partagés (metrics, événements, environnement) ; l’accès technique n’est pas une autorité financière' },
 ] as const;
 
 export const ERP_MODULE_BY_KEY = new Map(ERP_MODULES.map((module) => [module.key, module]));
