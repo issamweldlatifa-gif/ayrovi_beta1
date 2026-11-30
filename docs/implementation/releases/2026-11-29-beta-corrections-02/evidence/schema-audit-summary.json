@@ -1,0 +1,154 @@
+{
+  "scope": "Fresh synthetic in-memory application database, all server bootstraps; not the deployed database. Metadata only; no business rows exported.",
+  "caveats": [
+    "An absent child FK index is a review candidate, not proof of a defect or slow query.",
+    "No FK declaration does not prove no logical relationships; polymorphic links need domain-specific checks.",
+    "A fresh schema inspection does not validate historical upgrades or all stored data."
+  ],
+  "summary": {
+    "tables": 168,
+    "indexes": 466,
+    "foreignKeys": 188,
+    "integrityCheck": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "foreignKeyViolationCount": 0
+  },
+  "childIndexReviewCandidates": 75,
+  "refundTable": {
+    "name": "order_refunds",
+    "columns": [
+      {
+        "name": "id",
+        "type": "TEXT",
+        "declaredNotNull": false,
+        "primaryKeyPosition": 1
+      },
+      {
+        "name": "refund_number",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "order_id",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "account_id",
+        "type": "TEXT",
+        "declaredNotNull": false,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "amount_tnd",
+        "type": "REAL",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "method",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "reference",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "source",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "recorded_by",
+        "type": "TEXT",
+        "declaredNotNull": false,
+        "primaryKeyPosition": 0
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "declaredNotNull": true,
+        "primaryKeyPosition": 0
+      }
+    ],
+    "indexes": [
+      {
+        "name": "idx_order_refunds_account",
+        "unique": false,
+        "partial": false,
+        "columns": [
+          "account_id"
+        ]
+      },
+      {
+        "name": "idx_order_refunds_order",
+        "unique": false,
+        "partial": false,
+        "columns": [
+          "order_id",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_order_refunds_2",
+        "unique": true,
+        "partial": false,
+        "columns": [
+          "refund_number"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_order_refunds_1",
+        "unique": true,
+        "partial": false,
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "foreignKeys": [
+      {
+        "id": 0,
+        "parent": "customer_accounts",
+        "columns": [
+          "account_id"
+        ],
+        "parentColumns": [
+          "id"
+        ],
+        "onDelete": "SET NULL",
+        "onUpdate": "NO ACTION",
+        "childLookupIndexed": true
+      },
+      {
+        "id": 1,
+        "parent": "orders",
+        "columns": [
+          "order_id"
+        ],
+        "parentColumns": [
+          "id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "NO ACTION",
+        "childLookupIndexed": true
+      }
+    ]
+  }
+}

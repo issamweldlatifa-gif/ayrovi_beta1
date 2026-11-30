@@ -1,0 +1,33 @@
+{
+  "syntheticOnly": true,
+  "hostMeasured": false,
+  "rows": 10000,
+  "beforeLookup": [
+    "SCAN order_refunds"
+  ],
+  "beforeDelete": [
+    "SCAN order_refunds"
+  ],
+  "afterLookup": [
+    "SEARCH order_refunds USING INDEX idx_order_refunds_account (account_id=?)"
+  ],
+  "afterDelete": [
+    "SEARCH order_refunds USING COVERING INDEX idx_order_refunds_account (account_id=?)"
+  ],
+  "localMeasurements": {
+    "unindexedInsertMs": 160.36608300000012,
+    "createIndexMs": 3.2079040000000987,
+    "unindexed500WritesMs": 6.292167000000063,
+    "indexed500WritesMs": 6.858547999999928,
+    "writeProbeModel": "500 prepared-per-call inserts within a rolled-back savepoint; excludes commit/fsync/rollback time",
+    "pagesBefore": 1406,
+    "pagesAfter": 1462,
+    "pageSize": 4096,
+    "allocatedPageDeltaBytes": 229376
+  },
+  "measurementLimit": "One local synthetic sample, not production latency/write-throughput certification. Index storage/maintenance is a real tradeoff; no speed or capacity SLA claimed.",
+  "financialRowsPreserved": true,
+  "oldSchemaReopens": 2,
+  "integrity": "ok",
+  "foreignKeyViolations": 0
+}

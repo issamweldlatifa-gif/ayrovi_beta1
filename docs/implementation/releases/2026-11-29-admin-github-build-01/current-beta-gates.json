@@ -54,7 +54,7 @@
       "id": "B08",
       "gate": "Domain-specific engineering safety",
       "status": "OPEN_SCOPED_WORK",
-      "notes": "Hero async/CAS and Finance index/relationship review remain engineering tasks for affected functions, not a reason to demand full commercial production certification for every experimental feature."
+      "notes": "Specific refund-account FK lookup/index review resolved by additive index, nullable SET NULL preservation, 10000-row plans/write/storage probe and two old-file reopens; see ../2026-11-29-beta-corrections-02/. Hero legacy/startup palette completion now has row/file snapshot fencing, but durable intentions/monotonic generation/ABA/restart reconciliation and wider domain implementation remain scoped work."
     }
   ]
 }

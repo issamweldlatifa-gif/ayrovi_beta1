@@ -1,0 +1,336 @@
+{
+  "target": "Owner-authorized experimental beta; no real transactions per owner",
+  "branch": "arena/073fce74-ayrovi-beta1",
+  "baseHead": "518c3941c96e24f9a98d2872d74f817e5fa788c6",
+  "process": "hero-completion-fencing-and-fina-8eb46674",
+  "processExitCode": 0,
+  "sourceCopy": ".cache/beta-implementation-20261129-02/round-01/worktree",
+  "sourceManifestSha256": "f2e6adcf58326b65e5cf98082d3707b353759ab5d341c0b5d7fe3e783983a72d",
+  "profiles": [
+    {
+      "profile": "foundation",
+      "passed": 160,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-foundation.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/foundation-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/foundation-01",
+      "receiptSha256": "d6fc72573ddd0d4112bf600ed7e5b12975df83c747ac9b9064bcf7e1fff2087f",
+      "vitestSha256": "450549684e2778161253b196c39f1d9b6d12d574a4b64543dfdc36015acfb859",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "cms",
+      "passed": 182,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-cms.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/cms-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/cms-01",
+      "receiptSha256": "862c789f24a05d20519f1866f3fbcdcd011b526153c1276871a610b215d98afa",
+      "vitestSha256": "d1aa9a4518674f6be738e48f6dc9ebe91dbdc1a4eb46ad6c74fcbb7b14ac23f8",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "commerce-characterization",
+      "passed": 81,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-commerce-characterization.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/commerce-characterization-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/commerce-characterization-01",
+      "receiptSha256": "58ea6f794252640ded54934f016b2fb15382a6d4589cae0146e1798d0e223a1b",
+      "vitestSha256": "dfefef0fd40209ad810f50aeffd0bbef33d24d2e90879cfee3d9d6e2ec0cffae",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "operations",
+      "passed": 284,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-operations.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/operations-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/operations-01",
+      "receiptSha256": "ad6c06091cf97e2807d664c98b4607d90eec27082bfc53a9797d3ad343d201bb",
+      "vitestSha256": "3bfcd3d624343d1905b84cc0502db2d20b46460b94969be0c02437a91576fca9",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "consumers",
+      "passed": 138,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.g1-consumers.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/consumers-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/consumers-01",
+      "receiptSha256": "3bfe4f48c7e311cf5e43fbaf35493a0fddc8395814e31dfb028119d51de78e17",
+      "vitestSha256": "e373999aca140ccbacd84c405e9804b32f6f48fcf67ecfb8f38b663cb33128df",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "supply-characterization",
+      "passed": 87,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-supply-characterization.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/supply-characterization-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/supply-characterization-01",
+      "receiptSha256": "f15feb2c92002f3457a9b8247900f3615f502398c8183d53d1bd56c371d1072d",
+      "vitestSha256": "3eb92dce497022dc9c1150aae046a10b618d729300948606985bdd280c74163b",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "recovery",
+      "passed": 2,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-recovery.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/recovery-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/recovery-01",
+      "receiptSha256": "527583380db75eac25cd519ed32fd4626eeb802427c6d018b7658faba605a63e",
+      "vitestSha256": "5881979cbfda8417327220c0de9893255fb97fa493a109cfe0aaff00f046fcc1",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    },
+    {
+      "profile": "browser",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "exitCode": 0,
+      "command": [
+        "node",
+        "/home/user/ayrovi_beta1/.cache/beta-implementation-20261129-02/round-01/worktree/node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "tests/setup/vitest.systems-browser.config.mts",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/home/user/ayrovi_beta1/build-out/beta-implementation-20261129-02/browser-01/vitest-results.json"
+      ],
+      "reports": "build-out/beta-implementation-20261129-02/browser-01",
+      "receiptSha256": "ae339dc308183012eeb2fa9f0c00a4aa23ce9e45155b4f8ba488ddea00a164eb",
+      "vitestSha256": "a25bf445b5a55270055c065178b5cc1b1143c763e0d45c16b92b7885e1f3df1e",
+      "sourceParity": true,
+      "isolation": {
+        "environment_policy": "allowlist; no inherited service credentials, no .env; test DB in memory unless fixture explicitly uses private temporary file",
+        "network_policy": "preload denies external DNS/TCP/fetch; loopback only for HTTP contract tests",
+        "background_jobs": "off; test guards also disable external schedulers",
+        "exclusive_worktree_validation": true
+      }
+    }
+  ],
+  "countsWarning": "Overlapping profiles; not a unique-test total. No pending/skipped tests in these reports.",
+  "newTests": [
+    {
+      "file": "refund-account-index.test.ts",
+      "cases": [
+        {
+          "title": "keeps the nullable account relationship and SET NULL behavior, with a nonunique full child index",
+          "status": "passed"
+        },
+        {
+          "title": "replaces the refund child scan with indexed lookup/delete plans on 10000 rows, then upgrades and reopens without financial-row changes",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "hero-palette-fencing.test.ts",
+      "cases": [
+        {
+          "title": "applies current derived palette without changing the editorial revision or fields",
+          "status": "passed"
+        },
+        {
+          "title": "discards completion for an image replaced while extraction was running",
+          "status": "passed"
+        },
+        {
+          "title": "does not overwrite a palette already completed by another extractor of the same image",
+          "status": "passed"
+        },
+        {
+          "title": "does not advance or overwrite a newer editorial change even with the same image",
+          "status": "passed"
+        },
+        {
+          "title": "discards old pixels if a file is replaced at the same path during extraction",
+          "status": "passed"
+        },
+        {
+          "title": "does not recreate a deleted slide or write through to a newer incarnation",
+          "status": "passed"
+        },
+        {
+          "title": "rejects a stale caller before doing extraction and never fetches an HTTPS image",
+          "status": "passed"
+        },
+        {
+          "title": "leaves the prior cache unchanged on empty or failed extraction and on a removed file",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "schemaAudit": {
+    "command": "npm run audit:database",
+    "exitCode": 0,
+    "summary": {
+      "tables": 168,
+      "indexes": 466,
+      "foreignKeys": 188,
+      "integrityCheck": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreignKeyViolationCount": 0
+    },
+    "fullReport": "build-out/beta-implementation-20261129-02/database-audit-01.json",
+    "fullReportSha256": "c71fe5f6f9ab1e03fafbf780b89d957cb7a738de8a75f934ae6cee3954ef7c91",
+    "logSha256": "f09faac4bee1f9b3cb684b3fee351ed43f4970aed3672f1abdbdf836d093397c"
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "exitCode": 0,
+    "log": "build-out/beta-implementation-20261129-02/typecheck-01.log",
+    "logSha256": "39c6b63cb02a90b97f42a627e772d44fd15cc290e426e22342215777dd81884c"
+  },
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "log": "build-out/beta-implementation-20261129-02/build-01.log",
+    "logSha256": "5412ff9acfe3580f9ea7bf117fbdbcc12ffaf776b06734cd227c9d2ad12ac315"
+  },
+  "sourceSha256": {
+    "src/services/heroPalette.ts": "387f872bff36762890735b029466c18584d172078663cbe6407413d80d114b4d",
+    "src/db/database.ts": "a79dfed143edc25330942d2fae32333a00561bc8e91de3e4fe2cff7372f17694",
+    "docs/architecture/database-index-review.json": "d0e7971b69465436888994ddf40da33b9c4f946ca484711d887be8540cd5a344",
+    "tests/hero-palette-fencing.test.ts": "cdfe3126cda8e41b68ed698c4dcd059436de7b786f72747e728d17512d177af5",
+    "tests/refund-account-index.test.ts": "bbdbabead1a2ed5ea8881afae439b7acf98f58f1e0103a477f682c8978e50a43",
+    "tests/setup/vitest.systems-cms.config.mts": "979a754012a45891ccd5f84a324be643b74bf0f08026e7c40109a401576df0a0",
+    "tests/setup/vitest.systems-foundation.config.mts": "70400ba0d143af0df22b4b2a803f6468d0d8c2dfff9f0f8bc52ace10b88fe585",
+    "tests/setup/vitest.systems-commerce-characterization.config.mts": "457d34cd76f586f9990e4d0c34909699798fabe50c44ee9c570fd333ced210d7"
+  },
+  "liveDatabaseOpened": false,
+  "hostDeploymentExecuted": false,
+  "membershipsGranted": false,
+  "liveCredentialsUsedOrStored": false,
+  "adminPasswordReset": false,
+  "noPrOrMerge": true,
+  "scopeLimits": [
+    "Hero stale-completion snapshot fence, not durable-intent/monotonic-generation/ABA/restart or cross-process filesystem coordination",
+    "Finance account-child index review resolved; not full Finance/policy/provider certification",
+    "Full interface migration and host deployment remain incomplete",
+    "Physical APK/device testing not performed here; historical GitHub native build is separate evidence"
+  ],
+  "retainedEvidenceSha256": {
+    "evidence/refund-index-review.json": "409192c6244ff0c7fe9a5d91699b382e6cb205ebb1d97aebe2be0757d08f9654",
+    "evidence/schema-audit-summary.json": "ce72b0e82159e638c180d57dee3886199e19d3cf1c2b87254e7172311b7b0318"
+  }
+}

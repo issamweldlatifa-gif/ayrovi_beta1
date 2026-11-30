@@ -825,17 +825,6 @@
         "id"
       ],
       "reason": "Existing relationship at initial inventory; workload/index decision still pending. Not a confirmed defect."
-    },
-    {
-      "table": "order_refunds",
-      "parent": "customer_accounts",
-      "columns": [
-        "account_id"
-      ],
-      "parentColumns": [
-        "id"
-      ],
-      "reason": "G2/G3 technical review 2026-11-29: existing nullable account_id uses ON DELETE SET NULL; current refund reads aggregate/list by order_id and already have idx_order_refunds_order. Account deletion can still scan this child table. Deferred to Finance migration: measure representative account-lookup/delete EXPLAIN and write cost, then choose an additive index or retain an evidenced exception. No schema or refund-policy change; not a claim that this FK is optimally indexed."
     }
   ]
 }

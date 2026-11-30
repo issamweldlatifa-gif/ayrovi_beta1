@@ -8,6 +8,7 @@ export default defineConfig({...base,test:{...base.test,include:[
   'tests/payment-method-configuration.test.ts',
   'tests/payment-methods-tunisia.test.ts',
   'tests/refund-device-invoice.test.ts',
+  'tests/refund-account-index.test.ts',
   'tests/aywebs-post-payment-flow.test.ts',
   'tests/aywebs-post-payment-policy.test.ts',
   'tests/delivery-modes.test.ts',

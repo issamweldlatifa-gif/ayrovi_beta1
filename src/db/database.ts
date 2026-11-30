@@ -2669,6 +2669,8 @@ export class QatafoDatabase {
         created_at TEXT NOT NULL
       );
       CREATE INDEX IF NOT EXISTS idx_order_refunds_order ON order_refunds(order_id, created_at DESC);
+      /* Nullable SET NULL child lookup on account deletion; no refund-policy change. */
+      CREATE INDEX IF NOT EXISTS idx_order_refunds_account ON order_refunds(account_id);
 
       CREATE TABLE IF NOT EXISTS customer_preferences (
         account_id TEXT PRIMARY KEY REFERENCES customer_accounts(id) ON DELETE CASCADE,

@@ -1,6 +1,6 @@
 # ZAYROVI Admin — separate Android application source
 
-**Status: implementation source and GitHub owner-testing build job prepared. Owner authorized push/build on `arena/073fce74-ayrovi-beta1` and confirmed the existing beta1 HTTPS origin. Actual run/build results are recorded separately; a workflow is not a built APK. No production signature, installation or device/owner acceptance is claimed.** This is not the customer application and not the offline design prototype.
+**Status: actual owner-testing APK built successfully in [GitHub run 46353965725](https://github.com/issamweldlatifa-gif/ayrovi_beta1/actions/runs/46353965725), from commit `61c93dd054e4a40058bc78dc1a4a527e4d65aef8`. Assemble, lint, distinct testing-package check, debug-signature verification and checksum generation all passed. The APK ZIP is available as `ZAYROVI-Admin-owner-testing-debug` for seven days after upload. No production signature, installation or physical-device test is claimed; server deployment is separate.** This is not the customer application and not the offline design prototype.
 
 ## Technical choice / boundaries
 
@@ -36,11 +36,11 @@ The example is a placeholder, not a usable deployment URL. `.github/workflows/ad
 
 ## Blocking acceptance / remaining work
 
-1. Actually compile and lint the Android project on an SDK-equipped authorized runner; repair any native build findings and verify APK/package/signature/checksum.
+1. **Completed on GitHub:** native compilation/lint/package/debug-signature/checksum passed in run 46353965725. The first runs failed an API-27-only theme attribute in the API-26 base resource; it was moved to `values-v27`, retaining API 26 support without suppressing lint. The local source/XML check now has twelve assertions. Source-only reports still intentionally do not claim native execution; the GitHub run is the actual build evidence.
 2. Verify existing host/build/config and independent-system feature state; do not point the app at a guessed host or turn on incomplete operations to make a screenshot.
 3. Real owner sign-in with the unchanged Admin password/MFA; own identity and explicit system membership tests. Never grant every account all permissions.
 4. Physical Android tests: startup, system Back, RTL, 200% text, keyboard/insets, TLS failure, origin/navigation rejection, network loss, session expiry/revocation, request uncertainty/reconciliation, app background/restore, clipboard/keyboard and private-cache behavior.
 5. Per-screen implementation/integration remains incomplete across the full dossier. Native task-specific home/inbox/notifications/approvals/manual receiving are not claimed complete by embedding existing Web forms. No push provider, camera permission, stock posting or financial action is invented.
-6. Full host-data/files isolated restore, rollback retaining accepted newer transactions, security and actual owner operational acceptance must pass before any production release.
+6. **Updated owner scope:** this is an experimental beta with no real orders/transactions, per owner. Prior owner operational acceptance is waived as a pre-delivery gate and full production snapshot/restore certification is deferred, not passed. Preserve existing experimental content/settings and authorization. See `docs/implementation/releases/2026-11-29-admin-github-build-01/OWNER-BETA-SCOPE.md` and `current-beta-gates.json`; do not reimpose the superseded production process assumptions on this beta. Actual absent functionality, runtime compatibility and device behavior remain engineering work.
 
 Use `docs/implementation/releases/2026-11-29-experience-implementation-01/` for actual web/API tests and the complete mission ledger. Native-source/static inspection is not a replacement for an actual APK build/device test.

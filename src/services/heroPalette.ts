@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 import type { QatafoDatabase } from '../db/database';
@@ -288,25 +289,40 @@ export function resolveMediaFilePath(url: unknown): string | null {
 }
 
 /**
- * Recalcule et met en cache la palette d'une slide. Ne jette JAMAIS : une image
- * illisible ou manquante laisse la colonne vide (repli neutre côté client).
+ * Derived cache only: fence completion against the row/image/cache snapshot and
+ * file bytes captured BEFORE awaiting sharp. A stale completion is discarded;
+ * it is not a new editorial update and must not advance editorial updated_at.
+ * Missing/unreadable images still leave the existing neutral/cache fallback.
+ * This is NOT a durable job/outbox, a monotonic revision or a restart protocol.
+ * Exact ABA (all compared values and bytes restored) needs the future durable
+ * generation contract; this bounded fix does not claim to solve that protocol.
  */
 export async function refreshHeroSlidePalette(
   db: QatafoDatabase,
   slide: { id: string; image?: string | null },
+  dependencies: { extractPalette?: typeof extractHeroPalette } = {},
 ): Promise<void> {
   try {
     const image = String(slide.image ?? '').trim();
     if (!image) return;
+    const snapshot = db.get<{ image: string | null; palette: string | null; updated_at: string | null }>(
+      'SELECT image,palette,updated_at FROM hero_slides WHERE id=?', slide.id,
+    );
+    if (!snapshot || String(snapshot.image ?? '').trim() !== image) return;
     const filePath = resolveMediaFilePath(image);
     if (!filePath || !fs.existsSync(filePath)) return;
-    const palette = await extractHeroPalette(fs.readFileSync(filePath));
+    const bytes = fs.readFileSync(filePath);
+    const digest = (value: Buffer) => createHash('sha256').update(value).digest('hex');
+    const originalDigest = digest(bytes);
+    const palette = await (dependencies.extractPalette ?? extractHeroPalette)(bytes);
     if (!palette) return;
+    // Same-path file replacement during extraction must not cache old pixels.
+    // The following SQL is synchronous; no application await separates this
+    // byte check from its row-level comparison-and-set.
+    if (digest(fs.readFileSync(filePath)) !== originalDigest) return;
     db.run(
-      'UPDATE hero_slides SET palette=?, updated_at=? WHERE id=?',
-      JSON.stringify(palette),
-      new Date().toISOString(),
-      slide.id,
+      'UPDATE hero_slides SET palette=? WHERE id=? AND image IS ? AND updated_at IS ? AND palette IS ?',
+      JSON.stringify(palette), slide.id, snapshot.image, snapshot.updated_at, snapshot.palette,
     );
   } catch (error) {
     console.error('[hero-carousel] extraction palette échouée:', error instanceof Error ? error.message : error);
