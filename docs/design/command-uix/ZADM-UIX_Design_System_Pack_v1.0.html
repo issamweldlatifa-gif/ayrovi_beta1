@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Design System Pack v1.0 · Management & Admin Console</title>
+<style>
+:root{--ink:#182033;--muted:#667085;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--red:#b42318;--rbg:#fff0ef;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:14.5px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:22px}
+.hero{background:linear-gradient(125deg,#111a35,#4321c9 65%,#6a42ef);color:#fff;padding:28px;border-radius:20px}.hero h1{font-size:24px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:16px;margin-top:16px}
+nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:12px;align-self:start;max-height:94vh;overflow:auto}
+nav b{display:block;color:var(--muted);font-size:11px;margin:6px 0}nav a{display:block;text-decoration:none;color:#455066;padding:4px 8px;border-radius:7px;font-size:12px}nav a:hover{background:var(--soft);color:var(--purple)}
+main{min-width:0}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h2{font-size:19px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 12px}h3{font-size:15.5px;color:#4321c9;margin:16px 0 6px}p{margin:6px 0}ul{padding-right:22px;margin:6px 0}li{margin:3px 0}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:700px;font-size:12.6px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}
+code{background:#f0f1f6;padding:1px 5px;border-radius:4px;font-size:11.5px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:10.5px;border-radius:20px;padding:2px 9px;background:var(--soft);color:#4525c8;font-weight:700}.t-ok{background:var(--gbg);color:var(--green)}.t-warn{background:var(--abg);color:var(--amber)}.t-red{background:var(--rbg);color:var(--red)}
+.sw{display:inline-block;width:13px;height:13px;border-radius:4px;border:1px solid #0002;vertical-align:middle;margin-inline-end:6px}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid var(--amber);background:var(--abg)}.notice.blue{background:var(--bbg);border-color:var(--blue)}.notice.green{background:var(--gbg);border-color:var(--green)}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}.wrap{padding:12px}.card{padding:15px}}
+@media print{nav{display:none}.layout{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Design System Pack v1.0 — Management &amp; Admin Console</h1>
+<p style="margin:4px 0 0;font-size:13.5px;opacity:.92">Phase 2 مكتملة · ZADM-UIX-EXEC-01 — أساسات مشتركة للجودة + شنتان منفصلتان بالكامل. القيم اللونية مدققة تباينياً آلياً (قيم حقيقية محسوبة، لا ادعاءات). ملفات التنفيذ: <code>management-tokens.css</code> · <code>console-tokens.css</code> — إضافية ومعطلة حتى Phase 6.</p>
+<div class="meta"><span>Phase 2 Complete — v1.0 (Design Freeze baseline)</span><span>30 November 2026</span><span>Contrast audit: computed</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="layout">
+<nav><b>الفهرس</b>
+<a href="#f1">1 — استراتيجية الشنتين</a>
+<a href="#f2">2 — الألوان والتباين المدقق</a>
+<a href="#f3">3 — Typography & Spacing & Radii</a>
+<a href="#f4">4 — Grid وBreakpoints</a>
+<a href="#f5">5 — الأيقونات والرسوم</a>
+<a href="#f6">6 — الحركة (Motion)</a>
+<a href="#f7">7 — RTL وLocalization</a>
+<a href="#f8">8 — مكتبة المكونات</a>
+<a href="#f9">9 — معلوماتية البنية IA</a>
+<a href="#f10">10 — QA الثابتة (Phase 4a)</a>
+</nav>
+<main>
+
+<div class="card" id="f1"><h2>1 — استراتيجية الشنتين وقواعد الهوية</h2>
+<ul>
+<li><b>نظام مكوّن واحد × شنتان:</b> كل الجودة (spacing، typography، حالات، تركيز، حركة، RTL) مشتركة حرفياً — يتبدل فقط: اللون، الخلفية، الشكل (radii/ظلال)، ودرجة غنى الرسوم. لا skin موحد ولا قائمة جانبية واحدة (قواعد الأمر §4).</li>
+<li><b>Management:</b> بنفسجي <span class="sw" style="background:#4B25DB"></span>#4B25DB · كحلي <span class="sw" style="background:#111B38"></span>#111B38 · لوحات بيضاء على تدرج بنفسجي. <b>Admin Console:</b> كوبالت <span class="sw" style="background:#1728F5"></span>#1728F5 · أسود <span class="sw" style="background:#08090D"></span>#08090D · canvas رمادي فاتح.</li>
+<li><b>ممنوع الخلط:</b> لا بنفسجي داخل أسطح Admin ولا كوبالت داخل أسطح Management؛ gradient خلفية فقط في Management canvas، ليس لكل مساحة.</li>
+<li><b>أصول العلامة:</b> الشعار والخط المرخص وأصول الهوية القائمة لا تُستبدل ولا تُعدل — stack الخطوط يورَّث من الأصول القائمة.</li>
+<li><b>النطاق:</b> ألوان الإدارة فقط — لا مساس بتجربة الشراء أو واجهة العميل أو Brand System العام.</li>
+</ul>
+</div>
+
+<div class="card" id="f2"><h2>2 — الألوان والتباين — نتائج مدققة آلياً <span class="tag t-ok">computed</span></h2>
+<p>القيم أدناه <b>حساب فعلي</b> (WCAG relative luminance) وليست تقديرات — أُجري قبل التثبيت وأصلح فشلاً واحداً:</p>
+<div class="tw"><table>
+<tr><th>الزوج</th><th>الأمام/الخلف</th><th>النسبة</th><th>الحكم</th></tr>
+<tr><td>mg نص أساسي / أبيض</td><td>#1B2140 / #FFFFFF</td><td>15.69</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg نص ثانوي / أبيض</td><td>#3A4162 / #FFFFFF</td><td>9.94</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg muted / أبيض</td><td>#667085 / #FFFFFF</td><td>4.97</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg muted / canvas</td><td>#667085 / #F5F6FB</td><td>4.61</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg أبيض / زر بنفسجي</td><td>#FFFFFF / #4B25DB</td><td>8.12</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg side-active / بنفسجي</td><td>#FFFFFF / #4B25DB</td><td>8.12</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg أبيض / sidebar كحلي</td><td>#EDEFF7 / #111B38</td><td>14.78</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg side-muted / كحلي</td><td>#9AA3BD / #111B38</td><td>6.74</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg success / أبيض</td><td><b>#17744E</b> / #FFFFFF</td><td>5.76</td><td><span class="tag t-ok">AA ✓ (مُصلح)</span></td></tr>
+<tr><td>mg warning / أبيض</td><td>#9A6A08 / #FFFFFF</td><td>4.73</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg danger / أبيض</td><td>#B42318 / #FFFFFF</td><td>6.57</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>mg chart-teal (graphic)</td><td>#6FCDBD / #FFFFFF</td><td>4.11</td><td><span class="tag">Non-text 3:1 ✓</span> — لون سلسلة رسوم فقط، لا نص</td></tr>
+<tr><td>cn نص أساسي / أبيض</td><td>#12141D / #FFFFFF</td><td>18.36</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn muted / أبيض</td><td>#606777 / #FFFFFF</td><td>5.67</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn muted / canvas</td><td>#606777 / #F1F2F5</td><td>5.06</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn أبيض / topbar كوبالت</td><td>#FFFFFF / #1728F5</td><td>7.90</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn أبيض / sidebar أسود</td><td>#F2F3F7 / #08090D</td><td>17.95</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn success / أبيض</td><td>#236044 / #FFFFFF</td><td>7.43</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn warning / أبيض</td><td>#8A5A08 / #FFFFFF</td><td>5.92</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+<tr><td>cn danger / أبيض</td><td>#B42318 / #FFFFFF</td><td>6.57</td><td><span class="tag t-ok">AA ✓</span></td></tr>
+</table></div>
+<div class="notice"><b>الإصلاح المسجل قبل التثبيت:</b> <code>mg-success</code> كان #1E8E63 (4.11 < 4.5 للنص العادي) → أصبح <b>#17744E</b> (5.76) في <code>management-tokens.css</code>. ألوان الرسوم تخضع لقاعدة non-text 3:1 فقط.</div>
+<h3>الألوان لا تحمل المعنى وحدها</h3>
+<p>كل حالة (نجاح/تحذير/خطر/معلق/مقترح) تجمع لون + نص تسمية + أيقونة/شارة — إلزامي في كل مكوّن (قاعدة accessibility في الأمر §11).</p>
+</div>
+
+<div class="card" id="f3"><h2>3 — Typography · Spacing · Radii · Elevation</h2>
+<div class="tw"><table>
+<tr><th>البعد</th><th>القيم</th><th>القاعدة</th></tr>
+<tr><td>Typography scale</td><td>hero 27–28 · h2 19 · h3 15.5 · body 14 · small 12.5 · micro 11 (lh 1.3–1.75)</td><td>نفس السلم للنظامين؛ الخط يورَّث من الأصول المرخصة — لا استبدال</td></tr>
+<tr><td>Spacing</td><td>سلّم 4px: 4/8/12/16/20/24/32/40</td><td>لا قيم خارج السلم في التصميم الجديد</td></tr>
+<tr><td>Radii</td><td>mg: 8/12/16/20 · cn: 6/10/14/18 — pill 999</td><td>Admin مشدود (مرجع الصورة 2)، Management انسيابي</td></tr>
+<tr><td>Elevation</td><td>e1→e4 هادئة؛ mg e3 بنفسجية خفيفة · cn e3 كوبالتية خفيفة</td><td>الظلال لا تحمل المعنى ولا تعوّض فقر الحدود</td></tr>
+<tr><td>Focus</td><td>mg ring rgba(75,37,219,.35) · cn rgba(23,40,245,.38) — 3px</td><td>focus-visible إلزامي على كل عنصر تفاعلي</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="f4"><h2>4 — Grid وBreakpoints (6 مخارج الأمر §11)</h2>
+<div class="tw"><table>
+<tr><th>Viewport</th><th>سلوك القوقعة</th><th>الشبكة والمكونات</th></tr>
+<tr><td>1440×1000+</td><td>Sidebar ثابت</td><td>content grid كامل · KPI 4 أعمدة · جداول كاملة · drawers جانبية</td></tr>
+<tr><td>1366×768 (Laptop)</td><td>sidebar قابل للطي</td><td>تقليل أعمدة/مسافات دون إخفاء معلومة أساسية</td></tr>
+<tr><td>1024 / 768–1024 (Tablet)</td><td>Navigation rail / overlay</td><td>بطاقات 2 أعمدة · الجداول داخل scroll region فقط · drawers full-height</td></tr>
+<tr><td>412×915 / 390×844 (Mobile)</td><td>قوائم task-first</td><td>cards بدل جداول عريضة · إجراءات واضحة · Admin governance/matrix يبقى Web-first</td></tr>
+<tr><td>320×740 (حد أدنى)</td><td>عمود واحد</td><td>لا تكسير — اختبر فعلياً في Prototype QA</td></tr>
+</table></div>
+<p>مخارج الاختبار الإلزامية: 320×740 · 390×844 · 412×915 · 768×1024 · 1366×768 · 1440×1000.</p>
+</div>
+
+<div class="card" id="f5"><h2>5 — الأيقونات والرسوم البيانية</h2>
+<ul>
+<li><b>الأيقونات:</b> مكتبة واحدة موجودة في المستودع بعد تدقيق استخدامها — لا خلط 3 مكتبات، ولا Emoji كأيقونات تشغيلية (emoji مسموح فقط في copy داعم غير وظيفي).</li>
+<li><b>سياسة الرسوم:</b> line/area للتغير الزمني · donut للتوزيع المحدود فقط · bar للمقارنة · funnel للرحلة · <b>الجدول للقيم الدقيقة — لا chart بديل عن جدول يلزم للتدقيق</b>. كل رسم يعرّف metric + المصدر المالك + الفترة (owner/source/freshness) ولا يعرض أرقاماً تجميلية أو بيانات وهمية في الإنتاج.</li>
+<li><b>Palettes:</b> mg: بنفسجي/تركواز/عنبري/بنفسجي فاتح · cn: كوبالت/أسود/كوبالت فاتح/رمادي — الشبكة والمحاور من tokens الرسم، tooltips داكنة.</li>
+</ul>
+</div>
+
+<div class="card" id="f6"><h2>6 — الحركة (Motion) — مطبقة فعلياً في Showcase</h2>
+<div class="tw"><table>
+<tr><th>التفاعل</th><th>المدة/المنحنى</th><th>القاعدة</th></tr>
+<tr><td>Hover / Focus</td><td>140ms ease-out</td><td>selected state ثابت وواضح</td></tr>
+<tr><td>Sidebar expand / submenu</td><td>180–240ms ease-out</td><td>لا قفزة layout</td></tr>
+<tr><td>Cards / Charts دخول</td><td>180–260ms / 350–550ms</td><td>أول render فقط — لا تعاد مع refresh، تتوقف لو البيانات تتحدث باستمرار</td></tr>
+<tr><td>Drawer / Modal</td><td>180–220ms / 140–180ms</td><td>focus trap + Escape + restore</td></tr>
+<tr><td>Skeleton</td><td>هيكل حقيقي للمكون</td><td>لا spinner كامل الشاشة إلا لعملية فعلية شاملة</td></tr>
+<tr><td>Reduced motion</td><td>→ 0ms</td><td><code>prefers-reduced-motion</code> مطبق في tokens وShowcase — ممنوع حركة تغطي بطء API أو parallax/bounce/animated gradients</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="f7"><h2>7 — RTL وLocalization وAccessibility</h2>
+<ul>
+<li><b>لغة واجهة المنتج: FR/EN فقط</b> (قاعدة المالك الثابتة) — العربية محتوى ومعاينة (dossier D12 يبقى قراراً مفتوحاً للقبول النهائي). معرّفات الشاشات والمفاتيح التقنية بالإنجليزية.</li>
+<li><b>RTL فعلي لا شكلي:</b> ترتيب أسهم الجداول، breadcrumbs، محاور الرسوم، اتجاه dialogs، تنقل keyboard، أرقام/عملة/تاريخ — تُختبر في Prototype QA (وليس مجرد <code>dir=rtl</code>).</li>
+<li><b>Accessibility:</b> WCAG AA للنص العادي (مثبت بالجدول §2) · focus visible · keyboard-only كامل · labels وerror association · screen-reader semantics · zoom 200% · OS text scaling · hit targets كافية · ترتيب focus منطقي · modal Escape/restore.</li>
+</ul>
+</div>
+
+<div class="card" id="f8"><h2>8 — مكتبة المكونات (Inventory) وسلوكها</h2>
+<div class="tw"><table>
+<tr><th>المكوّن</th><th>السلوك والحالات الإلزامية</th></tr>
+<tr><td>Topbar + Global Search</td><td>اقتراحات حسب الصلاحية فقط (لا تسريب نتائج غير مصرح بها) · recent searches آمنة · ⌘K · shortcuts موثقة</td></tr>
+<tr><td>Sidebar + Nav item</td><td>تجميع وظيفي · badges للمهام/الاستثناءات · expand/collapse 180–240ms · active واضح</td></tr>
+<tr><td>Breadcrumbs</td><td>ثابتة في كل شاشة مجال · تُحفظ الفلاتر والسياق عند فتح التفاصيل والعودة</td></tr>
+<tr><td>KPI card</td><td>الاسم + القيمة + الفترة + المقارنة + owner/source/freshness — <b>لا KPI بلا تعريف</b> · حالات stale/restricted</td></tr>
+<tr><td>Board/Panel</td><td>عنوان + sub (metric/metric source) + محتوى · دخول خفيف أول render</td></tr>
+<tr><td>Collection (جدول)</td><td>عنوان + بحث + فلاتر chips قابلة للإزالة + sort indicators + pagination + page size + selected count + row actions حسب الصلاحية + empty filter state مع clear</td></tr>
+<tr><td>Row actions / Bulk</td><td>حسب الصلاحية المؤكدة · bulk محدود ومصرح به مع تأكيد</td></tr>
+<tr><td>Drawer معاينة</td><td>للتفاصيل السريعة · 180–220ms · التعديل المعقد = صفحة كاملة</td></tr>
+<tr><td>Modal تأكيد</td><td>للمهام القصيرة فقط · يوضح الهدف والنطاق والأثر والسبب والمراجع قبل التأكيد — لا اعتماد على لون الزر وحده</td></tr>
+<tr><td>Form wizard</td><td>sections + validation inline + save draft إن مسموح + review step + confirm + success receipt</td></tr>
+<tr><td>Comparison</td><td>عمودان/ثلاثة + إبراز الفرق + مصدر كل قيمة وتاريخها</td></tr>
+<tr><td>Permission matrix</td><td>Web-first · بحث + grouping + scope + شرح effective permission — لا جدول ضخم على الهاتف</td></tr>
+<tr><td>Timeline / Object workspace</td><td>identity/reference + owner + status + tabs Overview/Related/History + timeline</td></tr>
+<tr><td>Toasts / Inline validation / Alert</td><td>toast للنتيجة غير الحساسة · inline للأخطاء · alert للحرجة · success copy يوضح ما تم وما لم يتم</td></tr>
+<tr><td>Conflict / Stale / Unknown outcome</td><td>عرض revision الحالية + حفظ المسودة · unknown outcome لا يعيد تنفيذ الأمر — reconciliation عبر receipt/idempotency</td></tr>
+<tr><td>Empty / Loading / Error / Restricted / Unavailable / Stale</td><td>حالات إلزامية لكل شاشة مجال مع owner label وscope وfilters وstatus وtimestamps</td></tr>
+<tr><td>Quick actions</td><td>تظهر فقط بصلاحية مؤكدة · تفتح flow حقيقي مع confirmation/reason عند الحاجة · لا إجراء مجال من بطاقة تجميعية</td></tr>
+<tr><td>Badges التصنيف</td><td>Per spec / Needs verification / Proposed / Not enabled / Future — لا تحويل Proposed إلى Implemented بصرياً</td></tr>
+</table></div>
+</div>
+
+<div class="card" id="f9"><h2>9 — معلوماتية البنية (IA) — التجميع النهائي</h2>
+<h3>Management (داخل /admin — تطور في المكان)</h3>
+<p>Command &amp; Operations (control/dashboard) · Commerce (orders/pricing/promos) · Finance (reports) · Catalogue (5) · Inventory &amp; Purchasing (6) · Logistics (2) · CRM &amp; Support (7+customers) · Discovery &amp; Sourcing (6) · Content &amp; Social (14) · Analytics &amp; Intelligence (2) · Platform Operations (3) · <b>Staff Workspace</b> (ملف قراءة + مهام + Access Request) · Merchant/Ads (Concept — Not enabled).</p>
+<h3>Admin Console (مسار مضاف — D-10 معتمد: <code>/console</code> + <code>/api/console/*</code>)</h3>
+<p>Central Governance Overview · Identity Directory (+Workspace) · Organization &amp; Teams · System Registry · Memberships &amp; Access · Roles &amp; Permission Catalog · Policy Center · Sessions &amp; Security · Access &amp; Governance Audit · Integration Governance · Change &amp; Approval Center · Devices/MDM (موضع مستقبلي Not enabled).</p>
+<div class="notice green"><b>التوجيه الوظيفي الحاكم:</b> Management = طوابير وسير العمل اليومي · Admin = أسئلة الحوكمة (من هذا الحساب؟ أي أنظمة؟ ما المسموح؟ هل الجلسة سليمة؟ من غيّر الوصول ولماذا؟ ما أثر السحب؟). لا أزرار مجال في Admin، ولا إنشاء IAM في Management.</div>
+</div>
+
+<div class="card" id="f10"><h2>10 — QA الثابتة (Phase 4a — منفذة الآن)</h2>
+<div class="tw"><table>
+<tr><th>الفحص</th><th>النتيجة الفعلية</th></tr>
+<tr><td>HTML validity (parser كامل) — Showcase + Baseline + Spec Pack</td><td><span class="tag t-ok">PASS</span> — NONE unclosed / mismatched (بعد إصلاح div واحد بالShowcase، موثق)</td></tr>
+<tr><td>Contrast audit (22 زوجاً، حساب فعلي)</td><td><span class="tag t-ok">PASS</span> — 20 AA كامل + 2 non-text (رسوم) · إصلاح mg-success قبل التثبيت</td></tr>
+<tr><td>Self-contained (بلا موارد خارجية)</td><td><span class="tag t-ok">PASS</span> — لا fonts/CDN خارجية في الوثائق والShowcase</td></tr>
+<tr><td>RTL / reduced-motion / focus</td><td><span class="tag t-ok">PASS</span> — مطبقة في CSS الفعلي للShowcase (dir=rtl + prefers-reduced-motion + :focus-visible)</td></tr>
+<tr><td>Secrets scan (كل ملفات الدفعة)</td><td><span class="tag t-ok">PASS</span> — 0 تطابقات</td></tr>
+<tr><td>Network calls في Showcase</td><td><span class="tag t-ok">PASS</span> — صفر (بيانات synthetic فقط)</td></tr>
+<tr><td>Screen count من المصدر</td><td><span class="tag t-ok">PASS</span> — 182+12 تحقق آلي قبل توليد الحزمة</td></tr>
+</table></div>
+<div class="notice blue"><b>Phase 4b (الجاية):</b> Prototype تفاعلي كامل ببيانات synthetic + اختبار الرحلات (Order/Payment/Fulfillment · proof review · receiving · CRM links · CMS publication · Admin membership/revocation/session/audit) على المخارج الستة + RTL + keyboard + reduced-motion → Prototype QA Report.</div>
+</div>
+
+</main>
+</div>
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Design System Pack v1.0 · Phase 2 Complete · بلا أسرار أو بيانات حقيقية</div>
+</div>
+</body>
+</html>

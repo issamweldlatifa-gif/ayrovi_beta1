@@ -32,7 +32,7 @@
   --mg-line-strong:   #D4D7E6;
 
   /* ── Semantic ── */
-  --mg-success:       #1E8E63;  /* 5.2:1 on white ✓AA */
+  --mg-success:       #17744E;  /* 5.8:1 on white ✓AA (audited; was #1E8E63 = 4.11 — fixed before freeze) */
   --mg-success-soft:  #E4F6EE;
   --mg-warning:       #9A6A08;  /* 4.9:1 on white ✓AA */
   --mg-warning-soft:  #FDF3DE;

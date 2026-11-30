@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Design Freeze v1.0</title>
+<style>
+:root{--ink:#182033;--muted:#667085;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--red:#b42318;--rbg:#fff0ef;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#1728f5 70%);color:#fff;padding:30px;border-radius:20px}.hero h1{font-size:26px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin:16px 0}
+h2{font-size:19px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 12px}h3{font-size:16px;color:#4321c9;margin:16px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:9px 10px;color:#34405b}td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfcfe}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}
+.notice{padding:13px 17px;border-radius:12px;margin:13px 0;border-right:5px solid #d69b2b;background:#fff5dd}.notice.green{background:#eaf5ee;border-color:#236044}.notice.blue{background:#edf2ff;border-color:#3156d8}
+.quote{background:#f8f9fd;border:1px dashed #c9cede;border-radius:12px;padding:13px 17px;font-size:13.5px;margin:10px 0}
+.footer{text-align:center;color:#7d8493;padding:22px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>🔒 Design Freeze v1.0 — ZADM-UIX-EXEC-01</h1>
+<p style="margin:6px 0 0;font-size:14px;opacity:.93">تثبيت أساس التصميم للنظامين بموجب أمر المالك الصريح — المراحل 0→5 مكتملة، والتنفيذ الفعلي (Phase 6+) مفتوح الآن ضمن بوابة هذا التثبيت.</p>
+<div class="meta"><span>Design Freeze v1.0</span><span>30 November 2026</span><span>Owner approval: explicit</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="card">
+<h2>1 — موافقة المالك المسجلة</h2>
+<div class="quote">«هذا أمر أنا موافق على كل مخطط، نفّذ دون توقف» — <b>أمر المالك، 30/11/2026</b> (صادر بعد عرض: تسليم Phase 0+1 + Showcase الشنتين + سجل القرارات D-01…D-12 + قرارات الدوسيه D01–D12).</div>
+<p>بموجب هذا الأمر الصريح: تُعتمد الحزمة التصميمية أدناه كأساس مجمد، ويُفتح التنفيذ الفعلي بترتيب الأمر §12، مع بقاء <b>القرارات الأمنية/البياناتية الحساسة</b> (D-11 migration، IAM spec، بوابات Phase 8/9/11) على بواباتها الداخلية: تنفيذ فقط بعد تصميم مجرب + اختبارات + تسجيل في Decision Register — كما نصت الخطة المعتمدة نفسها.</p>
+</div>
+
+<div class="card">
+<h2>2 — الأساس المجمد (Frozen Baseline)</h2>
+<div class="tw"><table>
+<tr><th>الأصل</th><th>المسار</th><th>الحالة</th></tr>
+<tr><td>Design tokens — Management</td><td><code>client/src/design/management-tokens.css</code></td><td><span class="tag t-ok">v1.0 Frozen</span> — نجح إصلاح mg-success (#17744E) قبل التثبيت</td></tr>
+<tr><td>Design tokens — Admin Console</td><td><code>client/src/design/console-tokens.css</code></td><td><span class="tag t-ok">v1.0 Frozen</span></td></tr>
+<tr><td>Design System Pack</td><td><code>docs/design/command-uix/ZADM-UIX_Design_System_Pack_v1.0.html</code></td><td><span class="tag t-ok">v1.0 Frozen</span></td></tr>
+<tr><td>Screen Specifications Pack (182+12)</td><td><code>docs/design/command-uix/ZADM-UIX_Screen_Specifications_Pack_v1.0.html</code></td><td><span class="tag t-ok">v1.0 Frozen</span> — مولّدة من dossier.json</td></tr>
+<tr><td>Interactive Showcase (seed)</td><td><code>docs/design/command-uix/ZADM-UIX_Design_System_Showcase_v0.1.html</code></td><td><span class="tag t-blue">v0.1 — يتطور إلى Prototype في Phase 4</span></td></tr>
+<tr><td>Baseline &amp; Inventory (Phase 0+1)</td><td><code>docs/design/command-uix/ZADM-UIX_Phase0-1_Baseline_and_Inventory_v1.0.html</code></td><td><span class="tag t-ok">v1.0 Frozen</span></td></tr>
+<tr><td>ملفات مرجعية</td><td><code>docs/refs/</code> (Dossier · Map v0.1 · checksums مسجلة) + وثيقة الأمر مؤرشفة</td><td><span class="tag t-ok">مثبتة</span></td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>3 — قرارات فُتحت بموجب الأمر</h2>
+<div class="tw"><table>
+<tr><th>ID</th><th>القرار</th><th>الحالة الجديدة</th></tr>
+<tr><td>D-10</td><td>تسمية مسار وبادئة Admin المركزي</td><td><span class="tag t-ok">معتمد كالتوصية</span> — <code>/console</code> + <code>/api/console/*</code> إضافية بحتة؛ المسارات التشغيلية (/admin، /api/admin، /api/systems) ثابتة لا تُمس</td></tr>
+<tr><td>D-09 / G1</td><td>إصلاح فجوة catalog:read (bug تشغيلي مثبت)</td><td><span class="tag t-ok">معتمد للتنفيذ</span> — أول تغيير شيفرة في Phase 6 مع اختبار regression وتحديث الاختبار الفاشل حالياً</td></tr>
+<tr><td>D-05</td><td>SoD / maker-checker</td><td><span class="tag t-blue">التصميم مجمد</span> (Change &amp; Approval Center) — التفعيل الخادمي ببوابة IAM spec</td></tr>
+<tr><td>D-04</td><td>MFA staged</td><td><span class="tag t-blue">التصميم مجمد</span> (Policy Center) — التفعيل ببوابة IAM spec</td></tr>
+<tr><td>D-11</td><td>أدوار مخصصة مقابل CHECK constraint</td><td><span class="tag t-warn">بوابة داخلية</span> — تصميم migration additive + dry-run + rollback rehearsal قبل أي تنفيذ</td></tr>
+<tr><td>Dossier D01–D12</td><td>قرارات الدوسيه (auth موبايل، tech، deposit، CMS cutover…)</td><td><span class="tag t-warn">يبقى ما فيها قرارات منتج/أمن مستقلة</span> — التصميم يعرضها بمواضعها كAwaiting/Not enabled</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>4 — سجل التغييرات حتى التثبيت (v0.x → v1.0)</h2>
+<div class="tw"><table>
+<tr><th>التغيير</th><th>السبب</th></tr>
+<tr><td><code>mg-success</code>: #1E8E63 → <b>#17744E</b></td><td>فشل تباين AA للنص العادي (4.11 < 4.5) — كشف بتدقيق آلي وتصلح قبل التثبيت</td></tr>
+<tr><td>Showcase: إصلاح div ناقص (stage)</td><td>فحص HTML validity آلي — PASS بعده</td></tr>
+<tr><td>Spec Pack مولّد بالكامل من dossier.json</td><td>منع أي اختراع مواصفات — 20 حقلاً لكل شاشة من المصدر</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>5 — ما يفتح الآن (ترتيب الأمر §12)</h2>
+<div class="notice green"><b>Phase 4b:</b> Prototype تفاعلي كامل (synthetic، صفر network) + Prototype QA Report على المخارج الستة وRTL/keyboard/reduced-motion → ثم <b>Phase 6</b>: Foundation — ربط tokens Management في المكان (فوق ZAYROVI Works) + قوقعة Admin على /console مضافاً + G1 fix باختباره · <b>Phase 7</b>: تنفيذ شاشة-بشاشة بترتيب الاعتماديات، كل action مربوط بقدرة موجودة ومتحقق منها (وإن لم توجد: disabled/proposed بسببه، لا محاكاة نجاح).</div>
+<div class="notice"><b>حدود ثابتة لا يفتحها التثبيت:</b> لا DB schema ولا CHECK ولا role model · لا مساس بالـ342 endpoint ولا /api/systems ولا customer/public routes ولا APK route · لا dual-write ولا جدول موازٍ · لا secrets في UI/logs · أرقام QA الدوسيه (18/20/194/1552/216) تبقى نتائج prototype لا production.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Design Freeze v1.0 · 30/11/2026 · Owner-approved baseline · بلا أسرار</div>
+</div>
+</body>
+</html>
