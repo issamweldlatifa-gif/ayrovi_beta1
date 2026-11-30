@@ -439,13 +439,17 @@ describe('back office shell (P2.0)', () => {
     });
 
     test('les permissions legacy restent le plancher : aucune chaîne nouvelle ajoutée au Set', () => {
-      // 16 depuis la frontière d'exploitation du 2026-10-01 : `settings:read` a rejoint la
-      // liste. Comme ses trois prédécesseurs de la closure gate P1, il nomme un accès déjà
-      // exercé (les détenteurs de `settings:write`) au lieu d'en créer un — la vérification
-      // d'étroitesse est portée par `tests/admin-permission-boundaries.test.ts`. Ce que ce
-      // test protège ici reste inchangé : aucune chaîne `back-office:*` n'entre dans le Set.
-      expect(ALL_ADMIN_PERMISSIONS).toHaveLength(16);
+      // 17 depuis le correctif G1 (D-09, ratifié par le propriétaire le 30/11) : `catalog:read`
+      // a rejoint la liste. Il nomme un accès déjà exercé — `GET /api/admin/catalogue/meta`
+      // répondait 200 à l'ADMIN avant le miroir ERP (contrat « répondent comme avant ») —
+      // exactement comme ses prédécesseurs de la closure gate P1 et `settings:read`. La
+      // vérification d'étroitesse est portée par `tests/admin-permission-boundaries.test.ts`
+      // (seuls SUPER_ADMIN, parité miroir, et ADMIN reçoivent la seed ; CONTENT_MANAGER et
+      // ORDER_MANAGER restent inchangés). Ce que ce test protège ici reste inchangé :
+      // aucune chaîne `back-office:*` n'entre dans le Set.
+      expect(ALL_ADMIN_PERMISSIONS).toHaveLength(17);
       expect(ALL_ADMIN_PERMISSIONS).toContain('settings:read');
+      expect(ALL_ADMIN_PERMISSIONS).toContain('catalog:read');
       expect(ALL_ADMIN_PERMISSIONS.filter((permission) => permission.startsWith('back-office'))).toEqual([]);
     });
   });

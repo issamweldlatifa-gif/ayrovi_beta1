@@ -7,6 +7,7 @@ export type AdminPermission =
   | 'commerce:read'
   | 'orders:write'
   | 'pricing:write'
+  | 'catalog:read'
   | 'payments:write'
   | 'settings:write'
   // Lecture des réglages, distincte de leur écriture. Sans ce nom, lire la configuration
@@ -30,7 +31,7 @@ export type AdminPermission =
 const rolePermissions: Record<AdminRole, Set<AdminPermission>> = {
   SUPER_ADMIN: new Set([
     'dashboard:read','content:read','content:write','commerce:read','orders:write',
-    'pricing:write','payments:write','settings:write','settings:read','users:write','users:read',
+    'pricing:write','catalog:read','payments:write','settings:write','settings:read','users:write','users:read',
     'ai:read','ai:write','audit:read','reports:read','reports:write',
   ]),
   ADMIN: new Set([
@@ -41,8 +42,13 @@ const rolePermissions: Record<AdminRole, Set<AdminPermission>> = {
     // mais ne voit pas les comptes » est une attente figee par tests/zayrovi.test.ts
     // (RBAC). Le gate etant now nommable, l'accorder ne sera plus qu'une decision de
     // donnees (ligne dans erp_role_permissions), plus une modification de code.
+    // `catalog:read` (correctif G1, D-09 approuve 30/11) : nomme un acces deja exerce
+    // par l'ADMIN avant le moteur ERP — `GET /api/admin/catalogue/meta` repondait 200
+    // avant le miroir et tombe en 403 ERP_PERMISSION_DENIED depuis, faute de mapping
+    // (contrat fige par tests/back-office-foundation.test.ts « repondent comme avant »).
+    // Ne concerne que SUPER_ADMIN (parite miroir) et ADMIN : aucun autre role elargi.
     'dashboard:read','content:read','content:write','commerce:read','orders:write',
-    'pricing:write','payments:write','settings:write','settings:read',
+    'pricing:write','catalog:read','payments:write','settings:write','settings:read',
     'ai:read','ai:write','audit:read','reports:read','reports:write',
   ]),
   CONTENT_MANAGER: new Set(['dashboard:read','content:read','content:write']),
@@ -56,7 +62,7 @@ export function hasPermission(role: AdminRole, permission: AdminPermission): boo
 /** Liste littérale de tous les droits — source unique pour le miroir ERP (seed). */
 export const ALL_ADMIN_PERMISSIONS: AdminPermission[] = [
   'dashboard:read','content:read','content:write','commerce:read','orders:write',
-  'pricing:write','payments:write','settings:write','settings:read','users:write','users:read',
+  'pricing:write','catalog:read','payments:write','settings:write','settings:read','users:write','users:read',
   'ai:read','ai:write','audit:read','reports:read','reports:write',
 ];
 

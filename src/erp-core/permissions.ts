@@ -50,6 +50,12 @@ const LEGACY_PERMISSION_MAP: Record<string, { module: string; action: string }> 
   'commerce:read': { module: 'sales', action: 'read' },
   'orders:write': { module: 'sales', action: 'write' },
   'pricing:write': { module: 'catalog', action: 'write' },
+  // Correctif G1 (D-09, approuvé 30/11) : la lecture du catalogue n'avait pas de nom
+  // legacy, donc aucun miroir seed — `GET /api/admin/catalogue/meta` répondait 403
+  // ERP_PERMISSION_DENIED à l'ADMIN alors que le contrat « répondent comme avant »
+  // l'exige (tests/back-office-foundation.test.ts). SUPER_ADMIN n'était pas touché
+  // (bypass can()) ; seuls SUPER_ADMIN (parité) et ADMIN reçoivent la seed.
+  'catalog:read': { module: 'catalog', action: 'read' },
   'payments:write': { module: 'finance', action: 'write' },
   'settings:write': { module: 'settings', action: 'write' },
   // Le pendant lecture du module réglages. Il existe pour que `GET /settings` et les
