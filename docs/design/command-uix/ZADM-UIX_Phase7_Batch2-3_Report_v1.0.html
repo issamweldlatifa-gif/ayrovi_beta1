@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — تقرير Phase 7 · Batch 2+3 (صيغة §16)</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#111a35,#4321c9);color:#fff;padding:26px;border-radius:18px}.hero h1{font-size:23px;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #d69b2b;background:#fff5dd}.notice.blue{background:#edf2ff;border-color:var(--blue)}
+.footer{text-align:center;color:#7d8493;padding:18px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>تقرير Phase 7 · Batch 2 + 3 — mg nuit + إغلاق مسح الألوان</h1>
+<p style="margin:4px 0 0;font-size:13.5px;opacity:.92">ZADM-UIX-EXEC-01 · 30/11/2026 — سلسلة الدفعات: <code>08eb944</code> → <code>9628f5f</code> → <code>f301b8c</code> → <code>8ea6636</code></p>
+<div class="meta"><span>Batch 2 ✓</span><span>Batch 3 ✓</span><span>134/134 tests</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="card">
+<h2>1 — Batch 2: mg nuit (D-P7-1 — كان مؤجلاً، تنفّذ)</h2>
+<div class="tw"><table>
+<tr><th>البند</th><th>التفصيل</th></tr>
+<tr><td>المنفذ</td><td>بلوك <code>html[data-console-skin='mg'][data-theme='dark'] .admin-shell…</code> في <code>management-skin.css</code> — لوحة mg ليلية كاملة: canvas #0F1222 · بطاقات #1A1F36 · rail #0D1226 · action #4B25DB + text أبيض · charts بنفسجي فاتح/تركواز/عنبري</td></tr>
+<tr><td>التباين</td><td><span class="tag t-ok">AA كامل</span> — 10 أزواج محسوبة: ink/card 14.14 · secondary 9.47 · caption 5.67 · rail 16.16 · muted/rail 6.47 · white/violet 8.12 · legacy-accent nuit 8.08 · focus rail 8.12</td></tr>
+<tr><td>الأولوية</td><td>specificity (0,5,1) تغطي بلوك Works nuit (0,3,1) — فقط تحت السمة mg</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>2 — Batch 3: مسح hex الصلبة + توكين heros</h2>
+<div class="tw"><table>
+<tr><th>النتيجة</th><th>التفصيل</th></tr>
+<tr><td><b>22 hex في 4 ملفات = بيانات تكوين، ليس chrome</b></td><td>presets ثيم <b>الموقع العام</b> (AdminApp l1096-1101: Noir/Bleu nuit/Émeraude…) · InterfaceStudio (Pétrole/Sable/Océan…) · معاينات Hero/Lens (mockup الهوية العميلة) — <span class="tag t-blue">قرار: خارج نطاق skin بالتصميم</span> لأنها تمثل هوية العميل العامة؛ تغييرها = مساس بالعلامة، ممنوع بالأمر §4</td></tr>
+<tr><td>بقايا periwinkle خارج الأدوار: <b>1</b></td><td><code>admin.css:1593</code> <code>.zw-hero</code> gradient صلب → توكين عبر <code>var(--office-feature-background, fallback-Works)</code> — fallback محفوظ حرفياً خارج skin، وmg يتبناها تلقائياً (بنفسجي)</td></tr>
+<tr><td>office-tokens.css</td><td><span class="tag t-ok">لم يُمس</span> — الألوان فيه كلها أدوار أصلاً، وحارس الاختبار يعتمد على قيمه الأصلية</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>3 — اختبارات فعلية (Batch 2+3)</h2>
+<div class="tw"><table>
+<tr><th>الفحص</th><th>النتيجة</th></tr>
+<tr><td><code>tsc -p tsconfig.client.json --noEmit</code></td><td><span class="tag t-ok">PASS</span></td></tr>
+<tr><td><code>vitest</code> 6 ملفات (office-design + shell + foundation + permission-boundaries + zayrovi + web-surfaces)</td><td><span class="tag t-ok">134/134 PASS</span></td></tr>
+<tr><td><code>npm run build:admin</code></td><td><span class="tag t-ok">PASS</span> — built in 870ms</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>4 — تصميم vs تنفيذ + التالي</h2>
+<div class="tw"><table>
+<tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>mg clair + mg nuit + charts + accent القوقعة + zw-hero</td><td><span class="tag t-ok">تنفيذ فعلي مكتمل ومختبر</span></td></tr>
+<tr><td>Batch 4: restyle شاشة login admin (هوية mg) + مراجعة شاشات متقدمة (drawers/dialogs كثيفة) + mobile-viewports pass على القوقعة الفعلية</td><td><span class="tag t-warn">الجاي</span></td></tr>
+<tr><td>Phase 8: مواصفة IAM (تصميم كامل قبل أي تفعيل) + بوابة D-11</td><td><span class="tag t-warn">الجاي</span></td></tr>
+</table></div>
+<div class="notice blue"><b>ملاحظة هامة:</b> القوقعة الآن تتبدل كاملاً بين الهويتين بمفتاح واحد (<code>data-console-skin</code>) — mg على /admin (فاتح/ليلي) وcn على /console. أي شاشة جديدة مبنية على الأدوار تتبنى الهوية تلقائياً بلا CSS إضافي.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Phase 7 Batch 2+3 · commits f301b8c + 8ea6636 · بلا أسرار</div>
+</div>
+</body>
+</html>
