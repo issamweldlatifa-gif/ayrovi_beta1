@@ -2,7 +2,7 @@ name: Admin APK — owner-testing build
 # Owner authorized push/build on this session branch. Not a deploy/release gate.
 on:
   push:
-    branches: ['arena/073fce74-ayrovi-beta1']
+    branches: ['arena/073fce74-ayrovi-beta1', 'arena/e328c2d5-ayrovi-beta1']
     paths:
       - 'apps/admin-android/**'
       - '.github/workflows/admin-owner-testing-apk.yml'
