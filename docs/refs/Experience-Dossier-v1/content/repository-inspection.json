@@ -1,0 +1,1548 @@
+{
+  "method": "Static source/route/document inspection; earlier synthetic results are historical, not live-host verification",
+  "files": [
+    {
+      "path": "src/back-office/resources.ts",
+      "sha256": "8ab18ac213be5ef1c4e0e4f78668ed85ae1d52633fac14c5063c76554db7b96c",
+      "lines": 974,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/back-office/navigation.ts",
+      "sha256": "4873cedee32ab9a5acd7941eab32a30af6c3004adb455a6ac8acba567bb569d7",
+      "lines": 132,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/independent-systems/routes.ts",
+      "sha256": "b9eb44a35f86b9a09764df615e13ab0cb49361366c981de021c2f4fc3695e294",
+      "lines": 124,
+      "routeEvidence": [
+        {
+          "line": 21,
+          "route": "router.post('/:systemKey/auth/login', (req, res) => {"
+        },
+        {
+          "line": 44,
+          "route": "router.get('/:systemKey/auth/me', requireSystem(db), (req, res) => {"
+        },
+        {
+          "line": 49,
+          "route": "for (const operation of ['logout', 'logout-all']) router.post(`/:systemKey/auth/${operation}`, requireSystem(db), (req, res) => {"
+        },
+        {
+          "line": 58,
+          "route": "router.get('/:systemKey/workspace', requireSystem(db), (req, res) => {"
+        },
+        {
+          "line": 67,
+          "route": "router.get('/:systemKey/access/memberships', requireSystem(db, 'access:read'), adminAuthority, (_req, res) => {"
+        },
+        {
+          "line": 70,
+          "route": "router.get('/:systemKey/access/users', requireSystem(db, 'access:read'), adminAuthority, (_req, res) => {"
+        },
+        {
+          "line": 73,
+          "route": "router.put('/:systemKey/access/memberships', requireSystem(db, 'access:manage'), adminAuthority, (req, res) => {"
+        },
+        {
+          "line": 84,
+          "route": "router.get('/:systemKey/catalogue/products', requireSystem(db, 'catalogue:read'), cataloguePermission, (req, res) => {"
+        },
+        {
+          "line": 88,
+          "route": "router.get('/:systemKey/catalogue/products/:id', requireSystem(db, 'catalogue:read'), cataloguePermission, (req, res) => {"
+        }
+      ]
+    },
+    {
+      "path": "src/independent-systems/access.ts",
+      "sha256": "603439e50c65dbef72183e948c492bafc9b7c009a3756fde0b3eccf1fd3980fe",
+      "lines": 100,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/independent-systems/governance.ts",
+      "sha256": "27208bb4ef25e40138857e8c875737e2134e9dd20d4180aa408ee92146b8b748",
+      "lines": 66,
+      "routeEvidence": [
+        {
+          "line": 38,
+          "route": "router.get('/contracts',(_req,res)=>res.json({success:true,data:{version:'1',ownership:'Administration: explicit access governance only; no domain grants or role bootstrap',commands:Object.fromEntries(Object.entries(operations).map(([name,o"
+        },
+        {
+          "line": 39,
+          "route": "router.get('/:resource',(req,res,next)=>{try{"
+        },
+        {
+          "line": 55,
+          "route": "router.get('/:resource/:id',(req,res,next)=>{try{"
+        },
+        {
+          "line": 59,
+          "route": "router.post('/commands/:command',(req,res,next)=>{try{"
+        }
+      ]
+    },
+    {
+      "path": "src/independent-systems/operationalRoutes.ts",
+      "sha256": "5c38c67dd9f88d2620b883afca664d8a8b40e4642e791df232de3ff7ae3775f4",
+      "lines": 94,
+      "routeEvidence": [
+        {
+          "line": 37,
+          "route": "router.get('/contracts',(req,res,next)=>{try {"
+        },
+        {
+          "line": 42,
+          "route": "router.get('/:resource',(req,res,next)=>{try {"
+        },
+        {
+          "line": 49,
+          "route": "router.get('/:resource/:id',(req,res,next)=>{try {"
+        },
+        {
+          "line": 61,
+          "route": "router.get('/parties/:id/timeline',(req,res,next)=>{try {"
+        },
+        {
+          "line": 65,
+          "route": "router.post('/commands/:command',(req,res,next)=>{try {"
+        }
+      ]
+    },
+    {
+      "path": "src/catalogue/systemOperations.ts",
+      "sha256": "febd1ee5b492f4141824b40b3f1c3caceaf02ccc50ed9b89871d168ba7faf30a",
+      "lines": 86,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/crm/systemOperations.ts",
+      "sha256": "b3068bcb4181e33d831472872d727930f88464a9c9cc97f525d679d1b5d374ea",
+      "lines": 75,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/cms/news.ts",
+      "sha256": "13c286a8cb2414ecfbbecb4e52a34e6382c9ce7541ae11f4c3377cefebae6155",
+      "lines": 57,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/cms/reels.ts",
+      "sha256": "a1646f5afdf8f808e71feeefc22663c06d7751b8869cb5348224db6249e65a00",
+      "lines": 73,
+      "routeEvidence": []
+    },
+    {
+      "path": "src/finance/routes.ts",
+      "sha256": "08a5297f833d47bade01a6a43ae198edf86239b65d019a56ef5015fac2b9b534",
+      "lines": 31,
+      "routeEvidence": [
+        {
+          "line": 12,
+          "route": "router.get('/transactions', (req, res, next) => {"
+        }
+      ]
+    },
+    {
+      "path": "src/inventory/routes.ts",
+      "sha256": "6458bfa8f071a7901a973d9d38840c7f628d5829eb0794e832b1b097d81039cc",
+      "lines": 270,
+      "routeEvidence": [
+        {
+          "line": 90,
+          "route": "router.get('/health', (_req, res) => {"
+        },
+        {
+          "line": 116,
+          "route": "router.get('/meta', requireInventory(db, 'read', 'stock_item'), (req: InventoryRequest, res: Response) => {"
+        },
+        {
+          "line": 137,
+          "route": "router.get('/stock', requireInventory(db, 'read', 'stock_item'), (req, res) => {"
+        },
+        {
+          "line": 141,
+          "route": "router.get('/stock/:id', requireInventory(db, 'read', 'stock_item'), (req, res) => {"
+        },
+        {
+          "line": 147,
+          "route": "router.post('/stock', requireInventory(db, 'create', 'stock_item'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 179,
+          "route": "router.put('/stock/:id', requireInventory(db, 'update', 'stock_item'), updateStock);"
+        },
+        {
+          "line": 180,
+          "route": "router.patch('/stock/:id', requireInventory(db, 'update', 'stock_item'), updateStock);"
+        },
+        {
+          "line": 182,
+          "route": "router.delete('/stock/:id', requireInventory(db, 'update', 'stock_item'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 187,
+          "route": "router.get('/movements', requireInventory(db, 'read', 'stock_movement'), (req, res) => {"
+        },
+        {
+          "line": 192,
+          "route": "router.post('/movements', requireInventory(db, 'write', 'stock_movement'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 205,
+          "route": "router.get('/stocktakes', requireInventory(db, 'read', 'stocktake'), (req, res) => {"
+        },
+        {
+          "line": 209,
+          "route": "router.get('/stocktakes/:id', requireInventory(db, 'read', 'stocktake'), (req, res) => {"
+        },
+        {
+          "line": 215,
+          "route": "router.post('/stocktakes', requireInventory(db, 'create', 'stocktake'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 228,
+          "route": "router.put('/stocktakes/:id/lines/:lineId', requireInventory(db, 'update', 'stocktake'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 240,
+          "route": "router.post('/stocktakes/:id/submit', requireInventory(db, 'update', 'stocktake'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 245,
+          "route": "router.post('/stocktakes/:id/approve', requireInventory(db, 'approve', 'stocktake'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 249,
+          "route": "router.post('/stocktakes/:id/reject', requireInventory(db, 'approve', 'stocktake'), (req: InventoryRequest, res) => {"
+        },
+        {
+          "line": 265,
+          "route": "router.put('/movements/:id', requireInventory(db, 'write', 'stock_movement'), immutable);"
+        },
+        {
+          "line": 266,
+          "route": "router.patch('/movements/:id', requireInventory(db, 'write', 'stock_movement'), immutable);"
+        },
+        {
+          "line": 267,
+          "route": "router.delete('/movements/:id', requireInventory(db, 'write', 'stock_movement'), immutable);"
+        }
+      ]
+    },
+    {
+      "path": "src/purchasing/routes.ts",
+      "sha256": "c1c0f9e8edc765c69206b44d6da46aa3bbd4b90d4cae1a10dfe289bf0d17c0fa",
+      "lines": 297,
+      "routeEvidence": [
+        {
+          "line": 116,
+          "route": "router.get('/health', (_req, res) => {"
+        },
+        {
+          "line": 142,
+          "route": "router.get('/meta', requirePurchasing(db, 'read', 'supplier'), (req: PurchasingRequest, res: Response) => {"
+        },
+        {
+          "line": 179,
+          "route": "router.get('/suppliers', requirePurchasing(db, 'read', 'supplier'), (req, res) => {"
+        },
+        {
+          "line": 183,
+          "route": "router.get('/suppliers/:id', requirePurchasing(db, 'read', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 187,
+          "route": "router.post('/suppliers', requirePurchasing(db, 'create', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 191,
+          "route": "router.put('/suppliers/:id', requirePurchasing(db, 'update', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 195,
+          "route": "router.patch('/suppliers/:id', requirePurchasing(db, 'update', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 199,
+          "route": "router.post('/suppliers/:id/status', requirePurchasing(db, 'update', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 208,
+          "route": "router.delete('/suppliers/:id', requirePurchasing(db, 'update', 'supplier'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 213,
+          "route": "router.get('/orders', requirePurchasing(db, 'read', 'purchase_order'), (req, res) => {"
+        },
+        {
+          "line": 217,
+          "route": "router.get('/orders/:id', requirePurchasing(db, 'read', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 221,
+          "route": "router.post('/orders', requirePurchasing(db, 'create', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 225,
+          "route": "router.put('/orders/:id', requirePurchasing(db, 'update', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 229,
+          "route": "router.patch('/orders/:id', requirePurchasing(db, 'update', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 234,
+          "route": "router.post('/orders/:id/lines', requirePurchasing(db, 'update', 'purchase_order_line'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 238,
+          "route": "router.post('/orders/:id/submit', requirePurchasing(db, 'update', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 242,
+          "route": "router.post('/orders/:id/approve', requirePurchasing(db, 'approve', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 246,
+          "route": "router.post('/orders/:id/reject', requirePurchasing(db, 'approve', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 250,
+          "route": "router.post('/orders/:id/cancel', requirePurchasing(db, 'update', 'purchase_order'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 255,
+          "route": "router.get('/receipts', requirePurchasing(db, 'read', 'goods_receipt'), (req, res) => {"
+        },
+        {
+          "line": 259,
+          "route": "router.get('/receipts/:id', requirePurchasing(db, 'read', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 266,
+          "route": "router.post('/orders/:orderId/receipts', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 275,
+          "route": "router.put('/receipts/:id', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 279,
+          "route": "router.patch('/receipts/:id', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 284,
+          "route": "router.post('/receipts/:id/post', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 288,
+          "route": "router.post('/receipts/:id/discard', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        },
+        {
+          "line": 292,
+          "route": "router.delete('/receipts/:id', requirePurchasing(db, 'write', 'goods_receipt'), (req: PurchasingRequest, res) => {"
+        }
+      ]
+    },
+    {
+      "path": "src/shipping/dhlRoutes.ts",
+      "sha256": "bb63cf0a6bed4cbca5b0f92c7f38f488f69f74480f5d8246bb09b545009bcf45",
+      "lines": 51,
+      "routeEvidence": [
+        {
+          "line": 22,
+          "route": "router.post('/orders/:id/dhl-status', (req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); }, requireAdmin(db, 'orders:write'), async (req, res) => {"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/routes.ts",
+      "sha256": "23f3a9fe5ec5ccd5e5497842129a49c01edb4d022400253665c4ccbabad52e9c",
+      "lines": 2873,
+      "routeEvidence": [
+        {
+          "line": 519,
+          "route": "router.post('/auth/login', (req, res) => {"
+        },
+        {
+          "line": 570,
+          "route": "router.get('/auth/me', (req, res) => {"
+        },
+        {
+          "line": 660,
+          "route": "router.get('/lens-performance', requireAdmin(db, 'dashboard:read'), (_req, res) => {"
+        },
+        {
+          "line": 664,
+          "route": "router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 668,
+          "route": "router.put('/lens-hero', requireAdmin(db, 'content:write'), lensUpload.fields(["
+        },
+        {
+          "line": 788,
+          "route": "router.get('/zayrovi-highlights', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 792,
+          "route": "router.get('/zayrovi-highlights/reels', requireAdmin(db, 'content:read'), (req, res) => {"
+        },
+        {
+          "line": 795,
+          "route": "router.put('/zayrovi-highlights', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 806,
+          "route": "router.get('/zayrovi-news', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 810,
+          "route": "router.get('/zayrovi-news/sources', requireAdmin(db, 'content:read'), (req, res) => {"
+        },
+        {
+          "line": 815,
+          "route": "router.put('/zayrovi-news', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 826,
+          "route": "router.get('/home-black-friday', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 831,
+          "route": "router.get('/home-black-friday/products', requireAdmin(db, 'content:read'), (req, res) => {"
+        },
+        {
+          "line": 835,
+          "route": "router.put('/home-black-friday/products/:id/price', requireAdmin(db, 'pricing:write'), (req, res) => {"
+        },
+        {
+          "line": 845,
+          "route": "router.put('/home-black-friday', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 858,
+          "route": "router.get('/stories-showcase', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 868,
+          "route": "router.put('/stories-showcase', requireAdmin(db, 'content:write'), async (req, res) => {"
+        },
+        {
+          "line": 947,
+          "route": "router.get('/hero-slides/manage', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 959,
+          "route": "router.get('/hero-slides/preview', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 964,
+          "route": "router.post('/hero-slides/drafts', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 974,
+          "route": "router.put('/hero-slides/drafts/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 987,
+          "route": "router.post('/hero-slides/drafts/:id/discard', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1000,
+          "route": "router.delete('/hero-slides/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1015,
+          "route": "router.post('/hero-slides/reorder', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1033,
+          "route": "router.post('/hero-slides/discard-all', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1041,
+          "route": "router.post('/hero-slides/publish', requireAdmin(db, 'content:write'), async (req, res) => {"
+        },
+        {
+          "line": 1106,
+          "route": "router.get('/home-blocks', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1111,
+          "route": "router.put('/home-blocks', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1153,
+          "route": "router.get('/home-cover', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1157,
+          "route": "router.put('/home-cover', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1192,
+          "route": "router.get('/hero-carousel-settings', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1196,
+          "route": "router.put('/hero-carousel-settings', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1215,
+          "route": "router.post('/auth/logout', requireAdmin(db), (req, res) => {"
+        },
+        {
+          "line": 1223,
+          "route": "router.post('/auth/change-password', requireAdmin(db), (req, res) => {"
+        },
+        {
+          "line": 1237,
+          "route": "router.get('/dashboard', requireAdmin(db, 'dashboard:read'), (req, res) => {"
+        },
+        {
+          "line": 1274,
+          "route": "router.get('/aywebs/analytics', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1279,
+          "route": "router.get('/funnel', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1283,
+          "route": "router.get('/zayrovix-reviews', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1295,
+          "route": "router.get('/zayrovix-reviews/:id', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1301,
+          "route": "router.put('/zayrovix-reviews/:id', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 1346,
+          "route": "router.get('/assistant-support', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1370,
+          "route": "router.get('/assistant-support/:id', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1382,
+          "route": "router.post('/lens-lab/run', requireAdmin(db, 'settings:write'), labUpload.single('image'), async (req, res) => {"
+        },
+        {
+          "line": 1404,
+          "route": "router.get('/lens-lab/history', requireAdmin(db, 'reports:read'), (req, res) => {"
+        },
+        {
+          "line": 1413,
+          "route": "router.post('/lens-lab/:id/evaluate', requireAdmin(db, 'settings:write'), (req, res) => {"
+        },
+        {
+          "line": 1448,
+          "route": "router.get('/publication-feed-settings', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1452,
+          "route": "router.put('/publication-feed-settings', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1462,
+          "route": "router.get('/publication-insights', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1476,
+          "route": "router.get('/social-commerce/edition', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1480,
+          "route": "router.put('/social-commerce/edition', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1487,
+          "route": "router.get('/publications', requireAdmin(db, 'content:read'), (_req, res) => socialList('publications', res));"
+        },
+        {
+          "line": 1488,
+          "route": "router.post('/publications', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1523,
+          "route": "router.put('/publications/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1558,
+          "route": "router.delete('/publications/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1565,
+          "route": "router.get('/reels', requireAdmin(db, 'content:read'), (_req, res) => socialList('reels', res));"
+        },
+        {
+          "line": 1566,
+          "route": "router.post('/reels', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1593,
+          "route": "router.put('/reels/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1621,
+          "route": "router.delete('/reels/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1628,
+          "route": "router.get('/story-publishers', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1632,
+          "route": "router.post('/story-publishers', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1646,
+          "route": "router.put('/story-publishers/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1657,
+          "route": "router.delete('/story-publishers/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1665,
+          "route": "router.get('/stories-stats', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1676,
+          "route": "router.get('/magazine-agent/status', requireAdmin(db, 'content:read'), (_req, res) => {"
+        },
+        {
+          "line": 1686,
+          "route": "router.get('/magazine-drafts', requireAdmin(db, 'content:read'), (req, res) => {"
+        },
+        {
+          "line": 1694,
+          "route": "router.get('/magazine-drafts/:id', requireAdmin(db, 'content:read'), (req, res) => {"
+        },
+        {
+          "line": 1700,
+          "route": "router.post('/magazine-agent/generate', requireAdmin(db, 'content:write'), async (req, res) => {"
+        },
+        {
+          "line": 1744,
+          "route": "router.put('/magazine-drafts/:id/save', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1760,
+          "route": "router.put('/magazine-drafts/:id/prepare', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1783,
+          "route": "router.delete('/magazine-drafts/:id', requireAdmin(db, 'content:write'), (req, res) => {"
+        },
+        {
+          "line": 1791,
+          "route": "router.get('/ai-discovery', requireAdmin(db, 'reports:read'), (_req, res) => {"
+        },
+        {
+          "line": 1797,
+          "route": "router.post('/ai-suggestions/approve', requireAdmin(db, 'ai:write'), (req, res) => {"
+        },
+        {
+          "line": 1810,
+          "route": "router.put('/assistant-support/:id', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 1838,
+          "route": "router.get(`/${resource}`, requireAdmin(db, readPermission), (req, res) => {"
+        },
+        {
+          "line": 1863,
+          "route": "router.get(`/${resource}/:id`, requireAdmin(db, readPermission), (req, res) => {"
+        },
+        {
+          "line": 1871,
+          "route": "router.post(`/${resource}`, requireAdmin(db, config.permission), (req, res) => {"
+        },
+        {
+          "line": 1898,
+          "route": "router.put(`/${resource}/:id`, requireAdmin(db, config.permission), (req, res) => {"
+        },
+        {
+          "line": 1928,
+          "route": "router.delete(`/${resource}/:id`, requireAdmin(db, config.permission), (req, res) => {"
+        },
+        {
+          "line": 1938,
+          "route": "router.get('/orders', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1962,
+          "route": "router.get('/orders/:id', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 1984,
+          "route": "router.put('/orders/:id/status', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 2028,
+          "route": "router.put('/orders/:id/payment', requireAdmin(db, 'payments:write'), (req, res) => {"
+        },
+        {
+          "line": 2049,
+          "route": "router.post('/orders/:id/refunds', requireAdmin(db, 'payments:write'), (req, res) => {"
+        },
+        {
+          "line": 2087,
+          "route": "router.get('/orders/:id/deposit-proof', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2091,
+          "route": "router.get('/payment-proofs/:id/file', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2096,
+          "route": "router.get('/payment-proofs/pending', requireAdmin(db, 'commerce:read'), (_req, res) => {"
+        },
+        {
+          "line": 2105,
+          "route": "router.post('/orders/:id/deposit/review', requireAdmin(db, 'payments:write'), (req, res) => {"
+        },
+        {
+          "line": 2126,
+          "route": "router.put('/orders/:id/delivery', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 2199,
+          "route": "router.get('/notifications', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2205,
+          "route": "router.post('/notifications/:id/read', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 2209,
+          "route": "router.post('/notifications/read-all', requireAdmin(db, 'orders:write'), (_req, res) => {"
+        },
+        {
+          "line": 2216,
+          "route": "router.get('/reports/finance', requireAdmin(db, 'reports:read'), (req, res) => {"
+        },
+        {
+          "line": 2224,
+          "route": "router.get('/expenses', requireAdmin(db, 'reports:read'), (req, res) => {"
+        },
+        {
+          "line": 2230,
+          "route": "router.get('/zayrovix/stats', requireAdmin(db, 'reports:read'), async (_req, res) => {"
+        },
+        {
+          "line": 2244,
+          "route": "router.post('/expenses', requireAdmin(db, 'reports:write'), (req, res) => {"
+        },
+        {
+          "line": 2256,
+          "route": "router.delete('/expenses/:id', requireAdmin(db, 'reports:write'), (req, res) => {"
+        },
+        {
+          "line": 2265,
+          "route": "router.get('/orders/:id/invoice', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2277,
+          "route": "router.post('/orders/:id/invoice/issue', requireAdmin(db, 'payments:write'), async (req, res) => {"
+        },
+        {
+          "line": 2293,
+          "route": "router.post('/orders/:id/invoice/resend', requireAdmin(db, 'payments:write'), async (req, res) => {"
+        },
+        {
+          "line": 2331,
+          "route": "router.get('/customers', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2348,
+          "route": "router.get('/customers/:id', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2359,
+          "route": "router.get('/customer-accounts', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2392,
+          "route": "router.get('/customer-accounts/:id', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2421,
+          "route": "router.put('/customer-accounts/:id/status', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 2445,
+          "route": "router.delete('/customer-accounts/:id/devices/:handle', requireAdmin(db, 'orders:write'), (req, res) => {"
+        },
+        {
+          "line": 2462,
+          "route": "router.get('/pricing', requireAdmin(db, 'commerce:read'), (_req, res) => {"
+        },
+        {
+          "line": 2465,
+          "route": "router.put('/pricing', requireAdmin(db, 'pricing:write'), (req, res) => {"
+        },
+        {
+          "line": 2544,
+          "route": "router.post('/pricing/fx-refresh', requireAdmin(db, 'pricing:write'), async (req, res) => {"
+        },
+        {
+          "line": 2571,
+          "route": "router.get('/promos', requireAdmin(db, 'commerce:read'), (_req, res) => {"
+        },
+        {
+          "line": 2586,
+          "route": "router.put('/promos/:id', requireAdmin(db, 'pricing:write'), (req, res) => {"
+        },
+        {
+          "line": 2614,
+          "route": "router.post('/promos', requireAdmin(db, 'pricing:write'), (req, res) => {"
+        },
+        {
+          "line": 2642,
+          "route": "router.delete('/promos/:id', requireAdmin(db, 'pricing:write'), (req, res) => {"
+        },
+        {
+          "line": 2651,
+          "route": "router.post('/pricing/preview', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        },
+        {
+          "line": 2670,
+          "route": "router.get('/settings', requireAdmin(db, 'settings:read'), (req, res) => {"
+        },
+        {
+          "line": 2676,
+          "route": "router.put('/settings/:id', requireAdmin(db, 'settings:write'), (req, res) => {"
+        },
+        {
+          "line": 2736,
+          "route": "router.get('/users', requireErpPermission(db, { module: 'users', action: 'read', resourceType: 'admin_user', permissive: false }), (_req, res) => {"
+        },
+        {
+          "line": 2740,
+          "route": "router.post('/users', requireAdmin(db, 'users:write'), (req, res) => {"
+        },
+        {
+          "line": 2755,
+          "route": "router.put('/users/:id', requireAdmin(db, 'users:write'), (req, res) => {"
+        },
+        {
+          "line": 2785,
+          "route": "router.get('/audit-logs', requireAdmin(db, 'audit:read'), (req, res) => {"
+        },
+        {
+          "line": 2797,
+          "route": "router.get('/media-originals/:filename', requireAdmin(db, 'content:write'), (req,res) => {"
+        },
+        {
+          "line": 2803,
+          "route": "router.post('/uploads', requireAdmin(db, 'content:write'), async (req, res) => {"
+        },
+        {
+          "line": 2860,
+          "route": "router.get('/reports/orders.csv', requireAdmin(db, 'commerce:read'), (req, res) => {"
+        }
+      ]
+    },
+    {
+      "path": "src/server.ts",
+      "sha256": "de017db667fa5eeadd86487598fa2b3ac82a7f48316742eb434546b4daea32c8",
+      "lines": 855,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/AdminApp.tsx",
+      "sha256": "a1da1f3c3dcf478a6fc137e2a0f6a7690b68b85968d9cc9f0a63604eb7fa8833",
+      "lines": 1182,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/CataloguePages.tsx",
+      "sha256": "2690e27b7b8570bb1abd1967e22b5c9149a6d1437c5f74db49513eb1e14ad1da",
+      "lines": 788,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/CrmPages.tsx",
+      "sha256": "a6b0f0315c0f4d22af011d3ec15d32a72263d0e3a734f0fdfd6b161b2c4de284",
+      "lines": 830,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/FinanceWorkspace.tsx",
+      "sha256": "a13f3d40cfb6c6c2fed2e8ad1873e6ce511dac43169db91566db2885ed03335e",
+      "lines": 77,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/InventoryPage.tsx",
+      "sha256": "c619d9c7b66596e4454d2775839b3829f70383a079a0c440280b75a0e5c246f1",
+      "lines": 439,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/PurchasingPage.tsx",
+      "sha256": "aa4e4c2f5e0ca63250d858264260c662810e27d5c479cbc71223d60996213307",
+      "lines": 611,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/admin/HeroSlidesManagePage.tsx",
+      "sha256": "bc72057de2a40598162c01ae9f82479c1fc7e24024b23364d836532d70ed12ef",
+      "lines": 441,
+      "routeEvidence": []
+    },
+    {
+      "path": "shared/independentSystems.ts",
+      "sha256": "3dd280822831551cc26e7ed23b14867e41c4d9764bead1618603edc296b4d494",
+      "lines": 28,
+      "routeEvidence": []
+    },
+    {
+      "path": "shared/systemOwnership.ts",
+      "sha256": "9accd1117a5bae91643e166133466170fcda7f0e5c5134094dfcf18e0516cf7d",
+      "lines": 26,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/design/editorial/identity.json",
+      "sha256": "cba3d6aa5629929275f33723a929e2f2a93c923c9e6abaacf846637bfc44d1ed",
+      "lines": 250,
+      "routeEvidence": []
+    },
+    {
+      "path": "client/src/design/tokens.css",
+      "sha256": "97836b86194cf076f72d2f374731ffc77c5c993f8ab8cbd511a3676719b55245",
+      "lines": 638,
+      "routeEvidence": []
+    },
+    {
+      "path": "docs/design/commerce-core-deposit-lifecycle-v0.2.md",
+      "sha256": "f7a0a5ee4d1bccf53b97f42188b0bae5876bc00f9866e65b4bf4ec4fc2e7f99f",
+      "lines": 187,
+      "routeEvidence": []
+    },
+    {
+      "path": "docs/governance/wp00/2026-11-29-customer-data-approval-01/approved-boundaries.json",
+      "sha256": "39aa7b01b0f899eff0e56fcac6293e66d150796ca4bfd8ee343e7e062bcdc009",
+      "lines": 35,
+      "routeEvidence": []
+    },
+    {
+      "path": "docs/governance/wp00/2026-11-29-product-data-approval-01/approved-boundaries.json",
+      "sha256": "73f385f0c7e351bbef03c0e18c2d560691ead9a249a73894c0045a306b5058f6",
+      "lines": 36,
+      "routeEvidence": []
+    },
+    {
+      "path": "docs/governance/wp00/2026-11-29-role-approval-01/decision-019.json",
+      "sha256": "ab56fb5cfe8d8609ddba08b1bd8e22831c9734eeadba5f5025b2e0e6efe0c81c",
+      "lines": 30,
+      "routeEvidence": []
+    },
+    {
+      "path": "docs/implementation/independent-systems/2026-11-29-continuation-01/validation-summary.json",
+      "sha256": "d4c239fc175e9a652b9680b748da2c57a044c8ae7cda97a7df7a2a64e2cfc1c9",
+      "lines": 366,
+      "routeEvidence": []
+    }
+  ],
+  "historicalScreenMap": {
+    "source": "docs/architecture/proposals/2026-11-29-independent-systems-v0.1/registers/02-current-function-disposition.json",
+    "source_is_historical_not_runtime_proof": true,
+    "count": 56,
+    "entries": [
+      {
+        "section": "dashboard",
+        "existing_url": "/admin?section=dashboard",
+        "approved_primary_target": "IS01",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS01 aggregates only; existing AYWEBS controls go IS10; ops diagnostics go IS16.",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-dashboard",
+        "existing_url": "/admin?section=crm-dashboard",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "customers",
+        "existing_url": "/admin?section=customers",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS08 relationships/read model; IS02 recipient edits; IS15 account/security commands. DEC-020 remains binding.",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-parties",
+        "existing_url": "/admin?section=crm-parties",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "crm",
+        "endpoint": "/api/systems/crm/operations/parties",
+        "implemented_scope": "party create/update/archive/link",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-contacts",
+        "existing_url": "/admin?section=crm-contacts",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "crm",
+        "endpoint": "/api/systems/crm/operations/contacts",
+        "implemented_scope": "list and create only; editing/deleting remain legacy",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-activities",
+        "existing_url": "/admin?section=crm-activities",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "crm",
+        "endpoint": "/api/systems/crm/operations/activities",
+        "implemented_scope": "list/create only; other activity commands remain legacy",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-tasks",
+        "existing_url": "/admin?section=crm-tasks",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "crm",
+        "endpoint": "/api/systems/crm/operations/tasks",
+        "implemented_scope": "task create/update/transition and follow-up",
+        "cutover_complete": false
+      },
+      {
+        "section": "crm-issues",
+        "existing_url": "/admin?section=crm-issues",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "assistant-support",
+        "existing_url": "/admin?section=assistant-support",
+        "approved_primary_target": "IS08",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "lens-requests",
+        "existing_url": "/admin?section=lens-requests",
+        "approved_primary_target": "IS09",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "arrival-ingestion",
+        "existing_url": "/admin?section=arrival-ingestion",
+        "approved_primary_target": "IS07",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "orders",
+        "existing_url": "/admin?section=orders",
+        "approved_primary_target": "IS02",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS02 owns order; IS03 payment commands; IS07 delivery commands. Same old page must be split by action, not wholesale moved.",
+        "cutover_complete": false
+      },
+      {
+        "section": "aywebs-purchases",
+        "existing_url": "/admin?section=aywebs-purchases",
+        "approved_primary_target": "IS10",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "catalogue-products",
+        "existing_url": "/admin?section=catalogue-products",
+        "approved_primary_target": "IS04",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "catalogue",
+        "endpoint": "/api/systems/catalogue/operations/products",
+        "implemented_scope": "product create/update/status/archive; variants/media/attributes",
+        "cutover_complete": false
+      },
+      {
+        "section": "catalogue-categories",
+        "existing_url": "/admin?section=catalogue-categories",
+        "approved_primary_target": "IS04",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "catalogue",
+        "endpoint": "/api/systems/catalogue/operations/categories",
+        "implemented_scope": "category create/update/archive",
+        "cutover_complete": false
+      },
+      {
+        "section": "catalogue-brands",
+        "existing_url": "/admin?section=catalogue-brands",
+        "approved_primary_target": "IS04",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "catalogue",
+        "endpoint": "/api/systems/catalogue/operations/brands",
+        "implemented_scope": "brand create/update/archive",
+        "cutover_complete": false
+      },
+      {
+        "section": "inventory",
+        "existing_url": "/admin?section=inventory",
+        "approved_primary_target": "IS05",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "inventory-movements",
+        "existing_url": "/admin?section=inventory-movements",
+        "approved_primary_target": "IS05",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "inventory-stocktakes",
+        "existing_url": "/admin?section=inventory-stocktakes",
+        "approved_primary_target": "IS05",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "purchasing",
+        "existing_url": "/admin?section=purchasing",
+        "approved_primary_target": "IS06",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "purchasing-orders",
+        "existing_url": "/admin?section=purchasing-orders",
+        "approved_primary_target": "IS06",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "purchasing-receipts",
+        "existing_url": "/admin?section=purchasing-receipts",
+        "approved_primary_target": "IS06",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "pricing",
+        "existing_url": "/admin?section=pricing",
+        "approved_primary_target": "IS02",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "promos",
+        "existing_url": "/admin?section=promos",
+        "approved_primary_target": "IS02",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-employees",
+        "existing_url": "/admin?section=erp-employees",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-organization",
+        "existing_url": "/admin?section=erp-organization",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "reports",
+        "existing_url": "/admin?section=reports",
+        "approved_primary_target": "IS03",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS03 finance reports/register/specimens; IS01 receives authorized aggregates only.",
+        "cutover_complete": false
+      },
+      {
+        "section": "zayrovi-news",
+        "existing_url": "/admin?section=zayrovi-news",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "zayrovi-highlights",
+        "existing_url": "/admin?section=zayrovi-highlights",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "news",
+        "existing_url": "/admin?section=news",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "cms",
+        "endpoint": "/api/systems/cms/operations/news",
+        "implemented_scope": "draft/edit/schedule/publish/draft/archive; same public identities",
+        "cutover_complete": false
+      },
+      {
+        "section": "magazine-agent",
+        "existing_url": "/admin?section=magazine-agent",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "social",
+        "existing_url": "/admin?section=social",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "stories",
+        "existing_url": "/admin?section=stories",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "hero",
+        "existing_url": "/admin?section=hero",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "home-featured",
+        "existing_url": "/admin?section=home-featured",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "home-sections",
+        "existing_url": "/admin?section=home-sections",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "public-nav",
+        "existing_url": "/admin?section=public-nav",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "lens-section",
+        "existing_url": "/admin?section=lens-section",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "arrivals",
+        "existing_url": "/admin?section=arrivals",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "promotions",
+        "existing_url": "/admin?section=promotions",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "interface",
+        "existing_url": "/admin?section=interface",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "design",
+        "existing_url": "/admin?section=design",
+        "approved_primary_target": "IS11",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "products",
+        "existing_url": "/admin?section=products",
+        "approved_primary_target": "IS04",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "catalogue",
+        "endpoint": "/api/systems/catalogue/operations/products",
+        "implemented_scope": "definition operations only; legacy mixed pricing fields excluded",
+        "cutover_complete": false
+      },
+      {
+        "section": "brands",
+        "existing_url": "/admin?section=brands",
+        "approved_primary_target": "IS04",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "PARTIAL_OPERATIONAL_PORT_IMPLEMENTED",
+        "system": "catalogue",
+        "endpoint": "/api/systems/catalogue/operations/brands",
+        "implemented_scope": "brand create/update/archive; existing canonical rows retained",
+        "cutover_complete": false
+      },
+      {
+        "section": "users",
+        "existing_url": "/admin?section=users",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-permissions",
+        "existing_url": "/admin?section=erp-permissions",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-audit",
+        "existing_url": "/admin?section=erp-audit",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "audit",
+        "existing_url": "/admin?section=audit",
+        "approved_primary_target": "IS15",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-events",
+        "existing_url": "/admin?section=erp-events",
+        "approved_primary_target": "IS16",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS16 transport diagnostics; IS15 audit view; domain owns semantic business event.",
+        "cutover_complete": false
+      },
+      {
+        "section": "erp-environment",
+        "existing_url": "/admin?section=erp-environment",
+        "approved_primary_target": "IS16",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS16 runtime diagnostics; IS15 registry/governance. No release permission implicit.",
+        "cutover_complete": false
+      },
+      {
+        "section": "settings",
+        "existing_url": "/admin?section=settings",
+        "approved_primary_target": "IS16",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS16 technical keys only; IS11 appearance; IS02 pricing; IS09 engine limits; IS15 IAM policy. KEY-LEVEL INVENTORY REQUIRED.",
+        "cutover_complete": false
+      },
+      {
+        "section": "assistant",
+        "existing_url": "/admin?section=assistant",
+        "approved_primary_target": "IS14",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS14 knowledge/policies; IS08 tickets; current exact action dependencies require trace.",
+        "cutover_complete": false
+      },
+      {
+        "section": "discovery-sources",
+        "existing_url": "/admin?section=discovery-sources",
+        "approved_primary_target": "IS09",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "discovery-markets",
+        "existing_url": "/admin?section=discovery-markets",
+        "approved_primary_target": "IS09",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "Primary target only; preserve legacy contract and related permissions; data writes remain with owner.",
+        "cutover_complete": false
+      },
+      {
+        "section": "lens-lab",
+        "existing_url": "/admin?section=lens-lab",
+        "approved_primary_target": "IS09",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS09 owns engine experiment; IS14 receives licensed evaluation only.",
+        "cutover_complete": false
+      },
+      {
+        "section": "ai-discovery",
+        "existing_url": "/admin?section=ai-discovery",
+        "approved_primary_target": "IS14",
+        "legacy_retained": true,
+        "legacy_runtime_all_actions_verified": false,
+        "status": "LEGACY_RETAINED_NOT_OPERATIONALLY_MIGRATED",
+        "remaining": "IS14 evaluation/observability; IS09 engine-native operations. Final per-endpoint review required.",
+        "cutover_complete": false
+      }
+    ]
+  }
+}

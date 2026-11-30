@@ -1,0 +1,12 @@
+{
+  "baselineEntries": 4791,
+  "counts": {
+    "unchanged": 4782,
+    "preexistingAbsent": 9
+  },
+  "issues": [],
+  "branchPreserved": true,
+  "headPreserved": true,
+  "indexPreserved": true,
+  "scope": "Only isolated design dossier and ignored build-out evidence added; no preexisting source modified, deleted or moved."
+}

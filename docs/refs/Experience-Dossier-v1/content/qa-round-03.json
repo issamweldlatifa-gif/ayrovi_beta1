@@ -1,0 +1,122 @@
+{
+  "environment": {
+    "browser": "158.0.8127.0",
+    "execution": "Chromium headless / file://",
+    "physicalDevices": false,
+    "capturedAt": "2026-11-30T02:17:40.535Z",
+    "viewports": [
+      [
+        "laptop",
+        1366,
+        768
+      ],
+      [
+        "tablet",
+        768,
+        1024
+      ],
+      [
+        "android",
+        412,
+        915
+      ],
+      [
+        "ios",
+        390,
+        844
+      ],
+      [
+        "compact",
+        320,
+        740
+      ]
+    ]
+  },
+  "summary": {
+    "passed": 17,
+    "failed": 1
+  },
+  "results": [
+    {
+      "name": "Local file entry + no backend",
+      "status": "PASS"
+    },
+    {
+      "name": "All 194 screen routes render with correct identity",
+      "status": "PASS"
+    },
+    {
+      "name": "All 9 state variants on every Web screen + all mobile task screens",
+      "status": "PASS"
+    },
+    {
+      "name": "Atlas text search and system filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Collection search, sort, pagination, selection and filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence drawer keyboard containment and Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Profile membership denial and read-only guard",
+      "status": "PASS"
+    },
+    {
+      "name": "Form validation, cancellation, unsaved draft and local success",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent approval differs from editing",
+      "status": "PASS"
+    },
+    {
+      "name": "Membership requires explicit user/system/operations and review",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile sign-in, authorized-only systems, manual count and revocation",
+      "status": "PASS"
+    },
+    {
+      "name": "Read-only mobile review rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive layouts and document overflow (synthetic viewports)",
+      "status": "PASS"
+    },
+    {
+      "name": "RTL direction preview and modal keyboard controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Research mapping covers every system",
+      "status": "PASS"
+    },
+    {
+      "name": "Domain-specific variant and monetary views retain their boundary",
+      "status": "FAIL",
+      "message": "Variants are definition fields, not a permission grid"
+    },
+    {
+      "name": "Local images load and tab arrow navigation remains in context",
+      "status": "PASS"
+    },
+    {
+      "name": "No script errors and no network requests",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "screenshots": 216,
+  "limitations": [
+    "Synthetic viewport checks are not physical-device validation.",
+    "No production app, database or provider is contacted.",
+    "No full WCAG or native screen-reader certification."
+  ]
+}

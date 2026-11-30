@@ -1,0 +1,254 @@
+[
+  {
+    "id": "R01",
+    "name": "SAP Fiori",
+    "title": "Role-based floorplans",
+    "url": "https://www.sap.com/design-system/fiori-design-web/v1-96/discover/sap-products/sap-s4hana-only/best-practices-for-designing-sap-fiori-apps",
+    "systems": [
+      "control",
+      "commerce",
+      "purchasing",
+      "inventory"
+    ],
+    "observed": "The official guide separates launchpad/shell, list report and object page; it asks whether device-specific capabilities justify native delivery.",
+    "advantage": "A predictable object journey reduces relearning across enterprise records.",
+    "limitation": "A shared floorplan is not a reason to collapse independent domains or reproduce a dense ERP shell on phones.",
+    "application": "Use a common scope/header grammar but a specific workbench for each job. Preserve list context when opening a record.",
+    "sourceStatus": "Official page fetched; version v1-96 is a versioned reference, not a claim of latest SAP UI.",
+    "visual": "assets/pattern-record.svg",
+    "citation": "[2](https://www.sap.com/design-system/fiori-design-web/v1-96/discover/sap-products/sap-s4hana-only/best-practices-for-designing-sap-fiori-apps)"
+  },
+  {
+    "id": "R02",
+    "name": "IBM Carbon",
+    "title": "Operational data tables",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+    "systems": [
+      "catalogue",
+      "inventory",
+      "finance",
+      "admin"
+    ],
+    "observed": "The data-table guidance describes sorting, expandable rows, selection, toolbar actions and pagination; it explicitly distinguishes a table from a spreadsheet replacement.",
+    "advantage": "Clear division of collection actions, row actions and progressively disclosed details.",
+    "limitation": "An attractive table does not implement filtering logic, authorization or accessible interaction by itself.",
+    "application": "Search/status filters, visible selected count and explicit inspect buttons. No bulk financial or governance changes in the prototype.",
+    "sourceStatus": "Official guidance fetched. Embedded Storybook showed a preview error; no claim of exercising its live widget.",
+    "visual": "assets/pattern-table.svg",
+    "citation": "[1](https://carbondesignsystem.com/components/data-table/usage/)"
+  },
+  {
+    "id": "R03",
+    "name": "AWS Cloudscape",
+    "title": "Table / card / contextual split",
+    "url": "https://cloudscape.design/patterns/resource-management/view/",
+    "systems": [
+      "platform",
+      "aywebs-ops",
+      "logistics",
+      "admin"
+    ],
+    "observed": "The official pattern distinguishes table, card and split views; contextual split panels are recommended only where comparing or troubleshooting records benefits from them.",
+    "advantage": "Contextual investigation without losing collection position.",
+    "limitation": "A permanent extra panel can overwhelm a simple task and compact screens.",
+    "application": "Use evidence drawers for inspection, full pages for complex edits, and dedicated mobile task screens.",
+    "sourceStatus": "Official page fetched; pattern guidance, not an integration with AWS.",
+    "visual": "assets/pattern-split.svg",
+    "citation": "[1](https://cloudscape.design/patterns/resource-management/view/)"
+  },
+  {
+    "id": "R04",
+    "name": "Shopify Polaris",
+    "title": "One grammar, multiple surfaces",
+    "url": "https://shopify.dev/docs/api/polaris",
+    "systems": [
+      "commerce",
+      "merchant-ops",
+      "catalogue"
+    ],
+    "observed": "The requested legacy IndexTable URL redirected to current Polaris references, which describe a shared web-component framework across app surfaces. Legacy search snippets were not treated as current API documentation.",
+    "advantage": "A consistent action and resource grammar across different operational surfaces.",
+    "limitation": "Merchant workflows and underlying policies cannot be imported into ZAYROVI; framework adoption is not required.",
+    "application": "Readable resource indexes and contextual action bars. Merchant screens remain explicitly unvalidated concepts.",
+    "sourceStatus": "Redirect recorded; current official references fetched. No obsolete component API copied.",
+    "visual": "assets/pattern-table.svg",
+    "citation": "[2](https://polaris.shopify.com/components/lists-and-tables/index-table)"
+  },
+  {
+    "id": "R05",
+    "name": "Stripe",
+    "title": "Reconciliation with provenance",
+    "url": "https://docs.stripe.com/payouts/reconciliation",
+    "systems": [
+      "finance",
+      "commerce",
+      "merchant-ops"
+    ],
+    "observed": "The official guide separates payout objects from their constituent balance transactions and notes that manually created payouts require the operator's reconciliation against history.",
+    "advantage": "Financial aggregates remain inspectable through source movements and references.",
+    "limitation": "Stripe's settlement model, fees, ledger and currencies are not ZAYROVI business rules.",
+    "application": "Side-by-side evidence matching and explicit confirmed/decided/executed distinctions; no invented refund or deposit percentage.",
+    "sourceStatus": "Official guide fetched, first content chunk; no live financial account accessed.",
+    "visual": "assets/pattern-reconcile.svg",
+    "citation": "[1](https://docs.stripe.com/payouts/reconciliation)"
+  },
+  {
+    "id": "R06",
+    "name": "Salesforce Lightning",
+    "title": "Record context and activity history",
+    "url": "https://www.lightningdesignsystem.com/2e1ef8501/v/0/p/755aff-components",
+    "systems": [
+      "crm",
+      "control",
+      "admin"
+    ],
+    "observed": "Official component guidance lists Activity Timeline, Path and Split View; it warns that visual blueprints do not provide behavior, logic or complete accessibility implementation.",
+    "advantage": "A record header and chronological next-action history support relationship continuity.",
+    "limitation": "A sales path is not a universal state machine; CRM must not absorb identity or financial authority.",
+    "application": "Relationship workspace with explicit links, contacts, notes and follow-ups; chronological access audit in Admin.",
+    "sourceStatus": "Official page fetched; no Salesforce component code or identity reused.",
+    "visual": "assets/pattern-timeline.svg",
+    "citation": "[2](https://www.lightningdesignsystem.com/2e1ef8501/v/0/p/755aff-components/b/459d9d)"
+  },
+  {
+    "id": "R07",
+    "name": "Sanity",
+    "title": "Draft / preview / schedule distinction",
+    "url": "https://www.sanity.io/docs/user-guides/content-releases",
+    "systems": [
+      "cms",
+      "ads-ops"
+    ],
+    "observed": "The guide distinguishes versioned drafts and published content, and states that setting a release time alone does not schedule the release; a separate confirmation is required.",
+    "advantage": "Explicit preview and scheduling prevent accidental publication.",
+    "limitation": "Content Releases is described as a paid feature; its grouped-document model does not automatically match legacy ZAYROVI Hero or Story lifecycles.",
+    "application": "Separate save, preview, review and schedule actions. Existing Story expiry and Hero whole-draft-set semantics stay visible.",
+    "sourceStatus": "Official guide fetched; first chunk only. No dependency or subscription proposed.",
+    "visual": "assets/pattern-publish.svg",
+    "citation": "[2](https://www.sanity.io/docs/user-guides/content-releases)"
+  },
+  {
+    "id": "R08",
+    "name": "Apple Human Interface Guidelines",
+    "title": "Persistent mobile destinations",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+    "systems": [
+      "mobile",
+      "admin"
+    ],
+    "observed": "The HIG describes tab bars as top-level navigation rather than actions, recommends labels and state preservation, and discusses appropriate destination count and adaptive sidebars.",
+    "advantage": "Stable task-oriented destinations preserve orientation on mobile.",
+    "limitation": "Apple visual materials are not a reason to sacrifice contrast or impose iOS-only behavior on Android.",
+    "application": "Home, Systems, Inbox and Account remain stable; unavailable content explains access status rather than unpredictably removing a tab.",
+    "sourceStatus": "Official HIG fetched. Native VoiceOver, safe-area and hardware behavior still need physical-device validation.",
+    "visual": "assets/pattern-mobile.svg"
+  },
+  {
+    "id": "R09",
+    "name": "Material Design 3",
+    "title": "Compact navigation and consistent destinations",
+    "url": "https://m3.material.io/components/navigation-bar/overview",
+    "systems": [
+      "mobile",
+      "inventory",
+      "logistics"
+    ],
+    "observed": "The official navigation-bar overview describes compact/medium layouts and three to five equal-importance destinations that stay consistent across screens.",
+    "advantage": "A small stable destination set leaves room for task content and touch controls.",
+    "limitation": "A shared HTML demonstration is not a native Android component implementation or TalkBack certification.",
+    "application": "Four labeled mobile destinations; task actions stay in content/bottom review region, not in navigation.",
+    "sourceStatus": "Official overview fetched; no framework mandate.",
+    "visual": "assets/pattern-mobile.svg"
+  },
+  {
+    "id": "R10",
+    "name": "Microsoft Entra",
+    "title": "Access review is distinct from access assignment",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/manage-access-review",
+    "systems": [
+      "admin",
+      "platform",
+      "control"
+    ],
+    "observed": "The official article describes scoped reviewers, recertification input and a later application of review outcomes; role and license prerequisites are explicit.",
+    "advantage": "Makes review scope, responsible reviewer and outcome consequences reviewable.",
+    "limitation": "Entra roles, licensing, automation and recommended removal rules are not imported into ZAYROVI policy.",
+    "application": "Membership difference preview, affected-session impact, reason and audit. Periodic review campaigns are owner-review proposals only.",
+    "sourceStatus": "Official article text fetched; page also contains an authorization notice. No tenant was accessed.",
+    "visual": "assets/pattern-access.svg",
+    "citation": "[2](https://learn.microsoft.com/en-us/entra/id-governance/manage-access-review)"
+  },
+  {
+    "id": "R11",
+    "name": "Algolia",
+    "title": "Reproduce search before changing relevance",
+    "url": "https://www.algolia.com/doc/guides/managing-results/troubleshooting/troubleshooting-search",
+    "systems": [
+      "discovery",
+      "catalogue",
+      "intelligence"
+    ],
+    "observed": "The official guide recommends finding actual search parameters and reproducing them in the dashboard before testing changes.",
+    "advantage": "Evidence-based comparison avoids opaque relevance adjustments.",
+    "limitation": "Search ranking confidence is not product identity approval, owned stock or a trusted commercial quote.",
+    "application": "Observation/source/freshness comparison and a visible query/filter context; no claim of connected search provider.",
+    "sourceStatus": "Relevant first article chunk fetched; appended site configuration was not used as research content.",
+    "visual": "assets/pattern-compare.svg",
+    "citation": "[2](https://www.algolia.com/doc/guides/managing-results/troubleshooting/troubleshooting-search)"
+  },
+  {
+    "id": "R12",
+    "name": "Datadog",
+    "title": "Incident context and investigation",
+    "url": "https://docs.datadoghq.com/incident_response/incident_management/investigate/",
+    "systems": [
+      "platform",
+      "control",
+      "intelligence"
+    ],
+    "observed": "The official incident-details search result describes overview, responders, pending tasks and chronological incident entries. The fetched destination redirected to Incident Investigation; its first chunk was navigation-heavy.",
+    "advantage": "Incident evidence and pending work stay together with an accountable responder.",
+    "limitation": "Only the available public documentation/search excerpt was reviewed; no claim of inspecting a real Datadog account or full current incident UI.",
+    "application": "Timeline, exact runtime identity and recovery evidence in Platform; no destructive operational button on a summary dashboard.",
+    "sourceStatus": "Official destination reached, partial text coverage; current full visual behavior requires further verification.",
+    "visual": "assets/pattern-timeline.svg",
+    "citation": "[2](https://docs.datadoghq.com/monitors/incident_management/incident_details/)"
+  },
+  {
+    "id": "R13",
+    "name": "SAP Receive Products",
+    "title": "Scan or enter; review quantities deliberately",
+    "url": "https://help.sap.com/docs/SAP_FIORI/5d441ea8c6ba4ee798d1a679165b3970/2cc13f5e71024f2a97cb0dfa9bfd155e.html",
+    "systems": [
+      "purchasing",
+      "inventory",
+      "logistics",
+      "mobile"
+    ],
+    "observed": "Versioned SAP ERP guidance describes manual ID fallback, expected versus received quantities and distinct trusted versus detailed receiving modes.",
+    "advantage": "Manual fallback and variance visibility support real warehouse conditions.",
+    "limitation": "This is older versioned guidance, not a current SAP product audit. Trusted auto-posting would be an unapproved ZAYROVI business rule.",
+    "application": "Mobile SKU-entry simulation with no camera permission and no automatic stock posting; explicit variance review stays mandatory in the concept.",
+    "sourceStatus": "Official versioned guide fetched; process inspiration only.",
+    "visual": "assets/pattern-receive.svg",
+    "citation": "[2](https://help.sap.com/docs/SAP_FIORI/5d441ea8c6ba4ee798d1a679165b3970/2cc13f5e71024f2a97cb0dfa9bfd155e.html?locale=en-US&state=PRODUCTION&version=1.0+2017-07)"
+  },
+  {
+    "id": "R14",
+    "name": "Google Ads",
+    "title": "Hypothesis, experiment, then explicit application",
+    "url": "https://support.google.com/google-ads/answer/10682377?hl=en",
+    "systems": [
+      "ads-ops",
+      "intelligence",
+      "cms"
+    ],
+    "observed": "The official Experiments guide distinguishes proposed campaign changes, original versus experiment comparison, and a later apply/replace decision; cards and table review are described.",
+    "advantage": "A comparison step separates an idea from an irreversible launch/spend decision.",
+    "limitation": "Advertising accounts, budget splitting, success metrics and consent policies are not established for ZAYROVI.",
+    "application": "Concept-only brief, creative reference and hypothesis comparison. Live launch is unavailable pending strategic approval.",
+    "sourceStatus": "Official help guide fetched; no ads account, campaign or billing action accessed.",
+    "visual": "assets/pattern-compare.svg",
+    "citation": "[1](https://support.google.com/google-ads/answer/10682377?hl=en)"
+  }
+]
