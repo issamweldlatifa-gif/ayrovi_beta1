@@ -1,0 +1,159 @@
+{
+  "target": "Owner-authorized experimental beta Admin APK",
+  "run": {
+    "id": 46353965725,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "61c93dd054e4a40058bc78dc1a4a527e4d65aef8",
+    "html_url": "https://github.com/issamweldlatifa-gif/ayrovi_beta1/actions/runs/46353965725",
+    "run_started_at": "2026-11-30T04:33:04Z",
+    "updated_at": "2026-11-30T04:34:32Z"
+  },
+  "job": {
+    "id": 141633619119,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run gradle/actions/setup-gradle@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install explicit build platform in runner SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check prerequisites and approved token distribution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build and lint distinct Admin owner-testing application (no deploy)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Annotate native errors without bypassing build or lint",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Verify package and debug signature; checksum",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build acceptance boundary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Keep lint findings even on build failure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run gradle/actions/setup-gradle@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15347760458,
+      "name": "Admin-Android-lint",
+      "size_in_bytes": 20775,
+      "expired": false,
+      "digest": "sha256:e65d30c18d01537d797881fbe655d2650363038dbf0d3379c34e4e44537327e7",
+      "digestScope": "GitHub artifact archive digest, NOT the APK file SHA256",
+      "url": "https://github.com/issamweldlatifa-gif/ayrovi_beta1/actions/runs/46353965725/artifacts/15347760458"
+    },
+    {
+      "id": 15346624574,
+      "name": "ZAYROVI-Admin-owner-testing-debug",
+      "size_in_bytes": 31774,
+      "expired": false,
+      "digest": "sha256:65164e393bed44c78965745ed3eb707bf4d8aa57f8d1b2ccd065f77174883533",
+      "digestScope": "GitHub artifact archive digest, NOT the APK file SHA256",
+      "url": "https://github.com/issamweldlatifa-gif/ayrovi_beta1/actions/runs/46353965725/artifacts/15346624574"
+    }
+  ],
+  "apkProducedOnGitHub": true,
+  "localArtifactDownloaded": false,
+  "localDownloadLimitation": "Artifacts/logs redirect outside this workspace network allowlist; their metadata and checks are verified through GitHub API. Do not claim local binary inspection. Authorized user can download through GitHub.",
+  "package": "app.zayrovi.admin.testing",
+  "signing": "Android Debug; verified by runner apksigner. Not production signing.",
+  "embeddedPublicOrigin": "https://ayrovi-beta1-moo8.onrender.com",
+  "embeddedCredentials": false,
+  "physicalDeviceTest": false,
+  "serverDeployedByBuild": false,
+  "featuresAutomaticallyEnabled": false,
+  "accountMembershipGranted": false,
+  "ownerScope": "Experimental platform with no real orders/transactions per owner; prior owner acceptance waived and full production restore certification deferred, not passed.",
+  "retentionDays": 7,
+  "contents": [
+    "app-debug.apk",
+    "app-debug.apk.sha256",
+    "app-debug.apk.signing.txt"
+  ],
+  "previousFailures": [
+    {
+      "run": 46353162228,
+      "conclusion": "failure",
+      "stage": "assemble/lint"
+    },
+    {
+      "run": 46353721938,
+      "conclusion": "failure",
+      "confirmedIssue": "NewApi: android:windowLightNavigationBar requires API 27, minSdk 26"
+    }
+  ],
+  "correction": "API-27 theme attribute in values-v27, BaseAdminTheme shared. No minimum-SDK increase, lint suppression or skipped failing check."
+}

@@ -5,13 +5,56 @@
   "priorEvidenceIsNotRewritten": true,
   "betaDelivery": "IN_PROGRESS",
   "gates": [
-    {"id":"B01","gate":"Prior owner operational acceptance","status":"WAIVED_BY_OWNER_FOR_BETA","verified":false,"notes":"Do not request the same approval again. Owner may test after beta preparation."},
-    {"id":"B02","gate":"Full representative production snapshot/restore certification","status":"DEFERRED_BY_OWNER_FOR_BETA","verified":false,"notes":"No longer an approval blocker for this experimental workload. Preserve existing experimental settings/content; no destructive reset is requested."},
-    {"id":"B03","gate":"Preservation of existing real commercial transactions","status":"NOT_APPLICABLE_PER_OWNER_DECLARATION","verified":false,"notes":"Owner states no real orders/transactions exist. This is not a live DB inspection result."},
-    {"id":"B04","gate":"Actual functional interfaces and honest incomplete states","status":"PARTIAL_IMPLEMENTATION","notes":"Shared shell and existing Catalogue/CRM/CMS/Admin ports plus sixteen-system launchpad implemented. Full dossier screen migration is not complete."},
-    {"id":"B05","gate":"Admin APK build/lint/package/signature","status":"REPAIRING_FAILED_CI_BUILD","notes":"Run 46353162228 failed assemble/lint. Annotation diagnostics added to identify exact error without suppressing checks."},
-    {"id":"B06","gate":"Scoped auth and account access","status":"LOCAL_TESTS_PASS_LIVE_SCOPE_UNVERIFIED","notes":"No global grants, cookie transfer or credential reset. Account membership still needs actual runtime verification."},
-    {"id":"B07","gate":"Beta host configuration and deployment execution","status":"NOT_EXECUTED","notes":"Owner confirmed existing origin. No secure host session is configured here; no chat credential is used. No deployment or feature enablement has been executed."},
-    {"id":"B08","gate":"Domain-specific engineering safety","status":"OPEN_SCOPED_WORK","notes":"Hero async/CAS and Finance index/relationship review remain engineering tasks for affected functions, not a reason to demand full commercial production certification for every experimental feature."}
+    {
+      "id": "B01",
+      "gate": "Prior owner operational acceptance",
+      "status": "WAIVED_BY_OWNER_FOR_BETA",
+      "verified": false,
+      "notes": "Do not request the same approval again. Owner may test after beta preparation."
+    },
+    {
+      "id": "B02",
+      "gate": "Full representative production snapshot/restore certification",
+      "status": "DEFERRED_BY_OWNER_FOR_BETA",
+      "verified": false,
+      "notes": "No longer an approval blocker for this experimental workload. Preserve existing experimental settings/content; no destructive reset is requested."
+    },
+    {
+      "id": "B03",
+      "gate": "Preservation of existing real commercial transactions",
+      "status": "NOT_APPLICABLE_PER_OWNER_DECLARATION",
+      "verified": false,
+      "notes": "Owner states no real orders/transactions exist. This is not a live DB inspection result."
+    },
+    {
+      "id": "B04",
+      "gate": "Actual functional interfaces and honest incomplete states",
+      "status": "PARTIAL_IMPLEMENTATION",
+      "notes": "Shared shell and existing Catalogue/CRM/CMS/Admin ports plus sixteen-system launchpad implemented. Full dossier screen migration is not complete."
+    },
+    {
+      "id": "B05",
+      "gate": "Admin APK build/lint/package/signature",
+      "status": "PASS_CI_BUILD_LINT_PACKAGE_DEBUG_SIGNATURE",
+      "notes": "Run 46353965725 succeeded on 61c93dd; APK artifact 15346624574 exists. Runner generated SHA256/signature report. No local binary download or device test claimed."
+    },
+    {
+      "id": "B06",
+      "gate": "Scoped auth and account access",
+      "status": "LOCAL_TESTS_PASS_LIVE_SCOPE_UNVERIFIED",
+      "notes": "No global grants, cookie transfer or credential reset. Account membership still needs actual runtime verification."
+    },
+    {
+      "id": "B07",
+      "gate": "Beta host configuration and deployment execution",
+      "status": "NOT_EXECUTED",
+      "notes": "Owner confirmed existing origin. No secure host session is configured here; no chat credential is used. No deployment or feature enablement has been executed."
+    },
+    {
+      "id": "B08",
+      "gate": "Domain-specific engineering safety",
+      "status": "OPEN_SCOPED_WORK",
+      "notes": "Hero async/CAS and Finance index/relationship review remain engineering tasks for affected functions, not a reason to demand full commercial production certification for every experimental feature."
+    }
   ]
 }
