@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Phase 12: Final Release Candidate &amp; Complete Handover Pack v1.0</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff;--red:#b42318;--rbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1120px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#17744e 60%,#3156d8);color:#fff;padding:30px;border-radius:20px}.hero h1{font-size:25px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18.5px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}h3{font-size:15.5px;color:#17744e;margin:14px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}.t-red{background:#fff0ef;color:#b42318}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #236044;background:#eaf5ee}.notice.amber{background:#fff5dd;border-color:#946200}.notice.blue{background:#edf2ff;border-color:#3156d8}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Phase 12 — Final Release Candidate &amp; Complete Handover Pack v1.0 ✅</h1>
+<p style="margin:5px 0 0;font-size:14px;opacity:.93">ZADM-UIX-EXEC-01 · 30/11/2026 — الأمن مراحل 0→12 كول. هذا هو التسليم الختامي: verification كول · mapping 194/194 · changelog · سجل القرارات · المحددات · runbooks · release notes · handover.</p>
+<div class="meta"><span>Phases 0-12 ✓</span><span>19 commits</span><span>202 أمن + 147 واجهات/حوكمة</span><span>194/194 screens mapped</span><span>build أخضر + identity clean</span></div>
+</div>
+
+<div class="card">
+<h2>1 — Final Verification (كل الأدلة المجمعة)</h2>
+<div class="tw"><table>
+<tr><th>المجال</th><th>النتيجة النهائية</th></tr>
+<tr><td>الأمن والتكامل (<code>test:security:local</code> — 17 ملفاً)</td><td><span class="tag t-ok">202/202</span></td></tr>
+<tr><td>الواجهات والحوكمة (office-design · shell · foundation · permission-boundaries · zayrovi · web-surfaces · governance)</td><td><span class="tag t-ok">147/147</span> (شمل 13 اختبار IAM الجديدة + حارس M1)</td></tr>
+<tr><td>بناء الإنتاج <code>npm run build</code> (نفس أمر Render)</td><td><span class="tag t-ok">أخضر</span> — client 944 modules · landing FR/AR · server · identity:check CLEAN</td></tr>
+<tr><td>Migration IAM</td><td><span class="tag t-ok">REHEARSAL_PASSED ×2</span> · M5 live (3/3 جداول) · memberships فارغة بالتصميم</td></tr>
+<tr><td>Backup/Restore/WAL</td><td><span class="tag t-ok">restore 28ms · integrity ok · FK=0 · WAL + checkpoint</span></td></tr>
+<tr><td>Cutover readiness</td><td><span class="tag t-ok">آلي — INERT default-safe · flip ممنوع آلياً حتى المنح (blockers معلنة)</span></td></tr>
+<tr><td>الشرط الحرفي: «لا شاشة موثقة بلا حالة تنفيذ»</td><td><span class="tag t-ok"><b>194/194 مغطاة — صفر بلا حالة</b></span> (mapping آلي: <code>phase12-screen-status-mapping.json</code>)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>2 — Mapping نهائي لكل شاشة موثقة (الحالة بالتمييز الصارم)</h2>
+<div class="tw"><table>
+<tr><th>الفئة</th><th>الأنظمة/الشاشات</th><th>الحالة النهائية</th></tr>
+<tr><td>KEEP-LIVE</td><td>IS01..IS11, IS14, IS16 (كل شاشات التشغيل)</td><td><span class="tag t-ok">حية في /admin على Works shell بskin mg (فاتح+ليلي)</span> — authority الكتابة الوحيدة باقية في مكانها</td></tr>
+<tr><td>GOVERNED-SPLIT</td><td>IS15 Administration (17 شاشة)</td><td><span class="tag t-blue">قراءة معكوسة في /console + كتابة legacy باقية (single-authority) + عضويات/سياسات/ملف حية (Phase 9)</span></td></tr>
+<tr><td>NOT-ENABLED</td><td>IS12 Merchant · IS13 Ads · Integrations · MDM</td><td><span class="tag t-warn">حدود مستقبلية معلنة — لا واجهة مصطنعة</span></td></tr>
+<tr><td>DESIGNED-DEFERRED</td><td>12 proposal موبايل</td><td><span class="tag t-blue">تصميم كامل جاهز — بناء native بدفعة مستقلة بقرارك</span></td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>3 — Changelog (19 commit في نطاق الأمر — كول pushed)</h2>
+<div class="tw"><table>
+<tr><th>المرحلة</th><th>commits</th></tr>
+<tr><td>الخطة + Phase 0+1 + Showcase + tokens</td><td>7344455 · 35bff91 · 6511d0f</td></tr>
+<tr><td>Freeze + Spec Pack (182+12) + Design System Pack</td><td>8902935</td></tr>
+<tr><td>Phase 6: G1 fix (D-09) + /console (D-10) + routes/CSP</td><td>f0fab52 · 5c6ff4b</td></tr>
+<tr><td>Phase 4b Prototype + تقرير</td><td>1ace48e · 035a16f</td></tr>
+<tr><td>Phase 7 Batches 1..4 (mg clair/nuit + توكين كول)</td><td>08eb944 · 9628f5f · f301b8c · 8ea6636 · e896058 (+تقارير 993e558 · e6f969b)</td></tr>
+<tr><td>Phase 8 مواصفة IAM + Phase 9 التنفيذ (M1-M5 + ملف + اختبارات)</td><td>a5c584b · 69d6f49 · e3bdab4</td></tr>
+<tr><td>Phase 10 Acceptance + إصلاح identity gate (Render)</td><td>a834b0b</td></tr>
+<tr><td>Phase 11 Cutover Pack + Phase 12 evidence</td><td>d96f36a · (هذا الcommit)</td></tr>
+</table></div>
+<p><code>phase12-changelog.txt</code> — النص الكامل مرفوع.</p>
+</div>
+
+<div class="card">
+<h2>4 — سجل القرارات الموحد (المصير النهائي)</h2>
+<div class="tw"><table>
+<tr><th>القرار</th><th>الحالة الختامية</th></tr>
+<tr><td>D-09 / G1 (catalog:read)</td><td><span class="tag t-ok">منفذ ومختبر — 89/89 وقت الإصلاح</span></td></tr>
+<tr><td>D-10 (/console + /api/console)</td><td><span class="tag t-ok">منفذ — قوقعة حية، /admin لم يُلغَ</span></td></tr>
+<tr><td>D-11 (أدوار/أعضاء vs CHECK)</td><td><span class="tag t-ok">منفذ additive — عضويات بجدول جديد، CHECK لم يُمس، rehearsal ×2</span></td></tr>
+<tr><td>D-04 MFA متدرج / D-05 maker-checker</td><td><span class="tag t-ok">منفذان: mfa_stage=M0 بالسياسات + الملف حي (409/400/receipts)</span></td></tr>
+<tr><td>R-IAM-1..3 (god-role · المدد · أول معتمد)</td><td><span class="tag t-ok">منفذة كما أوصت المواصفة (SUPER_ADMIN غير مقيد · قيم بالسياسات · SUPER_ADMIN-only)</span></td></tr>
+<tr><td>Dossier D01–D12 بنود المنتج/الأمن المستقلة</td><td><span class="tag t-blue">معروضة بمواضعها — ما ظل منها قراراً منتجاً مستقلاً: MFA enrollment فعلي (M1) وcutover CMS إن وجد</span></td></tr>
+<tr><td>Master Plan D-01..D-12 الباقية</td><td><span class="tag t-blue">مغطاة بنفس المحاور أعلاه — لا بند معلق يحجب التشغيل</span></td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>5 — Known Limitations (صريحة، لا تلوين)</h2>
+<ul>
+<li><b>media backup</b>: نسخ الاحتياطية تغطي DB فقط — أرشفة <code>uploads</code> خطوة عمليات مستقلة (موثقة P10).</li>
+<li><b>RPO</b>: مرتبط بجدولة تشغيل <code>npm run backup</code> (يدوي/جداول خارجية) — لا أتمتة مدمجة بعد.</li>
+<li><b>admin bundle 663KB</b>: code-splitting مستقبلية (تحسين لا حظر).</li>
+<li><b>8 فشل جذر معروفة</b> خارج suite الأمن (imports proposals ناقصة — قبل الأمر) — غير متعارضاً.</li>
+<li><b>memberships_enforced=false</b>: الحوكمة حية لكن inert — flip ينتظر منح عضوياتك الفعلية عبر الملف (آلياً محجوب حتىئذ).</li>
+<li><b>الموبايل native</b>: تصميم جاهز، APK غير مبني (بدفعة مستقلة).</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>6 — Runbooks الجاهزة</h2>
+<div class="tw"><table>
+<tr><th>الrunbook</th><th>المكان</th></tr>
+<tr><td>تفعيل الحوكمة (منح→فحص→فليب→مراقبة→رجوع)</td><td>Phase 11 Pack §2 + <code>scripts/cutover-check.mjs</code> · <code>scripts/cutover-monitor.mjs</code></td></tr>
+<tr><td>Backup/Restore + WAL</td><td><code>npm run backup</code> · سجل P10 · <code>scripts/migrations/phase10-restore-wal-log.json</code></td></tr>
+<tr><td>Rollback Migration</td><td><code>scripts/migrations/2026-11-30-erp-governance.rollback.sql</code> (مجرّب ×2)</td></tr>
+<tr><td>Rollback تطبيق</td><td>Render redeploy (كل إصدار بناء أخضر)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>7 — Release Notes + Handover للمطوّر القادم</h2>
+<div class="notice green"><b>الإصدار المرشح النهائي:</b> قوقعتان (Management mg / Governance cn) بمفتاح سمة واحد · IAM حية default-safe · صفر dual-writes · صفر بوابة مغلقة · كل التسليمات الـ18 §14 موجود في <code>docs/design/command-uix/</code> ومرفوعة Drive (مجلد UIX Design Command).</div>
+<div class="tw"><table>
+<tr><th>الموضوع</th><th>المرجع</th></tr>
+<tr><td>المرجع الحاكم للتشغيل اليومي</td><td><code>/admin</code> (Works+mg) · <code>/console</code> (Gouvernance+cn)</td></tr>
+<tr><td>نقاط الامتداد الطبيعية القادمة</td><td>منح عضويات → flip (runbook P11) · MFA M1/M2 · native APK · code-splitting · media backup</td></tr>
+<tr><td>حيث تُسأل الأسئلة</td><td>Design Freeze v1.0 + Design System Pack §9 (التوجيه الوظيفي) + IAM Spec §3/§7 (الحسم)</td></tr>
+<tr><td>الاختبار السريع بعد أي تغيير</td><td><code>npm run test:security:local</code> + vitest الملفات السبعة + <code>npm run build</code></td></tr>
+</table></div>
+<div class="notice blue"><b>حالة الأمر الختامية:</b> ZADM-UIX-EXEC-01 مكتمل — كل ما كان ببوابة فُتح بمصادقتك، وكل ما فُتح نُفّذ ومُختبِر، وكل ما تبقى تشغيلي بقرارك البحت. بلا وقف، كما أمرت.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Final RC v1.0 · Phases 0-12 · 30/11/2026 · بلا أسرار</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-11-30T23:29:22.613289Z",
+  "totalWeb": 182,
+  "totalMobile": 12,
+  "systems": [
+    {
+      "id": "IS01",
+      "key": "control",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin Works shell (mg skin) — Control/logistics/merchant/ads/intelligence/platform pages live",
+      "screenIds": [
+        "control.overview",
+        "control.signals",
+        "control.signal",
+        "control.journey",
+        "control.priorities",
+        "control.handoffs",
+        "control.brief",
+        "control.reports",
+        "control.activity",
+        "control.settings",
+        "control.access"
+      ]
+    },
+    {
+      "id": "IS02",
+      "key": "commerce",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — orders/fulfillment live (single write authority retained)",
+      "screenIds": [
+        "commerce.overview",
+        "commerce.records",
+        "commerce.detail",
+        "commerce.quote",
+        "commerce.quote-review",
+        "commerce.recipients",
+        "commerce.payment-view",
+        "commerce.procurement",
+        "commerce.fulfillment",
+        "commerce.exceptions",
+        "commerce.policies"
+      ]
+    },
+    {
+      "id": "IS03",
+      "key": "finance",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — payments/proofs/reports live",
+      "screenIds": [
+        "finance.overview",
+        "finance.transactions",
+        "finance.detail",
+        "finance.proofs",
+        "finance.collection",
+        "finance.reconciliation",
+        "finance.refunds",
+        "finance.balances",
+        "finance.closing",
+        "finance.reports",
+        "finance.schema-review"
+      ]
+    },
+    {
+      "id": "IS04",
+      "key": "catalogue",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — catalogue screens live (G1 catalog:read fixed 30/11)",
+      "screenIds": [
+        "catalogue.overview",
+        "catalogue.products",
+        "catalogue.detail",
+        "catalogue.create",
+        "catalogue.variants",
+        "catalogue.media",
+        "catalogue.taxonomy",
+        "catalogue.attributes",
+        "catalogue.quality",
+        "catalogue.archive",
+        "catalogue.activity"
+      ]
+    },
+    {
+      "id": "IS05",
+      "key": "inventory",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — inventory screens live",
+      "screenIds": [
+        "inventory.overview",
+        "inventory.records",
+        "inventory.detail",
+        "inventory.reservations",
+        "inventory.movements",
+        "inventory.receiving",
+        "inventory.count",
+        "inventory.variance",
+        "inventory.locations",
+        "inventory.reports",
+        "inventory.settings"
+      ]
+    },
+    {
+      "id": "IS06",
+      "key": "purchasing",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — purchasing/receiving live",
+      "screenIds": [
+        "purchasing.overview",
+        "purchasing.needs",
+        "purchasing.suppliers",
+        "purchasing.detail",
+        "purchasing.create",
+        "purchasing.review",
+        "purchasing.receipts",
+        "purchasing.receipt",
+        "purchasing.variance",
+        "purchasing.handoffs",
+        "purchasing.reports"
+      ]
+    },
+    {
+      "id": "IS07",
+      "key": "logistics",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — logistics live",
+      "screenIds": [
+        "logistics.overview",
+        "logistics.records",
+        "logistics.detail",
+        "logistics.pick",
+        "logistics.dispatch",
+        "logistics.tracking",
+        "logistics.exceptions",
+        "logistics.address",
+        "logistics.returns",
+        "logistics.reports",
+        "logistics.settings"
+      ]
+    },
+    {
+      "id": "IS08",
+      "key": "crm",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — CRM screens live",
+      "screenIds": [
+        "crm.overview",
+        "crm.records",
+        "crm.detail",
+        "crm.create",
+        "crm.contacts",
+        "crm.tasks",
+        "crm.activity",
+        "crm.notes",
+        "crm.links",
+        "crm.contact-edit",
+        "crm.settings"
+      ]
+    },
+    {
+      "id": "IS09",
+      "key": "discovery",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — discovery live",
+      "screenIds": [
+        "discovery.overview",
+        "discovery.search",
+        "discovery.detail",
+        "discovery.compare",
+        "discovery.shortlist",
+        "discovery.catalogue-handoff",
+        "discovery.quote-handoff",
+        "discovery.quality",
+        "discovery.runs",
+        "discovery.reports",
+        "discovery.settings"
+      ]
+    },
+    {
+      "id": "IS10",
+      "key": "aywebs-ops",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — AYWEBS queue live",
+      "screenIds": [
+        "aywebs-ops.overview",
+        "aywebs-ops.queue",
+        "aywebs-ops.detail",
+        "aywebs-ops.capture",
+        "aywebs-ops.checklist",
+        "aywebs-ops.exceptions",
+        "aywebs-ops.proof",
+        "aywebs-ops.handoff",
+        "aywebs-ops.health",
+        "aywebs-ops.history",
+        "aywebs-ops.settings"
+      ]
+    },
+    {
+      "id": "IS11",
+      "key": "cms",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — CMS studios live",
+      "screenIds": [
+        "cms.overview",
+        "cms.news",
+        "cms.editor",
+        "cms.reels",
+        "cms.stories",
+        "cms.hero",
+        "cms.media",
+        "cms.calendar",
+        "cms.review",
+        "cms.archive",
+        "cms.settings"
+      ]
+    },
+    {
+      "id": "IS12",
+      "key": "merchant-ops",
+      "screens": 11,
+      "status": "NOT-ENABLED",
+      "note": "future-boundary — reserved scope only (dossier D08)",
+      "screenIds": [
+        "merchant-ops.overview",
+        "merchant-ops.records",
+        "merchant-ops.detail",
+        "merchant-ops.intake",
+        "merchant-ops.catalogue",
+        "merchant-ops.orders",
+        "merchant-ops.issues",
+        "merchant-ops.settlement",
+        "merchant-ops.reports",
+        "merchant-ops.access",
+        "merchant-ops.settings"
+      ]
+    },
+    {
+      "id": "IS13",
+      "key": "ads-ops",
+      "screens": 11,
+      "status": "NOT-ENABLED",
+      "note": "future-boundary — reserved scope only",
+      "screenIds": [
+        "ads-ops.overview",
+        "ads-ops.campaigns",
+        "ads-ops.detail",
+        "ads-ops.brief",
+        "ads-ops.creative",
+        "ads-ops.audience",
+        "ads-ops.experiments",
+        "ads-ops.review",
+        "ads-ops.reports",
+        "ads-ops.history",
+        "ads-ops.settings"
+      ]
+    },
+    {
+      "id": "IS14",
+      "key": "intelligence",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — intelligence page live",
+      "screenIds": [
+        "intelligence.overview",
+        "intelligence.reports",
+        "intelligence.detail",
+        "intelligence.explore",
+        "intelligence.funnel",
+        "intelligence.quality",
+        "intelligence.lineage",
+        "intelligence.annotations",
+        "intelligence.schedules",
+        "intelligence.access",
+        "intelligence.settings"
+      ]
+    },
+    {
+      "id": "IS15",
+      "key": "admin",
+      "screens": 17,
+      "status": "GOVERNED-SPLIT",
+      "note": "reads mirrored read-only in /console (Phase 6) · write authority retained in /admin legacy screens (single-authority, no dual-write) · NEW memberships/policies/queue live (Phase 9)",
+      "screenIds": [
+        "admin.overview",
+        "admin.users",
+        "admin.detail",
+        "admin.user-edit",
+        "admin.memberships",
+        "admin.membership-edit",
+        "admin.roles",
+        "admin.reviews",
+        "admin.revocation",
+        "admin.sessions",
+        "admin.authentication",
+        "admin.organization",
+        "admin.audit",
+        "admin.policies",
+        "admin.mobile-access",
+        "admin.notifications",
+        "admin.settings"
+      ]
+    },
+    {
+      "id": "IS16",
+      "key": "platform",
+      "screens": 11,
+      "status": "KEEP-LIVE",
+      "note": "/admin — platform ops page live",
+      "screenIds": [
+        "platform.overview",
+        "platform.runtime",
+        "platform.jobs",
+        "platform.incidents",
+        "platform.incident",
+        "platform.backups",
+        "platform.restore",
+        "platform.integrations",
+        "platform.resources",
+        "platform.flags",
+        "platform.settings"
+      ]
+    }
+  ],
+  "mobile": {
+    "count": 12,
+    "status": "DESIGNED-NATIVE-DEFERRED",
+    "note": "12 proposals designed (spec pack v1.0 + prototype patterns); native APK build = separate owner-initiated batch",
+    "screenIds": [
+      "mobile.sign-in",
+      "mobile.home",
+      "mobile.systems",
+      "mobile.inbox",
+      "mobile.task",
+      "mobile.review",
+      "mobile.scan",
+      "mobile.record",
+      "mobile.activity",
+      "mobile.security",
+      "mobile.denied",
+      "mobile.web-handoff"
+    ]
+  },
+  "screensWithoutStatus": 0
+}
