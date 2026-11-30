@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAYROVI Works — Suite</title>
+<style>
+:root{
+  --navy-1:#3B3E54; --navy-2:#333648; --navy-active:#2E3143;
+  --peri:#8A88F2; --peri-deep:#6C6AE0; --peri-soft:#EBEBFD;
+  --teal:#2BC7A8; --green:#27B187; --green-soft:#E4F6EF;
+  --orange:#F5A623; --orange-soft:#FDF3E2;
+  --red:#EE5A6C; --red-soft:#FDEBEE;
+  --blue:#5A9CF8; --blue-soft:#EAF2FE;
+  --ink:#3A3F51; --muted:#8A8FA3; --faint:#B4B8C6;
+  --card:#FFFFFF; --line:#EEEFF4; --app-bg:#F7F7FC;
+  --shadow-app:0 40px 80px -32px rgba(43,40,90,.45);
+  --shadow-card:0 1px 2px rgba(58,63,81,.04),0 10px 30px -18px rgba(58,63,81,.18);
+  --r:18px;
+}
+body.dark{
+  --navy-1:#1E2130; --navy-2:#191C29; --navy-active:#141722;
+  --peri-soft:#2A2847; --green-soft:#1E3329; --orange-soft:#33290F; --red-soft:#3A2228; --blue-soft:#1E2A3D;
+  --ink:#E9EAF2; --muted:#9CA0B5; --faint:#5F6378;
+  --card:#262A3B; --line:#33374A; --app-bg:#14161F;
+  --shadow-app:0 40px 80px -30px rgba(0,0,0,.6);
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 12px 30px -18px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;padding:30px clamp(14px,3vw,48px);font-family:Inter,'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#9B98EE,#8A87E9 45%,#7673DB);color:var(--ink);font-size:14px}
+body.dark{background:linear-gradient(160deg,#232043,#1B1936 50%,#12101F)}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+input,select{font:inherit;color:var(--ink);background:var(--app-bg);border:1px solid var(--line);border-radius:10px;padding:9px 13px;outline:none}
+input:focus{border-color:var(--peri)}
+
+.app{max-width:1560px;margin:0 auto;background:var(--card);border-radius:22px;box-shadow:var(--shadow-app);overflow:hidden;display:grid;grid-template-columns:242px 1fr;min-height:calc(100vh - 60px)}
+/* sidebar */
+.side{background:linear-gradient(180deg,var(--navy-1),var(--navy-2));color:#fff;display:flex;flex-direction:column;padding:20px 14px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:var(--peri);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.brand b{font-size:15px}
+.brand small{display:block;font-size:9.5px;letter-spacing:1.7px;text-transform:uppercase;opacity:.55;margin-top:2px}
+.ng{margin-top:12px}
+.ng>p{font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.42);padding:0 10px 6px}
+.ni{width:100%;display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;color:rgba(255,255,255,.78);font-size:13px;font-weight:500;margin-bottom:2px;text-align:start;position:relative}
+.ni:hover{background:rgba(255,255,255,.06)}
+.ni.active{background:var(--navy-active);color:#fff;font-weight:600}
+.ni.active::before{content:'';position:absolute;inset-inline-start:-14px;top:7px;bottom:7px;width:3.5px;border-radius:0 4px 4px 0;background:var(--peri)}
+.ni svg{width:16px;height:16px;flex-shrink:0;opacity:.85}
+.ni .pill{margin-inline-start:auto;font-size:8.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;background:rgba(138,136,242,.28);color:#B9B8FF;padding:3px 7px;border-radius:20px}
+.side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.09);padding:13px 8px 2px;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.side .foot b{font-size:12.5px;display:block}
+.side .foot small{font-size:10.5px;opacity:.55}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:15px 26px;border-bottom:1px solid var(--line)}
+.search{flex:1;max-width:430px;display:flex;align-items:center;gap:10px;background:var(--app-bg);border:1px solid var(--line);border-radius:24px;padding:9px 16px;color:var(--faint);font-size:13px}
+.search svg{width:15px;height:15px}
+.topright{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+.bell{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.bell:hover{background:var(--app-bg)}
+.bell i{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--card)}
+.bell svg{width:17px;height:17px}
+.lang{display:flex;background:var(--app-bg);border:1px solid var(--line);border-radius:22px;padding:3px}
+.lang button{padding:6px 13px;border-radius:18px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.lang button.on{background:var(--peri);color:#fff}
+.mode{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:var(--muted)}
+.mode:hover{background:var(--app-bg)}
+.uchip{display:flex;align-items:center;gap:10px}
+.uchip .av{background:linear-gradient(135deg,var(--peri),var(--peri-deep))}
+.uchip b{font-size:12.5px;display:block;line-height:1.2}
+.uchip small{font-size:10.5px;color:var(--muted)}
+.content{padding:22px 26px 26px;background:var(--app-bg);flex:1}
+.crumbs{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.crumbs h2{font-size:19px;font-weight:700}
+.crumbs .path{font-size:12px;color:var(--muted)}
+.crumbs .path b{color:var(--ink)}
+.crumbs .actions{display:flex;gap:9px}
+.btn{border-radius:11px;padding:9px 16px;font-weight:650;font-size:12.5px}
+.btn.pri{background:var(--peri);color:#fff;box-shadow:0 6px 16px -8px rgba(108,106,224,.6)}
+.btn.gh{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.btn.gh:hover{color:var(--ink)}
+/* cards & grids */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-card);padding:18px 20px}
+.grid{display:grid;gap:16px}
+.g-kpi{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+.g-2{grid-template-columns:2.05fr 1fr;margin-bottom:16px}
+.g-3{grid-template-columns:1fr 1fr 1fr;margin-bottom:16px}
+.g-half{grid-template-columns:1fr 1fr;margin-bottom:16px}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+.phead h3{font-size:14px;font-weight:700}
+.phead a{font-size:12px;color:var(--peri-deep);font-weight:600;text-decoration:none}
+.lbl{font-size:12px;color:var(--muted);font-weight:600}
+.num{font-size:29px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.05}
+.num small{font-size:14px;color:var(--muted);font-weight:600}
+.delta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chg{font-weight:700;padding:2.5px 8px;border-radius:20px;font-size:11px}
+.chg.up{background:var(--green-soft);color:var(--green)}
+.chg.warn{background:var(--orange-soft);color:#C77E14}
+body.dark .chg.warn{color:#FFC46B}
+.chg.down{background:var(--red-soft);color:var(--red)}
+.ico{width:38px;height:38px;border-radius:50%;border:1.6px solid;display:grid;place-items:center}
+.ico svg{width:17px;height:17px}
+/* pills & tables */
+.pillst{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pillst i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pillst.ok{background:var(--green-soft);color:var(--green)}
+.pillst.wait{background:var(--orange-soft);color:#C77E14}
+body.dark .pillst.wait{color:#FFC46B}
+.pillst.ship{background:var(--blue-soft);color:var(--blue)}
+.pillst.no{background:var(--red-soft);color:var(--red)}
+.pillst.info{background:var(--peri-soft);color:var(--peri-deep)}
+body.dark .pillst.info{color:#B9B8FF}
+table{width:100%;border-collapse:collapse;font-size:12.8px}
+th{font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--faint);text-align:start;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:10.5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--app-bg)}
+tbody tr.click{cursor:pointer}
+td.money{font-weight:700}
+td .who{color:var(--muted)}
+/* filter chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.chip.on{background:var(--peri);border-color:var(--peri);color:#fff}
+.chip b{font-weight:800}
+/* queues */
+.qrow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:none}
+.qrow .cnt{min-width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.qrow b{font-size:12.8px;display:block}
+.qrow small{font-size:10.8px;color:var(--muted)}
+.qrow .go{margin-inline-start:auto;color:var(--faint)}
+.c1{background:var(--orange-soft);color:#C77E14}
+body.dark .c1{color:#FFC46B}
+.c2{background:var(--blue-soft);color:var(--blue)}
+.c3{background:var(--green-soft);color:var(--green)}
+.c4{background:var(--peri-soft);color:var(--peri-deep)}
+body.dark .c4{color:#B9B8FF}
+.c5{background:var(--red-soft);color:var(--red)}
+/* progress bars */
+.bar{height:7px;border-radius:6px;background:var(--app-bg);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:6px}
+/* module cards (hubs) */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:15px 16px;box-shadow:var(--shadow-card)}
+.mod .mh{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.mod .mh .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px}
+.mod b{font-size:13px}
+.mod p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.mod .mlink{margin-top:9px;font-size:11.5px;color:var(--peri-deep);font-weight:650;display:inline-block}
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(30,28,60,.45);display:none;place-items:center end;z-index:50}
+.drawer.open{display:grid}
+.drawer .panel{width:min(480px,92vw);height:100%;background:var(--card);box-shadow:-30px 0 70px rgba(0,0,0,.25);padding:24px;overflow-y:auto}
+.drawer h3{font-size:17px;margin-bottom:2px}
+.drawer .sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+.dclose{float:right;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--app-bg);color:var(--muted);font-size:15px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.8px}
+.kv span{color:var(--muted)}
+.kv b{font-variant-numeric:tabular-nums}
+.block{background:var(--app-bg);border-radius:12px;padding:13px 15px;margin:12px 0}
+.block .bt{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tl{list-style:none}
+.tl li{display:flex;gap:11px;padding:7px 0;font-size:12.3px}
+.tl li i{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.tl small{color:var(--faint);display:block}
+.app-foot{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.app-foot .honest{background:var(--orange-soft);color:#C77E14;font-weight:700;border-radius:20px;padding:4px 12px;font-size:11px}
+body.dark .app-foot .honest{color:#FFC46B}
+.hero{background:linear-gradient(135deg,#8B89F1,#7674DF);color:#fff}
+body.dark .hero{background:linear-gradient(135deg,#37337A,#28255C)}
+/* command palette */
+.palette{position:fixed;inset:0;background:rgba(30,28,60,.5);display:none;place-items:start center;padding-top:14vh;z-index:60}
+.palette.open{display:grid}
+.palette .box{width:min(560px,92vw);background:var(--card);border-radius:16px;box-shadow:0 40px 90px -20px rgba(0,0,0,.45);overflow:hidden}
+.palette .pin{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.palette .pin input{flex:1;border:none;background:none;padding:0;font-size:14px}
+.palette .plist{max-height:340px;overflow-y:auto;padding:8px}
+.palette .pitem{width:100%;display:flex;align-items:center;gap:11px;padding:9.5px 12px;border-radius:10px;font-size:13px;text-align:start;color:var(--ink)}
+.palette .pitem:hover,.palette .pitem.sel{background:var(--peri-soft)}
+.palette .pitem svg{width:15px;height:15px;color:var(--muted);flex-shrink:0}
+.palette .pitem small{margin-inline-start:auto;color:var(--faint);font-size:10.5px}
+.palette .pg{font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);padding:9px 12px 4px}
+/* toasts */
+.toasts{position:fixed;bottom:22px;inset-inline-end:22px;display:flex;flex-direction:column;gap:9px;z-index:70}
+.toast{background:var(--ink);color:var(--card);border-radius:12px;padding:12px 16px;font-size:12.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.4);display:flex;gap:9px;align-items:center;animation:tin .25s ease}
+.toast small{opacity:.75;font-size:10.5px;display:block}
+@keyframes tin{from{transform:translateY(10px);opacity:0}}
+/* tabs in drawer + sortable */
+.dtabs{display:flex;gap:6px;margin:14px 0 6px;flex-wrap:wrap}
+.dtabs button{padding:7px 14px;border-radius:20px;font-size:11.5px;font-weight:650;background:var(--app-bg);border:1px solid var(--line);color:var(--muted)}
+.dtabs button.on{background:var(--peri);border-color:var(--peri);color:#fff}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--peri-deep)}
+th .arr{font-size:9px;opacity:.6}
+@media(max-width:1180px){.g-kpi{grid-template-columns:1fr 1fr}.g-2,.g-3,.g-half{grid-template-columns:1fr}.mods{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.g-kpi{grid-template-columns:1fr}.mods{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark">ZW</div><div><b>ZAYROVI Works</b><small data-t="brandSub">Business Suite</small></div></div>
+    <nav id="nav"></nav>
+    <div class="foot"><div class="av" style="background:var(--orange);color:#5B3B00">RA</div><div><b>Rania Aouini</b><small data-t="role">Administratrice</small></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="search">Rechercher ici…</span></div>
+      <div class="topright">
+        <div class="lang"><button class="on" data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+        <button class="mode" id="modeBtn">🌙</button>
+        <button class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></button>
+        <div class="uchip"><div class="av">RA</div><div><b>Rania Aouini</b><small data-t="role2">Administrateur</small></div></div>
+      </div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<div class="drawer" id="drawer"><div class="panel" id="drawerBody"></div></div>
+<div class="palette" id="palette"><div class="box"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pinput" placeholder="Aller au système / action…"><kbd style="font-size:10px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)">ESC</kbd></div><div class="plist" id="plist"></div></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ═══════════ i18n ═══════════ */
+const T={
+fr:{brandSub:"Business Suite",role:"Administratrice",role2:"Administrateur",search:"Rechercher ici…",soon:"Bientôt",viewAll:"Tout voir →",export:"Exporter",new:"Nouveau",
+nav:[["PILOTAGE",[["dashboard","Vue d'ensemble"],["control","Contrôle"]]],["OPÉRATIONS",[["orders","Commerce & commandes"],["finance","Finance"],["catalogue","Catalogue"],["inventory","Stock"],["purchasing","Achats"],["logistics","Logistique"]]],["RELATIONS",[["crm","CRM & support"],["discovery","Découverte"],["aywebs","AYWEBS Ops"]]],["CONTENU",[["cms","CMS & magazine"]]],["FUTUR",[["merchant","Marchands"],["ads","Publicité"]]],["SYSTÈME",[["intelligence","Intelligence"],["admin","Administration"],["platform","Plateforme"]]]],
+crumbs:{dashboard:["Tableaux de bord","Vue d'ensemble"],control:["Systèmes","Contrôle"],orders:["Opérations","Commerce & commandes"],finance:["Opérations","Finance"],catalogue:["Opérations","Catalogue"],inventory:["Opérations","Stock"],purchasing:["Opérations","Achats"],logistics:["Opérations","Logistique"],crm:["Relations","CRM & support"],discovery:["Relations","Découverte"],aywebs:["Relations","AYWEBS Ops"],cms:["Contenu","CMS & magazine"],merchant:["Futur","Marchands"],ads:["Futur","Publicité"],intelligence:["Système","Intelligence"],admin:["Système","Administration"],platform:["Système","Plateforme"]},
+titles:{dashboard:"Tableau de bord",control:"Contrôle — lecture exécutive",orders:"Commerce & commandes",finance:"Finance",catalogue:"Catalogue",inventory:"Stock",purchasing:"Achats & fournisseurs",logistics:"Logistique",crm:"CRM & support",discovery:"Découverte",aywebs:"AYWEBS Ops",cms:"CMS & magazine",merchant:"Marchands — futur (D07)",ads:"Publicité — futur (D08)",intelligence:"Intelligence",admin:"Administration",platform:"Plateforme"},
+honest:"Frontières honnêtes",honestD:"Merchant Ops & Ads Ops restent des cadres futurs (D07/D08) — ZPIC planifié, ZDRE non trouvé. Aucune donnée inventée.",
+k1:"Commandes du jour",k2:"Encaissé aujourd'hui",k3:"Stock critique",k4:"Tickets support",vsY:"vs hier",refs:"réf.",reorder:"À réapprovisionner",newT:"nouveaux aujourd'hui",chartTitle:"Analytique des ventes",pYear:"Année",qTitle:"Files du jour",q1:"Acomptes à vérifier",q1s:"Commerce — décision du propriétaire",q2:"Arrivages à valider",q2s:"Logistique — documents et classification",q3:"Colis en transit",q3s:"Suivi — l'état ≠ paiement",q4:"Tickets support",q4s:"CRM — première réponse sous 4h",ordersTitle:"Commandes récentes",donutTitle:"Statut des commandes",thisMonth:"ce mois",d1:"Confirmées",d2:"En préparation",d3:"En attente",thRef:"Référence",thClient:"Client",thAmount:"Montant",thStatus:"Statut",thDeliv:"Livraison",sWait:"Acompte à vérifier",sShip:"Expédiée",sNo:"Annulée",fAll:"Toutes",fSearch:"Filtrer…",newOrder:"Commande",oDeposit:"Acompte",oBalance:"Solde restant",oK1:"Commandes ce mois",oK2:"À vérifier",oK2s:"preuves de paiement",oK3:"En livraison",oK4:"CA du mois",dProof:"Preuve de paiement",dProofD:"Justificatif joint par le client — la vérification reste réservée au titulaire du droit.",dVerify:"Vérifier le versement",dAsk:"Demander une correction",dTimeline:"Chronologie",dT1:"Commande créée",dT2:"Acompte déclaré",dT3:"Livraison prévue",dNote:"Prototypage design — aucune écriture réelle n'est exécutée.",invCount:"Lancer un inventaire",iK1:"Quantités détenues",iK2:"Réservations",iK3:"Sous le seuil",iK3s:"2 réf.",iK4:"Inventaires ouverts",iLedger:"Registre des quantités",iProd:"Produit",iOwned:"Détenu",iRes:"Réservé",iAvail:"Disponible",iLow:"Sous seuil",iOk:"OK",iMoves:"Mouvements",iM1:"Entrées aujourd'hui",iM1s:"réceptions et retours",iM2:"Sorties aujourd'hui",iM2s:"expéditions et pertes",iM3:"Ajustements",iM3s:"à justifier par motif",iCount:"Inventaire en cours",iCountD:"CNT-018 — brouillon, saisie partielle",iCounting:"En comptage",newProduct:"Produit",cK1:"Définitions produit",cK2:"Catégories",cK3:"Marques",cK4:"Fiches incomplètes",cK4s:"à compléter",cProds:"Définitions récentes",cCat:"Catégorie",cCompl:"Complétude",cHubs:"Ateliers du catalogue",cCats:"Catégories & taxonomie",cCatsD:"Arborescence canonique des familles produits.",cBrands:"Marques",cBrandsD:"Identités de marque et rattachements.",cVar:"Matrice variantes",cVarD:"Tailles, couleurs et combinaisons.",newPO:"Ordre d'achat",pK1:"Fournisseurs actifs",pK2:"Ordres en cours",pK3:"Réceptions partielles",pK4:"Engagé ce mois",pOrders:"Ordres d'achat récents",pSup:"Fournisseur",pRecv:"Réceptionné",pNote:"Coordination Inventory",pNoteD:"La réception marchandises ne crée pas automatiquement un mouvement de stock validé — coordination indépendante.",lArr:"Arrivages & documents",lArrQ:"À valider",lArrQs:"revue et classification",lDoc:"Documents manquants",lDocS:"à réclamer au fournisseur",lCls:"Classés aujourd'hui",lClsS:"traités",lGuard:"Garde-fou",lGuardD:"L'arrivage n'est pas une réception de stock automatique — chaque côté reste maître de son état.",lDeliv:"Livraisons clients",lTransit:"En transit",lTransitS:"suivi transporteur",lOut:"En livraison",lOutS:"dernier kilomètre",lDone:"Livrées (30 j)",lDoneS:"clôturées",lTrack:"suivi portée",lTrackOk:"dernier événement",newParty:"Fiche",rK1:"Fiches relations",rK2:"Tickets ouverts",rK3:"Tâches en retard",rK4:"Réponse à temps",rParties:"Fiches récentes",rName:"Nom",rType:"Type",rOpen:"Dossiers ouverts",rOpenN:"ouverts",rClear:"À jour",rTickets:"Support",rOpenT:"Tickets ouverts",rOpenTs:"première réponse sous 4h",rOver:"Hors délai",rOverS:"escalade conseillée",rResolved:"Résolus (30 j)",rResolvedS:"clôturés",rGuard:"Garde-fou DEC-020",rGuardD:"Jamais de fusion automatique par numéro de téléphone — les liens sont explicites.",fK1:"Encaissé confirmé",fK2:"Preuves à vérifier",fK3:"Acomptes du jour",fK4:"Reste à encaisser",fTabs:"Opérations — registre",fT1:"Registre",fT2:"Cartes cadeaux",fT3:"Rapprochement",fOp:"Opération",fColl:"Encaissement",fVerified:"Vérifié",fProof:"Preuve attendue",fRefund:"Remboursement",fPending:"Décision",fGuard:"Garde-fou",fGuardD:"L'acompte confirmé n'est pas un paiement intégral — chaque fait reste distinct.",newArt:"Article",mNews:"Zayrovi News",mNewsD:"Sala rédactionnel officiel et dépêches.",mMag:"Majallati",mMagD:"Magazine, brouillons et agent éditorial.",mStories:"Stories officielles",mStoriesD:"Séquences éphémères de la marque.",mHero:"Hero & accueil",mHeroD:"Cartes de mise en avant et carrousel.",mSocial:"Social & Reels",mSocialD:"Publication multi-surfaces et commerce social.",mArrPub:"Arrivages publiés",mArrPubD:"Contenu public lié aux arrivages et promotions.",ctlHero:"Lecture exécutive — aucune écriture ici",ctlHeroD:"Control agrège les files du jour et renvoie vers les systèmes propriétaires (D01).",ctlSys:"Les seize systèmes",ctlSysD:"Chaque vignette ouvre l'écran propriétaire — rien n'est dupliqué ici.",newUser:"Utilisateur",aUsers:"Comptes & rôles",aName:"Nom",aRole:"Rôle",aAudit:"Journal d'accès",aA1:"a vérifié l'acompte de",aA2:"a validé l'arrivage",aA3:"a exporté le rapport financier",aA4:"a répondu au ticket",discD:"Registre des sources et des marchés, moteurs de recherche — chaque moteur garde son onglet et son exécution.",discS:"Sources",discSd:"Registre des sources documentées.",discM:"Marchés",discMd:"Marchés cibles et observations.",discL:"Lens Lab",discLd:"Laboratoire de reconnaissance image.",discAI:"Découverte IA",discAId:"Vues partielles assistées.",aywT:"Bureau d'exécution AYWEBS",aywD:"Capture, revue d'achat, exceptions — l'API existe plus largement que l'UI.",aywQ:"File d'achats",aywQd:"Commandes payées à acheter chez le marchand.",aywS:"Magasins & capture",aywSd:"Comparaison instruction/capture.",aywE:"Exceptions",aywEd:"Bloqueurs et issues incertaines.",aywH:"Santé & capture",aywHd:"Diagnostic des captures.",intT:"Parapluie données & intelligence",intD:"Projections ≠ vérité transactionnelle — chaque métrique reste dans son écran propriétaire.",intL:"Lens Lab",intLd:"Reconnaissance et essais.",intD2:"Découverte IA",intD2d:"Vues partielles.",intA:"Assistant",intAd:"Support assisté par IA.",intR:"Rapports",intRd:"Analytics — réutilisé en lien, propriété Finance.",intNote:"ZPIC (SYS21) est documenté/planifié ; ZDRE (SYS22) non trouvé dans l'audit borné — aucun n'est présenté comme implémenté.",plaT:"Exploitation plateforme",plaD:"Services techniques partagés — l'accès technique n'est pas une autorité financière.",plaM:"Métriques /ops/metrics",plaMd:"Valeurs telles que servies par la plateforme.",plaE:"Événements ERP",plaEd:"Best effort — pas un outbox fiable.",plaS:"Environnement & modules",plaSd:"Réglages et centre des modules.",plaA:"Journal d'audit",plaAd:"Trace des accès.",plaNote:"Les callbacks ne sont pas un outbox fiable — le multi-instance n'est pas actif par défaut.",merT:"Cadre conceptuel — modèle marchand non approuvé",merD:"Onboarding, KYB, commissions, payouts, location d'espace : NON approuvés — rien n'existe côté serveur. Aucun bouton factice n'est simulé ici.",merQ1:"Titularité & identité du marchand",merQ2:"Droits de contribution catalogue",merQ3:"Commissions, payouts et settlement",adsT:"Cadre conceptuel — plateforme publicitaire non approuvée",adsD:"Comptes publicitaires, budgets, facturation, consentement d'audience, diffusion : NON approuvés — aucun API connecté.",adsQ1:"Propriété de compte & consentement",adsQ2:"Budget, dépense et facturation",adsQ3:"Mesure & attribution",bDecisions:"Décisions ouvertes qui bloquent ce système",bOwner:"Décision du propriétaire requise",
+simT:"Simulation — aucune écriture réelle",simD:"Prototypage design ZAYROVI Works : la fonction réelle reste dans le système propriétaire.",pNew:"Nouvelle commande",pDark:"Basculer le thème sombre",cTabContacts:"Contacts",cTabActs:"Activités",cTabTasks:"Tâches",cTabIssues:"Incidents",cPrim:"contact principal",cLink:"Référence commerciale liée",cLinkN:"Lien explicite (DEC-020) — jamais de fusion automatique par téléphone.",cA1:"Appel de suivi enregistré",cA2:"Devis envoyé et signé",cT1:"Relancer le devis #D-209",cT1s:"échéance demain — retard calculé",cT2:"Préparer l'expédition CMD-2409",cT2s:"planifiée — propriétaire Commerce",cI1:"Attente pièce du transporteur",cI2:"Résolus cette semaine",cI2s:"clôturés avec traçabilité"},
+en:{brandSub:"Business Suite",role:"Administrator",role2:"Administrator",search:"Search here…",soon:"Soon",viewAll:"View all →",export:"Export",new:"New",
+nav:[["PILOTING",[["dashboard","Overview"],["control","Control"]]],["OPERATIONS",[["orders","Commerce & orders"],["finance","Finance"],["catalogue","Catalogue"],["inventory","Inventory"],["purchasing","Purchasing"],["logistics","Logistics"]]],["RELATIONS",[["crm","CRM & support"],["discovery","Discovery"],["aywebs","AYWEBS Ops"]]],["CONTENT",[["cms","CMS & magazine"]]],["FUTURE",[["merchant","Merchant Ops"],["ads","Ads Ops"]]],["SYSTEM",[["intelligence","Intelligence"],["admin","Administration"],["platform","Platform"]]]],
+crumbs:{dashboard:["Dashboards","Overview"],control:["Systems","Control"],orders:["Operations","Commerce & orders"],finance:["Operations","Finance"],catalogue:["Operations","Catalogue"],inventory:["Operations","Inventory"],purchasing:["Operations","Purchasing"],logistics:["Operations","Logistics"],crm:["Relations","CRM & support"],discovery:["Relations","Discovery"],aywebs:["Relations","AYWEBS Ops"],cms:["Content","CMS & magazine"],merchant:["Future","Merchant Ops"],ads:["Future","Ads Ops"],intelligence:["System","Intelligence"],admin:["System","Administration"],platform:["System","Platform"]},
+titles:{dashboard:"Dashboard",control:"Control — executive read-only",orders:"Commerce & orders",finance:"Finance",catalogue:"Catalogue",inventory:"Inventory",purchasing:"Purchasing & suppliers",logistics:"Logistics",crm:"CRM & support",discovery:"Discovery",aywebs:"AYWEBS Ops",cms:"CMS & magazine",merchant:"Merchant Ops — future (D07)",ads:"Ads Ops — future (D08)",intelligence:"Intelligence",admin:"Administration",platform:"Platform"},
+honest:"Honest boundaries",honestD:"Merchant Ops & Ads Ops remain future frameworks (D07/D08) — ZPIC planned, ZDRE not found. No invented data.",
+k1:"Orders today",k2:"Collected today",k3:"Critical stock",k4:"Support tickets",vsY:"vs yesterday",refs:"items",reorder:"Reorder needed",newT:"new today",chartTitle:"Sales analytics",pYear:"Year",qTitle:"Today's queues",q1:"Deposits to verify",q1s:"Commerce — owner decision",q2:"Arrivals to review",q2s:"Logistics — documents & classification",q3:"Parcels in transit",q3s:"Tracking — state ≠ payment",q4:"Support tickets",q4s:"CRM — first reply within 4h",ordersTitle:"Recent orders",donutTitle:"Order status",thisMonth:"this month",d1:"Confirmed",d2:"Preparing",d3:"Pending",thRef:"Reference",thClient:"Client",thAmount:"Amount",thStatus:"Status",thDeliv:"Delivery",sWait:"Deposit to verify",sShip:"Shipped",sNo:"Cancelled",fAll:"All",fSearch:"Filter…",newOrder:"Order",oDeposit:"Deposit",oBalance:"Remaining balance",oK1:"Orders this month",oK2:"To verify",oK2s:"payment proofs",oK3:"Out for delivery",oK4:"Monthly revenue",dProof:"Payment proof",dProofD:"Document uploaded by the client — verification stays with the permission holder.",dVerify:"Verify payment",dAsk:"Request correction",dTimeline:"Timeline",dT1:"Order created",dT2:"Deposit declared",dT3:"Delivery expected",dNote:"Design prototype — no real write is executed.",invCount:"Start a stocktake",iK1:"Owned quantities",iK2:"Reservations",iK3:"Below threshold",iK3s:"2 items",iK4:"Open stocktakes",iLedger:"Quantity ledger",iProd:"Product",iOwned:"Owned",iRes:"Reserved",iAvail:"Available",iLow:"Low",iOk:"OK",iMoves:"Movements",iM1:"Inbound today",iM1s:"receipts and returns",iM2:"Outbound today",iM2s:"shipments and losses",iM3:"Adjustments",iM3s:"reason must be stated",iCount:"Stocktake in progress",iCountD:"CNT-018 — draft, partial entry",iCounting:"Counting",newProduct:"Product",cK1:"Product definitions",cK2:"Categories",cK3:"Brands",cK4:"Incomplete records",cK4s:"to complete",cProds:"Recent definitions",cCat:"Category",cCompl:"Completeness",cHubs:"Catalogue studios",cCats:"Categories & taxonomy",cCatsD:"Canonical tree of product families.",cBrands:"Brands",cBrandsD:"Brand identities and attachments.",cVar:"Variant matrix",cVarD:"Sizes, colors and combinations.",newPO:"Purchase order",pK1:"Active suppliers",pK2:"Orders in progress",pK3:"Partial receipts",pK4:"Committed this month",pOrders:"Recent purchase orders",pSup:"Supplier",pRecv:"Received",pNote:"Inventory coordination",pNoteD:"Goods receipt does not automatically create a validated stock movement — independent coordination.",lArr:"Arrivals & documents",lArrQ:"To review",lArrQs:"review and classification",lDoc:"Missing documents",lDocS:"to request from supplier",lCls:"Classified today",lClsS:"processed",lGuard:"Guardrail",lGuardD:"An arrival is not an automatic stock receipt — each side owns its state.",lDeliv:"Customer deliveries",lTransit:"In transit",lTransitS:"carrier tracking",lOut:"Out for delivery",lOutS:"last mile",lDone:"Delivered (30 d)",lDoneS:"closed",lTrack:"tracked",lTrackOk:"latest event",newParty:"Record",rK1:"Relationship records",rK2:"Open tickets",rK3:"Late tasks",rK4:"On-time reply",rParties:"Recent records",rName:"Name",rType:"Type",rOpen:"Open cases",rOpenN:"open",rClear:"Up to date",rTickets:"Support",rOpenT:"Open tickets",rOpenTs:"first reply within 4h",rOver:"Overdue",rOverS:"escalation advised",rResolved:"Resolved (30 d)",rResolvedS:"closed",rGuard:"DEC-020 guardrail",rGuardD:"Never auto-merge by phone number — links are explicit.",fK1:"Confirmed collection",fK2:"Proofs to verify",fK3:"Deposits today",fK4:"Outstanding",fTabs:"Operations — register",fT1:"Register",fT2:"Gift cards",fT3:"Reconciliation",fOp:"Operation",fColl:"Collection",fVerified:"Verified",fProof:"Proof expected",fRefund:"Refund",fPending:"Decision",fGuard:"Guardrail",fGuardD:"A confirmed deposit is not a full payment — each fact stays distinct.",newArt:"Article",mNews:"Zayrovi News",mNewsD:"Official newsroom and dispatches.",mMag:"Majallati",mMagD:"Magazine, drafts and editorial agent.",mStories:"Official stories",mStoriesD:"Brand ephemeral sequences.",mHero:"Hero & home",mHeroD:"Feature cards and carousel.",mSocial:"Social & Reels",mSocialD:"Multi-surface publishing and social commerce.",mArrPub:"Published arrivals",mArrPubD:"Public content linked to arrivals and promotions.",ctlHero:"Executive read — no writes here",ctlHeroD:"Control aggregates today's queues and routes to owner systems (D01).",ctlSys:"The sixteen systems",ctlSysD:"Each tile opens the owner screen — nothing is duplicated here.",newUser:"User",aUsers:"Accounts & roles",aName:"Name",aRole:"Role",aAudit:"Access journal",aA1:"verified the deposit of",aA2:"validated arrival",aA3:"exported the finance report",aA4:"replied to ticket",discD:"Registry of sources and markets, search engines — each engine keeps its tab and execution.",discS:"Sources",discSd:"Registry of documented sources.",discM:"Markets",discMd:"Target markets and observations.",discL:"Lens Lab",discLd:"Image recognition laboratory.",discAI:"AI discovery",discAId:"Assisted partial views.",aywT:"AYWEBS execution desk",aywD:"Capture, purchase review, exceptions — the API is wider than the UI.",aywQ:"Purchase queue",aywQd:"Paid orders to buy at the merchant.",aywS:"Stores & capture",aywSd:"Instruction/capture comparison.",aywE:"Exceptions",aywEd:"Blockers and uncertain outcomes.",aywH:"Health & capture",aywHd:"Capture diagnostics.",intT:"Data & intelligence umbrella",intD:"Projections ≠ transactional truth — each metric stays in its owner screen.",intL:"Lens Lab",intLd:"Recognition and trials.",intD2:"AI discovery",intD2d:"Partial views.",intA:"Assistant",intAd:"AI-assisted support.",intR:"Reports",intRd:"Analytics — reused as a link, owned by Finance.",intNote:"ZPIC (SYS21) is documented/planned; ZDRE (SYS22) not found in the bounded audit — neither is presented as implemented.",plaT:"Platform operations",plaD:"Shared technical services — technical access is not financial authority.",plaM:"Metrics /ops/metrics",plaMd:"Values as served by the platform.",plaE:"ERP events",plaEd:"Best effort — not a reliable outbox.",plaS:"Environment & modules",plaSd:"Settings and module center.",plaA:"Audit journal",plaAd:"Access trace.",plaNote:"Callbacks are not a reliable outbox — multi-instance is not active by default.",merT:"Conceptual framework — merchant model not approved",merD:"Onboarding, KYB, commissions, payouts, space rental: NOT approved — nothing exists server-side. No fake button is simulated here.",merQ1:"Merchant tenancy & identity",merQ2:"Catalogue contribution rights",merQ3:"Commissions, payouts & settlement",adsT:"Conceptual framework — advertising platform not approved",adsD:"Ad accounts, budgets, billing, audience consent, delivery: NOT approved — no API connected.",adsQ1:"Account ownership & consent",adsQ2:"Budget, spend & billing",adsQ3:"Measurement & attribution",bDecisions:"Open decisions blocking this system",bOwner:"Owner decision required",
+simT:"Simulation — no real write",simD:"ZAYROVI Works design prototype: the real function stays in the owner system.",pNew:"New order",pDark:"Toggle dark theme",cTabContacts:"Contacts",cTabActs:"Activities",cTabTasks:"Tasks",cTabIssues:"Issues",cPrim:"primary contact",cLink:"Linked commercial reference",cLinkN:"Explicit link (DEC-020) — never automatic phone merging.",cA1:"Follow-up call logged",cA2:"Quote sent and signed",cT1:"Follow up on quote #D-209",cT1s:"due tomorrow — lateness computed",cT2:"Prepare shipment CMD-2409",cT2s:"scheduled — Commerce owns it",cI1:"Waiting for carrier document",cI2:"Resolved this week",cI2s:"closed with traceability"}
+};
+const ICON={dashboard:'M3 12h4l3-8 4 16 3-8h4',control:'M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5',orders:'M6 7h12l1.5 12.5h-15L6 7Z',finance:'M12 7v10M7 10h10',catalogue:'M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z',inventory:'M3 7h11v10H3zM14 10h4l3 3v4h-7',purchasing:'M4 5h16v14H4zM4 9h16',logistics:'M3 7h11v10H3zM14 10h4l3 3v4h-7',crm:'M16 11a4 4 0 1 0-8 0M2 21v-1a7 7 0 0 1 14 0',discovery:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm10 16-4-4',aywebs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0c3 3 3 17 0 20',cms:'M4 5h16v14H4zM4 9h16',merchant:'M16 11a4 4 0 1 0-8 0M2 21v-1a7 7 0 0 1 14 0',ads:'M4 20 20 4M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm8 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z',intelligence:'M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',admin:'M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z',platform:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.5 4a8.5 8.5 0 0 1-.4 2l2 1.5-2 3.5-2.3-.9a8.5 8.5 0 0 1-1.7 1l-.3 2.4h-4l-.3-2.4a8.5 8.5 0 0 1-1.7-1l-2.3.9-2-3.5 2-1.5a8.5 8.5 0 0 1 0-4l-2-1.5 2-3.5 2.3.9a8.5 8.5 0 0 1 1.7-1l.3-2.4h4l.3 2.4a8.5 8.5 0 0 1 1.7 1l2.3-.9 2 3.5-2 1.5c.26.65.4 1.32.4 2Z'};
+
+/* ═══════════ data ═══════════ */
+const ORDERS=[
+ {ref:'CMD-2412',client:'Mednis SARL',amount:'1 240,00 €',st:'ok',stL:{fr:'Confirmée',en:'Confirmed'},del:{fr:'En préparation',en:'Preparing'},dep:'40%',bal:'744,00 €'},
+ {ref:'CMD-2411',client:'Sofia Ben Ammar',amount:'316,50 €',st:'wait',stL:{fr:'Acompte à vérifier',en:'Deposit to verify'},del:{fr:'En transit',en:'In transit'},dep:'30%',bal:'221,55 €'},
+ {ref:'CMD-2410',client:'Atelier Zaytouna',amount:'892,00 €',st:'ship',stL:{fr:'Expédiée',en:'Shipped'},del:{fr:'En livraison',en:'Out for delivery'},dep:'100%',bal:'0,00 €'},
+ {ref:'CMD-2409',client:'Yassine Trabelsi',amount:'148,90 €',st:'ok',stL:{fr:'Confirmée',en:'Confirmed'},del:{fr:'En préparation',en:'Preparing'},dep:'40%',bal:'89,34 €'},
+ {ref:'CMD-2408',client:'Nour Trading',amount:'2 030,00 €',st:'no',stL:{fr:'Annulée',en:'Cancelled'},del:{fr:'—',en:'—'},dep:'0%',bal:'—'},
+ {ref:'CMD-2407',client:'Chirurgicaux Est',amount:'4 118,00 €',st:'ok',stL:{fr:'Confirmée',en:'Confirmed'},del:{fr:'En préparation',en:'Preparing'},dep:'40%',bal:'2 470,80 €'},
+ {ref:'CMD-2406',client:'Lina Mansour',amount:'96,00 €',st:'wait',stL:{fr:'Acompte à vérifier',en:'Deposit to verify'},del:{fr:'—',en:'—'},dep:'30%',bal:'67,20 €'}];
+const STOCK=[
+ {ref:'PRD-1024',name:{fr:'Huile d\u2019olive extra 1L',en:'Extra olive oil 1L'},owned:240,res:38,avail:202,min:100},
+ {ref:'PRD-1025',name:{fr:'Dattes Deglet Nour 500g',en:'Deglet Nour dates 500g'},owned:86,res:12,avail:74,min:100},
+ {ref:'PRD-1026',name:{fr:'Savon artisanal lot de 6',en:'Artisanal soap ×6'},owned:512,res:64,avail:448,min:150},
+ {ref:'PRD-1027',name:{fr:'Thé vert Menthe 200g',en:'Green mint tea 200g'},owned:44,res:20,avail:24,min:60},
+ {ref:'PRD-1028',name:{fr:'Panier cadeau Prestige',en:'Prestige gift basket'},owned:120,res:31,avail:89,min:50}];
+const PO=[
+ {ref:'PO-0341',sup:{fr:'Fournisseur Sfax Agro',en:'Sfax Agro Supplier'},amount:'3 480,00 €',st:'info',stL:{fr:'Reception partielle',en:'Partial receipt'},got:'60%'},
+ {ref:'PO-0340',sup:{fr:'Import Tunis Textile',en:'Tunis Textile Import'},amount:'1 930,00 €',st:'ok',stL:{fr:'Reçu',en:'Received'},got:'100%'},
+ {ref:'PO-0339',sup:{fr:'Emballages Med Nine',en:'Med Nine Packaging'},amount:'640,00 €',st:'wait',stL:{fr:'En attente',en:'Awaiting'},got:'0%'}];
+const PARTIES=[
+ {ref:'PTY-2041',name:'Mednis SARL',type:{fr:'Entreprise',en:'Company'},open:2,last:{fr:'il y a 2 h',en:'2 h ago'}},
+ {ref:'PTY-2040',name:'Sofia Ben Ammar',type:{fr:'Particulier',en:'Individual'},open:1,last:{fr:'il y a 4 h',en:'4 h ago'}},
+ {ref:'PTY-2039',name:'Atelier Zaytouna',type:{fr:'Entreprise',en:'Company'},open:0,last:{fr:'hier',en:'yesterday'}}];
+const USERS=[
+ {name:'Rania Aouini',role:{fr:'Administratrice',en:'Administrator'},st:'ok',stL:{fr:'Active',en:'Active'}},
+ {name:'Mehdi Belhaj',role:{fr:'Opérateur commerce',en:'Commerce operator'},st:'ok',stL:{fr:'Actif',en:'Active'}},
+ {name:'Sarra Louati',role:{fr:'Gestionnaire stock',en:'Stock manager'},st:'info',stL:{fr:'Nouveau',en:'New'}},
+ {name:'Karim Ayari',role:{fr:'Support',en:'Support'},st:'wait',stL:{fr:'Invité',en:'Invited'}}];
+
+/* ═══════════ helpers ═══════════ */
+let lang='fr',view='dashboard';
+const t=(o)=>o&&o[lang]!==undefined?o[lang]:o;
+const chip=(st,label)=>`<span class="pillst ${st}"><i></i>${label}</span>`;
+const kpi=(lbl,ico,color,num,delta)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px"><span class="lbl">${lbl}</span><span class="ico" style="color:${color};border-color:currentColor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${ico}"/></svg></span></div><div class="num">${num}</div>${delta?`<div class="delta">${delta}</div>`:''}</div>`;
+const qrow=(cnt,cls,label,sub)=>`<div class="qrow"><div class="cnt ${cls}">${cnt}</div><div><b>${label}</b><small>${sub}</small></div><span class="go">›</span></div>`;
+const crumb=(v)=>{const c=T[lang].crumbs[v];return `<span class="path">${c[0]} / <b>${c[1]}</b></span>`;};
+const head=(v,btns)=>`<div class="crumbs"><h2>${T[lang].titles[v]}</h2><div style="display:flex;gap:14px;align-items:center">${crumb(v)}<div class="actions">${btns||''}</div></div></div>`;
+const honest=`<div class="app-foot"><span class="honest">${T[lang].honest}</span><span>${T[lang].honestD}</span></div>`;
+
+/* ═══════════ views ═══════════ */
+const V={};
+
+V.dashboard=()=>`
+${head('dashboard',`<button class="btn gh">${T[lang].export}</button><button class="btn pri">+ ${T[lang].new}</button>`)}
+<div class="grid g-kpi">
+${kpi(T[lang].k1,ICON.orders,'var(--peri)','24','<span class="chg up">+8%</span> '+T[lang].vsY)}
+${kpi(T[lang].k2,ICON.finance,'var(--green)','12 480 <small>€</small>','<span class="chg up">+3,2%</span> '+T[lang].vsY)}
+${kpi(T[lang].k3,ICON.catalogue,'var(--orange)','7 <small>'+T[lang].refs+'</small>','<span class="chg warn">'+T[lang].reorder+'</span>')}
+${kpi(T[lang].k4,ICON.crm,'var(--blue)','12','<span class="chg down">3</span> '+T[lang].newT)}
+</div>
+<div class="grid g-2">
+<div class="card"><div class="phead"><h3>${T[lang].chartTitle}</h3><div class="lang" style="padding:2px"><button class="on" style="font-size:10px;padding:4px 11px">${T[lang].pYear}</button></div></div>
+<svg viewBox="0 0 640 220" width="100%" height="220">
+<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A88F2" stop-opacity=".32"/><stop offset="1" stop-color="#8A88F2" stop-opacity="0"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BC7A8" stop-opacity=".3"/><stop offset="1" stop-color="#2BC7A8" stop-opacity="0"/></linearGradient></defs>
+<g stroke="var(--line)"><line x1="0" y1="35" x2="640" y2="35"/><line x1="0" y1="85" x2="640" y2="85"/><line x1="0" y1="135" x2="640" y2="135"/><line x1="0" y1="185" x2="640" y2="185"/></g>
+<path d="M20,175 C60,163 90,170 120,148 C150,128 180,138 210,120 C240,106 270,114 300,94 C330,78 360,86 390,68 C420,52 450,60 480,44 C510,30 545,36 570,24 C590,15 610,18 622,14" fill="none" stroke="#8A88F2" stroke-width="3" stroke-linecap="round"/>
+<path d="M20,175 C60,163 90,170 120,148 C150,128 180,138 210,120 C240,106 270,114 300,94 C330,78 360,86 390,68 C420,52 450,60 480,44 C510,30 545,36 570,24 C590,15 610,18 622,14 L622,210 L20,210 Z" fill="url(#gp)"/>
+<path d="M20,192 C65,184 95,188 125,174 C160,160 190,168 220,154 C255,142 285,150 315,138 C350,126 380,134 410,120 C445,108 475,114 505,102 C540,90 570,94 622,84" fill="none" stroke="#2BC7A8" stroke-width="3" stroke-linecap="round"/>
+<path d="M20,192 C65,184 95,188 125,174 C160,160 190,168 220,154 C255,142 285,150 315,138 C350,126 380,134 410,120 C445,108 475,114 505,102 C540,90 570,94 622,84 L622,210 L20,210 Z" fill="url(#gt)"/>
+<g fill="#fff" stroke="#8A88F2" stroke-width="2.5"><circle cx="120" cy="148" r="4"/><circle cx="300" cy="94" r="4"/><circle cx="480" cy="44" r="4"/></g>
+<g fill="#fff" stroke="#2BC7A8" stroke-width="2.5"><circle cx="220" cy="154" r="4"/><circle cx="410" cy="120" r="4"/><circle cx="622" cy="84" r="4"/></g>
+<g fill="var(--faint)" font-size="10.5" text-anchor="middle"><text x="40" y="206">Jan</text><text x="140" y="206">Mar</text><text x="240" y="206">Mai</text><text x="340" y="206">Juil</text><text x="440" y="206">Sep</text><text x="540" y="206">Nov</text></g></svg></div>
+<div class="card"><div class="phead"><h3>${T[lang].qTitle}</h3><a href="#" onclick="go('orders')">${T[lang].viewAll}</a></div>
+${qrow(5,'c1',T[lang].q1,T[lang].q1s)}${qrow(3,'c2',T[lang].q2,T[lang].q2s)}${qrow(9,'c3',T[lang].q3,T[lang].q3s)}${qrow(12,'c4',T[lang].q4,T[lang].q4s)}</div>
+</div>
+<div class="grid g-half">
+<div class="card"><div class="phead"><h3>${T[lang].ordersTitle}</h3><a href="#" onclick="go('orders')">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].thClient}</th><th>${T[lang].thAmount}</th><th>${T[lang].thStatus}</th></tr></thead><tbody>
+${ORDERS.slice(0,5).map(o=>`<tr class="click" onclick="openOrder('${o.ref}')"><td><span class="ref" style="font-weight:650">${o.ref}</span></td><td class="who">${o.client}</td><td class="money">${o.amount}</td><td>${chip(o.st,t(o.stL))}</td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><div class="phead"><h3>${T[lang].donutTitle}</h3></div>
+<div style="display:grid;place-items:center;position:relative;margin:4px 0">
+<svg width="160" height="160" viewBox="0 0 180 180"><circle cx="90" cy="90" r="66" fill="none" stroke="var(--line)" stroke-width="17"/>
+<circle cx="90" cy="90" r="66" fill="none" stroke="#27B187" stroke-width="17" stroke-dasharray="257 415" stroke-linecap="round" transform="rotate(-90 90 90)"/>
+<circle cx="90" cy="90" r="66" fill="none" stroke="#8A88F2" stroke-width="17" stroke-dasharray="108 415" stroke-dashoffset="-260" stroke-linecap="round" transform="rotate(-90 90 90)"/>
+<circle cx="90" cy="90" r="66" fill="none" stroke="#F5A623" stroke-width="17" stroke-dasharray="50 415" stroke-dashoffset="-371" stroke-linecap="round" transform="rotate(-90 90 90)"/></svg>
+<div style="position:absolute;text-align:center"><b style="font-size:21px">248</b><br><small style="color:var(--muted);font-size:10.5px">${T[lang].thisMonth}</small></div></div>
+<div class="drow" style="display:flex;justify-content:space-between;padding:5px 2px;font-size:12px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#27B187;margin-inline-end:7px"></i>${T[lang].d1}</span><b>62%</b></div>
+<div class="drow" style="display:flex;justify-content:space-between;padding:5px 2px;font-size:12px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#8A88F2;margin-inline-end:7px"></i>${T[lang].d2}</span><b>26%</b></div>
+<div class="drow" style="display:flex;justify-content:space-between;padding:5px 2px;font-size:12px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#F5A623;margin-inline-end:7px"></i>${T[lang].d3}</span><b>12%</b></div></div>
+</div>${honest}`;
+
+V.orders=()=>{
+ const chips=[['all',T[lang].fAll,ORDERS.length],['ok',T[lang].d1,ORDERS.filter(o=>o.st==='ok').length],['wait',T[lang].sWait,ORDERS.filter(o=>o.st==='wait').length],['ship',T[lang].sShip,ORDERS.filter(o=>o.st==='ship').length],['no',T[lang].sNo,ORDERS.filter(o=>o.st==='no').length]];
+ return `
+${head('orders',`<button class="btn gh">${T[lang].export}</button><button class="btn pri">+ ${T[lang].newOrder}</button>`)}
+<div class="grid g-kpi" style="grid-template-columns:repeat(4,1fr)">
+${kpi(T[lang].oK1,ICON.orders,'var(--peri)','248','')}${kpi(T[lang].oK2,ICON.finance,'var(--orange)','$5','<span class="chg warn">'+T[lang].oK2s+'</span>')}
+${kpi(T[lang].oK3,ICON.logistics,'var(--blue)','9','')}${kpi(T[lang].oK4,ICON.finance,'var(--green)','45 280 <small>€</small>','')}</div>
+<div class="chips" id="ochips">${chips.map(([k,l,n],i)=>`<button class="chip${i===0?' on':''}" data-f="${k}">${l} <b>${n}</b></button>`).join('')}</div>
+<div class="card"><div class="phead"><h3>${T[lang].ordersTitle}</h3><input placeholder="${T[lang].fSearch}" style="max-width:220px" oninput="filterOrders(this.value)"></div>
+<table id="otable"><thead><tr><th class="sortable" onclick="setSort('ref')">${T[lang].thRef} <span class="arr">${sortState.k==='ref'?(sortState.dir>0?'▲':'▼'):''}</span></th><th>${T[lang].thClient}</th><th class="sortable" onclick="setSort('amount')">${T[lang].thAmount} <span class="arr">${sortState.k==='amount'?(sortState.dir>0?'▲':'▼'):''}</span></th><th>${T[lang].oDeposit}</th><th>${T[lang].thStatus}</th><th>${T[lang].thDeliv}</th></tr></thead><tbody>
+${sortedOrders().map(o=>`<tr class="click orow" data-st="${o.st}" onclick="openOrder('${o.ref}')"><td style="font-weight:650">${o.ref}</td><td class="who">${o.client}</td><td class="money">${o.amount}</td><td><div class="bar" style="width:70px"><i style="width:${o.dep};background:${o.dep==='100%'?'var(--green)':'var(--peri)'}"></i></div><small style="color:var(--faint);font-size:10px">${o.dep}</small></td><td>${chip(o.st,t(o.stL))}</td><td class="who">${t(o.del)}</td></tr>`).join('')}
+</tbody></table></div>${honest}`;};
+
+V.inventory=()=>`
+${head('inventory',`<button class="btn gh">${T[lang].export}</button><button class="btn pri">${T[lang].invCount}</button>`)}
+<div class="grid g-kpi">
+${kpi(T[lang].iK1,ICON.inventory,'var(--peri)','1 002','')}${kpi(T[lang].iK2,ICON.inventory,'var(--blue)','165','')}
+${kpi(T[lang].iK3,ICON.catalogue,'var(--orange)','2','<span class="chg warn">'+T[lang].iK3s+'</span>')}${kpi(T[lang].iK4,ICON.purchasing,'var(--green)','3','')}</div>
+<div class="grid g-2">
+<div class="card"><div class="phead"><h3>${T[lang].iLedger}</h3><a href="#">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].iProd}</th><th>${T[lang].iOwned}</th><th>${T[lang].iRes}</th><th>${T[lang].iAvail}</th><th></th></tr></thead><tbody>
+${STOCK.map(s=>{const low=s.avail<s.min;return `<tr><td style="font-weight:650">${s.ref}</td><td>${t(s.name)}</td><td class="money">${s.owned}</td><td>${s.res}</td><td class="money" style="color:${low?'var(--red)':'var(--green)'}">${s.avail}</td><td>${low?chip('no',T[lang].iLow):chip('ok',T[lang].iOk)}</td></tr>`;}).join('')}
+</tbody></table></div>
+<div class="card"><div class="phead"><h3>${T[lang].iMoves}</h3><a href="#">${T[lang].viewAll}</a></div>
+${qrow(24,'c4',T[lang].iM1,T[lang].iM1s)}${qrow(6,'c2',T[lang].iM2,T[lang].iM2s)}${qrow(2,'c1',T[lang].iM3,T[lang].iM3s)}
+<div class="block" style="margin-top:14px"><div class="bt">${T[lang].iCount}</div><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">CNT-018</b><br><small style="color:var(--muted);font-size:11px">${T[lang].iCountD}</small></div>${chip('wait',T[lang].iCounting)}</div></div></div>
+</div>${honest}`;
+
+V.catalogue=()=>`
+${head('catalogue',`<button class="btn pri">+ ${T[lang].newProduct}</button>`)}
+<div class="grid g-kpi">
+${kpi(T[lang].cK1,ICON.catalogue,'var(--peri)','186','')}${kpi(T[lang].cK2,ICON.catalogue,'var(--blue)','24','')}
+${kpi(T[lang].cK3,ICON.catalogue,'var(--green)','42','')}${kpi(T[lang].cK4,ICON.catalogue,'var(--orange)','9','<span class="chg warn">'+T[lang].cK4s+'</span>')}</div>
+<div class="grid g-half">
+<div class="card"><div class="phead"><h3>${T[lang].cProds}</h3><a href="#">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].iProd}</th><th>${T[lang].cCat}</th><th>${T[lang].cCompl}</th></tr></thead><tbody>
+${STOCK.map((s,i)=>`<tr><td style="font-weight:650">${s.ref}</td><td>${t(s.name)}</td><td class="who">${['Épicerie','Épicerie','Cosmétique','Boissons','Coffrets'][i]}</td><td><div class="bar" style="width:80px"><i style="width:${[92,64,100,48,76][i]}%;background:${[92,64,100,48,76][i]<60?'var(--orange)':'var(--peri)'}"></i></div></td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><div class="phead"><h3>${T[lang].cHubs}</h3></div>
+<div class="mods" style="grid-template-columns:1fr">
+<div class="mod"><div class="mh"><div class="ic" style="background:var(--peri-soft)">🗂️</div><b>${T[lang].cCats}</b></div><p>${T[lang].cCatsD}</p><a class="mlink" href="#">${T[lang].viewAll} →</a></div>
+<div class="mod"><div class="mh"><div class="ic" style="background:var(--green-soft)">🏷️</div><b>${T[lang].cBrands}</b></div><p>${T[lang].cBrandsD}</p><a class="mlink" href="#">${T[lang].viewAll} →</a></div>
+<div class="mod"><div class="mh"><div class="ic" style="background:var(--orange-soft)">📐</div><b>${T[lang].cVar}</b></div><p>${T[lang].cVarD}</p><a class="mlink" href="#">${T[lang].viewAll} →</a></div>
+</div></div></div>${honest}`;
+
+V.purchasing=()=>`
+${head('purchasing',`<button class="btn pri">+ ${T[lang].newPO}</button>`)}
+<div class="grid g-kpi">
+${kpi(T[lang].pK1,ICON.purchasing,'var(--peri)','38','')}${kpi(T[lang].pK2,ICON.purchasing,'var(--blue)','6','')}
+${kpi(T[lang].pK3,ICON.purchasing,'var(--orange)','3','')}${kpi(T[lang].pK4,ICON.finance,'var(--green)','18 640 <small>€</small>','')}</div>
+<div class="card"><div class="phead"><h3>${T[lang].pOrders}</h3><a href="#">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].pSup}</th><th>${T[lang].thAmount}</th><th>${T[lang].pRecv}</th><th>${T[lang].thStatus}</th></tr></thead><tbody>
+${PO.map(p=>`<tr><td style="font-weight:650">${p.ref}</td><td class="who">${t(p.sup)}</td><td class="money">${p.amount}</td><td><div class="bar" style="width:70px"><i style="width:${p.got};background:${p.got==='100%'?'var(--green)':'var(--peri)'}"></i></div><small style="color:var(--faint);font-size:10px">${p.got}</small></td><td>${chip(p.st,t(p.stL))}</td></tr>`).join('')}
+</tbody></table>
+<div class="block"><div class="bt">${T[lang].pNote}</div><p style="font-size:12px;color:var(--muted)">${T[lang].pNoteD}</p></div></div>${honest}`;
+
+V.logistics=()=>`
+${head('logistics')}
+<div class="grid g-half">
+<div class="card"><div class="phead"><h3>${T[lang].lArr}</h3><a href="#">${T[lang].viewAll}</a></div>
+${qrow(3,'c1',T[lang].lArrQ,T[lang].lArrQs)}${qrow(2,'c2',T[lang].lDoc,T[lang].lDocS)}${qrow(1,'c3',T[lang].lCls,T[lang].lClsS)}
+<div class="block"><div class="bt">${T[lang].lGuard}</div><p style="font-size:12px;color:var(--muted)">${T[lang].lGuardD}</p></div></div>
+<div class="card"><div class="phead"><h3>${T[lang].lDeliv}</h3><a href="#">${T[lang].viewAll}</a></div>
+${qrow(9,'c2',T[lang].lTransit,T[lang].lTransitS)}${qrow(4,'c3',T[lang].lOut,T[lang].lOutS)}${qrow(21,'c4',T[lang].lDone,T[lang].lDoneS)}
+<div class="block"><div class="bt">DHL · ${T[lang].lTrack}</div><p style="font-size:12px;color:var(--muted)">DZ-4481920-BG → ${T[lang].lTrackOk} · 03:12</p></div></div>
+</div>${honest}`;
+
+V.crm=()=>`
+${head('crm',`<button class="btn pri">+ ${T[lang].newParty}</button>`)}
+<div class="grid g-kpi">
+${kpi(T[lang].rK1,ICON.crm,'var(--peri)','412','')}${kpi(T[lang].rK2,ICON.crm,'var(--blue)','12','')}
+${kpi(T[lang].rK3,ICON.crm,'var(--orange)','7','')}${kpi(T[lang].rK4,ICON.crm,'var(--green)','94%','')}</div>
+<div class="grid g-2">
+<div class="card"><div class="phead"><h3>${T[lang].rParties}</h3><a href="#">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].rName}</th><th>${T[lang].rType}</th><th>${T[lang].rOpen}</th></tr></thead><tbody>
+${PARTIES.map(p=>`<tr class="click" onclick="openParty('${p.ref}')"><td style="font-weight:650">${p.ref}</td><td>${p.name}</td><td class="who">${t(p.type)}</td><td>${p.open?chip('wait',p.open+' '+T[lang].rOpenN):chip('ok',T[lang].rClear)}</td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><div class="phead"><h3>${T[lang].rTickets}</h3><a href="#">${T[lang].viewAll}</a></div>
+${qrow(12,'c4',T[lang].rOpenT,T[lang].rOpenTs)}${qrow(4,'c1',T[lang].rOver,T[lang].rOverS)}${qrow(38,'c3',T[lang].rResolved,T[lang].rResolvedS)}
+<div class="block"><div class="bt">${T[lang].rGuard}</div><p style="font-size:12px;color:var(--muted)">${T[lang].rGuardD}</p></div></div></div>${honest}`;
+
+V.finance=()=>`
+${head('finance')}
+<div class="grid g-kpi">
+${kpi(T[lang].fK1,ICON.finance,'var(--green)','45 280 <small>€</small>','')}${kpi(T[lang].fK2,ICON.finance,'var(--orange)','5','')}
+${kpi(T[lang].fK3,ICON.finance,'var(--blue)','12 480 <small>€</small>','')}${kpi(T[lang].fK4,ICON.finance,'var(--peri)','3 240 <small>€</small>','')}</div>
+<div class="card"><div class="phead"><h3>${T[lang].fTabs}</h3></div>
+<div class="chips">${['','on',''].map((c,i)=>`<button class="chip ${c}">${[T[lang].fT1,T[lang].fT2,T[lang].fT3][i]}</button>`).join('')}</div>
+<table><thead><tr><th>${T[lang].thRef}</th><th>${T[lang].fOp}</th><th>${T[lang].thAmount}</th><th>${T[lang].thStatus}</th></tr></thead><tbody>
+<tr><td style="font-weight:650">PAY-1182</td><td class="who">${T[lang].fColl}</td><td class="money">+744,00 €</td><td>${chip('ok',T[lang].fVerified)}</td></tr>
+<tr><td style="font-weight:650">PAY-1181</td><td class="who">${T[lang].fColl}</td><td class="money">+94,95 €</td><td>${chip('wait',T[lang].fProof)}</td></tr>
+<tr><td style="font-weight:650">REF-0092</td><td class="who">${T[lang].fRefund}</td><td class="money">-89,00 €</td><td>${chip('info',T[lang].fPending)}</td></tr>
+</tbody></table>
+<div class="block"><div class="bt">${T[lang].fGuard}</div><p style="font-size:12px;color:var(--muted)">${T[lang].fGuardD}</p></div></div>${honest}`;
+
+V.cms=()=>`
+${head('cms',`<button class="btn pri">+ ${T[lang].newArt}</button>`)}
+<div class="mods">
+${[['📰',T[lang].mNews,T[lang].mNewsD,'var(--peri-soft)'],['📚',T[lang].mMag,T[lang].mMagD,'var(--green-soft)'],['🎬',T[lang].mStories,T[lang].mStoriesD,'var(--orange-soft)'],['🖼️',T[lang].mHero,T[lang].mHeroD,'var(--blue-soft)'],['📱',T[lang].mSocial,T[lang].mSocialD,'var(--red-soft)'],['🚚',T[lang].mArrPub,T[lang].mArrPubD,'var(--peri-soft)']].map(([ic,b,d,bg])=>`<div class="mod"><div class="mh"><div class="ic" style="background:${bg}">${ic}</div><b>${b}</b></div><p>${d}</p><a class="mlink" href="#">${T[lang].viewAll} →</a></div>`).join('')}
+</div>${honest}`;
+
+V.control=()=>`
+${head('control')}
+<div class="card hero" style="padding:22px;margin-bottom:16px"><b style="font-size:16px">${T[lang].ctlHero}</b><p style="font-size:12.5px;opacity:.85;margin-top:5px">${T[lang].ctlHeroD}</p></div>
+<div class="grid g-half">
+<div class="card"><div class="phead"><h3>${T[lang].qTitle}</h3><a href="#" onclick="go('orders')">${T[lang].viewAll}</a></div>
+${qrow(5,'c1',T[lang].q1,T[lang].q1s)}${qrow(3,'c2',T[lang].q2,T[lang].q2s)}${qrow(9,'c3',T[lang].q3,T[lang].q3s)}</div>
+<div class="card"><div class="phead"><h3>${T[lang].ctlSys}</h3></div><p style="font-size:12px;color:var(--muted);line-height:1.7">${T[lang].ctlSysD}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${['Commerce','Finance','Catalogue','Stock','Achats','Logistique','CRM','CMS','Admin'].map(s=>`<span class="chip" style="cursor:default">${s}</span>`).join('')}</div></div>
+</div>${honest}`;
+
+V.admin=()=>`
+${head('admin',`<button class="btn pri">+ ${T[lang].newUser}</button>`)}
+<div class="grid g-half">
+<div class="card"><div class="phead"><h3>${T[lang].aUsers}</h3><a href="#">${T[lang].viewAll}</a></div>
+<table><thead><tr><th>${T[lang].aName}</th><th>${T[lang].aRole}</th><th>${T[lang].thStatus}</th></tr></thead><tbody>
+${USERS.map(u=>`<tr><td style="font-weight:650">${u.name}</td><td class="who">${t(u.role)}</td><td>${chip(u.st,t(u.stL))}</td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><div class="phead"><h3>${T[lang].aAudit}</h3><a href="#">${T[lang].viewAll}</a></div>
+<ul class="tl">
+<li><i style="background:var(--green)"></i><div><b>Mehdi B.</b> ${T[lang].aA1}<small>12 min — CMD-2407</small></div></li>
+<li><i style="background:var(--peri)"></i><div><b>Sarra L.</b> ${T[lang].aA2}<small>38 min — ARR-118</small></div></li>
+<li><i style="background:var(--orange)"></i><div><b>Rania A.</b> ${T[lang].aA3}<small>2 h</small></div></li>
+<li><i style="background:var(--blue)"></i><div><b>Karim A.</b> ${T[lang].aA4}<small>3 h — #482</small></div></li>
+</ul></div>
+</div>${honest}`;
+
+V.discovery=()=>hub(T[lang].titles.discovery,T[lang].discD,[['🔍',T[lang].discS,T[lang].discSd],['🗺️',T[lang].discM,T[lang].discMd],['🧪',T[lang].discL,T[lang].discLd],['🤖',T[lang].discAI,T[lang].discAId]]);
+V.aywebs=()=>hub(T[lang].aywT,T[lang].aywD,[['📥',T[lang].aywQ,T[lang].aywQd],['🏪',T[lang].aywS,T[lang].aywSd],['⚠️',T[lang].aywE,T[lang].aywEd],['🩺',T[lang].aywH,T[lang].aywHd]]);
+V.intelligence=()=>hub(T[lang].intT,T[lang].intD,[['🧪',T[lang].intL,T[lang].intLd],['🤖',T[lang].intD2,T[lang].intD2d],['💬',T[lang].intA,T[lang].intAd],['📊',T[lang].intR,T[lang].intRd]],T[lang].intNote);
+V.platform=()=>hub(T[lang].plaT,T[lang].plaD,[['📈',T[lang].plaM,T[lang].plaMd],['📡',T[lang].plaE,T[lang].plaEd],['⚙️',T[lang].plaS,T[lang].plaSd],['🧾',T[lang].plaA,T[lang].plaAd]],T[lang].plaNote);
+
+function hub(title,desc,mods,note){
+ return `${head(view)}
+<div class="card" style="margin-bottom:16px"><b style="font-size:14px">${title}</b><p style="font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.6">${desc}</p></div>
+<div class="mods">${mods.map(([ic,b,d])=>`<div class="mod"><div class="mh"><div class="ic" style="background:var(--peri-soft)">${ic}</div><b>${b}</b></div><p>${d}</p><a class="mlink" href="#">${T[lang].viewAll} →</a></div>`).join('')}</div>
+${note?`<div class="block" style="margin-top:16px"><div class="bt">${T[lang].honest}</div><p style="font-size:12px;color:var(--muted)">${note}</p></div>`:''}
+${honest}`;
+}
+
+V.merchant=()=>boundary(T[lang].merT,T[lang].merD,[T[lang].merQ1,T[lang].merQ2,T[lang].merQ3]);
+V.ads=()=>boundary(T[lang].adsT,T[lang].adsD,[T[lang].adsQ1,T[lang].adsQ2,T[lang].adsQ3]);
+function boundary(title,desc,qs){
+ return `${head(view)}
+<div class="card" style="border:1.5px dashed var(--orange);margin-bottom:16px"><b style="font-size:14px;color:#C77E14">⚠ ${title}</b><p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6">${desc}</p></div>
+<div class="card"><div class="phead"><h3>${T[lang].bDecisions}</h3></div>
+${qs.map(q=>`<div class="qrow"><div class="cnt c1">?</div><div><b>${q}</b><small>${T[lang].bOwner}</small></div><span class="go">›</span></div>`).join('')}</div>${honest}`;
+}
+
+/* ═══════════ order drawer ═══════════ */
+function openOrder(ref){
+ const o=ORDERS.find(x=>x.ref===ref);if(!o)return;
+ document.getElementById('drawerBody').innerHTML=`
+ <button class="dclose" onclick="closeDrawer()">✕</button>
+ <h3>${o.ref}</h3><div class="sub">${o.client} · ${o.amount}</div>
+ <div style="margin-bottom:10px">${chip(o.st,t(o.stL))}</div>
+ <div class="kv"><span>${T[lang].thAmount}</span><b>${o.amount}</b></div>
+ <div class="kv"><span>${T[lang].oDeposit}</span><b>${o.dep}</b></div>
+ <div class="kv"><span>${T[lang].oBalance}</span><b>${o.bal}</b></div>
+ <div class="kv"><span>${T[lang].thDeliv}</span><b>${t(o.del)}</b></div>
+ <div class="block"><div class="bt">${T[lang].dProof}</div><p style="font-size:12px;color:var(--muted)">${T[lang].dProofD}</p>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" style="font-size:11.5px;padding:7px 13px">✓ ${T[lang].dVerify}</button><button class="btn gh" style="font-size:11.5px;padding:7px 13px">${T[lang].dAsk}</button></div></div>
+ <div class="block"><div class="bt">${T[lang].dTimeline}</div><ul class="tl">
+ <li><i style="background:var(--green)"></i><div>${T[lang].dT1}<small>09:42</small></div></li>
+ <li><i style="background:var(--peri)"></i><div>${T[lang].dT2}<small>10:15</small></div></li>
+ <li><i style="background:var(--faint)"></i><div>${T[lang].dT3}<small>—</small></div></li></ul></div>
+ <p style="font-size:11px;color:var(--faint)">${T[lang].dNote}</p>`;
+ document.getElementById('drawer').classList.add('open');
+}
+const closeDrawer=()=>document.getElementById('drawer').classList.remove('open');
+document.getElementById('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer();});
+
+/* ═══════════ orders filter ═══════════ */
+function filterOrders(q){
+ q=q.toLowerCase();
+ document.querySelectorAll('.orow').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.chip[data-f]');
+ if(c){document.querySelectorAll('#ochips .chip').forEach(x=>x.classList.toggle('on',x===c));
+  const f=c.dataset.f;
+  document.querySelectorAll('.orow').forEach(r=>{r.style.display=(f==='all'||r.dataset.st===f)?'':'none';});}
+});
+
+/* ═══════════ nav & boot ═══════════ */
+function go(v){view=v;render();}
+function render(){
+ const d=T[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=d[el.dataset.t];if(v!==undefined)el.textContent=v;});
+ const nav=document.getElementById('nav');nav.innerHTML='';
+ d.nav.forEach(([g,items])=>{
+  const grp=document.createElement('div');grp.className='ng';
+  const p=document.createElement('p');p.textContent=g;grp.appendChild(p);
+  items.forEach(([key,label])=>{
+   const b=document.createElement('button');b.className='ni'+(view===key?' active':'');
+   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('fill','none');sv.setAttribute('stroke','currentColor');sv.setAttribute('stroke-width','1.7');
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',ICON[key]||ICON.dashboard);sv.appendChild(path);
+   b.appendChild(sv);b.appendChild(document.createTextNode(label));
+   if(key==='merchant'||key==='ads'){const s=document.createElement('span');s.className='pill';s.textContent=d.soon;b.appendChild(s);}
+   b.onclick=()=>go(key);
+   grp.appendChild(b);
+  });
+  nav.appendChild(grp);
+ });
+ document.getElementById('view').innerHTML=V[view]?V[view]():'';
+ window.scrollTo({top:0});
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+ lang=b.dataset.lang;
+ document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+ render();
+}));
+document.getElementById('modeBtn').addEventListener('click',e=>{
+ document.body.classList.toggle('dark');
+ e.currentTarget.textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+});
+
+/* ═══════════ sorting (ResourceWorkspace sortable contract) ═══════════ */
+const sortState={k:null,dir:1};
+function setSort(k){
+ if(sortState.k===k)sortState.dir*=-1;else{sortState.k=k;sortState.dir=1;}
+ render();
+}
+const num=s=>parseFloat(String(s).replace(/[^\d,]/g,'').replace(',','.'))||0;
+function sortedOrders(){
+ const rows=[...ORDERS];
+ if(sortState.k==='ref')rows.sort((a,b)=>a.ref.localeCompare(b.ref)*sortState.dir);
+ if(sortState.k==='amount')rows.sort((a,b)=>(num(a.amount)-num(b.amount))*sortState.dir);
+ return rows;
+}
+
+/* ═══════════ toasts (honest simulation feedback) ═══════════ */
+function toast(msg,sub){
+ const el=document.createElement('div');el.className='toast';
+ el.innerHTML=`<div><b>${msg}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+ document.getElementById('toasts').appendChild(el);
+ setTimeout(()=>el.remove(),3400);
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.btn');
+ if(btn&&!btn.closest('.palette'))toast(`${btn.textContent.trim()} — ${T[lang].simT}`,T[lang].simD);
+});
+
+/* ═══════════ CRM party drawer with real tabs (contacts/activities/tasks/issues) ═══════════ */
+const PARTY_TABS=['cTabContacts','cTabActs','cTabTasks','cTabIssues'];
+let partyTab=0;
+function openParty(ref){
+ const p=PARTIES.find(x=>x.ref===ref);if(!p)return;
+ partyTab=0;
+ const body=document.getElementById('drawerBody');
+ const draw=()=>{
+  const tabs=PARTY_TABS.map((k,i)=>`<button class="${i===partyTab?'on':''}" onclick="partyTab=${i};drawParty()">${T[lang][k]}</button>`).join('');
+  const content=[
+   `<div class="kv"><span>Sofia Ben Ammar — ${T[lang].cPrim}</span><b>+216 ·· ··· ···</b></div><div class="kv"><span>${T[lang].cLink}</span><b>CMD-2411</b></div><p style="font-size:11px;color:var(--faint);margin-top:10px">${T[lang].cLinkN}</p>`,
+   `<ul class="tl"><li><i style="background:var(--peri)"></i><div>${T[lang].cA1}<small>10:15</small></div></li><li><i style="background:var(--green)"></i><div>${T[lang].cA2}<small>hier</small></div></li></ul>`,
+   `<div class="qrow"><div class="cnt c1">1</div><div><b>${T[lang].cT1}</b><small>${T[lang].cT1s}</small></div><span class="go">›</span></div><div class="qrow"><div class="cnt c4">2</div><div><b>${T[lang].cT2}</b><small>${T[lang].cT2s}</small></div><span class="go">›</span></div>`,
+   `<div class="qrow"><div class="cnt c4">1</div><div><b>#INC-118</b><small>${T[lang].cI1}</small></div><span class="go">›</span></div><div class="qrow"><div class="cnt c3">2</div><div><b>${T[lang].cI2}</b><small>${T[lang].cI2s}</small></div><span class="go">›</span></div>`
+  ][partyTab];
+  body.innerHTML=`<button class="dclose" onclick="closeDrawer()">✕</button>
+  <h3>${p.ref}</h3><div class="sub">${p.name} · ${t(p.type)}</div>
+  <div class="dtabs">${tabs}</div>${content}
+  <div class="block"><div class="bt">${T[lang].rGuard}</div><p style="font-size:12px;color:var(--muted)">${T[lang].rGuardD}</p></div>
+  <p style="font-size:11px;color:var(--faint)">${T[lang].dNote}</p>`;
+ };
+ window.drawParty=draw;draw();
+ document.getElementById('drawer').classList.add('open');
+}
+
+/* ═══════════ command palette (⌘K — mirrors production BackOfficeShell palette) ═══════════ */
+let pSel=0;
+function paletteItems(){
+ const items=[];
+ T[lang].nav.forEach(([g,entries])=>entries.forEach(([key,label])=>items.push({g,label,icon:ICON[key],run:()=>go(key)})));
+ items.push({g:'⚡',label:T[lang].pNew,icon:ICON.orders,run:()=>{go('orders');toast(T[lang].pNew,T[lang].simD);}});
+ items.push({g:'⚡',label:T[lang].pDark,icon:ICON.platform,run:()=>document.getElementById('modeBtn').click()});
+ items.push({g:'⚡',label:'English / Français',icon:ICON.platform,run:()=>switchLang(lang==='en'?'fr':'en')});
+ return items;
+}
+function drawPalette(filter=''){
+ const items=paletteItems().filter(i=>i.label.toLowerCase().includes(filter.toLowerCase()));
+ if(pSel>=items.length)pSel=Math.max(0,items.length-1);
+ document.getElementById('plist').innerHTML=
+  (items.length?items.map((it,i)=>`<button class="pitem${i===pSel?' sel':''}" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="${it.icon}"/></svg>${it.label}<small>${it.g}</small></button>`).join(''):`<p style="padding:14px;color:var(--faint);font-size:12px">—</p>`);
+ window._pItems=items;
+}
+function openPalette(){pSel=0;drawPalette();document.getElementById('palette').classList.add('open');document.getElementById('pinput').value='';document.getElementById('pinput').focus();}
+function closePalette(){document.getElementById('palette').classList.remove('open');}
+function switchLang(l){
+ lang=l;
+ document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x.dataset.lang===l));
+ render();
+}
+document.getElementById('pinput').addEventListener('input',e=>{pSel=0;drawPalette(e.target.value);});
+document.getElementById('pinput').addEventListener('keydown',e=>{
+ const items=window._pItems||[];
+ if(e.key==='ArrowDown'){pSel=Math.min(pSel+1,items.length-1);drawPalette(e.target.value);e.preventDefault();}
+ if(e.key==='ArrowUp'){pSel=Math.max(pSel-1,0);drawPalette(e.target.value);e.preventDefault();}
+ if(e.key==='Enter'&&items[pSel]){closePalette();items[pSel].run();}
+});
+document.getElementById('palette').addEventListener('click',e=>{
+ if(e.target.id==='palette')closePalette();
+ const it=e.target.closest('.pitem');
+ if(it&&window._pItems[it.dataset.i]){closePalette();window._pItems[it.dataset.i].run();}
+});
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+ if(e.key==='Escape'){closePalette();closeDrawer();}
+});
+
+render();
+</script>
+</body>
+</html>
