@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — تقرير Phase 7·Batch4 + Phase 8 (صيغة §16)</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff;--red:#b42318;--rbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1020px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#111a35,#4321c9);color:#fff;padding:26px;border-radius:18px}.hero h1{font-size:23px;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}.t-red{background:#fff0ef;color:#b42318}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #d69b2b;background:#fff5dd}.notice.blue{background:#edf2ff;border-color:var(--blue)}.notice.green{background:#eaf5ee;border-color:#236044}
+.footer{text-align:center;color:#7d8493;padding:18px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>تقرير Phase 7 · Batch 4 + Phase 8 — صيغة §16</h1>
+<p style="margin:4px 0 0;font-size:13.5px;opacity:.92">ZADM-UIX-EXEC-01 · 30/11/2026 · commits الدفعة: <code>e896058</code> (batch 4) + <code>a5c584b</code> (IAM spec)</p>
+<div class="meta"><span>Batch 4 ✓</span><span>Phase 8 ✓ (تصميم)</span><span>134/134 tests</span><span>Confidential · No secrets</span></div>
+</div>
+
+<div class="card">
+<h2>1 — Batch 4: تكملة الربط البصري (منجز فعلياً)</h2>
+<div class="tw"><table>
+<tr><th>البند</th><th>الدليل</th></tr>
+<tr><td>توكين خلفية الصفحة (خلف البطاقة العائمة) + نسخة ليلية</td><td>admin.css l1530/1535 → <code>var(--office-page-backdrop[, -dark], fallback-Works)</code> · mg clair: لافندر-بنفسجي · mg nuit: كحلي-بنفسجي — fallbacks Works محفوظة حرفياً</td></tr>
+<tr><td>أيقونة الموديل + zw-hero الليلي</td><td><code>#cdc9ff</code> → <code>var(--office-navigator-focus, …)</code> · dark hero → <code>var(--office-feature-background-dark, …)</code></td></tr>
+<tr><td>تحديد جديد في skin: <code>--office-page-backdrop/-dark</code> + <code>--office-feature-background-dark</code> لكل mg clair/nuit</td><td>commit e896058</td></tr>
+<tr><td>نتيجة مسح: <code>.bo-servicebar</code> (bar-2) قاعدة ميتة — غير مرسومة في القوقعة الحالية</td><td>grep markup: صفر استخدام — موثقة، لا تعديل</td></tr>
+<tr><td>فحوص: 134/134 vitest · build:admin ✓</td><td>قبل commit</td></tr>
+</table></div>
+<p><b>خلاصة Batch 1→4:</b> كل لون هوية في القوقعة يمر الآن بأدوار — بقي صفر periwinkle صلب خارج fallbacks محفوظة والبيانات التكوينية للعميل (موثقة بالأمس).</p>
+</div>
+
+<div class="card">
+<h2>2 — Phase 8: مواصفة IAM v1.0 (تصميم كامل — بلا تنفيذ)</h2>
+<div class="tw"><table>
+<tr><th>القسم</th><th>المضمون</th></tr>
+<tr><td>الوضع المؤكد</td><td>8 واقعات من الكود (4 أدوار+CHECK · 17 سلسلة · can() بالscopes · TOTP موجودة · 16 نظاماً · console حية)</td></tr>
+<tr><td>المفاهيم الخمسة</td><td>Identity / Membership / Capability / Session / Change بتعريفات حاسمة</td></tr>
+<tr><td>نموذج العضويات</td><td>جدول مقترح <code>erp_system_memberships</code> (additive فقط) + قاعدة الحسم: <b>الدور ∧ عضوية نشطة ∧ scope</b> — لا توسعة أبداً</td></tr>
+<tr><td>MFA متدرج (D-04)</td><td>M0 اختياري → M1 حوكمة → M2 مالية (step-up) — بنية TOTP القائمة</td></tr>
+<tr><td>Maker-Checker (D-05)</td><td>صانع≠معتمد · دورة PROPOSED→APPROVED→APPLIED→RECEIPT · العمليات التجارية خارج الطابور</td></tr>
+<tr><td>الجلسات والسحب</td><td>سحب العضوية يسري فوراً على الطلب القادم؛ force-logout فعل منفصل بسببه</td></tr>
+<tr><td>بوابة D-11 (M1→M5)</td><td>SQL additive → dry-run → rollback rehearsal ×2 → <b>توقيع المالك (M4)</b> → تنفيذ بجدول فارغ</td></tr>
+<tr><td>قبول Phase 9</td><td>6 معايير قابلة للفحص آلياً (403 بلا عضوية · 400 بلا سبب · 409 صانع=معتمد · …)</td></tr>
+<tr><td>قرارات مفتوحة</td><td>R-IAM-1..4 (SUPER_ADMIN خارج العضويات · المدد · أول معتمد · رفض عملاء/تجار)</td></tr>
+</table></div>
+<div class="notice blue"><b>تمييز صريح:</b> هذه الوثيقة تصميم — أقسامها 3/5/6/9 تحمل بواباتها. الكود لم يُمس بها (الcommits الدفعة = CSS توكين + وثيقة).</div>
+</div>
+
+<div class="card">
+<h2>3 — حالة الأمر الكاملة بعد هذه الدفعة</h2>
+<div class="tw"><table>
+<tr><th>المرحلة</th><th>الحالة</th></tr>
+<tr><td>0→5 (evidence · inventory · design system · specs · prototype · freeze)</td><td><span class="tag t-ok">مكتملة ومصدّقة</span></td></tr>
+<tr><td>6 (console /console + G1 + routes)</td><td><span class="tag t-ok">منفذة حقيقية</span> — 13 قسم، 89→134 اختبار</td></tr>
+<tr><td>7 (skin Management: clair + nuit + كل التوكين)</td><td><span class="tag t-ok">منفذة حقيقية — Batches 1..4</span></td></tr>
+<tr><td>8 (مواصفة IAM)</td><td><span class="tag t-ok">تصميم مكتمل v1.0</span> — بانتظار تصديق الأقسام المقيدة</td></tr>
+<tr><td>9 (تنفيذ IAM: migration + endpoints الطابور)</td><td><span class="tag t-red">مقفلة ببوابة M4</span> — تحتاج توقيعك على مواصفة IAM (وليس أمر 30/11 العام — البوابة داخلية نصية في الأمر نفسه)</td></tr>
+<tr><td>10..12 (cutover وعناصر ما بعد الإنتاج)</td><td><span class="tag t-warn">بترتيبها بعد 9</span></td></tr>
+</table></div>
+<div class="notice green"><b>القرار المطلوب منك الوحيد المتبقي:</b> تصديق مواصفة IAM v1.0 (أو تعديل R-IAM-1..4) → أرسل «موافق على IAM» وأنفّذ Phase 9 كاملة (M1→M5) مباشرة في الدفعة الجاية. كل ما عدا هذه البوابة منفّذ أو خالي من بوابة.</div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · تقرير Batch4+Phase8 · 30/11/2026 · بلا أسرار</div>
+</div>
+</body>
+</html>
