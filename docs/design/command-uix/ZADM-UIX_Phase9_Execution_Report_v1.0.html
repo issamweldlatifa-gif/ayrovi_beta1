@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — تقرير Phase 9 (صيغة §16) — IAM منفّذة</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff;--red:#b42318;--rbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#17744e 75%);color:#fff;padding:28px;border-radius:20px}.hero h1{font-size:24px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18.5px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}h3{font-size:15.5px;color:#17744e;margin:14px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #236044;background:#eaf5ee}.notice.blue{background:#edf2ff;border-color:#3156d8}.notice.amber{background:#fff5dd;border-color:#946200}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Phase 9 — IAM منفّذة كاملة (M1→M5 + القبول) ✅</h1>
+<p style="margin:5px 0 0;font-size:14px;opacity:.93">ZADM-UIX-EXEC-01 · 30/11/2026 · تصديقك « mwafe9 » مسجل (بوابة M4) → التنفيذ بنفس الدفعة. commit <code>69d6f49</code>.</p>
+<div class="meta"><span>M1 ✓</span><span>M2 ✓ dry-run</span><span>M3 ✓ rollback ×2</span><span>M4 ✓ « mwafe9 »</span><span>M5 ✓ schema at boot</span><span>147/147 tests</span></div>
+</div>
+
+<div class="card">
+<h2>1 — إجراء Migration (M1→M5) — بالأدلة</h2>
+<div class="tw"><table>
+<tr><th>الخطوة</th><th>المنفذ والدليل</th></tr>
+<tr><td>M1 — تصميم SQL</td><td><code>scripts/migrations/2026-11-30-erp-governance.sql</code> (3 جداول + 3 فهارس، additive بحتة) + <code>…rollback.sql</code> · <b>حارس سلاحة الاختبار</b>: يتحقق حرفياً أن الملف = الـDDL في الكود</td></tr>
+<tr><td>M2 — Dry-run</td><td>على <b>نسخة حقيقية</b> من <code>data/qatafo.sqlite</code> عبر backup API (الأصل readonly): تطبيق في <b>~5ms</b>، 3 جداول، memberships = 0 صف</td></tr>
+<tr><td>M3 — Rollback rehearsal ×2</td><td>DROP نظيف → إعادة تطبيق → DROP ثانٍ — <b>REHEARSAL_PASSED</b> (السجل: <code>scripts/migrations/rehearsal-log-2026-11-30.json</code>)</td></tr>
+<tr><td>M4 — تصديق المالك</td><td><b>« mwafe9 » — 30/11/2026</b> (ردك المباشر على مواصفة IAM v1.0)</td></tr>
+<tr><td>M5 — تنفيذ + أصفار</td><td><code>ensureGovernanceSchema(db)</code> في boot الإنتاج — الجداول تنشأ additive، <b>memberhips تبدأ فارغة</b> (لا عضوية مفترضة)، السياسات defaults تصريحية فقط</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>2 — النموذج المنفّذ في الكود</h2>
+<div class="tw"><table>
+<tr><th>الطبقة</th><th>المنفذ</th></tr>
+<tr><td>الجداول</td><td><code>erp_system_memberships</code> (employee×16 نظاماً×status×scope×سبب منح/سحب) · <code>erp_governance_changes</code> (kind/payload/status/receipt/expires 72س) · <code>erp_governance_policies</code></td></tr>
+<tr><td>الحسم</td><td><code>canWithMembershipGate()</code> في محرك ERP — مربوطة بـ<code>requireErpPermission</code> فقط: <b>الدور ∧ عضوية ACTIVE (إن كانت السياسة تتطلب) ∧ scope</b> · <b>inert افتراضياً</b> (<code>memberships_enforced=false</code> — الصفر انحدار على التشغيل) · SUPER_ADMIN غير مقيد (R-IAM-1) · 403 <code>MEMBERSHIP_REQUIRED</code> لما تُفعّل</td></tr>
+<tr><td>الملف maker-checker</td><td><code>/api/admin/governance/changes</code>: propose (سبب إلزامي 400 · نظام من الـ16 فقط · موظف موجود) → approve/reject (<b>صانع ≠ معتمد 409</b> · معتمد SUPER_ADMIN فقط R-IAM-3) → APPLIED مع <b>reçu</b> + audit · EXPIRED تلقائي 72س · POLICY_CHANGE وحده يعدّل السياسات</td></tr>
+<tr><td>Endpoints</td><td>GET memberships/changes/policies + POST changes + approve/reject — جميعها gate <code>users:write</code> (نفس باب الموظفين — ADMIN يرى Restreint بصدق في /console)</td></tr>
+<tr><td>/console</td><td>3 أقسام صارت حية: Adhésions (+proposer) · Changements (+approuver/rejeter بنوتة مسجلة) · Politiques (قراءة فقط) — بقي Integrations/Appareils Not enabled (قرار صريح)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>3 — معايير قبول Phase 9 — كلها مجرّبة (13 اختباراً جديداً)</h2>
+<div class="tw"><table>
+<tr><th>المعيار (المواصفة §11)</th><th>الاختبار الفعلي</th></tr>
+<tr><td>كفاءة بلا عضوية نشطة = 403 حتى لو الدور يسمح</td><td>✓ ADMIN+enforced بلا عضوية → <code>MEMBERSHIP_REQUIRED</code> (على catalogue/meta الحقيقي) · SUPER_ADMIN → 200 (استثناء موثق)</td></tr>
+<tr><td>عضوية بلا دور لا تمنح شيئاً</td><td>✓ CONTENT_MANAGER + عضوية «admin» + enforced → /users يبقى 403 <code>ERP_PERMISSION_DENIED</code></td></tr>
+<tr><td>منح/سحب بلا سبب = 400 خادم</td><td>✓ <code>CHANGE_REASON_REQUIRED</code></td></tr>
+<tr><td>صانع = معتمد = رفض</td><td>✓ 409 <code>MAKER_EQUALS_CHECKER</code></td></tr>
+<tr><td>سحب العضوية يسري على الطلب التالي</td><td>✓ octroi → meta 200 بلا re-login · revoke → meta 403 فوراً — كول تكاملي على التطبيق الحقيقي</td></tr>
+<tr><td>rollback rehearsal موثق قبل M5</td><td>✓ REHEARSAL_PASSED ×2 (log مرفوع بالcommit)</td></tr>
+<tr><td>134 اختبار القوقعة تبقى خضراء</td><td>✓ <b>147/147</b> (134 قديمة + 13 جديدة) · tsc client 0 · build:admin ✓</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>4 — ملاحظات صريحة (تمييز، لا تلوين)</h2>
+<div class="notice blue"><b>السياسة الافتراضية بعد التنفيذ:</b> الجداول حية والملف يعمل، لكن <code>memberships_enforced=false</code> — أي التشغيل الحالي لم يتغير بأي ذرة (147/147 تثبت). التفعيل = POLICY_CHANGE في الملف يقترح <code>memberships_enforced=true</code> ويوافق عليه ثانٍ SUPER_ADMIN <b>بعد</b> منح العضويات الفعلية عبر الملف نفسه. هكذا لا يُقفل أحد خارجاً.</div>
+<div class="notice amber"><b>ملاحظة مكتشفة أثناء الاختبار (موثقة):</b> CONTENT_MANAGER يقرأ catalogue licitement أصلاً عبر seeds catalogue القديمة (سلوك موجود قبل Phase 9 — بلا مساس). لا تغيير.</div>
+<h3>MFA (D-04)</h3>
+<p>البنية جاهزة: <code>mfa_stage=M0</code> في السياسات (auto-enrôlement TOTP القائم في login يعمل) — الانتقال M1/M2 يتم بتغيير gouverné بعد التسجيل الفعلي للمنفذين (لا قفل ذاتي). النص الكامل في المواصفة §5.</p>
+</div>
+
+<div class="card">
+<h2>5 — حالة الأمر بعد Phase 9</h2>
+<div class="tw"><table>
+<tr><th>المرحلة</th><th>الحالة</th></tr>
+<tr><td>0 → 9 كول</td><td><span class="tag t-ok">منفّذة ومختبرة</span> — بما فيها IAM (عضويات + ملف + سياسات) و/console حية بعملياتها</td></tr>
+<tr><td>البوابات المتبقية في الأمر كله</td><td><span class="tag t-ok">صفر بوابات مغلقة</span> — D-10 منفذ · D-11 منفذ (M1→M5) · G1 مصلح · IAM مصدّق ومنفذ</td></tr>
+<tr><td>10–12 (cutover/ما بعد الإنتاج)</td><td><span class="tag t-blue">تشغيلية مستقبلية</span>: تفعيل enforced (بعد منح عضوياتك الفعلية عبر الملف) · M1/M2 MFA (بعد enrôlement) · الموبايل native (تصميم الـ12 شاشة جاهز — بناء APK في دفعة مستقلة إن أمرت) · Integrations/MDM (Future-boundary بالتصميم)</td></tr>
+</table></div>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · تقرير Phase 9 · commit 69d6f49 · 147/147 · M1–M5 موثقة · بلا أسرار</div>
+</div>
+</body>
+</html>
