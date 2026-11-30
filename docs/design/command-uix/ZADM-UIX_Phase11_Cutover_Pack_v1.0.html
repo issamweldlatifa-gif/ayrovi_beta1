@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZADM-UIX — Phase 11: Controlled Cutover &amp; Legacy Retirement Pack v1.0</title>
+<style>
+:root{--ink:#182033;--line:#e3e7ef;--purple:#5a36e8;--soft:#f0edff;--green:#236044;--gbg:#eaf5ee;--amber:#946200;--abg:#fff5dd;--blue:#3156d8;--bbg:#edf2ff;--red:#b42318;--rbg:#fff0ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(125deg,#0b0e1a,#3156d8 75%);color:#fff;padding:28px;border-radius:20px}.hero h1{font-size:24px;margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.meta span{border:1px solid #ffffff50;background:#ffffff18;padding:3px 11px;border-radius:30px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{font-size:18.5px;color:#202a43;border-bottom:2px solid var(--soft);padding-bottom:8px;margin:0 0 10px}h3{font-size:15.5px;color:#1b2ab8;margin:14px 0 6px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th{background:#f0f2f8;text-align:right;padding:8px 10px;color:#34405b}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;direction:ltr;display:inline-block;font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 10px;background:#f0edff;color:#4525c8;font-weight:700}.t-ok{background:#eaf5ee;color:#236044}.t-warn{background:#fff5dd;color:#946200}.t-blue{background:#edf2ff;color:#3156d8}.t-red{background:#fff0ef;color:#b42318}
+.notice{padding:12px 16px;border-radius:11px;margin:12px 0;border-right:4px solid #3156d8;background:#edf2ff}.notice.amber{background:#fff5dd;border-color:#946200}.notice.green{background:#eaf5ee;border-color:#236044}
+.footer{text-align:center;color:#7d8493;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Phase 11 — Controlled Cutover &amp; Legacy Retirement Pack v1.0</h1>
+<p style="margin:5px 0 0;font-size:14px;opacity:.93">المخرجات المطلوبة بالأمر كول هنا: <b>Cutover checklist (آلية) · Monitoring (أدوات فعلية) · Rollback plan (مجرّب) · Decommission record لكل وظيفة</b> — على النص الحرفي: /admin لا يُلغى · لا إيقاف شاشة قديمة إلا بعد انتقالها وموافقتك · لا dual-writes · لا تعطيل old write path قبل إثبات single authority.</p>
+<div class="meta"><span>30/11/2026</span><span>checklist آلية تعمل</span><span>verdict: INERT default-safe</span><span>flip ممنوع آلياً حتى المنح</span></div>
+</div>
+
+<div class="card">
+<h2>1 — Cutover Checklist الآلية (متعار عليها حرفياً بالحالة الحقيقية)</h2>
+<p>الأداة: <code>node scripts/cutover-check.mjs</code> — تفتح قاعدة الإنتاج <b>readonly</b> وتفحص 8 نقاط وتقول الحقيقة (exit 2 مع blockers ما دام التمكين غير ممكن). نتيجة اليوم (مرفوقة <code>cutover-check-2026-11-30.json</code>):</p>
+<div class="tw"><table>
+<tr><th>البند</th><th>الحالة الفعلية 30/11</th></tr>
+<tr><td>M5-SCHEMA — جداول الحوكمة في boot</td><td><span class="tag t-ok">✓ 3/3</span> (boot الإنتاج مرّ — grants miroir=1)</td></tr>
+<tr><td>POLICY-STATE — memberships_enforced</td><td><span class="tag t-ok">✓ false — INERT default-safe</span> (التشغيل الحالي لم يتغير بأي ذرة)</td></tr>
+<tr><td>MEMBERSHIPS — عضوية نشطة واحدة على الأقل</td><td><span class="tag t-red">✗ 0</span> — <b>هذا blocker مقصود</b>: الفحص يمنع flip آلياً حتى تُمنح أول عضوية عبر الملف</td></tr>
+<tr><td>QUEUE-HEALTH — لا propositions périmées</td><td><span class="tag t-ok">✓</span></td></tr>
+<tr><td>M1-FILES — migration + rollback versionnés</td><td><span class="tag t-ok">✓</span></td></tr>
+<tr><td>M3-REHEARSAL — rehearsal PASS ×2</td><td><span class="tag t-ok">✓</span></td></tr>
+<tr><td>RPO-BACKUP — نسخة DB أحدث من 24س</td><td><span class="tag t-ok">✓ (7 دقائق)</span></td></tr>
+<tr><td>COVERAGE — تغطية الحسابات النشطة</td><td><span class="tag t-red">✗ 0/1</span> — نفس الblocker: المنح قبل flip</td></tr>
+</table></div>
+<div class="notice"><b>القرار الآلي الصحيح اليوم:</b> <code>flip allowed: false</code> — التسلسل الآمن: منح العضويات (عبر /console → Changements → Proposer → SUPER_ADMIN ثانٍ يوافق) → إعادة <code>cutover-check</code> → flip عبر POLICY_CHANGE → مراقبة 24س → رجوع فوري ممكن في أي لحظة.</div>
+</div>
+
+<div class="card">
+<h2>2 — Runbook تفعيل الحوكمة (الـcutover الوحيد المتبقي) + Monitoring</h2>
+<div class="tw"><table>
+<tr><th>الخطوة</th><th>الأمر / الأداة</th></tr>
+<tr><td>1. منح العضويات الفعلية</td><td>/console → Changements &amp; approbations → Proposer (MEMBERSHIP_GRANT لكل موظف×نظام) → ثانٍ SUPER_ADMIN يوافق (reçu لكل واحدة)</td></tr>
+<tr><td>2. فحص الجاهزية</td><td><code>node scripts/cutover-check.mjs</code> — يصير flip allowed: true عندما تختفي blockers</td></tr>
+<tr><td>3. المراقبة قبل/بعد</td><td><code>node scripts/cutover-monitor.mjs 24</code> — ACCESS_DENIED · MEMBERSHIP_REQUIRED · file · آخر نشاط جلسة (نسخة اليوم: صفر رفض — قاعدة نظيفة)</td></tr>
+<tr><td>4. الفليب</td><td>POLICY_CHANGE: memberships_enforced=false→true عبر الملف نفسه (صانع + موافق ثانٍ) — لا تعديل يدوي للقاعدة</td></tr>
+<tr><td>5. نافذة المراقبة</td><td>24س: <code>cutover-monitor.mjs</code> — membershipRequired يجب أن يبقى 0 إلا للبطاقات المستهدفة أصلاً</td></tr>
+<tr><td>6. Health كول الفترة</td><td><code>/healthz</code> · <code>/api/health</code> · <code>/api/ready</code> + coverage d&apos;audit في /console</td></tr>
+</table></div>
+<h3>Monitoring المدمج</h3>
+<p>الأداة <code>cutover-monitor.mjs</code> تعمل (النسخة المرفقة: accessDenied=0 · governance=[] · enforced=false — نظيفة). قنوات دائمة: health endpoints الثلاثة · <code>/core/environment</code> readiness · <code>/core/events</code> · <code>/core/audit/coverage</code> · CSP/XFO مثبتة في الإنتاج.</p>
+</div>
+
+<div class="card">
+<h2>3 — Rollback Plan (ثلاث طبقات، كلها مجرّبة أو آلية)</h2>
+<div class="tw"><table>
+<tr><th>الطبقة</th><th>الإجراء</th><th>الدليل</th></tr>
+<tr><td>L1 — فليب سياسة</td><td>POLICY_CHANGE عكسي (true→false) عبر الملف — أثر فوري على الطلب القادم؛ طارئ خارجي: UPDATE على <code>erp_governance_policies</code> + audit لاحق (موثق كاستثناء حاكم)</td><td>البوابة inerte بالتصميم — السلوك التاريخي يرجع لحظياً</td></tr>
+<tr><td>L2 — Migration</td><td><code>…rollback.sql</code> — DROP الثلاث جداول فقط</td><td><b>REHEARSAL_PASSED ×2</b> (journal مرفوع)</td></tr>
+<tr><td>L3 — التطبيق</td><td>Render rollback لcommit سابق (كل إصدار بناء أخضر + identity check)</td><td>سلسلة builds خضراء منذ a834b0b</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2>4 — Decommission Record لكل وظيفة (نص الأمر: لا إيقاف إلا بعد انتقالها + موافقتك)</h2>
+<div class="tw"><table>
+<tr><th>الوظيفة</th><th>المسار القديم (authority اليوم)</th><th>الجديد</th><th>قرار الdecommission</th></tr>
+<tr><td>Memberships (جديدة أصلاً)</td><td>— لم تكن موجودة</td><td>governance queue = <b>single authority منذ الولادة</b></td><td><span class="tag t-ok">لا شيء للإيقاف — authority موحدة من أول يوم</span></td></tr>
+<tr><td>Policies</td><td>—</td><td>POLICY_CHANGE فقط (INSERT defaults تصريحي)</td><td><span class="tag t-ok">موحدة</span></td></tr>
+<tr><td>الأدوار/الصلاحيات (role strings + seed)</td><td><code>src/admin/permissions.ts</code> + شاشة erp-permissions (users:write)</td><td>/console يقرأ فقط · لا كاتب جديد</td><td><span class="tag t-blue">يبقى القديم — authority موحدة أصلاً، لا dual-write؛ retirement مشروط: كتابة /console مستقبلية + تكافؤ + موافقتك</span></td></tr>
+<tr><td>الموظفون/المنظمة</td><td>ERP screens في /admin (users:write PATCH/POST)</td><td>/console مرآة قراءة</td><td><span class="tag t-blue">يبقى القديم — نفس المنطق</span></td></tr>
+<tr><td>الحسابات (admin_users)</td><td>UsersPage (/api/admin/users)</td><td>/console يقرأ عبر employees</td><td><span class="tag t-blue">يبقى القديم</span></td></tr>
+<tr><td>Audit/Events/Environment</td><td>ERP screens (gates audit:read/settings:read)</td><td>/console قراءة نفس endpoints</td><td><span class="tag t-ok">لا retirement لازم — نفس الendpoint المصدر (لا ازدواج أصلاً)</span></td></tr>
+<tr><td>Coquille /admin</td><td>—</td><td>—</td><td><span class="tag t-ok">لا يُلغى أبداً (نص الأمر)</span></td></tr>
+</table></div>
+<div class="notice amber"><b>خلاصة single-authority:</b> لا وظيفة واحدة تعمل اليوم بكاتبَين موازيين — الحوكمة الجديدة وُلدت authority وحيدة (عضويات/سياسات)، والقديم بقي وحيداً في بقائه (أدوار/موظفين/حسابات). لا dual-writes في الانتقال — متحقق بالبنية نفسها.</div>
+</div>
+
+<div class="card">
+<h2>5 — ما تبقى بعد Phase 11 (Phase 12 في الاستعداد)</h2>
+<p><b>Phase 12 — Final Verification, Documentation &amp; Handover</b>: تحديث الوثائق الكول، mapping، changelog، known limitations، runbooks (مولّدة أصلاً عبر الدفعات)، release notes، developer handover، والتحقق «لا شاشة موثقة بلا حالة تنفيذ». الأدوات جاهزة (specs pack آلي + inventories) — التنفيذ في الدفعة القادمة مباشرة.</p>
+</div>
+
+<div class="footer">ZAYROVI · ZADM-UIX-EXEC-01 · Phase 11 Cutover Pack v1.0 · 30/11/2026 · أدوات فعلية + أدلة مرفقة · بلا أسرار</div>
+</div>
+</body>
+</html>

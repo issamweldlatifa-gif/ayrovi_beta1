@@ -1,0 +1,60 @@
+{
+  "runAt": "2026-11-30T23:27:56.151Z",
+  "database": "data/qatafo.sqlite",
+  "enforcementState": "INERT (default-safe)",
+  "checks": [
+    {
+      "id": "M5-SCHEMA",
+      "label": "Tables de gouvernance créées au boot",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "id": "POLICY-STATE",
+      "label": "État de la politique memberships_enforced",
+      "ok": true,
+      "detail": "enforced=false"
+    },
+    {
+      "id": "MEMBERSHIPS",
+      "label": "Adhésions déclarées (condition du flip enforced=true)",
+      "ok": false,
+      "detail": "total=0, actives=0"
+    },
+    {
+      "id": "QUEUE-HEALTH",
+      "label": "File maker-checker sans proposition périmée non balayée",
+      "ok": true,
+      "detail": "périmées=0"
+    },
+    {
+      "id": "M1-FILES",
+      "label": "Migration + rollback versionnés",
+      "ok": true,
+      "detail": "scripts/migrations/2026-11-30-erp-governance.sql"
+    },
+    {
+      "id": "M3-REHEARSAL",
+      "label": "Rollback rehearsal PASS ×2 (journal)",
+      "ok": true,
+      "detail": "scripts/migrations/rehearsal-log-2026-11-30.json"
+    },
+    {
+      "id": "RPO-BACKUP",
+      "label": "Sauvegarde DB disponible (fraîcheur < 24 h recommandée)",
+      "ok": true,
+      "detail": "âge=7 min"
+    },
+    {
+      "id": "COVERAGE",
+      "label": "Couverture des comptes actifs par au moins une adhésion ACTIVE (avant flip)",
+      "ok": false,
+      "detail": "comptes=1, couverts=0"
+    }
+  ],
+  "allChecksPassed": false,
+  "enforcementFlipAllowed": false,
+  "enforcementBlockers": [
+    "aucune adhésion ACTIVE — le flip verrouillerait tout le monde hors des modules système"
+  ]
+}
