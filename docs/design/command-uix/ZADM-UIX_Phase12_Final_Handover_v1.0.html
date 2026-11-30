@@ -65,6 +65,7 @@ code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;directi
 <tr><td>Phase 10 Acceptance + إصلاح identity gate (Render)</td><td>a834b0b</td></tr>
 <tr><td>Phase 11 Cutover Pack + Phase 12 evidence</td><td>d96f36a · (هذا الcommit)</td></tr>
 <tr><td>Addendum: login mg restyle (فاتح/ليلي) · ConsoleApp lazy chunk · أداة media backup</td><td>(commits ما بعد db44e4b)</td></tr>
+<tr><td>Addendum 2: APK الموبايل مبني وموقّع (GitHub Actions) · backup:all بأمر واحد</td><td>f684eb9 · 2aaee67</td></tr>
 </table></div>
 <p><code>phase12-changelog.txt</code> — النص الكامل مرفوع.</p>
 </div>
@@ -92,7 +93,7 @@ code{background:#f0f1f6;padding:1px 6px;border-radius:4px;font-size:12px;directi
 <li><b>login admin</b>: تم restyle على الهوية mg (فاتح + ليلي، نفس specificity الadmin-login، contraste محسوب 8.12/8.08) — وعديّة Batch 4 مكتملة.</li>
 <li><b>8 فشل جذر معروفة</b> خارج suite الأمن (imports proposals ناقصة — قبل الأمر) — غير متعارضاً.</li>
 <li><b>memberships_enforced=false</b>: الحوكمة حية لكن inert — flip ينتظر منح عضوياتك الفعلية عبر الملف (آلياً محجوب حتىئذ).</li>
-<li><b>الموبايل native</b>: تصميم جاهز، APK غير مبني (بدفعة مستقلة).</li>
+<li><b>الموبايل native</b>: <b>APK مبني وموقّع ✓</b> — GitHub Actions run <a href="https://github.com/issamweldlatifa-gif/ayrovi_beta1/actions/runs/46538324290" style="color:#3156d8">#46538324290</a> (1m22s، success): aapt confirmed <code>app.zayrovi.admin.testing</code> + apksigner <code>CN=Android Debug</code> + sha256 · artifact «ZAYROVI-Admin-owner-testing-debug» قابل للتنزيل من صفحة الrun (rétention 7 أيام — re-trigger بنفس الworkflow لاحقاً). بلا أي password/token/membership مضمّن (preflight إلزامي).</li>
 </ul>
 </div>
 
