@@ -1,0 +1,31 @@
+name: Super Admin EXE (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop/workspaces/**'
+      - '.github/workflows/workspaces-exe.yml'
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      # Le service live Render est la seule source : aucun build web ici,
+      # l'EXE n'est qu'une fenêtre durcie qui affiche /superadmin.
+      - name: Build portable EXE (electron-builder)
+        working-directory: desktop/workspaces
+        run: npm install --no-fund --no-audit; npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZAYROVI-Workspaces-exe
+          path: desktop/workspaces/dist/*.exe
+          retention-days: 30
+          if-no-files-found: error
