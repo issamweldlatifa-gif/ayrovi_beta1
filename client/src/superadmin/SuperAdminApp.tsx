@@ -82,16 +82,6 @@ const SuperAdminApp: React.FC = () => {
       <main className="sd-board">
         <header className="sd-top">
           <span className="sd-logo"><i>Z</i> ZAYROVI</span>
-          <nav aria-hidden="true">
-            <a href="/superadmin" onClick={(e) => e.preventDefault()}>Accueil</a>
-            <a href="/superadmin" onClick={(e) => e.preventDefault()}>Connexion</a>
-            <a href="/superadmin" className="on" onClick={(e) => e.preventDefault()}>Super Admin</a>
-            <a href="/superadmin" onClick={(e) => e.preventDefault()}>À propos</a>
-          </nav>
-          <span className="sd-search" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-            <input type="text" placeholder="Recherche" tabIndex={-1} readOnly />
-          </span>
         </header>
 
         <div className="sd-cols">
