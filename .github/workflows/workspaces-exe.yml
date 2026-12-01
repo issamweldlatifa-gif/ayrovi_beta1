@@ -1,4 +1,4 @@
-name: Super Admin EXE (Windows)
+name: Workspaces EXE (Windows)
 
 on:
   workflow_dispatch:

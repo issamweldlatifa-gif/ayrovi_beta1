@@ -1,4 +1,4 @@
-name: Super Admin APK (React Native)
+name: Workspaces APK (React Native)
 
 on:
   workflow_dispatch:
