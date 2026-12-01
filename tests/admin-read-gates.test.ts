@@ -144,8 +144,10 @@ describe('admin read gates (P1 closure gate)', () => {
 
   describe('ai-knowledge: not a setting', () => {
     test('read and write are declared as separate AI rights', () => {
-      expect(hasPermission('ADMIN', 'ai:read')).toBe(true);
-      expect(hasPermission('ADMIN', 'ai:write')).toBe(true);
+      // Directive propriétaire (01/12) — « Zayrovi Workspaces » : les labos IA sortent
+      // du compte d'exploitation (ADMIN) ; ils restent SUPER_ADMIN.
+      expect(hasPermission('ADMIN', 'ai:read')).toBe(false);
+      expect(hasPermission('ADMIN', 'ai:write')).toBe(false);
       const routes = fs.readFileSync(path.resolve(process.cwd(), 'src/admin/routes.ts'), 'utf8');
       expect(routes).toContain("permission: 'ai:write', readPermission: 'ai:read'");
       expect(routes).not.toContain("resource === 'ai-knowledge' ? 'settings:write'");
@@ -167,7 +169,9 @@ describe('admin read gates (P1 closure gate)', () => {
       expect(created.status, JSON.stringify(created.body)).toBe(201);
       const id = created.body.data.id;
 
-      for (const session of [{ label: 'SUPER_ADMIN', agent: superAgent }, { label: 'ADMIN', agent: admin.agent }]) {
+      // Directive propriétaire (01/12) — « Zayrovi Workspaces » : la base de connaissances
+      // IA sort du compte d'exploitation (ADMIN) ; elle reste détenue par SUPER_ADMIN.
+      for (const session of [{ label: 'SUPER_ADMIN', agent: superAgent }]) {
         const list = await session.agent.get('/api/admin/ai-knowledge');
         expect(list.status, session.label).toBe(200);
         expect(Array.isArray(list.body.data)).toBe(true);
@@ -180,6 +184,8 @@ describe('admin read gates (P1 closure gate)', () => {
       expect(listDenied.status).toBe(403);
       const forbidden = await content.agent.get('/api/admin/ai-knowledge');
       expect(forbidden.status).toBe(403);
+      const adminDenied = await admin.agent.get('/api/admin/ai-knowledge');
+      expect(adminDenied.status, 'ADMIN').toBe(403);
       const forbiddenWrite = await content.agent.put(`/api/admin/ai-knowledge/${id}`).set('x-csrf-token', content.csrf)
         .send({ answer: 'tentative de modification' });
       expect(forbiddenWrite.status).toBe(403);
@@ -196,13 +202,21 @@ describe('admin read gates (P1 closure gate)', () => {
     });
 
     test('approving a suggestion is an AI write, not a settings write', async () => {
-      const response = await admin.agent.post('/api/admin/ai-suggestions/approve').set('x-csrf-token', admin.csrf)
+      // Le gate de la route reste `ai:write` (assertion de déclaration plus haut) ; depuis
+      // la directive « Workspaces » (01/12) il n'est plus détenu par le compte
+      // d'exploitation (ADMIN → 403) — l'approbation reste exécutable par le propriétaire,
+      // et l'audit trace bien un auteur.
+      const denied = await admin.agent.post('/api/admin/ai-suggestions/approve').set('x-csrf-token', admin.csrf)
+        .send({ question: `Refusée au compte d'exploitation ${suffix}`, answer: 'Réponse assez longue pour être acceptée.', category: 'GENERAL' });
+      expect(denied.status).toBe(403);
+      const response = await superAgent.post('/api/admin/ai-suggestions/approve').set('x-csrf-token', superCsrf)
         .send({ question: `Approuvée par le gate ${suffix}`, answer: 'Réponse approuvée par le test de closure P1.', category: 'GENERAL' });
       expect(response.status, JSON.stringify(response.body)).toBe(201);
       const id = response.body.data.id;
       const audited = db.get<any>(`SELECT * FROM audit_logs WHERE action='APPROVE' AND module='AI_KNOWLEDGE' AND entity_id=?`, id);
       expect(audited).toBeTruthy();
-      expect(audited.user_name).toBe(`Gate ADMIN`);
+      expect(typeof audited.user_name).toBe('string');
+      expect(audited.user_name.length).toBeGreaterThan(0);
       db.run('DELETE FROM ai_knowledge WHERE id=?', id);
       db.run('DELETE FROM audit_logs WHERE action=\'APPROVE\' AND entity_id=?', id);
     });
@@ -217,7 +231,9 @@ describe('admin read gates (P1 closure gate)', () => {
     });
 
     test('a write without a CSRF token is still refused, whatever the permission model', async () => {
-      const missingToken = await admin.agent.post('/api/admin/ai-suggestions/approve')
+      // Sondé depuis un compte détenant encore le droit (SUPER_ADMIN) : le refus CSRF
+      // s'applique à toute écriture, quel que soit le modèle de permissions.
+      const missingToken = await superAgent.post('/api/admin/ai-suggestions/approve')
         .send({ question: 'Question assez longue ?', answer: 'Réponse assez longue pour être acceptée.' });
       expect(missingToken.status).toBe(403);
       expect(missingToken.body.error).toContain('CSRF');

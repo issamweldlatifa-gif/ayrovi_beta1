@@ -1,0 +1,128 @@
+/* ════════════════════════════════════════════════════════════════════════════════
+ * « Zayrovi Workspaces » — peau BLANC/BLEU (directive propriétaire 01/12)
+ * ════════════════════════════════════════════════════════════════════════════════
+ *
+ * CE QUE FAIT CETTE FEUILLE :
+ *   Elle re-mappe les RÔLES (--office-*) de la coquille .admin-shell.bo-shell.bo-unified
+ *   vers la palette blanche/bleue (bleu Meta #0866FF, surfaces blanches, texte encre).
+ *   Elle est chargée APRÈS management-skin.css : mêmes sélecteurs, cascade ultérieure —
+ *   le violet (#4B25DB) et les surfaces noires du mode nuit laissent place à la même
+ *   peau blanche/bleue unique (directive : « بدل البنفسجي والأسود → أبيض وأزرق »).
+ *   Les composants consomment des rôles, pas des hex — coquille, KPI, cartes, tables,
+ *   graphiques (--bo-chart-* ⇒ --office-chart-series-*) et focus héritent d'un coup.
+ *
+ * CONTRAT IDENTITÉ : le jeton canonique `--zayrovi-color-brand-accent` reste défini par
+ * le générateur ; la peau ne redéfinit ici que l'ALIAS consommé par la coquille admin,
+ * exactement comme le faisait la peau Management qu'elle remplace visuellement.
+ * Police : aucune déclaration @font-face ici (contrat d'identité ZAYROVI).
+ */
+
+/* — Peau Workspaces (claire) — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+  /* Barre d'en-tête */
+  --office-surface-toolbar: #ffffff;
+  --office-text-toolbar: #050505;
+  --office-text-toolbar-muted: #65676b;
+
+  /* Navigation — voile blanc, sélection bleu Meta */
+  --office-surface-navigation: #ffffff;
+  --office-text-navigation: #050505;
+  --office-text-navigation-muted: #65676b;
+  --office-surface-navigation-selected: #0866ff;
+
+  /* Toile et cartes */
+  --office-surface-canvas: #f0f2f5;
+  --office-surface-card: #ffffff;
+  --office-border-default: #e4e6eb;
+  --office-border-subtle: #eceff3;
+  --office-border-emphasis: #d8dadf;
+
+  /* Texte */
+  --office-text-primary: #050505;
+  --office-text-secondary: #333d4b;
+  --office-text-caption: #65676b;
+
+  /* Surfaces d'action */
+  --office-surface-inset: #f0f2f5;
+  --office-surface-hover: #e7f0ff;
+  --office-surface-tabs: #eef1f5;
+
+  /* Action primaire — bleu #FFFFFF/#0866FF */
+  --office-action-primary: #0866ff;
+  --office-action-hover: #0b5fce;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #e7f0ff;
+
+  /* Bloc « feature » — dégradé bleu Meta */
+  --office-feature-background: linear-gradient(130deg, #1877f2, #0866ff 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+
+  --office-page-backdrop: linear-gradient(160deg, #e3f0ff 0%, #eef3f9 45%, #e4ecf6 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #0866ff, #004cb1);
+
+  /* Graphiques */
+  --office-chart-series-1: #0866ff;
+  --office-chart-series-2: #00b2ff;
+  --office-chart-series-3: #45bd62;
+  --office-chart-series-4: #f7b928;
+  --office-chart-series-5: #e46f61;
+
+  /* Focus */
+  --office-focus-outer: #0866ff;
+  --office-navigator-focus: #1877f2;
+  --office-elevation-panel: 0 1px 2px rgba(5, 5, 5, .08);
+  --office-elevation-popover: 0 10px 26px rgba(8, 102, 255, .14);
+}
+
+/* — Alias du socle (modèle A / editorial) dans la coquille admin seulement :
+     l'encre publique ne change pas, l'action admin devient bleue. — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+  --zayrovi-color-brand-accent: #0866ff;
+  --bo-accent-soft: #e7f0ff;
+}
+
+/* — Peau Workspaces « nuit » : directive 01/12 = plus de violet ni de noir.
+     Le thème sombre rend la MÊME peau blanche/bleue (surfaces identiques au
+     clair) — la bascule de thème ne produit plus de surfaces sombres. — */
+html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified {
+  --office-surface-toolbar: #ffffff;
+  --office-text-toolbar: #050505;
+  --office-text-toolbar-muted: #65676b;
+  --office-surface-navigation: #ffffff;
+  --office-text-navigation: #050505;
+  --office-text-navigation-muted: #65676b;
+  --office-surface-navigation-selected: #0866ff;
+  --office-surface-canvas: #f0f2f5;
+  --office-surface-card: #ffffff;
+  --office-border-default: #e4e6eb;
+  --office-border-subtle: #eceff3;
+  --office-border-emphasis: #d8dadf;
+  --office-text-primary: #050505;
+  --office-text-secondary: #333d4b;
+  --office-text-caption: #65676b;
+  --office-surface-inset: #f0f2f5;
+  --office-surface-hover: #e7f0ff;
+  --office-surface-tabs: #eef1f5;
+  --office-action-primary: #0866ff;
+  --office-action-hover: #0b5fce;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #e7f0ff;
+  --office-feature-background: linear-gradient(130deg, #1877f2, #0866ff 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+  --office-page-backdrop: linear-gradient(160deg, #e3f0ff 0%, #eef3f9 45%, #e4ecf6 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #0866ff, #004cb1);
+  --office-chart-series-1: #0866ff;
+  --office-chart-series-2: #00b2ff;
+  --office-chart-series-3: #45bd62;
+  --office-chart-series-4: #f7b928;
+  --office-chart-series-5: #e46f61;
+  --office-focus-outer: #0866ff;
+  --office-navigator-focus: #1877f2;
+  --office-elevation-panel: 0 1px 2px rgba(5, 5, 5, .08);
+  --office-elevation-popover: 0 10px 26px rgba(8, 102, 255, .14);
+  /* Alias du socle — nuit : même bleu, même voile d'action. */
+  --zayrovi-color-brand-accent: #0866ff;
+  --bo-accent-soft: #e7f0ff;
+}

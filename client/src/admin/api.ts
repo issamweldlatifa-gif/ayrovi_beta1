@@ -56,6 +56,20 @@ export async function login(email: string, password: string, otp?: string) {
   return result.data.user;
 }
 
+/**
+ * Connexion « Zayrovi Workspaces » (directive propriétaire 01/12) : écran de session
+ * sans email — le serveur résout lui-même le compte d'exploitation (premier compte
+ * ADMIN actif) grâce à la surface déclarée dans le corps. Même throttle, mêmes
+ * erreurs génériques, second facteur (TOTP) inchangé.
+ */
+export async function loginWorkspaces(password: string, otp?: string) {
+  const body: Record<string, string> = { password, surface: 'workspaces' };
+  if (otp && otp.trim()) body.otp = otp.trim();
+  const result = await adminApi<any>('/auth/login', { method: 'POST', body: JSON.stringify(body) });
+  setCsrfToken(result.data.csrfToken);
+  return result.data.user;
+}
+
 export async function loadIdentity() {
   const result = await adminApi<any>('/auth/me');
   setCsrfToken(result.data.csrfToken);

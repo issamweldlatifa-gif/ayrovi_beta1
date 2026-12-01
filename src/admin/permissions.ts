@@ -47,9 +47,12 @@ const rolePermissions: Record<AdminRole, Set<AdminPermission>> = {
     // avant le miroir et tombe en 403 ERP_PERMISSION_DENIED depuis, faute de mapping
     // (contrat fige par tests/back-office-foundation.test.ts « repondent comme avant »).
     // Ne concerne que SUPER_ADMIN (parite miroir) et ADMIN : aucun autre role elargi.
+    // Directive propriétaire (01/12) — « Zayrovi Workspaces » : le compte ADMIN devient un
+    // compte d'EXPLOITATION (employés). Ses prérogatives d'administration sont retirées :
+    // réglages (settings:*), journal d'audit (audit:read), labos IA (ai:*). Les écrans
+    // correspondants sortent de sa navigation ; SUPER_ADMIN les conserve tous.
     'dashboard:read','content:read','content:write','commerce:read','orders:write',
-    'pricing:write','catalog:read','payments:write','settings:write','settings:read',
-    'ai:read','ai:write','audit:read','reports:read','reports:write',
+    'pricing:write','catalog:read','payments:write','reports:read','reports:write',
   ]),
   CONTENT_MANAGER: new Set(['dashboard:read','content:read','content:write']),
   ORDER_MANAGER: new Set(['dashboard:read','commerce:read','orders:write','payments:write']),

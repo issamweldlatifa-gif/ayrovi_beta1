@@ -409,7 +409,9 @@ describe('back office shell (P2.0)', () => {
         [admin, '/api/admin/orders?page=1&pageSize=5', 200],
         [admin, '/api/admin/catalogue/meta', 200],
         [admin, '/api/admin/core/modules', 200],
-        [admin, '/api/admin/core/audit?limit=5', 200],
+        // Directive propriétaire (01/12) — « Zayrovi Workspaces » : le journal d'audit
+        // sort du compte d'exploitation (ADMIN) ; il reste détenue par SUPER_ADMIN.
+        [admin, '/api/admin/core/audit?limit=5', 403],
         [admin, '/api/admin/arrival-ingestion/arrivals', 200],
         [admin, '/api/admin/reports/finance', 200],
         [orders, '/api/admin/customers', 200],

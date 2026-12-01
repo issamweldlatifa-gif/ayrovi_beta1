@@ -249,7 +249,7 @@ export const BackOfficeShell: React.FC<{
 
   const brand = <div className="bo-topbar-brand">
     <img src="/media/logo-zayrovi-logo-dark.svg?v=9.0" alt="ZAYROVI" />
-    <div><strong>ZAYROVI</strong><span>{t('BUSINESS SUITE', 'منصّة إدارة الأعمال')}</span></div>
+    <div><strong>ZAYROVI</strong><span>{t('WORKSPACES', 'مساحات العمل')}</span></div>
   </div>;
 
   return <OfficeLanguageContext.Provider value={lang}><div data-workspace={activeWorkspace?.key} className={`admin-shell bo-shell bo-unified ${compactRail ? 'office-rail-compact' : ''} ${density === 'compact' ? 'is-compact' : ''}`}>

@@ -514,11 +514,18 @@ export function createAdminRouter(
     let email = rawEmail.length <= 254 ? rawEmail.trim().toLowerCase() : '';
     const password = typeof req.body?.password === 'string' && req.body.password.length <= 1024 ? req.body.password : '';
     // Écran de session « macOS lock screen » (directive propriétaire) : sans email
-    // explicite, la vérification cible le compte propriétaire SUPER_ADMIN unique —
-    // même throttle, mêmes erreurs génériques, second facteur inchangé.
+    // explicite, la vérification cible un compte selon la surface appelante —
+    // l'écran Super Admin vise le compte propriétaire SUPER_ADMIN unique ;
+    // l'écran Zayrovi Workspaces (surface déclarée dans le corps) vise le premier
+    // compte opérationnel actif (rôle ADMIN, comptes d'exploitation épurés des
+    // prérogatives d'administration) — même throttle, mêmes erreurs génériques,
+    // second facteur inchangé. Sans cette surface déclarée, le comportement
+    // historique est inchangé.
     if (!email && password) {
-      const owner = db.get<any>("SELECT * FROM admin_users WHERE role='SUPER_ADMIN' AND active=1 ORDER BY id LIMIT 1");
-      if (owner?.email) email = String(owner.email).trim().toLowerCase();
+      const account = req.body?.surface === 'workspaces'
+        ? db.get<any>("SELECT * FROM admin_users WHERE role='ADMIN' AND active=1 ORDER BY id LIMIT 1")
+        : db.get<any>("SELECT * FROM admin_users WHERE role='SUPER_ADMIN' AND active=1 ORDER BY id LIMIT 1");
+      if (account?.email) email = String(account.email).trim().toLowerCase();
     }
     const retry = loginThrottle.wait(key, email);
     if (retry) return res.set('Retry-After', String(retry)).status(429)

@@ -6,10 +6,10 @@ import { HERO_DESTINATION_TYPES } from '../../../shared/heroDestinations';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight, Check, RefreshCw, ExternalLink, AlertCircle, Bell, Calculator, Calendar, Camera, ChartLine, CheckCircle2, CreditCard, Eye, Gift, Globe2, Grid,
-  History, Home, Image, Info, LayoutGrid, LensBox, Link2, LogOut, Menu, MessageSquare, Package, Palette, Pencil, Percent, Plus, Search as SearchIcon,
+  History, Home, Image, LayoutGrid, LensBox, Link2, LogOut, Menu, MessageSquare, Package, Palette, Pencil, Percent, Plus, Search as SearchIcon,
   Settings, ShieldCheck, ShoppingBag, Sparkles, Tag, Truck, User, X,
 } from '../components/QatafoIcons';
-import { ADMIN_SESSION_EXPIRED_EVENT, adminApi, ApiError, loadIdentity, login, logout, queryString } from './api';
+import { ADMIN_SESSION_EXPIRED_EVENT, adminApi, ApiError, loadIdentity, logout, queryString } from './api';
 import { csvFileName, downloadCsv } from './csv';
 import {
   Badge, Button, CardTitle, ConfirmDialog, DataColumn, DataTable, DatePicker, Field, Filters, Form,
@@ -28,6 +28,11 @@ import '../styles/admin-workspace.css';
 // toutes les couches — remappe les rôles --office-* vers violet/navy approuvés, additif,
 // sans toucher le mode sombre (D-P7-1 différé) ni la moindre règle existante.
 import '../design/management-skin.css';
+// Directive propriétaire (01/12) — « Zayrovi Workspaces » : la peau BLANC/BLEU se pose
+// PAR-DESSUS la peau Management (mêmes sélecteurs, cascade ultérieure) — le violet et
+// le noir laissent place au bleu Meta sur surfaces blanches.
+import '../styles/workspaces-skin.css';
+import WorkspacesLockLogin from './WorkspacesLockLogin';
 import { OfficeIcon } from '../design/admin/OfficeIcon';
 import { OfficeListToolbar } from '../design/admin/OfficeListToolbar';
 import { OfficeViewSwitch } from '../design/admin/OfficeViewSwitch';
@@ -157,92 +162,6 @@ const resources: Record<string, ResourceDefinition> = {
 };
 
 
-
-const LoginPage: React.FC<{ onAuthenticated: (user: UserIdentity) => void }> = ({ onAuthenticated }) => {
-  const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [show, setShow] = useState(false);
-  // Double authentification (12/11/2026) : le champ n'apparaît que si le compte l'exige.
-  const [otpNeeded, setOtpNeeded] = useState(false); const [otp, setOtp] = useState('');
-  const [health, setHealth] = useState<{ state: 'checking' | 'ok' | 'down' }>({ state: 'checking' });
-  const probe = useCallback(async () => {
-    setHealth({ state: 'checking' });
-    try {
-      const response = await fetch('/api/health', { credentials: 'omit' });
-      const data = await response.json();
-      setHealth(data?.status === 'ok' ? { state: 'ok' } : { state: 'down' });
-    } catch { setHealth({ state: 'down' }); }
-  }, []);
-  useEffect(() => { void probe(); }, [probe]);
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault(); if (busy) return; setShow(false); setBusy(true); setError('');
-    try { onAuthenticated(await login(email, password, otpNeeded ? otp : undefined)); }
-    catch (reason: any) {
-      if (reason instanceof ApiError && (reason.code === 'TOTP_REQUIRED' || reason.code === 'TOTP_INVALID')) {
-        setOtpNeeded(true);
-        setOtp('');
-        setError(reason.code === 'TOTP_REQUIRED' && !otpNeeded ? '' : reason.message);
-      } else setError(reason.message);
-    } finally { setBusy(false); }
-  };
-  return (
-    <main className="admin-login admin-login--secure" data-admin-login="liquid-glass">
-      <header className="admin-login-masthead">
-        <div className="admin-login-identity">
-          <img src="/media/logo-zayrovi-logo-dark.svg?v=9.0" alt="ZAYROVI" />
-          <span>Console d’exploitation</span>
-        </div>
-        <div className="admin-login-status" data-state={health.state} role="status" aria-live="polite">
-          <i aria-hidden="true" />
-          {health.state === 'ok' && <span>Serveur opérationnel</span>}
-          {health.state === 'checking' && <span>Vérification du serveur…</span>}
-          {health.state === 'down' && <span>Serveur injoignable</span>}
-          {health.state === 'down' && <button type="button" onClick={() => void probe()}>Réessayer</button>}
-        </div>
-      </header>
-      <section className="admin-login-brand" aria-labelledby="admin-login-title">
-        <img className="admin-login-art" src="/media/zayrovi-admin-liquid-glass.jpg" alt="" width={1200} height={896} />
-        <div className="admin-login-intro">
-          <span className="admin-login-kicker">Espace de travail interne</span>
-          <h1 id="admin-login-title">Toute votre activité.<br /><em>Une seule console.</em></h1>
-          <p>Clients, opérations, finance et création.</p>
-        </div>
-      </section>
-      <section className="admin-login-panel" aria-labelledby="admin-login-form-title">
-        <div className="admin-login-box">
-          <span className="admin-eyebrow">Accès sécurisé</span>
-          <h2 id="admin-login-form-title">Bienvenue.</h2>
-          <p>Connectez-vous pour accéder à votre espace de travail.</p>
-          <Form onSubmit={submit}>
-            <Field label="Adresse email" required full>
-              <input type="email" name="email" readOnly={busy} value={email} autoComplete="username" inputMode="email" onChange={(e) => { setEmail(e.target.value); setOtpNeeded(false); setOtp(''); setError(''); }} placeholder="nom@entreprise.tn" required />
-            </Field>
-            <Field label="Mot de passe" required full>
-              <div className="admin-password">
-                <input type={show ? 'text' : 'password'} name="password" readOnly={busy} value={password} autoComplete="current-password" onChange={(e) => { setPassword(e.target.value); setOtpNeeded(false); setOtp(''); setError(''); }} required />
-                <button
-                  type="button"
-                  onClick={() => setShow(!show)}
-                  aria-pressed={show}
-                  aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                  title={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                >{show ? 'Masquer' : 'Afficher'}</button>
-              </div>
-            </Field>
-            {otpNeeded && (
-              <Field label="Code de vérification" required full hint="6 chiffres de votre application d’authentification — ou un code de secours abcd-efgh.">
-                <input name="otp" readOnly={busy} value={otp} autoFocus autoComplete="one-time-code" inputMode="text" maxLength={12}
-                  data-testid="admin-login-otp" onChange={(e) => setOtp(e.target.value)} placeholder="123 456" required />
-              </Field>
-            )}
-            {error && <div className="admin-login-error" role="alert"><AlertCircle size={18} />{error}</div>}
-            <Button busy={busy} className="admin-login-submit" type="submit">Se connecter</Button>
-          </Form>
-          <p className="admin-login-help"><Info size={16} /><span>Accès perdu ? Contactez le responsable de votre console.</span></p>
-          <div className="admin-login-security"><ShieldCheck size={18} /><span>Session HttpOnly, protection CSRF et permissions par rôle.</span></div>
-        </div>
-      </section>
-    </main>
-  );
-};
 
 const queueTotal = async (path: string): Promise<number | null> => {
   try {
@@ -1179,7 +1098,7 @@ export const AdminApp:React.FC=()=>{
   const[user,setUser]=useState<UserIdentity|null>(null);const[loading,setLoading]=useState(true);
   // Le titre de l'onglet : la console s'annonce comme console, pas avec le titre marketing du site.
   useEffect(()=>{
-    const previous=document.title;document.title='ZAYROVI · Console d’exploitation';
+    const previous=document.title;document.title='Zayrovi Workspaces';
     return()=>{document.title=previous;};
   },[]);
   useEffect(()=>{
@@ -1190,7 +1109,7 @@ export const AdminApp:React.FC=()=>{
     return()=>{active=false;window.removeEventListener(ADMIN_SESSION_EXPIRED_EVENT,resetExpiredSession);};
   },[]);
   if(loading)return <div className="admin-boot"><img src="/media/logo-zayrovi-loading.svg?v=9.0" alt="" className="ay-boot-mark" style={{width:52,height:52,objectFit:'contain'}} /><span/></div>;
-  if(!user)return <LoginPage onAuthenticated={setUser}/>;
+  if(!user)return <WorkspacesLockLogin onAuthenticated={setUser}/>;
   // Un seul provider pour tout le back office : contexte, navigation et descripteurs partagés.
   return <BackOfficeProvider><AdminShell user={user} onLogout={async()=>{await logout();setUser(null);}}/></BackOfficeProvider>;
 };

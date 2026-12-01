@@ -104,8 +104,16 @@ describe('frontières de permission des surfaces d\'exploitation', () => {
     });
 
     test('le miroir ERP connaît `settings:read` (le droit est modélisable en données, pas seulement en code)', () => {
+      // Directive propriétaire (01/12) — « Zayrovi Workspaces » : le compte ADMIN est un
+      // compte d'exploitation ; ses prérogatives d'administration (réglages, audit, IA)
+      // sont retirées. Le droit existe toujours — détenu par SUPER_ADMIN seul.
       const permissions = permissionsForRole('ADMIN');
-      expect(permissions).toContain('settings:read');
+      expect(permissions).not.toContain('settings:read');
+      expect(permissions).not.toContain('settings:write');
+      expect(permissions).not.toContain('audit:read');
+      expect(permissions).not.toContain('ai:read');
+      expect(permissions).not.toContain('ai:write');
+      expect(permissionsForRole('SUPER_ADMIN')).toContain('settings:read');
       const erpMirror = read('src/erp-core/permissions.ts');
       expect(erpMirror).toContain("'settings:read': { module: 'settings', action: 'read' }");
     });
@@ -144,25 +152,28 @@ describe('frontières de permission des surfaces d\'exploitation', () => {
       }
     });
 
-    test('la configuration est fermée à CONTENT_MANAGER (elle était ouverte), ouverte à ADMIN', async () => {
+    test('la configuration est fermée à CONTENT_MANAGER, à ORDER_MANAGER et à ADMIN (directive Workspaces 01/12), ouverte à SUPER_ADMIN', async () => {
       // Le resserrement qui motivait le droit : un rédacteur ne lit plus les réglages.
       expect((await content.agent.get('/api/admin/settings')).status).toBe(403);
       expect((await orders.agent.get('/api/admin/settings')).status).toBe(403);
-      const adminSettings = await admin.agent.get('/api/admin/settings');
-      expect(adminSettings.status).toBe(200);
-      expect(Array.isArray(adminSettings.body.data)).toBe(true);
+      // Directive propriétaire (01/12) : le compte d'exploitation (ADMIN) n'administrre
+      // plus la configuration — la lecture reste réservée au propriétaire.
+      expect((await admin.agent.get('/api/admin/settings')).status).toBe(403);
+      const ownerSettings = await superAgent.get('/api/admin/settings');
+      expect(ownerSettings.status).toBe(200);
+      expect(Array.isArray(ownerSettings.body.data)).toBe(true);
       // La raison d'être du resserrement : ces lignes portent la configuration de paiement.
-      expect(adminSettings.body.data.some((row: any) => row.setting_key === 'payment_methods')).toBe(true);
+      expect(ownerSettings.body.data.some((row: any) => row.setting_key === 'payment_methods')).toBe(true);
     });
 
-    test('les rôles qui peuvent écrire les réglages conservent exactement la même lecture', async () => {
-      // Anti-régression : le droit Ajouté ne doit pas avoir déplacé silencieusement les
-      // ayants droit de l'écriture. Qui écrivait les réglages les lit toujours.
-      const adminEnvironment = await admin.agent.get('/api/admin/core/environment');
-      expect(adminEnvironment.status).toBe(200);
-      expect(typeof adminEnvironment.body.data.dataDirectory).toBe('string');
-      expect((await admin.agent.get('/api/admin/core/events')).status).toBe(200);
-      expect((await admin.agent.get('/api/admin/core/sequences')).status).toBe(200);
+    test('les surfaces d\'exploitation sont fermées au compte d\'exploitation (directive Workspaces 01/12)', async () => {
+      // Directive propriétaire (01/12) — « Zayrovi Workspaces » : le compte ADMIN est un
+      // compte d'exploitation (employés) ; réglages, environnement et journal d'événements
+      // sortent de son périmètre. Le propriétaire (SUPER_ADMIN) conserve tout — voir le
+      // test « god role » ci-dessous.
+      expect((await admin.agent.get('/api/admin/core/environment')).status).toBe(403);
+      expect((await admin.agent.get('/api/admin/core/events')).status).toBe(403);
+      expect((await admin.agent.get('/api/admin/core/sequences')).status).toBe(403);
     });
 
     test('le super-admin (god role) n\'a rien perdu', async () => {
