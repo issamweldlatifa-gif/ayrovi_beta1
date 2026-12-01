@@ -19,6 +19,19 @@
   color: var(--mc-text);
   -webkit-font-smoothing: antialiased;
 }
+/* Fond « blur-extend » : l'œuvre en entière (contain, nette) au centre ; les
+   côtés = la même photo en cover fortement floutée et assombrie — aucun zoom
+   destructeur sur les écrans paysages, aucune bande noire. */
+.mc-wall-blur {
+  position: absolute; inset: -44px; z-index: 0;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  filter: blur(26px) brightness(.72) saturate(1.05);
+}
+.mc-wall-art {
+  position: absolute; inset: 0; z-index: 0;
+  background-position: center; background-size: contain; background-repeat: no-repeat;
+}
+
 .mc-screen::before { /* assombrissement subtil, comme l'écran de session macOS */
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(to bottom, rgba(0, 0, 0, .15), rgba(0, 0, 0, .05) 40%, rgba(0, 0, 0, .35));

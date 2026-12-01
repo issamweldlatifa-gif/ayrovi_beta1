@@ -18,9 +18,12 @@ type Phase = 'lock' | 'welcome' | 'granted' | 'off';
 type Mode = 'password' | 'otp';
 
 // Ouvert depuis l'application Windows officielle : le système affiche déjà sa
-// propre barre d'états réelle — l'écran ne duplique pas la sienne.
+// propre barre d'états réelle — l'écran ne duplique pas la sienne. La fenêtre
+// est reconnue par son user-agent (Electron) ou par ?embedded=1 : même une
+// ancienne copie de l'application se corrige seule au chargement de la page.
 const EMBEDDED = typeof window !== 'undefined'
-  && new URLSearchParams(window.location.search).get('embedded') === '1';
+  && (/Electron/i.test(navigator.userAgent)
+    || new URLSearchParams(window.location.search).get('embedded') === '1');
 
 const DEFAULT_HINT = 'Votre mot de passe est requis pour ouvrir la session.';
 const OTP_HINT = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
@@ -169,7 +172,9 @@ const SuperAdminApp: React.FC = () => {
   const timeLabel = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   return (
-    <div className="mc-screen" style={{ backgroundImage: `url(${wallpaper})` }}>
+    <div className="mc-screen">
+      <div className="mc-wall-blur" style={{ backgroundImage: `url(${wallpaper})` }} aria-hidden="true" />
+      <div className="mc-wall-art" style={{ backgroundImage: `url(${wallpaper})` }} aria-hidden="true" />
       {phase !== 'off' && (
         <>
           {!EMBEDDED && (
