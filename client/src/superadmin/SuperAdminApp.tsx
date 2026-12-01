@@ -1,17 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import officialLogo from './zayrovi-logo.svg';
-import './superadmin-design-d.css';
+import React, { useEffect, useRef, useState } from 'react';
+import wallpaper from './bigsur-lock.jpg';
+import './superadmin-macos.css';
 
 /**
- * /superadmin — LOGIN « SESSION OS » (directive propriétaire 01/12, référence
- * Windows sign-in) : fond flouté, avatar circulaire, UNE saisie à la fois avec
- * flèche de continuation, rangée d'options réelles, coins inférieurs fonctionnels.
- * Flux : email → mot de passe → (code 2FA si le compte l'exige) → surfaces.
- * Coin bas-droit : état système réel via /api/ready (pas une décoration).
- * Aucune donnée métier sur cet écran.
+ * /superadmin — ÉCRAN DE SESSION « macOS lock screen » (directive propriétaire,
+ * transcription fidèle de mac-login-bigsur.html) : photo plein cadre, horloge
+ * géante à la seconde, avatar, UNE saisie de mot de passe (verre dépoli),
+ * flèche visible dès la première frappe, aide « ? », Shake à chaque échec,
+ * voile « Welcome » puis session ouverte. Boutons d'alimentation RÉELS :
+ * Shut Down coupe la session (écran noir + rallumage), Restart la recharge.
+ * Le secret n'est JAMAIS validé côté client : POST /api/admin/auth/login
+ * (sans email → le serveur cible le compte propriétaire SUPER_ADMIN unique ;
+ * même throttle, mêmes erreurs génériques, 2FA gérée sur la même saisie).
  */
-type Phase = 'login' | 'denied' | 'granted';
-type Step = 'email' | 'password' | 'otp';
+
+type Phase = 'lock' | 'welcome' | 'granted' | 'off';
+type Mode = 'password' | 'otp';
+
+const DEFAULT_HINT = 'Votre mot de passe est requis pour ouvrir la session.';
+const OTP_HINT = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
 
 async function postJson(url: string, body: unknown) {
   const response = await fetch(url, {
@@ -25,18 +32,27 @@ async function postJson(url: string, body: unknown) {
 }
 
 const SuperAdminApp: React.FC = () => {
-  const [phase, setPhase] = useState<Phase>('login');
-  const [step, setStep] = useState<Step>('email');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [otp, setOtp] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [phase, setPhase] = useState<Phase>('lock');
+  const [mode, setMode] = useState<Mode>('password');
+  const [value, setValue] = useState('');
   const [identity, setIdentity] = useState('');
+  const [hint, setHint] = useState({ text: DEFAULT_HINT, error: false });
+  const [busy, setBusy] = useState(false);
   const [systemUp, setSystemUp] = useState<boolean | null>(null);
+  const [now, setNow] = useState(() => new Date());
+  const [online, setOnline] = useState(() => navigator.onLine);
+  const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pendingSecret = useRef('');
 
-  // État système réel — comme l'icône réseau de l'écran de session : vivant ou pas.
+  // Horloge — mise à jour chaque seconde, comme l'écran de session macOS.
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // État système réel (coin réseau de la barre d'état : vivant ou pas).
   useEffect(() => {
     let active = true;
     fetch('/api/ready', { credentials: 'omit' })
@@ -45,147 +61,213 @@ const SuperAdminApp: React.FC = () => {
     return () => { active = false; };
   }, []);
 
-  const submit = async (event?: React.FormEvent) => {
-    event?.preventDefault();
-    if (busy) return;
-    if (step === 'email') {
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('Saisissez une adresse email valide.'); return; }
-      setError('');
-      setStep('password');
-      return;
-    }
+  // Réseau et batterie réels — l'indicateur disparaît si l'API n'existe pas.
+  useEffect(() => {
+    const goOnline = () => setOnline(true);
+    const goOffline = () => setOnline(false);
+    window.addEventListener('online', goOnline);
+    window.addEventListener('offline', goOffline);
+    const nav = navigator as Navigator & {
+      getBattery?: () => Promise<{ level: number; charging: boolean }>;
+    };
+    let cancelled = false;
+    nav.getBattery?.().then((b) => { if (!cancelled) setBattery({ level: b.level, charging: b.charging }); }).catch(() => {});
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', goOnline);
+      window.removeEventListener('offline', goOffline);
+    };
+  }, []);
+
+  // Re-déclenchement de la secousse : on retire la classe, on force un reflow,
+  // on la remet — l'animation repart à chaque échec (astuce de la maquette).
+  const shakeField = () => {
+    const el = fieldRef.current;
+    if (!el) return;
+    el.classList.remove('mc-shake');
+    void el.offsetWidth;
+    el.classList.add('mc-shake');
+  };
+
+  const fail = (message: string) => {
+    shakeField();
+    setHint({ text: message, error: true });
+    setValue('');
+    setBusy(false);
+    inputRef.current?.focus();
+  };
+
+  const resetEntry = () => {
+    pendingSecret.current = '';
+    setValue('');
+    setMode('password');
+    setHint({ text: DEFAULT_HINT, error: false });
+  };
+
+  const submit = async () => {
+    if (busy || !value.trim()) return;
     setBusy(true);
-    setError('');
-    const body: Record<string, string> = { email: email.trim(), password };
-    if (step === 'otp' && otp.trim()) body.otp = otp.trim();
+    const body: Record<string, string> = mode === 'password'
+      ? { password: value }
+      : { password: pendingSecret.current, otp: value.trim() };
     const login = await postJson('/api/admin/auth/login', body);
     if (login.status === 401 && login.payload?.code === 'TOTP_REQUIRED') {
+      pendingSecret.current = value;
+      setMode('otp');
+      setValue('');
       setBusy(false);
-      setStep('otp');
-      setError('Ce compte exige un code de vérification — saisissez-le.');
+      setHint({ text: OTP_HINT, error: false });
+      inputRef.current?.focus();
       return;
     }
     if (login.status !== 200 || !login.payload?.success) {
-      setBusy(false);
-      setError(String(login.payload?.error || 'Connexion refusée.'));
-      return;
+      return fail(String(login.payload?.error || 'Mot de passe incorrect.'));
     }
     const me = await fetch('/api/admin/auth/me', { credentials: 'same-origin' });
     const mePayload = await me.json().catch(() => ({}));
-    const role = String(mePayload?.data?.user?.role ?? '');
-    if (role !== 'SUPER_ADMIN') {
+    const user = mePayload?.data?.user;
+    if (String(user?.role ?? '') !== 'SUPER_ADMIN') {
       await postJson('/api/admin/auth/logout', {});
-      setBusy(false);
-      setPhase('denied');
-      return;
+      return fail('Connexion refusée.');
     }
-    setIdentity(String(mePayload?.data?.user?.name ?? mePayload?.data?.user?.email ?? ''));
-    setPhase('granted');
+    pendingSecret.current = '';
+    setIdentity(String(user?.name || user?.email || 'Super Admin'));
+    setPhase('welcome');
+    window.setTimeout(() => setPhase('granted'), 1500);
     setBusy(false);
-  };
-
-  const back = () => {
-    setError('');
-    if (step === 'otp') setStep('password');
-    else if (step === 'password') { setStep('email'); setPassword(''); }
   };
 
   const logout = async () => {
     await postJson('/api/admin/auth/logout', {});
-    setPhase('login');
-    setStep('email');
-    setPassword('');
-    setOtp('');
-    setError('');
+    resetEntry();
+    setIdentity('');
+    setPhase('lock');
+    inputRef.current?.focus();
   };
 
-  const onKeyDown = (event: React.KeyboardEvent) => { if (event.key === 'Enter') void submit(); };
+  const shutDown = async () => {
+    await postJson('/api/admin/auth/logout', {});
+    resetEntry();
+    setIdentity('');
+    setPhase('off');
+  };
 
-  const prompt = step === 'email'
-    ? 'Saisissez l\'adresse du compte propriétaire.'
-    : step === 'password'
-      ? 'Saisissez le mot de passe du compte.'
-      : 'Saisissez le code à 6 chiffres de votre application d\'authentification.';
+  const restart = async () => {
+    await postJson('/api/admin/auth/logout', {});
+    window.location.reload();
+  };
+
+  const dateLabel = (() => {
+    const raw = now.toLocaleDateString('fr-FR', { weekday: 'short', month: 'short', day: 'numeric' });
+    return raw.charAt(0).toUpperCase() + raw.slice(1);
+  })();
+  const timeLabel = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   return (
-    <div className="sa-wall">
-      <div className="sa-scrim" aria-hidden="true" />
-      <div className="sa-beam" aria-hidden="true" />
+    <div className="mc-screen" style={{ backgroundImage: `url(${wallpaper})` }}>
+      {phase !== 'off' && (
+        <>
+          <div className="mc-status" aria-hidden="true">
+            <span>Français – AZERTY</span>
+            {battery && (
+              <span title={`Batterie ${Math.round(battery.level * 100)} %`}>
+                <svg width="26" height="12" viewBox="0 0 26 12">
+                  <rect x=".75" y=".75" width="21" height="10.5" rx="3" strokeWidth="1.2" opacity=".6" />
+                  <rect x="2" y="2" width={Math.max(2, 12 * battery.level)} height="8" rx="1.8" fill="currentColor" stroke="none" />
+                  <rect x="23.2" y="4" width="1.8" height="4" rx=".9" fill="currentColor" stroke="none" opacity=".6" />
+                </svg>
+              </span>
+            )}
+            <span title={online ? 'En ligne' : 'Hors ligne'} className={online ? undefined : 'mc-offline'}>
+              <svg width="18" height="14" viewBox="0 0 18 14" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M1.5 5a11 11 0 0 1 15 0" />
+                <path d="M4.5 8.2a6.7 6.7 0 0 1 9 0" />
+                <circle cx="9" cy="11.5" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+          </div>
 
-      <main className="sa-session-col">
-        <img className="sa-logo" src={officialLogo} alt="ZAYROVI" width="190" height="120" />
+          <div className="mc-clock">
+            <div className="mc-date">{dateLabel}</div>
+            <div className="mc-time">{timeLabel}</div>
+          </div>
+        </>
+      )}
 
-        {phase === 'granted' ? (
-          <>
-            <h1 className="sa-name">{identity || 'Super Admin'}</h1>
-            <p className="sa-prompt">SUPER_ADMIN — session ouverte.</p>
-            <button className="sa-out" type="button" onClick={logout}>Fermer la session</button>
-          </>
-        ) : (
-          <>
-            <h1 className="sa-name">Super Admin</h1>
-            <p className="sa-prompt">{phase === 'denied'
-              ? 'Ce compte n\'est pas Super Admin — la session a été fermée.'
-              : prompt}</p>
+      {phase === 'lock' && (
+        <main className="mc-login">
+          <div className="mc-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
+          </div>
+          <div className="mc-name">Super Admin</div>
 
-            {error && <p className="sa-alert" role="alert">{error}</p>}
-
-            <div className="sa-entry">
-              {step === 'email' && (
-                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={onKeyDown}
-                    placeholder="Email" autoComplete="username" required autoFocus />
-                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Continuer">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                  </button>
-                </form>
-              )}
-              {step === 'password' && (
-                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-                  <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={onKeyDown}
-                    placeholder="Mot de passe" autoComplete="current-password" required autoFocus />
-                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Se connecter">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                  </button>
-                </form>
-              )}
-              {step === 'otp' && (
-                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-                  <input inputMode="numeric" value={otp} onChange={(e) => setOtp(e.target.value)} onKeyDown={onKeyDown}
-                    placeholder="Code 2FA" autoComplete="one-time-code" autoFocus />
-                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Se connecter">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                  </button>
-                </form>
-              )}
-            </div>
-            <span className="sa-step-label">Étape {step === 'email' ? '1 · Identité' : step === 'password' ? '2 · Secret' : '3 · Double vérification'}</span>
-            {step !== 'email' && <button className="sa-back" type="button" onClick={back}>Retour</button>}
-
-            <p className="sa-options-title">Options de connexion</p>
-            <div className="sa-options" role="group" aria-label="Options de connexion">
-              <button className={`sa-opt${step !== 'email' ? ' on' : ''}`} type="button" title="Mot de passe" aria-label="Continuer vers le mot de passe" onClick={() => { if (step === 'email') void submit(); else setStep('password'); }}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10.5" width="16" height="9.5" rx="2" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /></svg>
-              </button>
-              <button className={`sa-opt${showPassword ? ' on' : ''}`} type="button" title={showPassword ? 'Masquer le secret' : 'Afficher le secret'} aria-label="Afficher ou masquer le mot de passe" onClick={() => setShowPassword(!showPassword)}>
-                {showPassword
-                  ? <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><line x1="4" y1="4" x2="20" y2="20" /></svg>
-                  : <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.6" /></svg>}
-              </button>
-              <button className="sa-opt" type="button" title="Effacer et recommencer" aria-label="Effacer et recommencer" onClick={() => { setEmail(''); setPassword(''); setOtp(''); setStep('email'); setError(''); }}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" /><path d="M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13" /></svg>
+          <form className="mc-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
+            <div className={`mc-field${value.length > 0 ? ' has-text' : ''}`} ref={fieldRef}>
+              <input
+                ref={inputRef}
+                type={mode === 'otp' ? 'text' : 'password'}
+                inputMode={mode === 'otp' ? 'numeric' : undefined}
+                autoComplete={mode === 'otp' ? 'one-time-code' : 'current-password'}
+                placeholder={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                aria-label={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                autoFocus
+                disabled={busy}
+              />
+              <button className="mc-go" type="submit" aria-label="Se connecter" disabled={busy}>
+                <svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg>
               </button>
             </div>
-          </>
-        )}
-      </main>
+            <button className="mc-help" type="button" aria-label="Aide mot de passe"
+              onClick={() => setHint({ text: mode === 'otp' ? OTP_HINT : 'Le secret est vérifié côté serveur — aucune donnée n\u2019est stockée ici.', error: false })}>
+              ?
+            </button>
+          </form>
+          <p className={`mc-hint${hint.error ? ' mc-hint-error' : ''}`} role="status">{hint.text}</p>
+        </main>
+      )}
 
-      <span className="sa-corner sa-corner--right">
-        <span className="sa-status">
-          <span className={`sa-dot${systemUp === false ? ' sa-dot--down' : ''}`} aria-hidden="true" />
-          {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
-        </span>
-      </span>
+      {phase === 'granted' && (
+        <main className="mc-login mc-session">
+          <div className="mc-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
+          </div>
+          <div className="mc-name">{identity || 'Super Admin'}</div>
+          <span className="mc-state">
+            <span className={`mc-state-dot${systemUp === false ? ' mc-state-dot--down' : ''}`} aria-hidden="true" />
+            {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
+          </span>
+          <button className="mc-logout" type="button" onClick={() => void logout()}>Fermer la session</button>
+        </main>
+      )}
+
+      {phase === 'off' && (
+        <main className="mc-off">
+          <button className="mc-power-on" type="button" aria-label="Rallumer" onClick={() => { setPhase('lock'); inputRef.current?.focus(); }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 3v8" /><path d="M6.4 6.8a8 8 0 1 0 11.2 0" /></svg>
+          </button>
+        </main>
+      )}
+
+      {phase !== 'off' && (
+        <div className="mc-power">
+          <button type="button" onClick={() => void shutDown()}>
+            <span className="circ">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M12 3v8" /><path d="M6.4 6.8a8 8 0 1 0 11.2 0" /></svg>
+            </span>
+            Shut Down
+          </button>
+          <button type="button" onClick={() => void restart()}>
+            <span className="circ">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 4v4.5h-4.5" /></svg>
+            </span>
+            Restart
+          </button>
+        </div>
+      )}
+
+      <div className={`mc-welcome${phase === 'welcome' ? ' show' : ''}`}>Welcome</div>
     </div>
   );
 };
