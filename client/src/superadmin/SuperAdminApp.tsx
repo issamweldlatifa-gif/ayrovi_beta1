@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import wallpaper from './lock-wallpaper.jpg';
+import wallpaperWide from './lock-wallpaper-wide.jpg';
 import './superadmin-macos.css';
 
 /**
@@ -25,6 +26,11 @@ const EMBEDDED = typeof window !== 'undefined'
   && (/Electron/i.test(navigator.userAgent)
     || new URLSearchParams(window.location.search).get('embedded') === '1');
 
+// L'écran reste PLEIN CADRE, comme un vrai lock screen : l'œuvre paysage 16:9
+// (même composition, prolongée par continuation) couvre les écrans paysages sans
+// zoom destructeur ni bandes ; l'original 9:16 couvre les écrans verticaux (mobile).
+const wallpaperFor = (w: number, h: number) => (w / h >= 1 ? wallpaperWide : wallpaper);
+
 const DEFAULT_HINT = 'Votre mot de passe est requis pour ouvrir la session.';
 const OTP_HINT = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
 
@@ -48,11 +54,19 @@ const SuperAdminApp: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [systemUp, setSystemUp] = useState<boolean | null>(null);
   const [now, setNow] = useState(() => new Date());
+  const [wallpaperSrc, setWallpaperSrc] = useState(() => wallpaperFor(window.innerWidth, window.innerHeight));
   const [online, setOnline] = useState(() => navigator.onLine);
   const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingSecret = useRef('');
+
+  // Fond : suit l'orientation de la fenêtre (bascule sans rechargement).
+  useEffect(() => {
+    const onResize = () => setWallpaperSrc(wallpaperFor(window.innerWidth, window.innerHeight));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Horloge — mise à jour chaque seconde, comme l'écran de session macOS.
   useEffect(() => {
@@ -172,9 +186,7 @@ const SuperAdminApp: React.FC = () => {
   const timeLabel = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   return (
-    <div className="mc-screen">
-      <div className="mc-wall-blur" style={{ backgroundImage: `url(${wallpaper})` }} aria-hidden="true" />
-      <div className="mc-wall-art" style={{ backgroundImage: `url(${wallpaper})` }} aria-hidden="true" />
+    <div className="mc-screen" style={{ backgroundImage: `url(${wallpaperSrc})` }}>
       {phase !== 'off' && (
         <>
           {!EMBEDDED && (
