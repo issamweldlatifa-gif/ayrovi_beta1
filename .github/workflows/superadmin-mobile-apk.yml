@@ -33,6 +33,8 @@ jobs:
           set -euo pipefail
           export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" || true
+          ls "$ANDROID_HOME/cmdline-tools" || true
           SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1 || true)"
           if [ -z "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager || true)"; fi
           if [ -z "$SDKMANAGER" ]; then
@@ -43,9 +45,15 @@ jobs:
             SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           fi
           echo "SDKMANAGER=$SDKMANAGER"
-          if [ ! -w "$ANDROID_HOME" ]; then sudo chown -R "$(id -u):$(id -g)" "$ANDROID_HOME"; fi
+          if [ ! -w "$ANDROID_HOME" ]; then sudo chown -R "$(id -u):$(id -g)" "$ANDROID_HOME" || true; fi
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36" "platforms;android-37" "build-tools;36.0.0"
+          # Tolérant : chaque paquet isolé — un paquet indisponible dans l'index
+          # (ex. platforms;android-37 récent) ne fait pas tomber l'étape ; AGP
+          # télécharge automatiquement ce qui manque une fois les licences OK.
+          for pkg in "platform-tools" "platforms;android-36" "platforms;android-37" "build-tools;36.0.0" "build-tools;37.0.0"; do
+            "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "$pkg" >/dev/null 2>&1 \
+              || echo "WARN: $pkg indisponible via sdkmanager (AGP le téléchargera si nécessaire)"
+          done
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
 
       - name: Install JS dependencies
