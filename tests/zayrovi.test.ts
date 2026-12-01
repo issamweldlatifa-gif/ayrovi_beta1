@@ -1439,7 +1439,10 @@ describe('ZAYROVI platform', () => {
 
     const adminAgent = request.agent(app);
     const adminLogin = await adminAgent.post('/api/admin/auth/login').send({ email: users[2].email, password: users[2].password });
-    expect((await adminAgent.put('/api/admin/settings/setting_delivery_delay').set('x-csrf-token', adminLogin.body.data.csrfToken).send({ value: '6 à 9 jours ouvrés' })).status).toBe(200);
+    // Directive propriétaire (01/12) — « Zayrovi Workspaces » : le compte
+    // d'exploitation (ADMIN) n'administre plus les réglages (settings:* retirés) ;
+    // la configuration reste l'affaire du propriétaire (SUPER_ADMIN).
+    expect((await adminAgent.put('/api/admin/settings/setting_delivery_delay').set('x-csrf-token', adminLogin.body.data.csrfToken).send({ value: '6 à 9 jours ouvrés' })).status).toBe(403);
     expect((await adminAgent.get('/api/admin/users')).status).toBe(403);
   });
 

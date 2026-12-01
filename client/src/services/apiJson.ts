@@ -15,19 +15,27 @@
  *   • Surfaces embarquées (EXE) : pont présent → les mêmes composants passent
  *     par le processus principal ; le service live reste la SEULE source de
  *     données (aucune copie locale, aucun serveur nouveau).
+ *
+ * `headers` sert au jeton CSRF de la console (x-csrf-token) : il traverse le
+ * pont IPC tel quel, comme sur le web.
  */
 
 export type ApiJsonResult = { status: number; payload: any };
 
-type ApiBridge = (input: { url: string; method?: string; body?: unknown }) => Promise<ApiJsonResult>;
+type ApiBridge = (input: { url: string; method?: string; body?: unknown; headers?: Record<string, string> }) => Promise<ApiJsonResult>;
 
 const bridge: ApiBridge | undefined = (globalThis as unknown as { __zayroviApiFetch?: ApiBridge }).__zayroviApiFetch;
 
-export async function apiJson(url: string, body?: unknown, method: 'GET' | 'POST' = 'POST'): Promise<ApiJsonResult> {
-  if (bridge) return bridge({ url, method, body });
+export async function apiJson(
+  url: string,
+  body?: unknown,
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' = 'POST',
+  headers?: Record<string, string>,
+): Promise<ApiJsonResult> {
+  if (bridge) return bridge({ url, method, body, headers });
   const response = await fetch(url, {
     method,
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    headers: { ...(headers || {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
     credentials: 'same-origin',
     body: body === undefined ? undefined : JSON.stringify(body),
   });

@@ -1222,6 +1222,34 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
     res.json({ success: true });
   });
 
+  // ── Console Super Admin — sessions ouvertes (directive propriétaire 01/12 :
+  //    « مركز الرقابة »). Lecture et révocation des sessions actives. Le droit
+  //    `users:read` n'est détenu que par SUPER_ADMIN — aucune élargissement.
+  router.get('/auth/sessions', requireAdmin(db, 'users:read'), (_req, res) => {
+    const rows = db.all<any>(
+      `SELECT s.id, s.user_id, u.name AS user_name, u.email AS user_email, u.role AS user_role,
+              s.created_at, s.last_seen_at, s.expires_at, s.mfa_verified
+         FROM admin_sessions s JOIN admin_users u ON u.id = s.user_id
+        WHERE s.expires_at > ?
+        ORDER BY s.last_seen_at DESC`,
+      new Date().toISOString());
+    // L'identifiant stocké est le SHA-256 du cookie de session : on n'expose
+    // qu'un préfixe — suffisant pour désigner la session à fermer, jamais de
+    // quoi reconstituer le cookie.
+    res.json({ success: true, data: rows.map((row) => ({ ...row, id: String(row.id).slice(0, 12) })) });
+  });
+
+  router.delete('/auth/sessions/:id', requireAdmin(db, 'users:read'), (req, res) => {
+    const prefix = String(req.params.id || '').trim();
+    if (!/^[0-9a-f]{8,12}$/.test(prefix)) return res.status(400).json({ success: false, error: 'Identifiant de session invalide.' });
+    const match = db.get<any>('SELECT id, user_id FROM admin_sessions WHERE id LIKE ?', `${prefix}%`);
+    if (!match) return res.status(404).json({ success: false, error: 'Session introuvable (déjà fermée ?).' });
+    const target = db.get<any>('SELECT name FROM admin_users WHERE id=?', match.user_id);
+    db.run('DELETE FROM admin_sessions WHERE id=?', match.id);
+    audit(db, req, 'REVOKE_SESSION', 'USERS', match.user_id, { session: prefix }, { revoked: target?.name ?? null });
+    res.json({ success: true });
+  });
+
   registerTwoFactorRoutes(router, db, (req, action, entityId) => audit(db, req, action, 'USERS', entityId, null, null));
 
   router.post('/auth/change-password', requireAdmin(db), (req, res) => {

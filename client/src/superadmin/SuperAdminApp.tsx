@@ -1,4 +1,6 @@
 import { apiJson } from '../services/apiJson';
+import SuperAdminConsole from './control/SuperAdminConsole';
+import { setConsoleCsrf } from './control/api';
 import React, { useEffect, useRef, useState } from 'react';
 import wallpaper from './lock-wallpaper.jpg';
 import wallpaperWide from './lock-wallpaper-wide.jpg';
@@ -141,6 +143,10 @@ const SuperAdminApp: React.FC = () => {
       await apiJson('/api/admin/auth/logout', {});
       return fail('Connexion refusée.');
     }
+    // /auth/me fait TOURNER le jeton CSRF : la console Super Admin écrit avec
+    // le jeton le plus récent (couche control/api — même contrat que la
+    // coquille admin web).
+    if (me.payload?.data?.csrfToken) setConsoleCsrf(String(me.payload.data.csrfToken));
     pendingSecret.current = '';
     setIdentity(String(user?.name || user?.email || 'Super Admin'));
     setPhase('welcome');
@@ -176,7 +182,7 @@ const SuperAdminApp: React.FC = () => {
 
   return (
     <div className="mc-screen" style={{ backgroundImage: `url(${wallpaperSrc})` }}>
-      {phase !== 'off' && (
+      {phase !== 'off' && phase !== 'granted' && (
         <>
           {!EMBEDDED && (
           <div className="mc-status" aria-hidden="true">
@@ -242,17 +248,7 @@ const SuperAdminApp: React.FC = () => {
       )}
 
       {phase === 'granted' && (
-        <main className="mc-login mc-session">
-          <div className="mc-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
-          </div>
-          <div className="mc-name">{identity || 'Super Admin'}</div>
-          <span className="mc-state">
-            <span className={`mc-state-dot${systemUp === false ? ' mc-state-dot--down' : ''}`} aria-hidden="true" />
-            {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
-          </span>
-          <button className="mc-logout" type="button" onClick={() => void logout()}>Fermer la session</button>
-        </main>
+        <SuperAdminConsole userName={identity || 'Super Admin'} onLogout={() => void logout()} />
       )}
 
       {phase === 'off' && (
@@ -263,7 +259,7 @@ const SuperAdminApp: React.FC = () => {
         </main>
       )}
 
-      {phase !== 'off' && (
+      {phase !== 'off' && phase !== 'granted' && (
         <div className="mc-power">
           <button type="button" onClick={() => void shutDown()}>
             <span className="circ">

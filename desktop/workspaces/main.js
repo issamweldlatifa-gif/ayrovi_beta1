@@ -64,8 +64,8 @@ function createWindow() {
 // à chaque appel — login → session → fermeture fonctionnent comme sur le web.
 const cookieJar = new Map();
 
-ipcMain.handle('zayrovi-api', async (_event, { url, method, body }) => {
-  const headers = { 'Content-Type': 'application/json' };
+ipcMain.handle('zayrovi-api', async (_event, { url, method, body, headers: extraHeaders }) => {
+  const headers = { 'Content-Type': 'application/json', ...(extraHeaders || {}) };
   if (cookieJar.size) {
     headers.Cookie = Array.from(cookieJar.entries()).map(([k, v]) => `${k}=${v}`).join('; ');
   }

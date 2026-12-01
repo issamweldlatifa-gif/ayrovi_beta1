@@ -1,0 +1,176 @@
+/* ═══════════ CONSOLE SUPER ADMIN — « مركز الرقابة » (directive 01/12) ═══════════
+   Fond montagne atténué, cartes de verre, accent violet #4B25DB (identité du
+   propriétaire — aucun mélange avec le bleu Workspaces). Police : la pile sous
+   licence héritée de la surface (var(--font-primary)). Préfixe sa- exclusif. */
+
+.sa-console {
+  position: relative; height: 100dvh; min-height: 640px; overflow: hidden;
+  display: grid; grid-template-columns: 236px 1fr;
+  font-family: var(--font-primary); color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.sa-console::before { /* fond montagne atténué — hérite de l'image posée par SuperAdminApp */
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: rgba(9, 8, 22, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.sa-console > * { position: relative; z-index: 1; }
+
+/* ───── Rail ───── */
+.sa-rail {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 12px;
+  border-right: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .04);
+}
+.sa-rail-brand { font-weight: 800; font-size: 19px; letter-spacing: .06em; padding: 4px 10px 16px; display: flex; flex-direction: column; }
+.sa-rail-brand span { font-size: 12px; font-weight: 500; letter-spacing: .14em; color: rgba(255, 255, 255, .62); text-transform: uppercase; }
+.sa-rail-item {
+  display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+  background: none; border: 0; border-radius: 12px; cursor: pointer;
+  color: rgba(255, 255, 255, .82); font: 500 14px/1 var(--font-primary); text-align: left;
+  transition: background .15s, color .15s;
+}
+.sa-rail-item:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sa-rail-item--active { background: #4B25DB; color: #fff; }
+.sa-rail-item--active:hover { background: #4B25DB; }
+.sa-rail-logout {
+  margin-top: auto; display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+  background: none; border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px;
+  color: rgba(255, 255, 255, .85); font: 500 13px/1 var(--font-primary); cursor: pointer;
+}
+.sa-rail-logout:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sa-rail-item:focus-visible, .sa-rail-logout:focus-visible, .sa-refresh:focus-visible, .sa-btn:focus-visible {
+  outline: 2px solid #fff; outline-offset: 2px;
+}
+
+/* ───── Zone principale ───── */
+.sa-main { display: flex; flex-direction: column; min-width: 0; }
+.sa-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 26px; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .04);
+}
+.sa-head-title { display: flex; align-items: center; gap: 18px; }
+.sa-head-title h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.sa-head-side { display: flex; align-items: center; gap: 12px; }
+.sa-identity { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .78); padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); }
+.sa-refresh {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; display: grid; place-items: center;
+}
+.sa-refresh:hover { background: rgba(255, 255, 255, .12); }
+.sa-spin { animation: sa-spin .8s linear infinite; }
+@keyframes sa-spin { to { transform: rotate(360deg); } }
+
+.sa-body { overflow-y: auto; padding: 22px 26px 40px; }
+
+.sa-state { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+.sa-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d17c; box-shadow: 0 0 10px rgba(52, 209, 124, .8); }
+.sa-dot--down { background: #f26d6d; box-shadow: 0 0 10px rgba(242, 109, 109, .8); }
+.sa-dot--wait { background: #f0b44a; box-shadow: 0 0 10px rgba(240, 180, 74, .7); }
+
+/* ───── Cartes ───── */
+.sa-section { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
+.sa-grid { display: grid; gap: 18px; }
+.sa-grid--2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.sa-grid--4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.sa-card {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 16px; padding: 18px 20px;
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+.sa-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sa-card-head h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.sa-stamp { font-size: 12px; color: rgba(255, 255, 255, .55); }
+.sa-note { font-size: 12.5px; color: rgba(255, 255, 255, .55); margin: 10px 2px 0; line-height: 1.5; }
+
+.sa-kv { display: flex; flex-direction: column; gap: 9px; margin: 0; }
+.sa-kv > div { display: flex; justify-content: space-between; gap: 14px; font-size: 13.5px; }
+.sa-kv dt { color: rgba(255, 255, 255, .6); }
+.sa-kv dd { margin: 0; font-weight: 600; text-align: right; }
+.sa-mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+.sa-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.sa-counter { background: rgba(75, 37, 219, .16); border: 1px solid rgba(75, 37, 219, .34); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.sa-counter strong { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sa-counter span { font-size: 12px; color: rgba(255, 255, 255, .66); }
+
+.sa-kpi { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.sa-kpi strong { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sa-kpi span { font-size: 12px; color: rgba(255, 255, 255, .66); }
+
+.sa-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.sa-badge--ok { background: rgba(52, 209, 124, .16); color: #7ce2a8; }
+.sa-badge--off { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .6); }
+.sa-badge--warn { background: rgba(240, 180, 74, .16); color: #f5c56e; }
+.sa-badge--accent { background: rgba(75, 37, 219, .26); color: #c9b6ff; }
+
+.sa-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sa-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .5); padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.sa-table td { padding: 10px; border-bottom: 1px solid rgba(255, 255, 255, .07); vertical-align: middle; }
+.sa-table strong { display: block; font-weight: 700; }
+.sa-sub { display: block; font-size: 11.5px; color: rgba(255, 255, 255, .5); }
+.sa-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.sa-btn {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .08); color: #fff; font: 600 12.5px/1 var(--font-primary);
+  cursor: pointer; transition: background .15s; white-space: nowrap;
+}
+.sa-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.sa-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sa-btn--accent { background: #4B25DB; border-color: #4B25DB; }
+.sa-btn--accent:hover:not(:disabled) { background: #5a30e8; }
+.sa-btn--danger { border-color: rgba(242, 109, 109, .5); color: #ffb3b3; }
+.sa-btn--danger:hover:not(:disabled) { background: rgba(242, 109, 109, .14); }
+
+.sa-select, .sa-field input {
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 9px; color: #fff; font: 500 12.5px/1 var(--font-primary); padding: 8px 10px;
+}
+.sa-select option { color: #111; }
+.sa-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, .66); }
+.sa-field input { font-size: 13.5px; padding: 10px 12px; }
+.sa-field input::placeholder { color: rgba(255, 255, 255, .4); }
+
+.sa-form { margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 16px; }
+.sa-form h4 { margin: 0 0 12px; font-size: 14px; }
+.sa-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sa-form footer { display: flex; gap: 10px; margin-top: 14px; }
+.sa-inline-form { display: inline-flex; gap: 6px; align-items: center; }
+.sa-inline-form input { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); border-radius: 9px; color: #fff; font: 500 12.5px/1 var(--font-primary); padding: 8px 10px; width: 190px; }
+
+.sa-pager { display: flex; align-items: center; gap: 14px; justify-content: flex-end; margin-top: 12px; font-size: 12.5px; color: rgba(255, 255, 255, .6); }
+
+.sa-error { display: flex; align-items: center; gap: 8px; background: rgba(242, 109, 109, .14); border: 1px solid rgba(242, 109, 109, .4); color: #ffc9c9; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.sa-okline { display: flex; align-items: center; gap: 8px; background: rgba(52, 209, 124, .12); border: 1px solid rgba(52, 209, 124, .35); color: #b8f0d2; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.sa-empty { padding: 18px 6px; font-size: 13px; color: rgba(255, 255, 255, .55); }
+.sa-unreachable { padding: 14px 6px; font-size: 13px; color: #f5c56e; }
+
+/* ───── Graphique en barres (CSS pur) ───── */
+.sa-chart { display: flex; align-items: stretch; gap: 14px; height: 170px; padding-top: 6px; }
+.sa-chart-col { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sa-chart-bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.sa-bar { width: 16px; border-radius: 6px 6px 2px 2px; }
+.sa-bar--income { background: linear-gradient(180deg, #6d45ff, #4B25DB); }
+.sa-bar--expenses { background: rgba(255, 255, 255, .28); }
+.sa-chart-month { text-align: center; font-size: 11px; color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
+.sa-legend { display: flex; gap: 18px; margin-top: 12px; font-size: 12px; color: rgba(255, 255, 255, .66); }
+.sa-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sa-legend-swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.sa-legend-swatch--income { background: #4B25DB; }
+.sa-legend-swatch--expenses { background: rgba(255, 255, 255, .28); }
+
+/* ───── Écrans étroits (petites fenêtres du logiciel) ───── */
+@media (max-width: 900px) {
+  .sa-console { grid-template-columns: 64px 1fr; }
+  .sa-rail { padding: 14px 8px; }
+  .sa-rail-brand { font-size: 13px; padding: 2px 6px 12px; }
+  .sa-rail-brand span, .sa-rail-item span, .sa-rail-logout span { display: none; }
+  .sa-rail-item, .sa-rail-logout { justify-content: center; padding: 12px; }
+  .sa-body { padding: 16px 14px 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-console *, .sa-console *::before, .sa-console *::after { animation: none !important; transition: none !important; }
+}
