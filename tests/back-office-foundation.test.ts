@@ -170,7 +170,12 @@ describe('back office shell (P2.0)', () => {
       for (const section of ['control', 'logistics', 'merchant-ops', 'ads-ops', 'intelligence', 'platform-ops']) {
         expect(sections.has(section), `section 16 systèmes absente: ${section}`).toBe(true);
       }
-      expect(sections.size).toBe(63); // 57 + les 6 écrans de l'organisation « 16 systèmes » (30/11).
+      // ZWS-01 (WS09) : la console d'exploitation Z Sourcing — la section nouvelle est
+      // écrite ici nommément, conformément à la règle du registre.
+      for (const section of ['zsourcing-console']) {
+        expect(sections.has(section), `section ZWS-01 absente: ${section}`).toBe(true);
+      }
+      expect(sections.size).toBe(64); // 63 + la console Z Sourcing (ZWS-01, WS09).
     });
 
     test('la navigation serveur couvre exactement les entrées de la barre latérale legacy', () => {
@@ -217,12 +222,14 @@ describe('back office shell (P2.0)', () => {
       // Organisation « 16 systèmes » (v0.1, 30/11) : six écrans d'agrégation/cadre — la preuve
       // d'équivalence grandit nommément, elle ne s'aligne jamais silencieusement sur le serveur.
       const sixteenSystemsAdditions = ['control', 'logistics', 'merchant-ops', 'ads-ops', 'intelligence', 'platform-ops'];
+      // ZWS-01 (WS09) : la console d'exploitation Z Sourcing rejoint la preuve d'équivalence.
+      const sourcingConsoleAdditions = ['zsourcing-console'];
       const navigable = backOfficeSections();
       const sections = resourceDescriptors()
         .filter((descriptor) => descriptor.nav && navigable.includes(descriptor.section))
         .map((descriptor) => descriptor.section)
         .sort();
-      expect(sections).toEqual([...[...legacyIds, ...p22Additions, ...p23Additions, ...crmAdditions, ...publicNavAdditions, ...globalDiscoveryAdditions, ...promoEngineAdditions, ...heroSlidesAdditions, ...homeFeaturedAdditions, ...aywebsPurchaseAdditions, ...officialStoriesAdditions, ...newsroomAdditions, ...sixteenSystemsAdditions].sort()]);
+      expect(sections).toEqual([...[...legacyIds, ...p22Additions, ...p23Additions, ...crmAdditions, ...publicNavAdditions, ...globalDiscoveryAdditions, ...promoEngineAdditions, ...heroSlidesAdditions, ...homeFeaturedAdditions, ...aywebsPurchaseAdditions, ...officialStoriesAdditions, ...newsroomAdditions, ...sixteenSystemsAdditions, ...sourcingConsoleAdditions].sort()]);
       // 3) et le client ne réintroduit aucune copie de cette liste.
       const adminApp = fs.readFileSync(path.resolve(process.cwd(), 'client/src/admin/AdminApp.tsx'), 'utf8');
       expect(adminApp, 'le client ne doit plus porter de liste de navigation').not.toContain('const navGroups');
@@ -243,10 +250,12 @@ describe('back office shell (P2.0)', () => {
       const result = await superAdmin.agent.get('/api/admin/back-office/navigation');
       expect(result.status).toBe(200);
       const items = result.body.data.groups.flatMap((group: any) => group.items);
-      expect(items.length).toBe(62);
-      expect(result.body.data.counts).toMatchObject({ sections: 62, visible: 62 });
+      expect(items.length).toBe(63);
+      expect(result.body.data.counts).toMatchObject({ sections: 63, visible: 63 });
+      // ZWS-01 : le groupe « Découverte & Sourcing » réunit les surfaces de découverte
+      // (déplacement de présentation uniquement — sections, APIs et permissions inchangées).
       expect(result.body.data.groups.map((group: any) => group.label)).toEqual(
-        ['Vue générale', 'Contenu', 'Catalogue', 'Commerce', 'CRM', 'ERP', 'Système']);
+        ['Vue générale', 'Contenu', 'Catalogue', 'Découverte & Sourcing', 'Commerce', 'CRM', 'ERP', 'Système']);
     });
 
     test('un rôle ne voit que ce que la permission autorise — sans jamais enlever davantage', async () => {
@@ -504,7 +513,8 @@ describe('back office shell (P2.0)', () => {
       // 2026-10-10 : la section « à la une » (icône Sparkles) ajoute son entrée.
       // Organisation « 16 systèmes » (v0.1, 30/11) : +6 entrées avec icônes (ChartLine, Truck,
       // ShoppingBag, Tag, Sparkles, Settings — toutes rendues par le sprite éditorial).
-      expect(declared.length).toBe(62); // 56 + les 6 écrans de l'organisation « 16 systèmes ».
+      // ZWS-01 (WS09) : la console Z Sourcing ajoute son entrée (icône ScanSearch).
+      expect(declared.length).toBe(63); // 62 + la console Z Sourcing (ZWS-01).
       const missing = [...new Set(declared)].filter((name) => !card.has(name));
       expect(missing, 'noms d\u2019icône sans clé dans ICONS').toEqual([]);
     });

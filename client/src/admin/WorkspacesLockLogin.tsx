@@ -192,7 +192,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
           <div className="wl-avatar" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
           </div>
-          <div className="wl-name">Zayrovi Workspaces</div>
+          <div className="wl-name">ZAYROVI Workspace <span className="wl-name-sub">(Management)</span></div>
 
           <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
             <div className={`wl-field${value.length > 0 ? ' has-text' : ''}`} ref={fieldRef}>

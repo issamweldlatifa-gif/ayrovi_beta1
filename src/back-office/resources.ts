@@ -227,13 +227,13 @@ const LEGACY_RESOURCE_META: Record<string, {
     key: 'discovery.sources', module: 'discovery', domain: 'COMMERCE', label: 'Sources de découverte', singular: 'source',
     description: 'Registre des sources du web mondial : marketplaces, boutiques, marques, revendeurs — domaine, marché, capacités, fiabilité. Une nouvelle source s’enregistre ici, sans réécrire le code.',
     section: 'discovery-sources', resourceType: 'discovery_source',
-    nav: { group: 'Catalogue', order: 150, icon: 'Globe2' },
+    nav: { group: 'Découverte & Sourcing', order: 150, icon: 'Globe2' },
   },
   'discovery-markets': {
     key: 'discovery.markets', module: 'discovery', domain: 'COMMERCE', label: 'Marchés', singular: 'marché',
     description: 'Couche marchés configurable : pays, langue, devise, paramètres de recherche — expansion progressive, sans architecture par région.',
     section: 'discovery-markets', resourceType: 'discovery_market',
-    nav: { group: 'Catalogue', order: 160, icon: 'MapPin' },
+    nav: { group: 'Découverte & Sourcing', order: 160, icon: 'MapPin' },
   },
   promotions: {
     key: 'marketing.promotions', module: 'marketing', domain: 'CONTENT', label: 'Promotions', singular: 'promotion',
@@ -815,15 +815,27 @@ const CUSTOM_RESOURCES: BackOfficeResourceDescriptor[] = [
   {
     key: 'marketing.ai-discovery', label: 'Découverte IA', singular: 'rapport', module: 'marketing', domain: 'CONTENT',
     description: 'Agrégats de découverte produit par l’IA.', navPermission: 'reports:read', permissions: { view: 'reports:read' },
-    section: 'ai-discovery', nav: { group: 'Commerce', order: 291, icon: 'ChartLine' },
+    section: 'ai-discovery', nav: { group: 'Découverte & Sourcing', order: 291, icon: 'ChartLine' },
     surface: 'custom', component: 'AiDiscoveryPage', api: { prefix: '/ai-discovery', kind: 'generic' },
     columns: [], fields: [], actions: ['view'], audit: { module: 'AI_DISCOVERY', resourceType: 'discovery' },
+  },
+  {
+    // ZWS-01 (WS09) — console d'exploitation Z Sourcing. Le MOTEUR reste dans
+    // src/zsourcing (aucune logique de recherche, de scoring ni de MOQ ici) ;
+    // l'écran consomme /api/zsourcing tel qu'il est servi — `kind: 'none'`
+    // parce que ce préfixe vit hors de /api/admin, système indépendant.
+    key: 'sourcing.console', label: 'Z Sourcing — console', singular: 'recherche', module: 'discovery', domain: 'COMMERCE',
+    description: 'Console d\u2019exploitation Z Sourcing (Nexscope) : recherche par mots-clés et par image, MOQ et paliers de prix, comparaison d\u2019offres, journal de session. Le moteur reste dans src/zsourcing — rien n\u2019est recopié ici.',
+    navPermission: 'orders:read', permissions: { view: 'orders:read' },
+    section: 'zsourcing-console', nav: { group: 'Découverte & Sourcing', order: 170, icon: 'ScanSearch' },
+    surface: 'custom', component: 'ZSourcingConsolePage', api: { prefix: '/api/zsourcing', kind: 'none' },
+    columns: [], fields: [], actions: ['view'], audit: { module: 'ZSOURCING_CONSOLE', resourceType: 'zsourcing_run' },
   },
   {
     key: 'ai.lens-lab', label: 'Lens — banc d’essai', singular: 'test', module: 'settings', domain: 'ERP',
     description: 'Laboratoire d’objectifs — fonction de réglages, volontairement sous `settings:write`.',
     navPermission: 'settings:write', permissions: { view: 'settings:write', edit: 'settings:write' },
-    section: 'lens-lab', nav: { group: 'Commerce', order: 290, icon: 'Camera' },
+    section: 'lens-lab', nav: { group: 'Découverte & Sourcing', order: 290, icon: 'Camera' },
     surface: 'custom', component: 'LensLabPage', api: { prefix: '/lens-lab', kind: 'generic' },
     columns: [], fields: [], actions: ['view', 'edit'], audit: { module: 'LENS_LAB', resourceType: 'lens_lab_run' },
   },
@@ -990,7 +1002,7 @@ const CUSTOM_RESOURCES: BackOfficeResourceDescriptor[] = [
 ];
 
 /** Nav : un seul endroit au monde déclare ce que voit un administrateur (groupes, ordre, icônes). */
-export const BACK_OFFICE_GROUP_ORDER = ['Vue générale', 'Contenu', 'Catalogue', 'Commerce', 'CRM', 'ERP', 'Système'] as const;
+export const BACK_OFFICE_GROUP_ORDER = ['Vue générale', 'Contenu', 'Catalogue', 'Découverte & Sourcing', 'Commerce', 'CRM', 'ERP', 'Système'] as const;
 
 export const BACK_OFFICE_DOMAINS: ReadonlyArray<{ key: BackOfficeDomain; label: string; description: string; order: number }> = [
   { key: 'ERP', label: 'ERP', description: 'Cœur, identité, réglages, rapports', order: 10 },

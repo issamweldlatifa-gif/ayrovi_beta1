@@ -165,3 +165,5 @@
 @media (prefers-reduced-motion: reduce) {
   .wl-screen *, .wl-screen *::before, .wl-screen *::after { animation: none !important; transition: none !important; }
 }
+
+.wl-name-sub { font-size: 0.5em; font-weight: 500; color: rgba(255,255,255,.66); vertical-align: middle; }

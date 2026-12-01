@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell, Calculator, Calendar, Camera, ChartLine, ChevronDown, CheckCircle2, Clipboard, Eye, FileText, Gift, Globe2, Grid, History, Home, Image, LayoutGrid, LensBox,
-  LogOut, MapPin, Menu, MessageSquare, Package, PackageCheck, Palette, Settings, ShieldCheck, ShoppingBag, Sparkles, Tag, Truck, User, X, Zap,
+  LogOut, MapPin, Menu, MessageSquare, Package, PackageCheck, Palette, ScanSearch, Settings, ShieldCheck, ShoppingBag, Sparkles, Tag, Truck, User, X, Zap,
 } from '../../components/QatafoIcons';
 import { pushUrlPreservingNavigation } from '../../navigation/NavigationHistory';
 import { labels } from './resource-ui';
@@ -39,6 +39,8 @@ const ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
   Truck, Clipboard, PackageCheck,
   // GLOBAL DISCOVERY — registres des sources et des marchés (web mondial).
   Globe2, MapPin,
+  // ZWS-01 — console Z Sourcing (WS09 Discovery & Sourcing).
+  ScanSearch,
 };
 
 /**

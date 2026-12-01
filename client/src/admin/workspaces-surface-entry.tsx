@@ -48,7 +48,7 @@ const WorkspacesSession: React.FC<{ name: string; onLogout: () => void }> = ({ n
 const WorkspacesSurface: React.FC = () => {
   const [userName, setUserName] = useState('');
   if (!userName) {
-    return <WorkspacesLockLogin onAuthenticated={(user) => setUserName(String(user?.name || user?.email || 'Zayrovi Workspaces'))} />;
+    return <WorkspacesLockLogin onAuthenticated={(user) => setUserName(String(user?.name || user?.email || 'ZAYROVI Workspace (Management)'))} />;
   }
   return (
     <WorkspacesSession
