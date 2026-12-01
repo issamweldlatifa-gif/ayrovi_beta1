@@ -109,6 +109,7 @@ const SuperAdminApp: React.FC = () => {
   return (
     <div className="sa-wall">
       <div className="sa-scrim" aria-hidden="true" />
+      <div className="sa-beam" aria-hidden="true" />
 
       <main className="sa-session-col">
         <span className="sa-avatar" aria-hidden="true">Z</span>
