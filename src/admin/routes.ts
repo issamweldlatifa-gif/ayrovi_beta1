@@ -1,4 +1,5 @@
 import { registerGovernanceRoutes } from './governance';
+import { listSourcingOperations, summarizeSourcingOperations } from '../zsourcing/operations';
 import { normalizeTimestamp, normalizePublicationLifecycle } from '../cms/publicationLifecycle';
 import { ZAYROVI_HIGHLIGHTS_KEY } from '../../shared/zayroviHighlights';
 import { pickHighlightReels, readHighlightsSettings, saveHighlightsSettings } from '../services/zayroviHighlights';
@@ -1256,6 +1257,14 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
   // ── Console SUPER ADMIN — gouvernance & approbations (directive 01/12 §1.F).
   //    Additif : file de demandes sensibles, décisions tracées avec preuve.
   registerGovernanceRoutes(router, db);
+
+  // ZWS-01 · قرار المالك المعلّق رقم 1 (منفَّذ): سجل عمليات Z Sourcing الدائم —
+  // قراءة بحدّ orders:read (نفس إذن كونسول Z Sourcing). لا كتابة من هنا.
+  router.get('/zsourcing/operations', requireAdmin(db, 'commerce:read'), (req, res) => {
+    const summary = summarizeSourcingOperations(db, typeof req.query.hours === 'string' ? Number(req.query.hours) || 24 : 24);
+    const rows = listSourcingOperations(db, typeof req.query.limit === 'string' ? Number(req.query.limit) || 50 : 50);
+    res.json({ success: true, data: { summary, rows } });
+  });
 
   router.post('/auth/change-password', requireAdmin(db), (req, res) => {
     const currentPassword = String(req.body?.currentPassword || '');

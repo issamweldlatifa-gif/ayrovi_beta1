@@ -147,6 +147,19 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
   const insets = useSafeAreaInsets();
   const [cluster, setCluster] = useState('pilotage');
   const [section, setSection] = useState<SectionKey>('dashboard');
+  // Navigation cohérente : le contenu suit l'onglet — chaque onglet se souvient
+  // de la dernière section visitée (الوجهة تتبع التاب، والتاب يتذكّر آخر وجهة).
+  const lastSectionByCluster = useRef<Record<string, SectionKey>>({pilotage: 'dashboard'});
+  const switchCluster = useCallback((key: string) => {
+    const target = CLUSTERS.find(item => item.key === key);
+    if (!target || target.sections.length === 0) {
+      return;
+    }
+    const remembered = lastSectionByCluster.current[key];
+    const valid = remembered && target.sections.some(item => item.key === remembered) ? remembered : target.sections[0].key;
+    setCluster(key);
+    setSection(valid);
+  }, []);
   const [reloadKey, setReloadKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const csrf = useRef('');
@@ -218,7 +231,7 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
 
   return (
     <View style={styles.console}>
-      <View style={styles.header}>
+      <View style={[styles.header, {paddingTop: Math.max(16, insets.top)}]}>
         <View>
           <Text style={styles.headerTitle}>{activeSection.label}</Text>
           <Text style={styles.headerBrand}>{activeSection.cluster} · Super Admin · {identity || 'Propriétaire'}</Text>
@@ -242,7 +255,10 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
             key={item.key}
             accessibilityRole="button"
             accessibilityState={{selected: section === item.key}}
-            onPress={() => setSection(item.key)}
+            onPress={() => {
+              lastSectionByCluster.current[cluster] = item.key;
+              setSection(item.key);
+            }}
             style={[styles.chip, section === item.key && styles.chipActive]}>
             <Text style={[styles.chipText, section === item.key && styles.chipTextActive]}>{item.label}</Text>
           </Pressable>
@@ -281,7 +297,7 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
               accessibilityRole="button"
               accessibilityState={{selected: active}}
               style={({pressed}) => [styles.tab, active && styles.tabActive, pressed && styles.pressed]}
-              onPress={() => setCluster(item.key)}>
+              onPress={() => switchCluster(item.key)}>
               <TabIcon name={item.icon} color={active ? '#c9b6ff' : 'rgba(255,255,255,0.62)'} />
               <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{item.label}</Text>
             </Pressable>
@@ -1433,7 +1449,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingTop: 16,
+    // Edge-to-edge (RN 0.88, Android 16) : sans insets.top la barre de titre
+    // passe SOUS la barre système — c'était le « شريط علوي مش باين » du
+    // propriétaire. Le verrouillage (App.tsx) appliquait déjà insets.top.
+    paddingTop: 0,
     paddingBottom: 14,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(255,255,255,0.12)',

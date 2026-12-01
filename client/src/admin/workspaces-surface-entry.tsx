@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { FONT_STACK } from '../../../shared/brand.generated';
 import WorkspacesLockLogin from './WorkspacesLockLogin';
 import { apiJson } from '../services/apiJson';
+import { SurfaceCrashGuard } from '../services/surfaceCrashGuard';
 import wallpaper from './workspaces-bloom.webp';
 import '../surface-shell.css';
 
@@ -62,4 +63,4 @@ const WorkspacesSurface: React.FC = () => {
 
 const container = document.getElementById('root');
 if (!container) throw new Error('surface: root missing');
-createRoot(container).render(<WorkspacesSurface />);
+createRoot(container).render(<SurfaceCrashGuard><WorkspacesSurface /></SurfaceCrashGuard>);

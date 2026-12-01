@@ -1,6 +1,7 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clipboard, ExternalLink, ScanSearch, Trash2 } from '../components/QatafoIcons';
 import { Button, DataTable, Field, PageHeader, Select } from './components';
+import { adminApi } from './api';
 
 /**
  * Z SOURCING — CONSOLE D'EXPLOITATION (ZWS-01 / WS09 Discovery & Sourcing).
@@ -68,6 +69,9 @@ type ZsourcingDetail = {
   variants?: Array<{ name: string; options: Array<{ label: string; image?: string | null; price?: number | null }> }>;
   fx?: { tndPerCny: number | null; source: string };
 };
+
+type ServerSummary = { hours: number; total: number; ok: number; errors: number; avgDurationMs: number | null; lastErrorCode: string | null; lastErrorAt: string | null };
+type ServerRow = { id: string; kind: string; status: string; error_code?: string | null; query_text?: string | null; zh_query?: string | null; result_total?: number | null; result_count?: number | null; duration_ms?: number | null; endpoint_called?: string | null; provider?: string | null; requested_by_name?: string | null; created_at: string; filters?: Record<string, unknown> | null };
 
 type OperationLog = {
   id: string;
@@ -153,11 +157,31 @@ export const ZSourcingConsolePage: React.FC = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInput = useRef<HTMLInputElement>(null);
 
-  // D + E : sélection de travail, comparaison et journal — en SESSION.
+  // D + E : sélection de travail et journal — le journal DURABLE vit dans la
+  // table zsourcing_operations (قرار المالك المعلّق رقم 1، منفَّذ) ; le journal
+  // de session reste le repli honnête si la lecture serveur échoue.
   const [detail, setDetail] = useState<ZsourcingDetail | null>(null);
   const [detailBusy, setDetailBusy] = useState('');
   const [selection, setSelection] = useState<ZsourcingProduct[]>([]);
   const [log, setLog] = useState<OperationLog[]>([]);
+  const [serverRows, setServerRows] = useState<ServerRow[] | null>(null);
+  const [serverSummary, setServerSummary] = useState<ServerSummary | null>(null);
+  const [serverError, setServerError] = useState('');
+
+  const loadServerLog = useCallback(async () => {
+    setServerError('');
+    try {
+      const data = await adminApi<{ summary: ServerSummary; rows: ServerRow[] }>('/zsourcing/operations?limit=50');
+      setServerSummary(data.summary);
+      setServerRows(data.rows);
+    } catch (reason: any) {
+      setServerError(reason?.message || 'Journal serveur indisponible — le journal de session est affiché ci-dessous.');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (tab === 'operations') void loadServerLog();
+  }, [tab, loadServerLog]);
 
   const csrf = useMemo(() => sessionStorage.getItem('zayrovi_admin_csrf') || '', []);
 
@@ -373,27 +397,38 @@ export const ZSourcingConsolePage: React.FC = () => {
 
       {tab === 'operations' ? (
         <section className="admin-card">
-          <h3>Journal de la session — ce qui a réellement été appelé</h3>
-          {log.length ? (
-            <DataTable<OperationLog>
-              rows={log}
-              rowKey={(row: OperationLog) => row.id}
+          <h3>Journal des opérations — registre durable (24 h et 50 dernières)</h3>
+          {serverSummary ? (
+            <p className="admin-block-small">
+              24 h : <strong>{serverSummary.total}</strong> opération(s) — {serverSummary.ok} réussite(s), {serverSummary.errors} échec(s)
+              {serverSummary.avgDurationMs != null ? `, durée moyenne ${serverSummary.avgDurationMs} ms` : ''}
+              {serverSummary.lastErrorCode ? `, dernier échec ${serverSummary.lastErrorCode}` : ''}.
+            </p>
+          ) : null}
+          {serverError ? <p className="admin-error"><AlertCircle size={15} /> {serverError}</p> : null}
+          {serverRows?.length ? (
+            <DataTable<ServerRow>
+              rows={serverRows}
+              rowKey={(row: ServerRow) => row.id}
               emptyText=""
               columns={[
-                { key: 'at', label: 'À', render: (row: OperationLog) => new Date(row.at).toLocaleTimeString('fr-FR') },
-                { key: 'kind', label: 'Type', render: (row: OperationLog) => (row.kind === 'search' ? 'Mots-clés' : row.kind === 'image' ? 'Image' : 'Détail') },
-                { key: 'label', label: 'Objet', render: (row: OperationLog) => fmt(row.label).slice(0, 60) },
+                { key: 'at', label: 'À', render: (row: ServerRow) => new Date(row.created_at).toLocaleString('fr-FR') },
+                { key: 'kind', label: 'Type', render: (row: ServerRow) => (row.kind === 'search' ? 'Mots-clés' : row.kind === 'image' ? 'Image' : 'Détail') },
+                { key: 'label', label: 'Objet', render: (row: ServerRow) => fmt(row.query_text).slice(0, 50) },
                 {
-                  key: 'result', label: 'Résultat', render: (row: OperationLog) => (row.ok
-                    ? <><CheckCircle2 size={14} /> {row.durationMs != null ? `${row.durationMs} ms` : ''}{row.total != null ? ` · ${row.total} offre(s)` : ''}{row.endpointCalled ? ` · ${row.endpointCalled}` : ''}</>
-                    : <><AlertCircle size={14} /> {row.code || 'échec'}</>),
+                  key: 'result', label: 'Résultat', render: (row: ServerRow) => (row.status === 'OK'
+                    ? <>{row.result_count ?? 0} offre(s){row.result_total != null ? ` / ${row.result_total}` : ''}{row.duration_ms != null ? ` · ${row.duration_ms} ms` : ''}{row.endpoint_called ? ` · ${row.endpoint_called}` : ''}</>
+                    : <>{row.error_code || 'échec'}</>),
                 },
               ]}
             />
-          ) : (
-            <p className="admin-block-small">Aucune opération dans cette session — le journal ne montre que des appels réels, jamais un historique reconstruit.</p>
-          )}
-          <p className="admin-block-small">Qualité et surveillance : chaque ligne porte la durée mesurée et l'endpoint réellement appelé. Les erreurs portent le code du serveur (ZS_NEXSCOPE_NOT_CONFIGURED, ZS_QUERY_TOO_LONG, ZS_IMAGE_FORMAT_UNSUPPORTED…). Un journal persistant côté serveur exigerait une table nouvelle — décision du propriétaire en attente, conformément à la commande de design §15.</p>
+          ) : !serverError ? (
+            <p className="admin-block-small">Aucune opération enregistrée côté serveur — la table se remplit à chaque recherche réelle, rien n'est reconstruit.</p>
+          ) : null}
+          {log.length ? (
+            <p className="admin-block-small">Cette session : {log.length} appel(s) suivi(s) localement avant réception du registre.</p>
+          ) : null}
+          <p className="admin-block-small">Registre permanent (table zsourcing_operations — قرار المالك المعلّق رقم 1، منفَّذ) : chaque recherche réelle y écrit sa durée, son endpoint et son résultat — le succès et l'échec. L'attribution d'identité au requérant reste une décision de protection séparée.</p>
         </section>
       ) : null}
 

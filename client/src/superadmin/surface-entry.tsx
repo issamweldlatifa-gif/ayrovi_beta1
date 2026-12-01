@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { SurfaceCrashGuard } from '../services/surfaceCrashGuard';
 import { FONT_STACK } from '../../../shared/brand.generated';
 import SuperAdminApp from './SuperAdminApp';
 import '../surface-shell.css';
@@ -15,4 +16,4 @@ document.documentElement.style.setProperty('--font-primary', FONT_STACK);
 
 const container = document.getElementById('root');
 if (!container) throw new Error('surface: root missing');
-createRoot(container).render(<SuperAdminApp />);
+createRoot(container).render(<SurfaceCrashGuard><SuperAdminApp /></SurfaceCrashGuard>);

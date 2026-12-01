@@ -4,19 +4,19 @@ import type { BackOfficeNavItem } from '../client/src/admin/back-office/framewor
 
 const item = (section: string, permitted = true): BackOfficeNavItem => ({ section, permitted, label: section, description: '', icon: 'Home', group: 'Old', domain: 'ERP', moduleKey: 'module', moduleStatus: 'active', surface: 'custom', navPermission: 'dashboard:read' });
 
-describe('Organisation « 16 systèmes » des espaces de travail', () => {
+describe('Organisation « 12 espaces » — carte cible (قرار المالك رقم 3)', () => {
   it('expose exactement seize systèmes organisés + l’accueil, sans jamais perdre ni dupliquer une destination', () => {
     const items = ['dashboard', 'customers', 'orders', 'inventory', 'home-sections', 'erp-permissions', 'future-module'].map(section => item(section));
     const result = buildOfficeWorkspaces([{ label: 'Old', domain: 'ERP', items: [...items, items[2], item('news', false)] }]);
-    // Ordre du registre v0.1 : overview, control, commerce, finance, catalogue, inventory, purchasing,
-    // logistics, crm, discovery, aywebs, cms, merchant, ads, intelligence, admin, platform (+ repli).
-    expect(result.map(group => group.key)).toEqual(['overview', 'commerce', 'inventory', 'crm', 'cms', 'admin', 'other']);
+    // Ordre de la carte cible : overview, commerce, finance, catalogue, inventory, purchasing,
+    // logistics, crm, discovery, cms, intelligence, platform (+ repli).
+    expect(result.map(group => group.key)).toEqual(['overview', 'commerce', 'inventory', 'crm', 'cms', 'platform', 'other']);
     // Aucune destination perdue ni dupliquée — l'ordre du rail est celui du registre, pas celui de l'entrée.
     expect(result.flatMap(group => group.items).map(entry => entry.section).sort()).toEqual(items.map(entry => entry.section).sort());
     expect(result.find(group => group.key === 'commerce')?.items.map(entry => entry.section)).toEqual(['orders']);
   });
-  it('denombre seize systèmes — ni plus, ni moins — et garde un repli pour les écrans non classés', () => {
-    expect(SYSTEM_WORKSPACE_COUNT).toBe(16);
+  it('denombre douze espaces — ni plus, ni moins — et garde un repli pour les écrans non classés', () => {
+    expect(SYSTEM_WORKSPACE_COUNT).toBe(12);
     const only = buildOfficeWorkspaces([{ label: 'Old', domain: 'ERP', items: [item('reports')] }]);
     expect(only.map(group => group.key)).toEqual(['finance']);
     const orphan = buildOfficeWorkspaces([{ label: 'Old', domain: 'ERP', items: [item('section-inconnue')] }]);
@@ -29,7 +29,7 @@ describe('Organisation « 16 systèmes » des espaces de travail', () => {
     expect(finance.map(group => group.key)).toEqual(['finance']);
     expect(finance[0].items.map(entry => entry.section)).toEqual(['reports']);
   });
-  it('nomme les nouveaux écrans des seize systèmes dans les deux langues sans changer les identifiants', () => {
+  it('nomme les écrans dans les deux langues sans changer les identifiants', () => {
     expect(officeItemLabel(item('orders'), 'fr')).toBe('Commandes & factures');
     expect(officeItemLabel(item('orders'), 'ar')).toBe('الطلبات والفواتير');
     expect(officeItemLabel(item('control'), 'ar')).toBe('القيادة التنفيذية — قراءة فقط');
@@ -46,7 +46,8 @@ describe('Organisation « 16 systèmes » des espaces de travail', () => {
     expect(TEAM_BY_WORKSPACE.finance).toBe('finance');
     expect(TEAM_BY_WORKSPACE.cms).toBe('cms');
     expect(TEAM_BY_WORKSPACE.platform).toBe('admin');
-    expect(TEAM_BY_WORKSPACE.merchant).toBeUndefined();
-    expect(TEAM_BY_WORKSPACE.ads).toBeUndefined();
+    // Les cadres D07/D08 ne reçoivent aucune équipe : présentation seule, jamais un grant.
+    expect(Object.keys(TEAM_BY_WORKSPACE)).not.toContain('merchant');
+    expect(Object.keys(TEAM_BY_WORKSPACE)).not.toContain('ads');
   });
 });

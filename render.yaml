@@ -21,6 +21,10 @@ services:
         value: 'on'
       - key: NODE_VERSION
         value: 22.23.4
+      # Z Sourcing (قرار المعلّق رقم 3 منفَّذ): يضبط المالك sync=false في لوحة Render
+      # القيمة السرية حصراً — بلا مفتاح، الرفض 503 صادق وواضح.
+      - key: NEXSCOPE_API_KEY
+        sync: false
       - key: DATABASE_PATH
         value: /opt/render/project/src/data/qatafo.sqlite
       # Audit d'architecture 12/11 : les caches qui se RECALCULENT (vignettes, images

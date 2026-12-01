@@ -20,6 +20,7 @@ import { zsourcingFx } from './fx';
 import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
 import { looksChinese, prepareSearchQuery } from './translation';
+import { recordSourcingOperation } from './operations';
 
 function failure(res: Response, error: unknown): Response {
   const err = error instanceof ZSourcingError
@@ -75,8 +76,31 @@ export function createZSourcingRouter(db: QatafoDatabase): Router {
         ...(Number.isFinite(Number(body.moqEnd)) && body.moqEnd !== undefined ? { moqEnd: Number(body.moqEnd) } : {}),
         ...(Number.isFinite(Number(body.saleCountMin)) && body.saleCountMin !== undefined ? { saleCountMin: Number(body.saleCountMin) } : {}),
       });
+      recordSourcingOperation(db, {
+        kind: 'search', status: 'OK', queryText: query, zhQuery: prepared.effective,
+        filters: {
+          pageIndex: Number(body.pageIndex) > 0 ? Number(body.pageIndex) : 1,
+          pageSize: Number(body.pageSize) > 0 ? Number(body.pageSize) : 20,
+          ...(body.sortField ? { sortField: body.sortField } : {}),
+          ...(body.priceStartCny !== undefined ? { priceStartCny: body.priceStartCny } : {}),
+          ...(body.priceEndCny !== undefined ? { priceEndCny: body.priceEndCny } : {}),
+          ...(body.moqStart !== undefined ? { moqStart: body.moqStart } : {}),
+          ...(body.moqEnd !== undefined ? { moqEnd: body.moqEnd } : {}),
+          ...(body.saleCountMin !== undefined ? { saleCountMin: body.saleCountMin } : {}),
+        },
+        resultTotal: result.total ?? null, resultCount: result.products.length,
+        durationMs: result.durationMs, endpointCalled: result.endpointCalled, provider: 'nexscope',
+      });
       return res.json({ success: true, data: { ...result, zhQueryUsed: prepared.effective, translated: false, queryIsChinese: looksChinese(prepared.effective), fx: fx() } });
-    } catch (error) { return failure(res, error); }
+    } catch (error) {
+      recordSourcingOperation(db, {
+        kind: 'search', status: 'ERROR', queryText: query,
+        zhQuery: typeof body.zhQuery === 'string' ? body.zhQuery : '',
+        errorCode: error instanceof ZSourcingError ? error.code : 'ZS_UNKNOWN',
+        provider: 'nexscope',
+      });
+      return failure(res, error);
+    }
   });
 
   router.post('/image', upload.single('image'), async (req: Request, res: Response) => {
@@ -111,8 +135,21 @@ export function createZSourcingRouter(db: QatafoDatabase): Router {
         ...(imageUrl ? { imageUrl } : { imageBase64: imageBase64! }),
         ...(Number(body.page) > 0 ? { page: Number(body.page) } : {}),
       });
+      recordSourcingOperation(db, {
+        kind: 'image', status: 'OK',
+        queryText: imageUrl || 'fichier téléversé',
+        resultTotal: result.total ?? null, resultCount: result.products.length,
+        durationMs: result.durationMs, endpointCalled: result.endpointCalled, provider: 'nexscope',
+      });
       return res.json({ success: true, data: { ...result, fx: fx() } });
-    } catch (error) { return failure(res, error); }
+    } catch (error) {
+      recordSourcingOperation(db, {
+        kind: 'image', status: 'ERROR', queryText: imageUrl || 'fichier téléversé',
+        errorCode: error instanceof ZSourcingError ? error.code : 'ZS_UNKNOWN',
+        provider: 'nexscope',
+      });
+      return failure(res, error);
+    }
   });
 
   router.post('/item', async (req: Request, res: Response) => {
@@ -131,8 +168,20 @@ export function createZSourcingRouter(db: QatafoDatabase): Router {
         ...(typeof body.currency === 'string' && body.currency.trim() ? { currency: body.currency.trim() } : {}),
       });
       /* العرض الموحّد + المرور الخام معاً: الواجهة تستهلك view، والraw شفافية للتحقق. */
+      recordSourcingOperation(db, {
+        kind: 'detail', status: 'OK', queryText: offerId,
+        durationMs: detail.durationMs ?? null, endpointCalled: detail.endpointCalled ?? 'product_detail',
+        provider: 'nexscope',
+      });
       return res.json({ success: true, data: { offerId, detail, view: normalizeZsourcingDetail(detail, offerId), fx: fx() } });
-    } catch (error) { return failure(res, error); }
+    } catch (error) {
+      recordSourcingOperation(db, {
+        kind: 'detail', status: 'ERROR', queryText: offerId,
+        errorCode: error instanceof ZSourcingError ? error.code : 'ZS_UNKNOWN',
+        provider: 'nexscope',
+      });
+      return failure(res, error);
+    }
   });
 
   return router;

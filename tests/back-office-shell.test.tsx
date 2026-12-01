@@ -120,7 +120,8 @@ describe('BackOfficeShell — navigation pilotée par le registre', () => {
     expect(markup).toContain('Tableau de bord');
     // Carte v0.1 (30/11) : l'écran legacy « products » vit désormais dans l'espace Catalogue (WS04).
     expect(markup).toContain('bo-group-catalogue');
-    expect(markup).toContain('bo-group-admin');
+    // Carte cible 12 espaces : les comptes utilisateurs vivent dans Platform Operations (قرار 3).
+    expect(markup).toContain('bo-group-platform');
     expect(markup).toContain('aria-current="page"');
     expect(markup).toContain('framework p2.0');
   });

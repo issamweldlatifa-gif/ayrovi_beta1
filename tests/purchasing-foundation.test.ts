@@ -585,12 +585,18 @@ describe('ZAYROVI Achats (P2.3)', () => {
         expect(sections.has(section), `section P2.3 absente: ${section}`).toBe(true);
       }
       // La navigation serveur, elle, passe par le routeur du framework : les trois entrées
-      // doivent être visibles pour SUPER_ADMIN (groupe Commerce).
+      // doivent être visibles pour SUPER_ADMIN — carte cible 12 espaces (قرار 3) :
+      // WS06 « Purchasing » pour les achats, WS05 « Inventory » pour le stock.
       const nav = await admin.agent.get('/api/admin/back-office/navigation');
       expect(nav.status).toBe(200);
-      const commerce = nav.body.data.groups.find((group: any) => group.label === 'Commerce');
-      const visible = commerce.items.map((item: any) => item.section);
-      for (const section of ['inventory', 'purchasing', 'purchasing-orders', 'purchasing-receipts']) expect(visible).toContain(section);
+      const purchasingGroup = nav.body.data.groups.find((group: any) => group.label === 'Purchasing');
+      expect(purchasingGroup, 'groupe Purchasing (WS06)').toBeTruthy();
+      for (const section of ['purchasing', 'purchasing-orders', 'purchasing-receipts']) {
+        expect(purchasingGroup.items.map((item: any) => item.section)).toContain(section);
+      }
+      const inventoryGroup = nav.body.data.groups.find((group: any) => group.label === 'Inventory');
+      expect(inventoryGroup, 'groupe Inventory (WS05)').toBeTruthy();
+      expect(inventoryGroup.items.map((item: any) => item.section)).toContain('inventory');
     });
 
     test('le schéma est prêt avant le premier appel, donc aucune table n’est créée à la volée', () => {

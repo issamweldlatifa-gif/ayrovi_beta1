@@ -66,7 +66,7 @@ describe('barre publique sous l’en-tête', () => {
     const descriptor = resourceDescriptorBySection('public-nav');
     expect(descriptor).toBeTruthy();
     expect(descriptor!.key).toBe('cms.public-nav');
-    expect(descriptor!.nav).toMatchObject({ group: 'Contenu' });
+    expect(descriptor!.nav).toMatchObject({ group: 'Content & Social Commerce' });
     expect(descriptor!.surface).toBe('framework');
     expect(descriptor!.permissions.edit).toBe('cms:write');
   });

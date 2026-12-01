@@ -2,62 +2,59 @@ import type { BackOfficeNavigation, BackOfficeNavItem } from './framework';
 import type { OfficeIconName } from '../../design/admin/OfficeIcon';
 
 /**
- * Organisation « 16 systèmes » — ZAYROVI Systems & Admin Workspace Map v0.1
- * (docs/refs/ZAYROVI-Systems-Admin-Map-v0.1, registers/03-proposed-admin-workspaces).
+ * Carte cible « 12 espaces de travail » — ZAYROVI Workspace (Management),
+ * قرار المالك رقم 3 (26/11) : WS01 Command Center · WS02 Commerce · WS03 Finance ·
+ * WS04 Catalogue · WS05 Inventory · WS06 Purchasing · WS07 Logistics & Shipping ·
+ * WS08 CRM & Customer Care · WS09 Discovery & Sourcing · WS10 Content & Social
+ * Commerce · WS11 Analytics & Intelligence · WS12 Platform Operations.
  *
  * Portail UNIQUE, aucune application ni serveur séparé (Q01/DEC-023) ; l'appartenance à un
  * espace est de la PRÉSENTATION seule : elle ne crée jamais une route ni un grant. La charge
  * utile du serveur reste la seule source des destinations visibles ; un écran non classé
  * reste atteignable via le repli « Autres outils ». Les écrans transverses peuvent apparaître
  * comme liens dans plusieurs espaces — l'écriture appelle toujours le système propriétaire.
- * WS12/WS13 sont des cadres futurs conditionnels (D07/D08) ; WS14 est un parapluie de
- * navigation qui ne transfère aucune propriété ; WS07 groupe sans fusionner les responsabilités.
+ * Les systèmes indépendants (Z Sourcing, Z Lens, ZPIC, AYWEBS, CLEAN-AI Core, Commerce Core,
+ * Purchasing, Finance, Logistics, CRM) gardent leur exécution : « zsourcing-console » reste
+ * un LIEN vers l'espace Z Sourcing autonome — aucune fusion avec Purchasing ni Z Lens, aucun
+ * transfert du moteur. Les cadres marchands/publicité (D07/D08) restent non exécutables :
+ * leurs écrans sont classés sans créer la moindre opération nouvelle.
  */
 export type OfficeWorkspaceKey =
   | 'overview' | 'commerce' | 'finance' | 'catalogue' | 'inventory' | 'purchasing'
-  | 'logistics' | 'crm' | 'discovery' | 'aywebs' | 'cms' | 'merchant' | 'ads' | 'intelligence'
-  | 'admin' | 'platform' | 'other';
+  | 'logistics' | 'crm' | 'discovery' | 'cms' | 'intelligence' | 'platform' | 'other';
 
 export type OfficeLanguage = 'fr' | 'ar';
 export const officeText = (lang: OfficeLanguage, fr: string, ar: string) => lang === 'ar' ? ar : fr;
 
 const workspaces: Array<{ key: OfficeWorkspaceKey; fr: string; ar: string; sections: string[] }> = [
-  // WS01 — لوحة القيادة (SYS18) + hub Control (IS01) : lecture exécutive, aucune écriture métier.
-  { key: 'overview', fr: 'Vue générale & Control', ar: 'لوحة القيادة والقيادة التنفيذية', sections: ['dashboard', 'control'] },
-  // WS02 — التجارة والطلبات والتسعير (SYS03) : les actions d'argent restent appelées chez leurs propriétaires.
-  { key: 'commerce', fr: 'Commerce & commandes', ar: 'التجارة والطلبات والتسعير', sections: ['orders', 'pricing', 'promos'] },
-  // WS03 — المالية والمدفوعات (SYS04) : proofs/actions de paiement restent dans l'écran orders propriétaire.
-  { key: 'finance', fr: 'Finance', ar: 'المالية والمدفوعات', sections: ['reports'] },
-  // WS04 — الكتالوج (SYS02) : identités produit ; les écrans historiques products/brands restent conservés.
+  // WS01 — مركز القيادة (dashboard + Control) : lecture exécutive, aucune écriture métier.
+  { key: 'overview', fr: 'Command Center', ar: 'مركز القيادة', sections: ['dashboard', 'control'] },
+  // WS02 — التجارة والطلبات والتسعير : les actions d'argent restent appelées chez leurs propriétaires.
+  { key: 'commerce', fr: 'Commerce', ar: 'التجارة', sections: ['orders', 'pricing', 'promos', 'merchant-ops'] },
+  // WS03 — المالية والمدفوعات : proofs/actions de paiement restent dans l'écran orders propriétaire.
+  { key: 'finance', fr: 'Finance', ar: 'المالية', sections: ['reports'] },
+  // WS04 — الكتالوج : identités produit ; les écrans historiques products/brands restent conservés.
   { key: 'catalogue', fr: 'Catalogue', ar: 'الكتالوج', sections: ['catalogue-products', 'catalogue-categories', 'catalogue-brands', 'products', 'brands'] },
-  // WS05 — المخزون (SYS05) : quantités possédées, mouvements, inventaires.
+  // WS05 — المخزون : quantités possédées, mouvements, inventaires.
   { key: 'inventory', fr: 'Inventory', ar: 'المخزون', sections: ['inventory', 'inventory-movements', 'inventory-stocktakes'] },
-  // WS06 — المشتريات والموردون (SYS06) : séparé de la commande client.
-  { key: 'purchasing', fr: 'Purchasing', ar: 'المشتريات والموردون', sections: ['purchasing', 'purchasing-orders', 'purchasing-receipts'] },
-  // WS07 — الوصول والتجهيز والتسليم (SYS07+SYS08) : regroupement SANS fusion — onglets et responsabilités distincts.
-  { key: 'logistics', fr: 'Logistics', ar: 'الوصول والتجهيز والتسليم', sections: ['logistics', 'arrival-ingestion'] },
-  // WS08 — العملاء والعلاقات والدعم (SYS09) : liaison DEC-020, jamais de fusion par téléphone.
-  { key: 'crm', fr: 'CRM & support', ar: 'العملاء والعلاقات والدعم', sections: ['customers', 'crm-dashboard', 'crm-parties', 'crm-contacts', 'crm-activities', 'crm-tasks', 'crm-issues', 'assistant-support'] },
-  // WS09 — الاكتشاف ومحركات البحث (SYS10..SYS14) : onglets distincts par moteur, aucun mélange d'exécution.
-  { key: 'discovery', fr: 'Discovery', ar: 'الاكتشاف ومحركات البحث', sections: ['discovery-sources', 'discovery-markets', 'lens-lab', 'lens-requests', 'ai-discovery'] },
-  // WS10 — عمليات AYWEBS (SYS15) : l'API existe plus largement que l'UI — l'écart reste déclaré.
-  { key: 'aywebs', fr: 'AYWEBS Ops', ar: 'عمليات AYWEBS', sections: ['aywebs-purchases'] },
-  // WS11 — المحتوى والمجلة والتجارة الاجتماعية (SYS16) : pas de checkout nouveau ni d'Ads implicite.
-  { key: 'cms', fr: 'CMS & contenus', ar: 'المحتوى والمجلة والتجارة الاجتماعية', sections: ['zayrovi-news', 'zayrovi-highlights', 'news', 'magazine-agent', 'social', 'stories', 'hero', 'home-featured', 'home-sections', 'public-nav', 'lens-section', 'arrivals', 'promotions', 'interface', 'design'] },
-  // WS12 — التجار، مستقبلية (SYS23/D07) : cadre conditionnel — aucune opération marchande exécutable.
-  { key: 'merchant', fr: 'Merchant Ops (cadre)', ar: 'التجار — مستقبلية', sections: ['merchant-ops'] },
-  // WS13 — الإعلانات، مستقبلية (SYS24/D08) : cadre conditionnel — pas une redésignation de promotions.
-  { key: 'ads', fr: 'Ads Ops (cadre)', ar: 'الإعلانات — مستقبلية', sections: ['ads-ops'] },
-  // WS14 — البيانات والذكاء، مظلة تنقّل (SYS17+SYS18+SYS21+SYS22) : liens vers les unités, aucun transfert de propriété.
-  { key: 'intelligence', fr: 'Intelligence', ar: 'البيانات والذكاء — مظلة', sections: ['intelligence', 'assistant'] },
-  // WS15 — الهوية والمؤسسة والحوكمة (SYS01+SYS20) : aucune publication automatique déduite des registres.
-  { key: 'admin', fr: 'Administration', ar: 'الهوية والمؤسسة والحوكمة', sections: ['users', 'erp-permissions', 'erp-employees', 'erp-organization', 'erp-audit', 'audit', 'erp-environment'] },
-  // WS16 — التشغيل وخدمات المنصّة (SYS19+SYS20) : diagnostic en lecture ; ne lance ni backup ni provider payant.
-  { key: 'platform', fr: 'Platform Ops', ar: 'التشغيل وخدمات المنصّة', sections: ['platform-ops', 'erp-events', 'settings'] },
+  // WS06 — المشتريات والموردون : AYWEBS reste un système indépendant — son écran est un lien de suivi.
+  { key: 'purchasing', fr: 'Purchasing', ar: 'المشتريات', sections: ['purchasing', 'purchasing-orders', 'purchasing-receipts', 'aywebs-purchases'] },
+  // WS07 — اللوجستيك والشحن : regroupement SANS fusion — suivi des arrivages et de la préparation.
+  { key: 'logistics', fr: 'Logistics & Shipping', ar: 'اللوجستيك والشحن', sections: ['logistics', 'arrival-ingestion'] },
+  // WS08 — العملاء ورعاية الحرفاء : liaison DEC-020, jamais de fusion par téléphone.
+  { key: 'crm', fr: 'CRM & Customer Care', ar: 'العملاء ورعاية الحرفاء', sections: ['customers', 'assistant-support', 'crm-dashboard', 'crm-parties', 'crm-contacts', 'crm-activities', 'crm-tasks', 'crm-issues'] },
+  // WS09 — الاكتشاف والتوريد : Z Sourcing espace autonome (lien seul), Z Lens distinct, aucun mélange d'exécution.
+  { key: 'discovery', fr: 'Discovery & Sourcing', ar: 'الاكتشاف والتوريد', sections: ['discovery-sources', 'discovery-markets', 'zsourcing-console', 'lens-lab', 'lens-requests', 'ai-discovery'] },
+  // WS10 — المحتوى والتجارة الاجتماعية : pas de checkout nouveau ni d'Ads implicite (D08 cadre).
+  { key: 'cms', fr: 'Content & Social Commerce', ar: 'المحتوى والتجارة الاجتماعية', sections: ['zayrovi-news', 'zayrovi-highlights', 'news', 'magazine-agent', 'social', 'stories', 'hero', 'home-featured', 'home-sections', 'public-nav', 'lens-section', 'arrivals', 'promotions', 'interface', 'design', 'ads-ops'] },
+  // WS11 — التحليلات والذكاء : مظلة تنقّل — liens vers les unités, aucun transfert de propriété.
+  { key: 'intelligence', fr: 'Analytics & Intelligence', ar: 'التحليلات والذكاء', sections: ['intelligence', 'assistant'] },
+  // WS12 — تشغيل المنصّة : identité, gouvernance, audit, diagnostic — ne lance ni backup ni provider payant.
+  { key: 'platform', fr: 'Platform Operations', ar: 'تشغيل المنصّة', sections: ['users', 'erp-permissions', 'erp-employees', 'erp-organization', 'erp-audit', 'audit', 'erp-events', 'erp-environment', 'settings', 'platform-ops'] },
 ];
 
-/** Les seize espaces de la carte v0.1 — l'ordre du registre est l'ordre du rail. */
-export const SYSTEM_WORKSPACE_COUNT = 16;
+/** Les douze espaces de la carte cible (قرار 3) — l'ordre du registre est l'ordre du rail. */
+export const SYSTEM_WORKSPACE_COUNT = 12;
 
 export function buildOfficeWorkspaces(groups: BackOfficeNavigation['groups']) {
   const remaining = new Map(groups.flatMap(group => group.items).filter(item => item.permitted).map(item => [item.section, item]));
@@ -72,8 +69,8 @@ export function buildOfficeWorkspaces(groups: BackOfficeNavigation['groups']) {
 
 /** Équipes connectées : rattachement par espace — présentation, jamais un grant. */
 export const TEAM_BY_WORKSPACE: Partial<Record<OfficeWorkspaceKey, 'crm' | 'erp' | 'finance' | 'cms' | 'admin'>> = {
-  crm: 'crm', commerce: 'erp', inventory: 'erp', purchasing: 'erp', logistics: 'erp', aywebs: 'erp',
-  finance: 'finance', cms: 'cms', admin: 'admin', platform: 'admin',
+  crm: 'crm', commerce: 'erp', inventory: 'erp', purchasing: 'erp', logistics: 'erp',
+  finance: 'finance', cms: 'cms', platform: 'admin',
 };
 
 const arabic: Record<string, string> = {

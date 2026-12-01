@@ -17,6 +17,34 @@ const path = require('node:path');
 
 const SERVICE_ORIGIN = 'https://ayrovi-beta1-moo8.onrender.com';
 
+// Stabilité Windows (retours propriétaire 01/12 : « les applications manquent
+// de stabilité / crash à la connexion ») : les pilotes GPU datés ferment le
+// processus au premier rendu chargé — l'accélération matérielle est coupée
+// (l'interface est du chrome léger, le gain visuel est nul, la stabilité
+// décisive). Les erreurs de rendu restent visibles : voir journal ci-dessous.
+app.disableHardwareAcceleration();
+
+// Journal de diagnostic lisible par le propriétaire : tout crash du processus
+// principal ou du rendu est écrit ici, au lieu de disparaître sans trace.
+const fs = require('node:fs');
+const LOG_FILE = () => {
+  try {
+    const dir = path.join(app.getPath('userData'), 'logs');
+    fs.mkdirSync(dir, { recursive: true });
+    return path.join(dir, `${app_name}-crash.log`);
+  } catch {
+    return '';
+  }
+};
+function appendCrashLog(kind, detail) {
+  try {
+    const file = LOG_FILE();
+    if (file) fs.appendFileSync(file, `[${new Date().toISOString()}] ${kind}: ${detail}\n`);
+  } catch { /* le journal ne doit jamais lui-même faire tomber l'application */ }
+}
+process.on('uncaughtException', (error) => appendCrashLog('main-uncaught', error?.stack || String(error)));
+process.on('unhandledRejection', (reason) => appendCrashLog('main-rejection', String(reason?.stack || reason)));
+
 let win = null;
 
 function createWindow() {
@@ -55,6 +83,9 @@ function createWindow() {
     return { action: 'deny' };
   });
 
+  win.webContents.on('render-process-gone', (_event, details) => {
+    appendCrashLog('renderer-gone', `${details.reason} (exitCode=${details.exitCode})`);
+  });
   win.on('closed', () => { win = null; });
 }
 
@@ -69,11 +100,20 @@ ipcMain.handle('zayrovi-api', async (_event, { url, method, body, headers: extra
   if (cookieJar.size) {
     headers.Cookie = Array.from(cookieJar.entries()).map(([k, v]) => `${k}=${v}`).join('; ');
   }
-  const response = await net.fetch(new URL(url, SERVICE_ORIGIN).href, {
-    method: method || 'POST',
-    headers,
-    body: body === undefined || body === null ? undefined : JSON.stringify(body),
-  });
+  let response;
+  try {
+    response = await net.fetch(new URL(url, SERVICE_ORIGIN).href, {
+      method: method || 'POST',
+      headers,
+      body: body === undefined || body === null ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    // Service injoignable (réseau coupé, DNS, timeout) : réponse structurée —
+    // l'interface affiche son état d'erreur au lieu d'un rejet non géré qui
+    // laissait l'écran figé (ressenti « crash » à la connexion).
+    appendCrashLog('network', `${method || 'POST'} ${url} → ${error?.message || error}`);
+    return { status: 0, payload: { success: false, error: 'Service injoignable — vérifiez la connexion internet, puis réessayez.' } };
+  }
   // Cookies du service (Set-Cookie, HttpOnly y compris) : le jar suit.
   const setCookies = typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [];
   for (const raw of setCookies) {

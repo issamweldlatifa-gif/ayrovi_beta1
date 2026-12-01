@@ -219,6 +219,37 @@ const WorkbenchQueues: React.FC<{ navigate: (section: string, request?: string) 
   </section>;
 };
 
+/** ZWS-01 · قرار المالك المعلّق رقم 1 (منفَّذ) — مؤشرات Sourcing من السجل الحقيقي حصراً. */
+const SourcingPulseCard: React.FC<{ navigate: BackOfficeRenderContext['navigate'] }> = ({ navigate }) => {
+  const t = useOfficeText();
+  const [pulse, setPulse] = useState<any>(null);
+  useEffect(() => {
+    let active = true;
+    adminApi<any>('/zsourcing/operations?limit=1').then(result => { if (active) setPulse(result.data?.summary ?? null); })
+      .catch(() => { if (active) setPulse(null); });
+    return () => { active = false; };
+  }, []);
+  const canOpen = useBackOffice().navigation?.groups.some(group => group.items.some(item => item.permitted && item.section === 'zsourcing-console'));
+  return (
+    <section className="admin-card">
+      <div className="bo-recent-header">
+        <CardTitle title={t('Sourcing & Discovery', 'التوريد والاكتشاف')} subtitle={t('Registre réel des opérations (24 h)', 'السجل الحقيقي للعمليات (24 ساعة)')} />
+        {canOpen && <Button variant="secondary" onClick={() => navigate('zsourcing-console')}>{t('Ouvrir la console', 'افتح الكونسول')}</Button>}
+      </div>
+      {pulse ? (
+        <div className="office-command-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
+          <article className="admin-card" style={{ padding: 12 }}><span className="bo-metric-title">{t('Opérations (24 h)', 'العمليات (24 ساعة)')}</span><strong style={{ fontSize: 22 }}>{pulse.total}</strong></article>
+          <article className="admin-card" style={{ padding: 12 }}><span className="bo-metric-title">{t('Réussies', 'الناجحة')}</span><strong style={{ fontSize: 22 }}>{pulse.ok}</strong></article>
+          <article className="admin-card" style={{ padding: 12 }}><span className="bo-metric-title">{t('Échecs', 'الفاشلة')}</span><strong style={{ fontSize: 22 }}>{pulse.errors}</strong></article>
+          <article className="admin-card" style={{ padding: 12 }}><span className="bo-metric-title">{t('Durée moyenne', 'المدة الوسطية')}</span><strong style={{ fontSize: 22 }}>{pulse.avgDurationMs != null ? `${pulse.avgDurationMs} ms` : '—'}</strong></article>
+        </div>
+      ) : (
+        <p className="admin-block-small">{t('Aucune opération enregistrée — le registre se remplit à chaque recherche réelle (rien n\'est inventé).', 'ما فماش عمليات مسجّلة — السجل يتعبى مع كل بحث حقيقي (ما نشدو حاجة وهمية).')}</p>
+      )}
+    </section>
+  );
+};
+
 const DashboardPage: React.FC<{ navigate: BackOfficeRenderContext['navigate'] }> = ({ navigate }) => {
   const t = useOfficeText();
   const { navigation } = useBackOffice();
@@ -283,6 +314,7 @@ const DashboardPage: React.FC<{ navigate: BackOfficeRenderContext['navigate'] }>
           <OrderStatusChart statuses={data.statuses} />
         </div>
         <div className="admin-arrival-summary"><article><span>{t('Arrivages Standard actifs', 'شحنات Standard النشطة')}</span><strong>{data.metrics.activeStandardArrivals}</strong><Calendar /></article><article><span>{t('Arrivages Express actifs', 'شحنات Express النشطة')}</span><strong>{data.metrics.activeExpressArrivals}</strong><Truck /></article></div>
+        <SourcingPulseCard navigate={navigate} />
         <div className="admin-dashboard-grid bo-analytics">
         <section className="admin-card admin-card--wide"><CardTitle title={t('Plateformes sources', 'منصّات المصدر')} subtitle={t('Volume et valeur commandée', 'عدد الطلبات وقيمتها')} /><div className="admin-source-list">{data.sources.length ? data.sources.map((row: any) => <div key={row.source}><span>{row.source}</span><strong>{row.orders} {t('commandes', 'طلب')}</strong><b>{formatMoney(row.revenue)}</b></div>) : <ChartEmpty />}</div></section>
         <FunnelCard funnel={data.funnel} days={days} />

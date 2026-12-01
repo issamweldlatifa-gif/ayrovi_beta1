@@ -14,12 +14,12 @@ import { resolve } from 'node:path';
  * Control n'est qu'une lecture exécutive (D01).
  */
 const SECTION_MODULE: Array<{ section: string; module: string; navPermission: string; group: string; component: string }> = [
-  { section: 'control', module: 'control', navPermission: 'dashboard:read', group: 'Vue générale', component: 'ControlPage' },
-  { section: 'logistics', module: 'logistics-hub', navPermission: 'commerce:read', group: 'ERP', component: 'LogisticsPage' },
+  { section: 'control', module: 'control', navPermission: 'dashboard:read', group: 'Command Center', component: 'ControlPage' },
+  { section: 'logistics', module: 'logistics-hub', navPermission: 'commerce:read', group: 'Logistics & Shipping', component: 'LogisticsPage' },
   { section: 'merchant-ops', module: 'merchant-ops', navPermission: 'settings:read', group: 'Commerce', component: 'MerchantOpsPage' },
-  { section: 'ads-ops', module: 'ads-ops', navPermission: 'settings:read', group: 'Contenu', component: 'AdsOpsPage' },
-  { section: 'intelligence', module: 'intelligence-hub', navPermission: 'ai:read', group: 'Système', component: 'IntelligencePage' },
-  { section: 'platform-ops', module: 'platform-ops', navPermission: 'settings:read', group: 'Système', component: 'PlatformOpsPage' },
+  { section: 'ads-ops', module: 'ads-ops', navPermission: 'settings:read', group: 'Content & Social Commerce', component: 'AdsOpsPage' },
+  { section: 'intelligence', module: 'intelligence-hub', navPermission: 'ai:read', group: 'Analytics & Intelligence', component: 'IntelligencePage' },
+  { section: 'platform-ops', module: 'platform-ops', navPermission: 'settings:read', group: 'Platform Operations', component: 'PlatformOpsPage' },
 ];
 
 describe('Organisation « 16 systèmes » — registres serveur', () => {
@@ -94,8 +94,9 @@ describe('Organisation « 16 systèmes » — sincérité des écrans de cadre',
       expect(workspaces).toContain(`'${section}'`);
     }
     expect(workspaces).toContain("['dashboard', 'control']");
-    expect(workspaces).toContain("key: 'merchant'");
-    expect(workspaces).toContain("key: 'ads'");
-    expect(workspaces).toContain('SYSTEM_WORKSPACE_COUNT = 16');
+    // Carte cible 12 espaces (قرار 3) — les cadres D07/D08 restent classés sans devenir exécutables.
+    expect(workspaces).toContain('SYSTEM_WORKSPACE_COUNT = 12');
+    expect(workspaces).toContain("fr: 'Command Center'");
+    expect(workspaces).toContain("fr: 'Platform Operations'");
   });
 });

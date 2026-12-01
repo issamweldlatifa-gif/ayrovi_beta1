@@ -252,10 +252,10 @@ describe('back office shell (P2.0)', () => {
       const items = result.body.data.groups.flatMap((group: any) => group.items);
       expect(items.length).toBe(63);
       expect(result.body.data.counts).toMatchObject({ sections: 63, visible: 63 });
-      // ZWS-01 : le groupe « Découverte & Sourcing » réunit les surfaces de découverte
-      // (déplacement de présentation uniquement — sections, APIs et permissions inchangées).
+      // Carte cible 12 espaces (قرار المالك رقم 3) — regroupement de présentation :
+      // sections, APIs et permissions inchangées ; Z Sourcing reste un espace autonome.
       expect(result.body.data.groups.map((group: any) => group.label)).toEqual(
-        ['Vue générale', 'Contenu', 'Catalogue', 'Découverte & Sourcing', 'Commerce', 'CRM', 'ERP', 'Système']);
+        ['Command Center', 'Commerce', 'Finance', 'Catalogue', 'Inventory', 'Purchasing', 'Logistics & Shipping', 'CRM & Customer Care', 'Discovery & Sourcing', 'Content & Social Commerce', 'Analytics & Intelligence', 'Platform Operations']);
     });
 
     test('un rôle ne voit que ce que la permission autorise — sans jamais enlever davantage', async () => {
