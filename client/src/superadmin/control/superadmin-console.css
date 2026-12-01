@@ -174,3 +174,61 @@
 @media (prefers-reduced-motion: reduce) {
   .sa-console *, .sa-console *::before, .sa-console *::after { animation: none !important; transition: none !important; }
 }
+
+/* ───── Clusters du rail (directive §4 : quatre familles) ───── */
+.sa-rail-cluster { display: flex; flex-direction: column; gap: 4px; }
+.sa-rail-cluster-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); padding: 8px 10px 2px; }
+.sa-rail { overflow-y: auto; }
+
+/* ───── Registre des systèmes ───── */
+.sa-systems-mini { display: flex; flex-direction: column; }
+.sa-systems-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 13px; }
+.sa-systems-mini-row:last-child { border-bottom: 0; }
+.sa-systems-mini-name { color: rgba(255,255,255,.86); }
+.sa-systems-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.sa-systems-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+  padding: 12px 14px; cursor: pointer; color: #fff; font: 600 13px/1.3 var(--font-primary); text-align: left;
+}
+.sa-systems-row:hover { background: rgba(255,255,255,.11); }
+.sa-systems-row--active { background: rgba(75,37,219,.32); border-color: rgba(75,37,219,.6); }
+.sa-systems-name { min-width: 0; }
+
+/* ───── Recherche du journal (Audit Explorer) ───── */
+.sa-search {
+  width: 100%; box-sizing: border-box; margin-bottom: 12px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
+  color: #fff; font: 500 13.5px/1 var(--font-primary); padding: 10px 14px;
+}
+.sa-search::placeholder { color: rgba(255,255,255,.42); }
+.sa-search:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+/* ───── Flux d'événements (feed) ───── */
+.sa-feed { display: flex; flex-direction: column; }
+.sa-feed-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+.sa-feed-row:last-child { border-bottom: 0; }
+.sa-feed-meta { font-size: 11.5px; color: rgba(255,255,255,.52); }
+.sa-sub-inline { font-size: 11px; color: rgba(255,255,255,.45); }
+
+/* ───── Gouvernance ───── */
+.sa-gov-row { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: rgba(255,255,255,.05); }
+.sa-gov-row > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sa-gov-row > header strong { font-size: 14px; }
+.sa-gov-row .sa-kv { margin-bottom: 8px; }
+.sa-gov-row footer { display: flex; gap: 8px; }
+.sa-gov-decide { border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; margin-top: 4px; display: flex; flex-direction: column; gap: 10px; }
+.sa-gov-decide footer { display: flex; gap: 8px; }
+.sa-gov-decide textarea { min-height: 54px; }
+
+/* ───── Matrice des droits ───── */
+.sa-matrix-wrap { overflow-x: auto; }
+.sa-matrix td, .sa-matrix th { white-space: nowrap; }
+
+/* ───── Formulaires : textarea ───── */
+.sa-form textarea, .sa-gov-decide textarea, .sa-field textarea {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px; color: #fff; font: 500 13px/1.5 var(--font-primary); padding: 10px 12px; width: 100%; box-sizing: border-box;
+  resize: vertical;
+}
+.sa-form textarea:focus-visible, .sa-field textarea:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }

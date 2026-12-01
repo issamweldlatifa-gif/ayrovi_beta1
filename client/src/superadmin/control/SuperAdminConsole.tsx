@@ -1,37 +1,73 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ChartLine, Globe2, History, LogOut, RefreshCw, ShieldCheck, User } from '../../components/QatafoIcons';
+import { Bank, Bell, ChartLine, Clipboard, FileText, Globe2, History, LayoutGrid, Lock, LogOut, Person, Plug, RefreshCw, ScanSearch, Settings, ShieldCheck } from '../../components/QatafoIcons';
 import { apiJson } from '../../services/apiJson';
 import { consoleApi, setConsoleCsrf } from './api';
 import { StateLine } from './ui';
-import StateSection from './sections/StateSection';
-import ActivitySection from './sections/ActivitySection';
+import AuditSection from './sections/ActivitySection';
+import SessionsSection from './sections/SessionsSection';
 import AccountsSection from './sections/AccountsSection';
-import PerformanceSection from './sections/PerformanceSection';
-import SecuritySection from './sections/SecuritySection';
+import { DashboardSection, SystemsSection, IntegrationsSection, PlatformSection } from './sections/EcosystemSections';
+import { OrganizationsSection, MembershipsSection, RolesSection, SecurityCenterSection, GovernanceSection, NotificationsSection, SettingsSection } from './sections/IdentityGovSections';
 import './superadmin-console.css';
 
 /**
- * CONSOLE SUPER ADMIN (directive propriétaire 01/12 — « مركز الرقابة ») :
- * après l'écran de session, le propriétaire retrouve SES cinq postes de
- * contrôle — État, Activité, Comptes, Performances, Sécurité. Rail latéral
- * (logiciel Windows et web), fond montagne atténué, accent violet #4B25DB
- * (identité du propriétaire — aucun mélange avec le bleu Workspaces).
+ * CONSOLE SUPER ADMIN — « Central Administration & Ecosystem Governance »
+ * (directive propriétaire 01/12, §4) : quatorze postes, quatre familles.
  * Chaque poste lit le service live à la demande ; en cas d'indisponibilité,
- * la carte l'affiche — aucune valeur figée, aucun cache mensonger.
+ * la carte l'affiche — aucune valeur figée, aucun cache mensonger. La gestion
+ * du jour reste dans Workspaces : cette console gouverne, surveille et contrôle
+ * l'accès (jamais l'inverse).
  */
 
-type SectionKey = 'state' | 'activity' | 'accounts' | 'performance' | 'security';
+type SectionKey =
+  | 'dashboard' | 'systems' | 'integrations' | 'platform'
+  | 'users' | 'organizations' | 'memberships' | 'roles'
+  | 'security' | 'sessions' | 'governance' | 'audit'
+  | 'notifications' | 'settings';
 
-const SECTIONS: Array<{ key: SectionKey; label: string; icon: React.ComponentType<{ size?: number }> }> = [
-  { key: 'state', label: 'État du service', icon: Globe2 },
-  { key: 'activity', label: 'Activité', icon: History },
-  { key: 'accounts', label: 'Comptes', icon: User },
-  { key: 'performance', label: 'Performances', icon: ChartLine },
-  { key: 'security', label: 'Sécurité', icon: ShieldCheck },
+const CLUSTERS: Array<{ label: string; items: Array<{ key: SectionKey; label: string; icon: React.ComponentType<{ size?: number }> }> }> = [
+  {
+    label: 'Coordination',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', icon: Globe2 },
+      { key: 'systems', label: 'Systems', icon: LayoutGrid },
+      { key: 'integrations', label: 'Integrations', icon: Plug },
+      { key: 'platform', label: 'Platform', icon: ChartLine },
+    ],
+  },
+  {
+    label: 'Identité',
+    items: [
+      { key: 'users', label: 'Users & Identity', icon: Person },
+      { key: 'organizations', label: 'Organizations', icon: Bank },
+      { key: 'memberships', label: 'Memberships', icon: Clipboard },
+      { key: 'roles', label: 'Roles & Permissions', icon: Lock },
+    ],
+  },
+  {
+    label: 'Sécurité & Gouvernance',
+    items: [
+      { key: 'security', label: 'Security Center', icon: ShieldCheck },
+      { key: 'sessions', label: 'Sessions', icon: History },
+      { key: 'governance', label: 'Governance', icon: FileText },
+      { key: 'audit', label: 'Audit Explorer', icon: ScanSearch },
+    ],
+  },
+  {
+    label: 'Console',
+    items: [
+      { key: 'notifications', label: 'Notifications', icon: Bell },
+      { key: 'settings', label: 'Settings', icon: Settings },
+    ],
+  },
 ];
 
+const SECTION_LABELS: Record<SectionKey, string> = Object.fromEntries(
+  CLUSTERS.flatMap((cluster) => cluster.items.map((item) => [item.key, item.label])),
+) as Record<SectionKey, string>;
+
 const SuperAdminConsole: React.FC<{ userName: string; onLogout: () => void }> = ({ userName, onLogout }) => {
-  const [section, setSection] = useState<SectionKey>('state');
+  const [section, setSection] = useState<SectionKey>('dashboard');
   const [selfId, setSelfId] = useState('');
   const [up, setUp] = useState<boolean | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -62,11 +98,16 @@ const SuperAdminConsole: React.FC<{ userName: string; onLogout: () => void }> = 
     <div className="sa-console">
       <nav className="sa-rail" aria-label="Postes de contrôle">
         <div className="sa-rail-brand">ZAYROVI<span>Super Admin</span></div>
-        {SECTIONS.map(({ key, label, icon: Icon }) => (
-          <button key={key} type="button" className={`sa-rail-item${section === key ? ' sa-rail-item--active' : ''}`} onClick={() => setSection(key)}>
-            <Icon size={17} />
-            <span>{label}</span>
-          </button>
+        {CLUSTERS.map((cluster) => (
+          <div className="sa-rail-cluster" key={cluster.label}>
+            <div className="sa-rail-cluster-label">{cluster.label}</div>
+            {cluster.items.map(({ key, label, icon: Icon }) => (
+              <button key={key} type="button" className={`sa-rail-item${section === key ? ' sa-rail-item--active' : ''}`} onClick={() => setSection(key)}>
+                <Icon size={16} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
         ))}
         <button type="button" className="sa-rail-logout" onClick={() => void logout()}>
           <LogOut size={16} />
@@ -77,7 +118,7 @@ const SuperAdminConsole: React.FC<{ userName: string; onLogout: () => void }> = 
       <main className="sa-main">
         <header className="sa-head">
           <div className="sa-head-title">
-            <h2>{SECTIONS.find(({ key }) => key === section)?.label}</h2>
+            <h2>{SECTION_LABELS[section]}</h2>
             <StateLine up={up} />
           </div>
           <div className="sa-head-side">
@@ -88,11 +129,20 @@ const SuperAdminConsole: React.FC<{ userName: string; onLogout: () => void }> = 
           </div>
         </header>
         <div className="sa-body" key={`${section}-${reloadKey}`}>
-          {section === 'state' && <StateSection />}
-          {section === 'activity' && <ActivitySection />}
-          {section === 'accounts' && <AccountsSection selfId={selfId} />}
-          {section === 'performance' && <PerformanceSection />}
-          {section === 'security' && <SecuritySection />}
+          {section === 'dashboard' && <DashboardSection />}
+          {section === 'systems' && <SystemsSection />}
+          {section === 'integrations' && <IntegrationsSection />}
+          {section === 'platform' && <PlatformSection />}
+          {section === 'users' && <AccountsSection selfId={selfId} />}
+          {section === 'organizations' && <OrganizationsSection />}
+          {section === 'memberships' && <MembershipsSection />}
+          {section === 'roles' && <RolesSection />}
+          {section === 'security' && <SecurityCenterSection />}
+          {section === 'sessions' && <SessionsSection />}
+          {section === 'governance' && <GovernanceSection />}
+          {section === 'audit' && <AuditSection />}
+          {section === 'notifications' && <NotificationsSection />}
+          {section === 'settings' && <SettingsSection />}
         </div>
       </main>
     </div>

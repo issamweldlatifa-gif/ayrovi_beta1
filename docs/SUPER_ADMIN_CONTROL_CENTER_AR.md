@@ -19,17 +19,31 @@
 | «aucune donnée métier sur cet écran» | ما زالت صحيحة **لشاشة القفل** — لكن بعد ال>Welcome تفتح **الكونسول** التي تعرض بيانات (هذا قراَر «مركز الرقابة» الجديد) |
 | `superadmin-design-d.css` + النماذج المرجعية | ❌ حُذفت (`git rm`) — الحيّ: `superadmin-macos.css` (lock) + `superadmin-console.css` (كونسول) |
 
-## 2. المناصب الخمسة — الخريطة الكاملة (بطاقة × مصدر × نوع)
+## 2. الأربعة عشر قسم — الخريطة الكاملة (توجيه 01/12 §4)
 
-الكل قراءة من الخدمة الحية عند الطلب — **بلا كاش يكذب**: كل بطاقة تعرض «Service indisponible» بوضوح عند الفشل.
+أربعة عشر قسم في أربع عائلات على الrail. الكل قراءة من الخدمة الحية عند الطلب — **بلا كاش يكذب**: كل بطاقة تعرض «Service indisponible» بوضوح عند الفشل. **لا قسم يكرر وظيفة مالكة**: الإدارة اليومية تبقى في Workspaces — الكونسول يراقب ويحكم ويضبط الوصول.
 
-| المنصب | البطاقات | المصدر (API حي) | الكتابة؟ |
-|---|---|---|---|
-| **État du service** | حالة الخدمة (status/base/commit) · اليوم (محصّل/طلبات مؤكدة/مدفوعات معلقة) · عدادات القاعدة (طلبات 24h، حرفاء، منتجات، حسابات نشطة) | `GET /api/ready` · `GET /api/admin/reports/finance` · `GET /orders` · `/customers` · `/products` · `/users` | لا |
-| **Activité** | Journal d'audit (فلترة بالمودول + ترقيم) · الجلسات المفتوحة | `GET /audit-logs?module&page` · `GET /auth/sessions` | لا |
-| **Comptes** | إدارة حسابات التشغيل (إنشاء/تعطيل/كلمة سر/دور) | `GET /users` · `POST /users` · `PUT /users/:id` | نعم — `users:write` |
-| **Performances** | KPIs الشهر · رسم 6 أشهر · قائمة المدفوعات المعلقة (قراءة فقط) | `GET /reports/finance?from&to` · `GET /orders?status=AWAITING_PAYMENT_VERIFICATION` | لا |
-| **Sécurité** | حالة 2FA لكل حساب + reset · المنصة قراءة (environnement + self-test) · تصدير نسخة JSON محلية | `GET /users` · `PUT /users/:id` (`resetTwoFactor`) · `GET /core/environment[/self-test]` · `GET /settings` · `/audit-logs` | نعم (2FA reset) |
+| العائلة | القسم | المحتوى | المصدر (API حي) | الكتابة؟ |
+|---|---|---|---|---|
+| **Coordination** | Dashboard | KPIs المنظومة · سلامة كل نظام · طلبات مراجعة · آخر تغييرات إدارية | `/api/ready` · `/users` · `/governance/requests` · `/orders?days=7` · `/audit-logs?module=USERS` | لا |
+| | Systems | سجل 21 نظاماً (Vérifié / Implémenté / Planifié — «التسجيل لا يعني الجاهزية») + بطاقة كل نظام: وظيفة/حالة/مسؤول/اعتماديات | `systems-catalog.ts` (سجل صادق) + `/core/environment` | لا |
+| | Integrations | الروابط بعقودها الصريحة + readiness | سجل التكاملات + `/core/environment` | لا |
+| | Platform | بنية القراءة (env/self-test) · الأحداث · النسخ | `/core/environment[/self-test]` · `/core/events?limit=500` | النسخة اليدوية فقط |
+| **Identité** | Users & Identity | حسابات التشغيل: إنشاء/تعطيل/كلمة سر/دور | `/users` CRUD | نعم — `users:write` |
+| | Organizations | الشجرة (منظمات/فروع/أقسام/فرق) — القراءة من الكونسول، الإنشاء في Workspaces | `/core/organization` | لا |
+| | Memberships | العضوية = بوابات الوصول لكل نظام؛ المدفوعة مجمّدة بقرار المالك | `/users` | لا |
+| | Roles & Permissions | مصفوفة الأدوار الصادقة — صلاحية في نظام لا تفتح غيره | `/core/permissions/matrix` | لا |
+| **Sécurité & Gouvernance** | Security Center | أحداث الأمان · حالة MFA · السياسات — **بلا أسرار خام** | `/audit-logs?module=USERS` (أحداث أمنية) · `/users` (totp_enabled) | لا |
+| | Sessions | الجلسات الحية + إغلاق عن بُعد (Fermer → Confirmer) | `/auth/sessions` GET/DELETE | نعم (revoke) |
+| | Governance | طلبات الحوكمة: سبب+أثر، قرار بمرجع إثبات (APPROVED يتطلب proof_ref) | `/governance/requests` + `/decide` | نعم |
+| | Audit Explorer | من/ماذا/متى/أي نظام + **بحث حر** (مستخدم/إجراء/IP) | `/audit-logs?module&page` | لا |
+| **Console** | Notifications | تدفق الأحداث الحساسة + سلامة المنصة (تحديث 60s) | `/audit-logs` + `/api/ready` | لا |
+| | Settings | تفضيلات المتصفح فقط — لا إعداد سيرفر من هنا | localStorage | محلي |
+
+**endpoints مضافة حصراً لهذا المركز** (additive، مجرّبة):
+- `GET /api/admin/auth/sessions` — الجلسات الحية؛ الIDs المعروضة **بادئات SHA-256 مقصوصة (12 hex)** — لا كوكي ولا hash كامل. `DELETE /api/admin/auth/sessions/:id` — إغلاق + audit (`REVOKE_SESSION`). الحاجز `users:read`.
+- `GET /api/admin/governance/requests` + `POST …/requests` + `POST …/requests/:id/decide` — ملف طلبات الحوكمة (`sa_governance_requests`): 6 أنواع، reason ≥10 حروف، APPROVED **يتطلب proof_ref**، إعادة القرار 409، audit (`GOVERNANCE_REQUEST`/`GOVERNANCE_DECIDE`). الحاجز `users:read`. **المرحلة الأولى تسجّل وتتتبّع القرارات؛ التنفيذ الآلي للعملية underlying مرحلة قادمة — لا ازدواج منطق مع كونسولات المالك.**
+- `GET /api/admin/core/permissions/matrix` — المصفوفة الصادقة للأدوار المركزية (عرض ما هو موجود، لا مزاعم). الحاجز `users:read`.
 
 **endpoints مضافة حصراً لهذا المركز** (additive، مجرّبة في `tests/admin-sessions-console.test.ts`):
 - `GET /api/admin/auth/sessions` — الجلسات الحية؛ الIDs المعروضة **بادئات SHA-256 مقصوصة (12 hex)** — لا كوكي ولا hash كامل.
@@ -70,35 +84,37 @@
 
 ## 6. دليل المالك (Runbook) — الإجراءات الشائعة
 
-| أريد أن… | الطريق في الكونسول |
+| أريد أن… | الطريق في الكونسول (14 قسم) |
 |---|---|
-| أتشيك سلامة النظام | **État du service** — نقطة خضراء + commit الديبلوي |
-| أشوف شكون عمل شنوة | **Activité → Journal** — فلتر بالمودول، صفحات 20 |
-| أغلق جلسة مشبوهة | **Activité → Sessions** → Fermer → **Confirmer** |
-| أعمل حساب لموظف | **Comptes → + Nouveau compte** → الاسم/الإيميل/كلمة سر (12+)/**الدور** → Créer. الموظف يحل Workspaces (`/admin`) بنفس كلمة السر |
-| أقطع موظف فوراً | **Comptes** → Désactiver (جلساته تقطع وحدو) |
-| أبدل كلمة سر موظف | **Comptes → Mot de passe** (بجوار الحساب) |
-| موظف فقد جهازه بالـ2FA | **Comptes أو Sécurité → Reset 2FA** — يعيد التهيئة عند دخوله |
-| أشوف أداء الشهر | **Performances** — KPIs + الرسم + قائمة المعلقات |
-| أخذ نسخة أمان | **Sécurité → Exporter l'instantané** — يتحمل محلياً JSON |
+| أتشيك سلامة المنظومة كلها من مكان واحد | **Dashboard** — نقطة خضراء + حالة كل نظام + طلبات مراجعة |
+| أشوف شكون عمل شنوة | **Audit Explorer** — فلتر بالمودول + بحث حر، صفحات 20 |
+| أغلق جلسة مشبوهة | **Sessions** → Fermer → **Confirmer** |
+| أعمل حساب لموظف | **Users & Identity → + Nouveau compte** → الاسم/الإيميل/كلمة سر (12+)/**الدور** → Créer. الموظف يحل Workspaces (`/admin`) بنفس كلمة السر |
+| أقطع موظف فوراً | **Users & Identity** → Désactiver (جلساته تقطع وحدو) |
+| أبدل كلمة سر موظف | **Users & Identity → Mot de passe** (بجوار الحساب) |
+| موظف فقد جهازه بالـ2FA | **Users & Identity أو Security Center → Reset 2FA** — يعيد التهيئة عند دخوله |
+| نشوف حالة نظام معيّن (واش مخطط/منفذ/مُتحقق) | **Systems** → بطاقة النظام — الحالة صادقة: Vérifié ≠ Implémenté ≠ Planifié |
+| أعطي أو أنقص صلاحية | **Governance → + Nouvelle demande** (السبب + الأثر) → القرار بمرجع إثبات — الصلاحية نفسها تتغير في مكانها المالك، الكونسول يوثّق |
+| أراجع مين يقدر يعمل شنوة | **Roles & Permissions** — المصفوفة الصادقة |
+| أخذ نسخة أمان | **Platform → Sauvegardes → Exporter l'instantané** — يتحمل محلياً JSON |
 
 ## 7. النواقص الوظيفية — القائمة المعتمدة للمرحلة القادمة (backlog)
 
 مرتبة بالأولوية، بلا تواريخ (قرار المالك):
 
-1. **بحث في الJournal** بالمستخدم/الإجراء (توا فلترة بالمودول برك).
-2. **تصدير CSV** للjournal والجداول (نفس آلية `client/src/admin/csv.ts` الموجودة).
-3. **فرض 2FA** على حسابات التشغيل (توا: حالة + reset — الفرض قرار بيانات).
-4. **تحديث حي** للعدادات (توا polling كل 60 ثانية + pull-to-refresh في APK).
-5. **جدولة النسخ الاحتياطية** داخل الكونسول (توا يدوية) — بلا خدمة مدفوعة.
-6. **الإشعارات داخل الكونسول** (جرس الحدث موجود في shell تاع Workspaces، مش هنا).
-7. **memberships** — معلقة صراحة على قرار المالك (بدون دفع بلا كلمته).
-8. ملاحظة صيانة: جدول الحسابات يعرض القائمة كاملة — يُستكمل بترقيم إذا كبر العدد (غير ملحّ).
+1. **تصدير CSV** للjournal والجداول (نفس آلية `client/src/admin/csv.ts` الموجودة).
+2. **فرض 2FA** على حسابات التشغيل (توا: حالة + reset — الفرض قرار بيانات).
+3. **جدولة النسخ الاحتياطية** داخل الكونسول (توا يدوية) — بلا خدمة مدفوعة.
+4. **التنفيذ الآلي لقرارات الحوكمة** — المرحلة الأولى (منجزة) تسجّل الطلب والقرار والإثبات؛ الربط الآلي بالعملية underlying (تغيير دور فعلي…) مرحلة قادمة بلا ازدواج منطق.
+5. **memberships المدفوعة** — معلقة صراحة على قرار المالك (بدون دفع بلا كلمته).
+6. ملاحظة صيانة: جدول الحسابات يعرض القائمة كاملة — يُستكمل بترقيم إذا كبر العدد (غير ملحّ).
+
+منجزة من الbacklog القديم (توجيه 01/12): بحث الjournal (Audit Explorer) · القسم المخصص للجلسات · تدفق الإشعارات · تحديث 60s.
 
 ## 8. المرجعيات
 
-- الكود: `client/src/superadmin/control/*` · `mobile/superadmin/src/Console.tsx` · `src/admin/routes.ts` (`/auth/sessions*`)
-- الاختبارات: `tests/admin-sessions-console.test.ts` (+ RBAC في `admin-permission-boundaries`)
+- الكود: `client/src/superadmin/control/*` (كونسول 14 قسم: `SuperAdminConsole.tsx` + `sections/*` + `systems-catalog.ts`) · `mobile/superadmin/src/Console.tsx` · `src/admin/routes.ts` (`/auth/sessions*`, `/governance/*`) · `src/admin/governance.ts`
+- الاختبارات: `tests/admin-sessions-console.test.ts` · `tests/admin-governance.test.ts` (+ RBAC في `admin-permission-boundaries`)
 - النقل والسطحات: `client/src/services/apiJson.ts` · `desktop/superadmin/{main,preload}.js` · `scripts/build-surface.mjs`
 - الأدوار: توجيه Workspaces 01/12 (انظر تاريخ الواجهة) · قرار البوابة الواحدة DEC-023
 - وثيقة شاشة القفل (التاريخية): `docs/design/command-uix/ZADM-UIX_SuperAdmin_Design_Decision.md`

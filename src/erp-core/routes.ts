@@ -12,7 +12,7 @@ import { getZayroviAiCore } from '../ai-core/core';
 import type { QatafoDatabase } from '../db/database';
 import type { AdminIdentity } from '../admin/auth';
 import { requireAdmin } from '../admin/auth';
-import { OPERATIONAL_PERMISSION_FOR } from '../admin/permissions';
+import { OPERATIONAL_PERMISSION_FOR, permissionsForRole, AdminRole } from '../admin/permissions';
 import { moduleRegistryPayload, ERP_MODULES } from './modules';
 import { auditCoverage, listAuditEvents, writeAuditEvent, fieldDiff, resourceTypeForModule } from './audit';
 import {
@@ -201,6 +201,14 @@ export function createErpCoreRouter(db: QatafoDatabase): Router {
   router.get('/permissions/me', requireAdmin(db), (req, res) => {
     const identity = admin(req);
     res.json({ success: true, data: permissionsForRoleExtended(db, identity.role) });
+  });
+
+  // Console SUPER ADMIN (directive 01/12 §1.D) : la matrice complète des droits
+  // legacy par rôle — lecture de gouvernance, exigée avec `users:read` (détenu
+  // par SUPER_ADMIN seul). Additif : aucune route existante modifiée.
+  router.get('/permissions/matrix', requireAdmin(db, 'users:read'), (_req, res) => {
+    const roles: AdminRole[] = ['SUPER_ADMIN', 'ADMIN', 'CONTENT_MANAGER', 'ORDER_MANAGER'];
+    res.json({ success: true, data: Object.fromEntries(roles.map((role) => [role, permissionsForRole(role)])) });
   });
 
   router.post('/permissions/check', requireAdmin(db, 'dashboard:read'), (req, res) => {

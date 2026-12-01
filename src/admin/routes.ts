@@ -1,3 +1,4 @@
+import { registerGovernanceRoutes } from './governance';
 import { normalizeTimestamp, normalizePublicationLifecycle } from '../cms/publicationLifecycle';
 import { ZAYROVI_HIGHLIGHTS_KEY } from '../../shared/zayroviHighlights';
 import { pickHighlightReels, readHighlightsSettings, saveHighlightsSettings } from '../services/zayroviHighlights';
@@ -1251,6 +1252,10 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
   });
 
   registerTwoFactorRoutes(router, db, (req, action, entityId) => audit(db, req, action, 'USERS', entityId, null, null));
+
+  // ── Console SUPER ADMIN — gouvernance & approbations (directive 01/12 §1.F).
+  //    Additif : file de demandes sensibles, décisions tracées avec preuve.
+  registerGovernanceRoutes(router, db);
 
   router.post('/auth/change-password', requireAdmin(db), (req, res) => {
     const currentPassword = String(req.body?.currentPassword || '');
