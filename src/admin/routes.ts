@@ -68,6 +68,7 @@ import {
   createAdminSession,
   destroySession,
   ensureBootstrapAdmin,
+  ensureOwnerSuperAdmin,
   hashPassword,
   requireAdmin,
   resolveAdmin,
@@ -498,6 +499,7 @@ export function createAdminRouter(
 ): Router {
   const router = Router();
   ensureBootstrapAdmin(db);
+  ensureOwnerSuperAdmin(db);
   cleanupExpiredSessions(db);
 
   const loginThrottle = createLoginThrottle();

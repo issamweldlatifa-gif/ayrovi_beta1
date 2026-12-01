@@ -18,8 +18,12 @@ installNativeApiOrigin();
 const isRecoveryPath = window.location.pathname === '/reset-password';
 const PasswordRecovery = lazy(() => import('./components/CustomerPasswordRecovery').then(module => ({ default: module.CustomerPasswordRecovery })));
 const isAdminPath = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/');
+const isSuperAdminPath = window.location.pathname === '/superadmin' || window.location.pathname.startsWith('/superadmin/');
+const isConsolePath = window.location.pathname === '/console' || window.location.pathname.startsWith('/console/');
 const PublicApp = lazy(() => import('./App').then((module) => ({ default: module.App })));
 const AdminApp = lazy(() => import('./admin/AdminApp').then((module) => ({ default: module.AdminApp })));
+const SuperAdminApp = lazy(() => import('./superadmin/SuperAdminApp'));
+const ConsoleApp = lazy(() => import('./console/ConsoleApp').then(module => ({ default: module.ConsoleApp })));
 
 /**
  * Écran de chargement ZAYROVI — même dessin que le chargeur statique de index.html :
@@ -44,7 +48,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <NavigationHistoryProvider>
         <RouteMeta />
         <Suspense fallback={loading}>
-          {isAdminPath ? <AdminApp /> : <CustomerIdentity>{isRecoveryPath ? <PasswordRecovery reset /> : <PublicApp />}</CustomerIdentity>}
+          {isAdminPath ? <AdminApp /> : isSuperAdminPath ? <SuperAdminApp /> : isConsolePath ? <ConsoleApp /> : <CustomerIdentity>{isRecoveryPath ? <PasswordRecovery reset /> : <PublicApp />}</CustomerIdentity>}
         </Suspense>
       </NavigationHistoryProvider>
     </LocaleProvider>

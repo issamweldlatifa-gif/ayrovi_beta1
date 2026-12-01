@@ -38,6 +38,13 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      # Compte owner SUPER_ADMIN additionnel (commande du propriétaire) : créé une
+      # seule fois au boot si les deux variables sont définies, idempotent, additif.
+      # Aucune valeur dans le dépôt — à définir dans le dashboard Render.
+      - key: ZAYROVI_OWNER_EMAIL
+        sync: false
+      - key: ZAYROVI_OWNER_PASSWORD
+        sync: false
       - key: CUSTOMER_AUTH_SECRET
         sync: false
       - key: PUBLIC_BASE_URL

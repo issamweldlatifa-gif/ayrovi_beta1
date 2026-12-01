@@ -80,7 +80,7 @@ app.use((req, res, next) => {
   // durcissement spécifique à la console ; les pages publiques restent encadrables en same-origin.
   // D-10 (ratifié 30/11) : la coquille de gouvernance /console est une surface administrative
   // additive — elle hérite du même durcissement cadre que /admin (jamais encadrée, XFO DENY).
-  const isAdminSurface = /^\/(?:admin|console)(\/|$)/.test(req.path);
+  const isAdminSurface = /^\/(?:admin|console|superadmin)(\/|$)/.test(req.path);
   // Une politique unique, déclarée avant toutes les routes. Les vidéos CMS peuvent
   // provenir d'un CDN HTTPS; object-src reste interdit et l'iframe est same-origin.
   //

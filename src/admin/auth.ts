@@ -137,6 +137,34 @@ export function ensureBootstrapAdmin(db: QatafoDatabase) {
   if (forceReset) console.info(`[Admin] Compte administrateur créé en mode reset pour ${email}.`);
 }
 
+/**
+ * Compte owner SUPER_ADMIN additionnel, créé une seule fois, sur commande explicite
+ * du propriétaire (additif : ne touche jamais au compte bootstrap existant).
+ * Activation : définir ZAYROVI_OWNER_EMAIL + ZAYROVI_OWNER_PASSWORD (12+ caractères)
+ * puis redémarrer. Idempotent : si l'email existe déjà, rien n'est créé ni modifié.
+ * Aucun secret dans le code — les variables viennent de l'environnement de déploiement.
+ */
+export function ensureOwnerSuperAdmin(db: QatafoDatabase) {
+  const email = (process.env.ZAYROVI_OWNER_EMAIL || '').trim().toLowerCase();
+  const password = process.env.ZAYROVI_OWNER_PASSWORD || '';
+  if (!email && !password) return;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || password.length < 12) {
+    console.warn('[Admin] ZAYROVI_OWNER_EMAIL/PASSWORD invalides (email valide + 12 caractères min) — compte owner non créé.');
+    return;
+  }
+  const existing = db.get<{ count: number }>('SELECT COUNT(*) AS count FROM admin_users WHERE email=?', email);
+  if ((existing?.count ?? 0) > 0) return;
+  const now = new Date().toISOString();
+  db.transaction(() => {
+    db.run(`INSERT INTO admin_users (id,email,name,password_hash,role,active,created_at,updated_at)
+      VALUES (?,?,?,?, 'SUPER_ADMIN',1,?,?)`, `admin_${randomUUID()}`, email, 'ZAYROVI Owner', hashPassword(password), now, now);
+  });
+  try {
+    backfillEmployeesFromAdminUsers(db);
+  } catch { /* identité additive : ne bloque jamais la création du compte */ }
+  console.info(`[Admin] Compte owner SUPER_ADMIN créé pour ${email}. Retirez ZAYROVI_OWNER_PASSWORD après vérification de connexion.`);
+}
+
 export function createAdminSession(db: QatafoDatabase, user: any, mfaVerified = false) {
   const token = randomBytes(32).toString('base64url');
   const csrfToken = randomBytes(24).toString('base64url');
