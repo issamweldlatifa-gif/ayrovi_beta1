@@ -3,7 +3,7 @@
   "productName": "Zayrovi Workspaces",
   "version": "1.0.0",
   "private": true,
-  "description": "Zayrovi Workspaces — console d'exploitation (écran de session), fenêtre Windows officielle vers la console d'exploitation.",
+  "description": "ZAYROVI — logiciel Windows réel : interface de session embarquée (build local) ; le service live Render reste la seule source des données via le pont IPC.",
   "main": "main.js",
   "scripts": {
     "dist": "electron-builder --win portable"
@@ -13,13 +13,15 @@
     "electron-builder": "25.1.8"
   },
   "build": {
-    "appId": "com.zayrovi.superadmin",
-    "productName": "ZAYROVI Super Admin",
+    "appId": "com.zayrovi.workspaces",
+    "productName": "Zayrovi Workspaces",
     "directories": {
       "output": "dist"
     },
     "files": [
       "main.js",
+      "preload.js",
+      "app/**/*",
       "build/icon.png"
     ],
     "win": {
@@ -29,7 +31,7 @@
       "icon": "build/icon.png"
     },
     "portable": {
-      "artifactName": "ZAYROVI-SuperAdmin-${version}-portable.exe"
+      "artifactName": "ZAYROVI-Workspaces-${version}-portable.exe"
     }
   }
 }

@@ -3,7 +3,7 @@
   "productName": "ZAYROVI Super Admin",
   "version": "1.0.0",
   "private": true,
-  "description": "ZAYROVI — fenêtre Windows officielle de l'écran de session Super Admin. Le service live Render est la seule source (aucune copie embarquée, aucune surface interne).",
+  "description": "ZAYROVI — logiciel Windows réel : interface de session embarquée (build local) ; le service live Render reste la seule source des données via le pont IPC.",
   "main": "main.js",
   "scripts": {
     "dist": "electron-builder --win portable"
@@ -20,6 +20,8 @@
     },
     "files": [
       "main.js",
+      "preload.js",
+      "app/**/*",
       "build/icon.png"
     ],
     "win": {

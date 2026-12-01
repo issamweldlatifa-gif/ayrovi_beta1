@@ -1,3 +1,5 @@
+import { apiJson } from '../services/apiJson';
+
 const CSRF_KEY = 'zayrovi_admin_csrf';
 export const ADMIN_SESSION_EXPIRED_EVENT = 'zayrovi:admin-session-expired';
 
@@ -65,9 +67,14 @@ export async function login(email: string, password: string, otp?: string) {
 export async function loginWorkspaces(password: string, otp?: string) {
   const body: Record<string, string> = { password, surface: 'workspaces' };
   if (otp && otp.trim()) body.otp = otp.trim();
-  const result = await adminApi<any>('/auth/login', { method: 'POST', body: JSON.stringify(body) });
-  setCsrfToken(result.data.csrfToken);
-  return result.data.user;
+  // Transport unique (services/apiJson) : fetch natif sur le web, pont IPC du
+  // processus principal dans la surface embarquée (application Windows).
+  const { status, payload } = await apiJson('/api/admin/auth/login', body);
+  if (status !== 200 || payload?.success !== true) {
+    throw new ApiError(String(payload?.error || 'Connexion refusée.'), status, payload ?? undefined);
+  }
+  setCsrfToken(payload.data.csrfToken);
+  return payload.data.user;
 }
 
 export async function loadIdentity() {

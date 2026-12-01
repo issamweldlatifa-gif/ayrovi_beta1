@@ -1,3 +1,4 @@
+import { apiJson } from '../services/apiJson';
 import React, { useEffect, useRef, useState } from 'react';
 import wallpaper from './lock-wallpaper.jpg';
 import wallpaperWide from './lock-wallpaper-wide.jpg';
@@ -34,17 +35,6 @@ const wallpaperFor = (w: number, h: number) => (w / h >= 1 ? wallpaperWide : wal
 const DEFAULT_HINT = 'Votre mot de passe est requis pour ouvrir la session.';
 const OTP_HINT = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
 
-async function postJson(url: string, body: unknown) {
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'same-origin',
-    body: JSON.stringify(body),
-  });
-  const payload = await response.json().catch(() => ({}));
-  return { status: response.status, payload };
-}
-
 const SuperAdminApp: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('lock');
   const [mode, setMode] = useState<Mode>('password');
@@ -77,8 +67,8 @@ const SuperAdminApp: React.FC = () => {
   // État système réel (coin réseau de la barre d'état : vivant ou pas).
   useEffect(() => {
     let active = true;
-    fetch('/api/ready', { credentials: 'omit' })
-      .then((r) => { if (active) setSystemUp(r.ok); })
+    apiJson('/api/ready', undefined, 'GET')
+      .then((r) => { if (active) setSystemUp(r.status === 200); })
       .catch(() => { if (active) setSystemUp(false); });
     return () => { active = false; };
   }, []);
@@ -132,7 +122,7 @@ const SuperAdminApp: React.FC = () => {
     const body: Record<string, string> = mode === 'password'
       ? { password: value }
       : { password: pendingSecret.current, otp: value.trim() };
-    const login = await postJson('/api/admin/auth/login', body);
+    const login = await apiJson('/api/admin/auth/login', body);
     if (login.status === 401 && login.payload?.code === 'TOTP_REQUIRED') {
       pendingSecret.current = value;
       setMode('otp');
@@ -145,11 +135,10 @@ const SuperAdminApp: React.FC = () => {
     if (login.status !== 200 || !login.payload?.success) {
       return fail(String(login.payload?.error || 'Mot de passe incorrect.'));
     }
-    const me = await fetch('/api/admin/auth/me', { credentials: 'same-origin' });
-    const mePayload = await me.json().catch(() => ({}));
-    const user = mePayload?.data?.user;
+    const me = await apiJson('/api/admin/auth/me', undefined, 'GET');
+    const user = me.payload?.data?.user;
     if (String(user?.role ?? '') !== 'SUPER_ADMIN') {
-      await postJson('/api/admin/auth/logout', {});
+      await apiJson('/api/admin/auth/logout', {});
       return fail('Connexion refusée.');
     }
     pendingSecret.current = '';
@@ -160,7 +149,7 @@ const SuperAdminApp: React.FC = () => {
   };
 
   const logout = async () => {
-    await postJson('/api/admin/auth/logout', {});
+    await apiJson('/api/admin/auth/logout', {});
     resetEntry();
     setIdentity('');
     setPhase('lock');
@@ -168,14 +157,14 @@ const SuperAdminApp: React.FC = () => {
   };
 
   const shutDown = async () => {
-    await postJson('/api/admin/auth/logout', {});
+    await apiJson('/api/admin/auth/logout', {});
     resetEntry();
     setIdentity('');
     setPhase('off');
   };
 
   const restart = async () => {
-    await postJson('/api/admin/auth/logout', {});
+    await apiJson('/api/admin/auth/logout', {});
     window.location.reload();
   };
 

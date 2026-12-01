@@ -1,0 +1,8 @@
+/* Réinitialisation minimale des surfaces embarquées (applications Windows) :
+   la page locale n'a aucune autre feuille de style — marges du navigateur
+   neutralisées, fond assorti à l'écran de session qu'elle porte. Aucune
+   police déclarée ici : la pile sous licence est posée par l'entrée du
+   build sur la racine du document (var(--font-primary), contrat d'identité). */
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: #0b1530; overflow: hidden; }
+#root { height: 100%; }

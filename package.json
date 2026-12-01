@@ -1,7 +1,7 @@
 {
   "name": "zayrovi",
   "version": "3.10.4",
-  "description": "ZAYROVI \u2014 Universal Cross-Border Shopping & Visual AI Platform (React + Vite + TypeScript)",
+  "description": "ZAYROVI — Universal Cross-Border Shopping & Visual AI Platform (React + Vite + TypeScript)",
   "main": "dist/server.js",
   "scripts": {
     "start": "node dist/server.js",
@@ -78,7 +78,9 @@
     "verify:public-cutover": "node verify/public-cutover.mjs",
     "experience:build": "node scripts/build-experience-design.mjs",
     "experience:check": "node scripts/build-experience-design.mjs --check",
-    "prebuild:server": "npm run experience:check"
+    "prebuild:server": "npm run experience:check",
+    "build:surface:superadmin": "node scripts/build-surface.mjs superadmin",
+    "build:surface:workspaces": "node scripts/build-surface.mjs workspaces"
   },
   "keywords": [
     "zayrovi",

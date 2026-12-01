@@ -1,18 +1,21 @@
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, net, shell } = require('electron');
+const path = require('node:path');
 
 /**
- * ZAYROVI Zayrovi Workspaces — fenêtre Windows officielle (directive propriétaire).
- * UNE seule chose : l'écran de session /workspaces du service live Render
- * (le « centre » unique). Aucune surface interne, aucune copie embarquée :
- * l'interface affichée est exactement celle déployée — login, voile Welcome,
- * session (nom + état réel + fermeture) et rien d'autre.
+ * Zayrovi Workspaces — LOGICIEL Windows réel (directive propriétaire 01/12 :
+ * « سطح مكتب لازم يكون logiciels حقيقي »). L'interface de session est
+ * EMBARQUÉE : build local `app/` (mêmes composants que la surface web) — le
+ * logiciel reste pleinement le sien même service indisponible, comme l'APK.
+ * Les données, elles, restent exclusivement celles du service live Render :
+ * chaque appel API passe par le pont IPC ci-dessous (net.fetch côté processus
+ * principal — pas de CORS, jar de cookies du service suivi par la fenêtre).
+ * Aucune console interne, aucun serveur nouveau : le service live est la
+ * source unique des données.
  * Durcissement : sandbox + contextIsolation, devtools coupés, navigation
- * bloquée hors de l'origine du service, popups refusées, instance unique.
+ * bloquée hors du fichier local, popups refusées, instance unique.
  */
 
 const SERVICE_ORIGIN = 'https://ayrovi-beta1-moo8.onrender.com';
-
-const allowedUrl = (url) => url === SERVICE_ORIGIN + '/' || url.startsWith(SERVICE_ORIGIN + '/');
 
 let win = null;
 
@@ -22,7 +25,7 @@ function createWindow() {
     height: 800,
     minWidth: 1100,
     minHeight: 640,
-    backgroundColor: '#0b1530',
+    backgroundColor: '#0e1440',
     title: 'ZAYROVI — Zayrovi Workspaces',
     show: false,
     autoHideMenuBar: true,
@@ -31,27 +34,56 @@ function createWindow() {
       nodeIntegration: false,
       sandbox: true,
       devTools: false,
+      preload: path.join(__dirname, 'preload.js'),
     },
   });
 
   Menu.setApplicationMenu(null);
   win.once('ready-to-show', () => { if (win) win.show(); });
 
-  win.loadURL(SERVICE_ORIGIN + '/admin?embedded=1');
+  // Interface locale embarquée (build Vite de la surface).
+  win.loadFile(path.join(__dirname, 'app', 'workspaces-surface.html'));
 
-  // Aucune navigation hors du service (le centre unique).
+  // Aucune navigation hors du fichier local (l'interface est embarquée).
   win.webContents.on('will-navigate', (event, url) => {
-    if (!allowedUrl(url)) event.preventDefault();
+    if (!url.startsWith('file://')) event.preventDefault();
   });
 
   // Aucune popup ; un éventuel lien externe s'ouvre dans le navigateur système.
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https:\/\//i.test(url) && !allowedUrl(url)) shell.openExternal(url);
+    if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
 
   win.on('closed', () => { win = null; });
 }
+
+// Pont API des surfaces embarquées : l'interface locale appelle le service
+// live via le processus principal. net.fetch n'applique pas le CORS (côté
+// main) ; les cookies du service sont suivis explicitement ici et renvoyés
+// à chaque appel — login → session → fermeture fonctionnent comme sur le web.
+const cookieJar = new Map();
+
+ipcMain.handle('zayrovi-api', async (_event, { url, method, body }) => {
+  const headers = { 'Content-Type': 'application/json' };
+  if (cookieJar.size) {
+    headers.Cookie = Array.from(cookieJar.entries()).map(([k, v]) => `${k}=${v}`).join('; ');
+  }
+  const response = await net.fetch(new URL(url, SERVICE_ORIGIN).href, {
+    method: method || 'POST',
+    headers,
+    body: body === undefined || body === null ? undefined : JSON.stringify(body),
+  });
+  // Cookies du service (Set-Cookie, HttpOnly y compris) : le jar suit.
+  const setCookies = typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [];
+  for (const raw of setCookies) {
+    const pair = String(raw).split(';', 1)[0];
+    const eq = pair.indexOf('=');
+    if (eq > 0) cookieJar.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+  }
+  const payload = await response.json().catch(() => ({}));
+  return { status: response.status, payload };
+});
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {

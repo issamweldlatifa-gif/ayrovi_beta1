@@ -1,3 +1,4 @@
+import { apiJson } from '../services/apiJson';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import wallpaper from './workspaces-bloom.webp';
 import { ApiError, loginWorkspaces } from './api';
@@ -56,8 +57,8 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
   // État système réel (état affiché au moment de l'ouverture de la console).
   useEffect(() => {
     let active = true;
-    fetch('/api/ready', { credentials: 'omit' })
-      .then((r) => { if (active) setSystemUp(r.ok); })
+    apiJson('/api/ready', undefined, 'GET')
+      .then((r) => { if (active) setSystemUp(r.status === 200); })
       .catch(() => { if (active) setSystemUp(false); });
     return () => { active = false; };
   }, []);
