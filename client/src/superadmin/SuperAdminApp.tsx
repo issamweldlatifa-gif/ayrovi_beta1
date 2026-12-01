@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BRAND_MARK } from '../design/brandSymbol';
+import officialLogo from './zayrovi-logo.svg';
 import './superadmin-design-d.css';
 
 /**
@@ -113,11 +113,7 @@ const SuperAdminApp: React.FC = () => {
       <div className="sa-beam" aria-hidden="true" />
 
       <main className="sa-session-col">
-        <span className="sa-avatar" aria-hidden="true">
-          <svg viewBox={BRAND_MARK.viewBox} width="72" height="72" role="img" aria-label="ZAYROVI">
-            <path d={BRAND_MARK.d} fill="#0A0A0A" />
-          </svg>
-        </span>
+        <img className="sa-logo" src={officialLogo} alt="ZAYROVI" width="190" height="120" />
 
         {phase === 'granted' ? (
           <>
