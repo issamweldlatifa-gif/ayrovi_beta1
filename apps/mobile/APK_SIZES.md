@@ -1,7 +1,7 @@
 # Tailles d'APK — mesurées
 
-Dernière mesure : 2026-11-29 15:10 UTC
-Commit mesuré : `ca43d24aaf1f329e09ef7bffeee602499668658b`
+Dernière mesure : 2026-12-01 12:02 UTC
+Commit mesuré : `71e23577cad9bae059ca84368db7fd38f77e8287`
 
 Écrit automatiquement par `Mobile — APK Android (démo)`.
 Ne pas éditer à la main : réécrit à chaque build.
