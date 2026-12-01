@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './superadmin-design-d.css';
 
 /**
- * /superadmin — LOGIN « NUIT VERRE » (directive propriétaire 01/12, référence
- * glassmorphism StudioCore) : carte vitrée à aurore bleue sur ciel marine, badge
- * pilule en haut à gauche, marque en haut à droite, titre blanc massif, formulaire
- * en verre. Un login, pas une vitrine — aucune donnée métier, 2FA incluse.
+ * /superadmin — LOGIN « SESSION OS » (directive propriétaire 01/12, référence
+ * Windows sign-in) : fond flouté, avatar circulaire, UNE saisie à la fois avec
+ * flèche de continuation, rangée d'options réelles, coins inférieurs fonctionnels.
+ * Flux : email → mot de passe → (code 2FA si le compte l'exige) → surfaces.
+ * Coin bas-droit : état système réel via /api/ready (pas une décoration).
+ * Aucune donnée métier sur cet écran.
  */
 type Phase = 'login' | 'denied' | 'granted';
+type Step = 'email' | 'password' | 'otp';
 
 async function postJson(url: string, body: unknown) {
   const response = await fetch(url, {
@@ -22,32 +25,48 @@ async function postJson(url: string, body: unknown) {
 
 const SuperAdminApp: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('login');
+  const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState('');
-  const [needOtp, setNeedOtp] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [identity, setIdentity] = useState('');
+  const [systemUp, setSystemUp] = useState<boolean | null>(null);
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  // État système réel — comme l'icône réseau de l'écran de session : vivant ou pas.
+  useEffect(() => {
+    let active = true;
+    fetch('/api/ready', { credentials: 'omit' })
+      .then((r) => { if (active) setSystemUp(r.ok); })
+      .catch(() => { if (active) setSystemUp(false); });
+    return () => { active = false; };
+  }, []);
+
+  const submit = async (event?: React.FormEvent) => {
+    event?.preventDefault();
     if (busy) return;
+    if (step === 'email') {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('Saisissez une adresse email valide.'); return; }
+      setError('');
+      setStep('password');
+      return;
+    }
     setBusy(true);
     setError('');
     const body: Record<string, string> = { email: email.trim(), password };
-    if (needOtp && otp.trim()) body.otp = otp.trim();
+    if (step === 'otp' && otp.trim()) body.otp = otp.trim();
     const login = await postJson('/api/admin/auth/login', body);
     if (login.status === 401 && login.payload?.code === 'TOTP_REQUIRED') {
-      setNeedOtp(true);
-      setError(String(login.payload?.error || 'Code de vérification requis.'));
       setBusy(false);
+      setStep('otp');
+      setError('Ce compte exige un code de vérification — saisissez-le.');
       return;
     }
     if (login.status !== 200 || !login.payload?.success) {
-      setError(String(login.payload?.error || 'Connexion refusée.'));
       setBusy(false);
+      setError(String(login.payload?.error || 'Connexion refusée.'));
       return;
     }
     const me = await fetch('/api/admin/auth/me', { credentials: 'same-origin' });
@@ -55,8 +74,8 @@ const SuperAdminApp: React.FC = () => {
     const role = String(mePayload?.data?.user?.role ?? '');
     if (role !== 'SUPER_ADMIN') {
       await postJson('/api/admin/auth/logout', {});
-      setPhase('denied');
       setBusy(false);
+      setPhase('denied');
       return;
     }
     setIdentity(String(mePayload?.data?.user?.name ?? mePayload?.data?.user?.email ?? ''));
@@ -64,71 +83,41 @@ const SuperAdminApp: React.FC = () => {
     setBusy(false);
   };
 
+  const back = () => {
+    setError('');
+    if (step === 'otp') setStep('password');
+    else if (step === 'password') { setStep('email'); setPassword(''); }
+  };
+
   const logout = async () => {
     await postJson('/api/admin/auth/logout', {});
     setPhase('login');
+    setStep('email');
     setPassword('');
     setOtp('');
-    setNeedOtp(false);
     setError('');
   };
 
+  const onKeyDown = (event: React.KeyboardEvent) => { if (event.key === 'Enter') void submit(); };
+
+  const prompt = step === 'email'
+    ? 'Saisissez l\'adresse du compte propriétaire.'
+    : step === 'password'
+      ? 'Saisissez le mot de passe du compte.'
+      : 'Saisissez le code à 6 chiffres de votre application d\'authentification.';
+
   return (
-    <div className="sa-sky">
-      <main className="sa-card">
-        <header className="sa-head">
-          <span className="sa-badge">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /></svg>
-            Accès propriétaire · 2FA
-          </span>
-          <span className="sa-brand"><b>ZAYROVI</b> · Super Admin</span>
-        </header>
+    <div className="sa-wall">
+      <div className="sa-scrim" aria-hidden="true" />
 
-        {phase !== 'granted' ? (
+      <main className="sa-session-col">
+        <span className="sa-avatar" aria-hidden="true">Z</span>
+
+        {phase === 'granted' ? (
           <>
-            <h1 className="sa-title"><span>Une identité.</span><span>Un contrôle total.</span></h1>
-            <p className="sa-lede">Vérification stricte avant toute ouverture de surface — aucune donnée métier sur cet écran.</p>
-
-            {phase === 'denied' && (
-              <p className="sa-alert" role="alert">Ce compte n'est pas Super Admin. La session a été fermée — connectez-vous avec le compte propriétaire.</p>
-            )}
-
-            <form onSubmit={submit}>
-              {error && <p className="sa-alert" role="alert">{error}</p>}
-              <div className="sa-fld">
-                <label htmlFor="sa-email">Email</label>
-                <span className="sa-fld-wrap">
-                  <input id="sa-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nom@zayrovi.com" autoComplete="username" required />
-                </span>
-              </div>
-              <div className="sa-fld">
-                <label htmlFor="sa-pass">Mot de passe</label>
-                <span className="sa-fld-wrap">
-                  <input id="sa-pass" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••••••" autoComplete="current-password" required />
-                  <button className="sa-eye" type="button" aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword
-                      ? <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><line x1="4" y1="4" x2="20" y2="20" /></svg>
-                      : <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.6" /></svg>}
-                  </button>
-                </span>
-              </div>
-              {needOtp && (
-                <div className="sa-fld">
-                  <label htmlFor="sa-otp">Code de vérification</label>
-                  <span className="sa-fld-wrap">
-                    <input id="sa-otp" inputMode="numeric" value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="123456" autoComplete="one-time-code" />
-                  </span>
-                </div>
-              )}
-              <button className="sa-go" type="submit" disabled={busy}>{busy ? 'Vérification…' : 'Connexion sécurisée'}</button>
-              <p className="sa-note">Session chiffrée · protection CSRF · HttpOnly</p>
-            </form>
-          </>
-        ) : (
-          <>
-            <h1 className="sa-title"><span>Session ouverte.</span></h1>
-            <p className="sa-session"><strong>{identity || 'Super Admin'}</strong> · SUPER_ADMIN — choisissez la surface :</p>
-            <nav className="sa-links" aria-label="Surfaces administratives">
+            <h1 className="sa-name">{identity || 'Super Admin'}</h1>
+            <p className="sa-prompt">SUPER_ADMIN — session ouverte. Choisissez la surface :</p>
+            <nav className="sa-surfaces" aria-label="Surfaces administratives">
               <a href="/admin">
                 <span>Back-office Management<small>Exploitation complète — /admin</small></span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M9 7h8v8" /></svg>
@@ -140,13 +129,74 @@ const SuperAdminApp: React.FC = () => {
             </nav>
             <button className="sa-out" type="button" onClick={logout}>Fermer la session</button>
           </>
-        )}
+        ) : (
+          <>
+            <h1 className="sa-name">Super Admin</h1>
+            <p className="sa-prompt">{phase === 'denied'
+              ? 'Ce compte n\'est pas Super Admin — la session a été fermée.'
+              : prompt}</p>
 
-        <footer className="sa-foot">
-          <span>Optimisé pour la gouverne — jamais pour l'exposition</span>
-          <i aria-hidden="true" />
-        </footer>
+            {error && <p className="sa-alert" role="alert">{error}</p>}
+
+            <div className="sa-entry">
+              {step === 'email' && (
+                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={onKeyDown}
+                    placeholder="Email" autoComplete="username" required autoFocus />
+                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Continuer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                </form>
+              )}
+              {step === 'password' && (
+                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+                  <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={onKeyDown}
+                    placeholder="Mot de passe" autoComplete="current-password" required autoFocus />
+                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Se connecter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                </form>
+              )}
+              {step === 'otp' && (
+                <form className="sa-entry-row" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+                  <input inputMode="numeric" value={otp} onChange={(e) => setOtp(e.target.value)} onKeyDown={onKeyDown}
+                    placeholder="Code 2FA" autoComplete="one-time-code" autoFocus />
+                  <button className="sa-arrow" type="submit" disabled={busy} aria-label="Se connecter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
+                </form>
+              )}
+            </div>
+            <span className="sa-step-label">Étape {step === 'email' ? '1 · Identité' : step === 'password' ? '2 · Secret' : '3 · Double vérification'}</span>
+            {step !== 'email' && <button className="sa-back" type="button" onClick={back}>Retour</button>}
+
+            <p className="sa-options-title">Options de connexion</p>
+            <div className="sa-options" role="group" aria-label="Options de connexion">
+              <button className={`sa-opt${step !== 'email' ? ' on' : ''}`} type="button" title="Mot de passe" aria-label="Continuer vers le mot de passe" onClick={() => { if (step === 'email') void submit(); else setStep('password'); }}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10.5" width="16" height="9.5" rx="2" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /></svg>
+              </button>
+              <button className={`sa-opt${showPassword ? ' on' : ''}`} type="button" title={showPassword ? 'Masquer le secret' : 'Afficher le secret'} aria-label="Afficher ou masquer le mot de passe" onClick={() => setShowPassword(!showPassword)}>
+                {showPassword
+                  ? <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><line x1="4" y1="4" x2="20" y2="20" /></svg>
+                  : <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.6" /></svg>}
+              </button>
+              <button className="sa-opt" type="button" title="Effacer et recommencer" aria-label="Effacer et recommencer" onClick={() => { setEmail(''); setPassword(''); setOtp(''); setStep('email'); setError(''); }}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" /><path d="M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13" /></svg>
+              </button>
+            </div>
+          </>
+        )}
       </main>
+
+      <span className="sa-corner sa-corner--left">
+        <a className="sa-switch" href="/admin">Connexion classique</a>
+      </span>
+      <span className="sa-corner sa-corner--right">
+        <span className="sa-status">
+          <span className={`sa-dot${systemUp === false ? ' sa-dot--down' : ''}`} aria-hidden="true" />
+          {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
+        </span>
+      </span>
     </div>
   );
 };
