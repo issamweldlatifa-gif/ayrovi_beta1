@@ -1,4 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   Pressable,
   RefreshControl,
@@ -10,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import {SERVICE_ORIGIN} from './config';
+import Svg, {Path as SvgPath, Circle as SvgCircle, Rect as SvgRect, Polyline as SvgPolyline} from 'react-native-svg';
 
 /**
  * CONSOLE SUPER ADMIN — mobile (directive propriétaire 01/12 : « مركز الرقابة »).
@@ -47,7 +49,56 @@ const TABS: Array<{key: SectionKey; label: string}> = [
   {key: 'security', label: 'Sécurité'},
 ];
 
+/** Icônes de la barre de navigation — traits nets, cibles tactiles larges. */
+const TabIcon: React.FC<{name: SectionKey; active: boolean; color: string}> = ({name, color}) => {
+  const common = {fill: 'none' as const, stroke: color, strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  return (
+    <Svg width={23} height={23} viewBox="0 0 24 24">
+      {name === 'state' ? (
+        <SvgPolyline points="3 12 7 12 10 5 14 19 17 12 21 12" {...common} />
+      ) : name === 'activity' ? (
+        <>
+          <SvgCircle cx={12} cy={12} r={8.5} {...common} />
+          <SvgPath d="M12 7.5V12l3 2" {...common} />
+        </>
+      ) : name === 'accounts' ? (
+        <>
+          <SvgCircle cx={12} cy={8} r={3.6} {...common} />
+          <SvgPath d="M5 20c.6-4.2 3.6-6.4 7-6.4s6.4 2.2 7 6.4" {...common} />
+        </>
+      ) : name === 'performance' ? (
+        <>
+          <SvgRect x={4.5} y={12} width={4} height={7.5} rx={1.5} {...common} />
+          <SvgRect x={10} y={7} width={4} height={12.5} rx={1.5} {...common} />
+          <SvgRect x={15.5} y={10} width={4} height={9.5} rx={1.5} {...common} />
+        </>
+      ) : (
+        <>
+          <SvgPath d="M12 3.5l7 2.6v5.2c0 4.6-3 7.8-7 9.2-4-1.4-7-4.6-7-9.2V6.1z" {...common} />
+          <SvgPath d="M9 12l2.2 2.2L15.5 10" {...common} />
+        </>
+      )}
+    </Svg>
+  );
+};
+
+const RefreshIcon = ({size}: {size: number}) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <SvgPath d="M20 12a8 8 0 1 1-2.6-5.9" />
+    <SvgPath d="M20 4v4.5h-4.5" />
+  </Svg>
+);
+
+const LogoutIcon = ({color}: {color: string}) => (
+  <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+    <SvgPath d="M14 4h-8a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8" />
+    <SvgPath d="M10 12h10" />
+    <SvgPath d="M17 9l3 3-3 3" />
+  </Svg>
+);
+
 const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, onLogout}) => {
+  const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<SectionKey>('state');
   const [reloadKey, setReloadKey] = useState(0);
   const csrf = useRef('');
@@ -96,8 +147,12 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
           <Text style={styles.headerTitle}>{TABS.find((item) => item.key === tab)?.label}</Text>
           <Text style={styles.headerBrand}>Super Admin · {identity || 'Propriétaire'}</Text>
         </View>
-        <Pressable style={({pressed}) => [styles.refresh, pressed && styles.pressed]} onPress={() => setReloadKey((current) => current + 1)}>
-          <Text style={styles.refreshText}>↻</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Actualiser"
+          style={({pressed}) => [styles.refresh, pressed && styles.pressed]}
+          onPress={() => setReloadKey((current) => current + 1)}>
+          <RefreshIcon size={18} />
         </Pressable>
       </View>
 
@@ -114,17 +169,27 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
         {tab === 'security' && <SecuritySection api={api} list={list} />}
       </ScrollView>
 
-      <View style={[styles.tabbar, {paddingBottom: 12}]}>
-        {TABS.map((item) => (
-          <Pressable
-            key={item.key}
-            style={styles.tab}
-            onPress={() => setTab(item.key)}
-          >
-            <Text style={[styles.tabLabel, tab === item.key && styles.tabLabelActive]}>{item.label}</Text>
-          </Pressable>
-        ))}
-        <Pressable style={styles.tab} onPress={onLogout}>
+      <View style={[styles.tabbar, {paddingBottom: Math.max(10, insets.bottom - 4)}]}>
+        {TABS.map((item) => {
+          const active = tab === item.key;
+          return (
+            <Pressable
+              key={item.key}
+              accessibilityRole="button"
+              accessibilityState={{selected: active}}
+              style={({pressed}) => [styles.tab, active && styles.tabActive, pressed && styles.pressed]}
+              onPress={() => setTab(item.key)}>
+              <TabIcon name={item.key} active={active} color={active ? '#c9b6ff' : 'rgba(255,255,255,0.62)'} />
+              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{item.label}</Text>
+            </Pressable>
+          );
+        })}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Fermer la session"
+          style={({pressed}) => [styles.tab, pressed && styles.pressed]}
+          onPress={onLogout}>
+          <LogoutIcon color="#f5c56e" />
           <Text style={styles.tabLabelLogout}>Sortir</Text>
         </Pressable>
       </View>
@@ -757,74 +822,74 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 12,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 14,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(255,255,255,0.12)',
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
   },
-  headerTitle: {color: '#fff', fontSize: 19, fontWeight: '700'},
-  headerBrand: {color: 'rgba(255,255,255,0.62)', fontSize: 12, marginTop: 2},
+  headerTitle: {...({} as object), color: '#fff', fontSize: 21, fontWeight: '700' as const},
+  headerBrand: {color: 'rgba(255,255,255,0.62)', fontSize: 12.5, marginTop: 2},
   refresh: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: 'rgba(255,255,255,0.1)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
   },
-  refreshText: {color: '#fff', fontSize: 17, fontWeight: '700'},
   body: {flex: 1},
-  bodyContent: {padding: 16, gap: 14, paddingBottom: 28},
+  bodyContent: {padding: 18, gap: 16, paddingBottom: 30},
   tabbar: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'stretch',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.14)',
-    backgroundColor: 'rgba(20,16,44,0.94)',
-    paddingTop: 8,
-    paddingHorizontal: 4,
-    gap: 2,
+    borderTopColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: 'rgba(18,14,40,0.97)',
+    paddingTop: 10,
+    paddingHorizontal: 3,
+    gap: 1,
   },
-  tab: {flex: 1, alignItems: 'center', paddingVertical: 6},
-  tabLabel: {color: 'rgba(255,255,255,0.62)', fontSize: 11.5, fontWeight: '600'},
-  tabLabelActive: {color: '#fff'},
-  tabLabelLogout: {color: '#f5c56e', fontSize: 11.5, fontWeight: '600'},
+  tab: {flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 4, paddingVertical: 8, borderRadius: 12},
+  tabActive: {...({} as object), backgroundColor: 'rgba(75,37,219,0.34)'},
+  tabLabel: {...({} as object), color: 'rgba(255,255,255,0.66)', fontSize: 11.5, fontWeight: '700' as const},
+  tabLabelActive: {...({} as object), color: '#fff'},
+  tabLabelLogout: {...({} as object), color: '#f5c56e', fontSize: 11.5, fontWeight: '700' as const},
   pressed: {opacity: 0.85, transform: [{scale: 0.98}]},
   disabled: {opacity: 0.45},
   card: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.09)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
-    borderRadius: 16,
-    padding: 14,
-    gap: 8,
+    borderColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 18,
+    padding: 18,
+    gap: 10,
   },
-  cardTitle: {color: '#fff', fontSize: 14.5, fontWeight: '700', marginBottom: 2},
+  cardTitle: {...({} as object), color: '#fff', fontSize: 15.5, fontWeight: '700' as const, marginBottom: 2},
   grid2: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
   grid2Child: {flexBasis: '47%'},
   stateRow: {flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4},
   stateDot: {width: 9, height: 9, borderRadius: 5, backgroundColor: '#34d17c'},
   stateDotDown: {backgroundColor: '#f26d6d'},
-  stateText: {color: '#fff', fontSize: 13, fontWeight: '600'},
-  kv: {flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4},
-  kvLabel: {color: 'rgba(255,255,255,0.6)', fontSize: 12.5, flex: 1},
-  kvValue: {color: '#fff', fontSize: 12.5, fontWeight: '600', textAlign: 'right', flex: 1.4},
+  stateText: {...({} as object), color: '#fff', fontSize: 13.5, fontWeight: '600' as const},
+  kv: {flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6},
+  kvLabel: {...({} as object), color: 'rgba(255,255,255,0.6)', fontSize: 13, flex: 1},
+  kvValue: {...({} as object), color: '#fff', fontSize: 13, fontWeight: '600' as const, textAlign: 'right' as const, flex: 1.4},
   counter: {
     flexBasis: '47%',
     flexGrow: 1,
-    backgroundColor: 'rgba(75,37,219,0.2)',
+    backgroundColor: 'rgba(75,37,219,0.22)',
     borderWidth: 1,
-    borderColor: 'rgba(75,37,219,0.4)',
-    borderRadius: 14,
-    padding: 12,
-    gap: 2,
+    borderColor: 'rgba(75,37,219,0.42)',
+    borderRadius: 16,
+    padding: 14,
+    gap: 3,
   },
-  counterValue: {color: '#fff', fontSize: 22, fontWeight: '800'},
-  counterLabel: {color: 'rgba(255,255,255,0.66)', fontSize: 11},
+  counterValue: {...({} as object), color: '#fff', fontSize: 24, fontWeight: '800' as const},
+  counterLabel: {...({} as object), color: 'rgba(255,255,255,0.66)', fontSize: 11.5},
   kpi: {
     flexBasis: '47%',
     flexGrow: 1,
@@ -846,27 +911,27 @@ const styles = StyleSheet.create({
   listRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingVertical: 9,
+    gap: 10,
+    paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.08)',
+    borderTopColor: 'rgba(255,255,255,0.09)',
   },
-  rowTitle: {color: '#fff', fontSize: 13.5, fontWeight: '700'},
-  rowSub: {color: 'rgba(255,255,255,0.55)', fontSize: 11.5, marginTop: 1},
+  rowTitle: {...({} as object), color: '#fff', fontSize: 14, fontWeight: '700' as const},
+  rowSub: {...({} as object), color: 'rgba(255,255,255,0.55)', fontSize: 12, marginTop: 1},
   actionsRow: {flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'flex-end', maxWidth: 150},
   btn: {
-    borderRadius: 10,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.24)',
-    backgroundColor: 'rgba(255,255,255,0.1)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    borderColor: 'rgba(255,255,255,0.26)',
+    backgroundColor: 'rgba(255,255,255,0.11)',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     alignSelf: 'flex-start',
   },
   btn_accent: {backgroundColor: '#4B25DB', borderColor: '#4B25DB'},
   btn_danger: {borderColor: 'rgba(242,109,109,0.55)'},
   btn_ghost: {},
-  btnText: {color: '#fff', fontSize: 12, fontWeight: '700'},
+  btnText: {...({} as object), color: '#fff', fontSize: 13, fontWeight: '700' as const},
   chipsRow: {marginBottom: 6},
   chip: {
     borderRadius: 999,
@@ -882,12 +947,12 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: 'rgba(255,255,255,0.1)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.24)',
-    borderRadius: 10,
+    borderColor: 'rgba(255,255,255,0.26)',
+    borderRadius: 12,
     color: '#fff',
-    fontSize: 13.5,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    fontSize: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     marginTop: 6,
   },
   form: {

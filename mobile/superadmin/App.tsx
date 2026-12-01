@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {
   AccessibilityInfo,
   Animated,
@@ -17,6 +17,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import Svg, {Circle, Path} from 'react-native-svg';
 import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {SERVICE_ORIGIN} from './src/config';
+import ReactNativeBiometrics from 'react-native-biometrics';
 import Console from './src/Console';
 import {dateLabel, timeLabel} from './src/format';
 import lockWallpaper from './src/assets/lock.jpg';
@@ -34,7 +35,7 @@ import lockWallpaper from './src/assets/lock.jpg';
  * throttle serveur, erreurs génériques, 2FA gérée sur la même saisie).
  */
 
-type Phase = 'lock' | 'welcome' | 'session';
+type Phase = 'lock' | 'biometric' | 'welcome' | 'session';
 type Mode = 'password' | 'otp';
 
 const HINT_DEFAULT = 'Votre mot de passe est requis pour ouvrir la session.';
@@ -57,6 +58,18 @@ const AvatarGlyph = ({size}: {size: number}) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="rgba(255,255,255,0.88)">
     <Circle cx={12} cy={8} r={4.2} />
     <Path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" />
+  </Svg>
+);
+
+/** Empreinte digitale / visage — déverrouillage biométrique de la session. */
+const BiometricGlyph = ({size}: {size: number}) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.6} strokeLinecap="round">
+    <Path d="M12 10.6c0 3.4-.5 6.6-1.5 9.4" />
+    <Path d="M8.4 12.6c.1 3-.5 5.9-1.8 8.4" />
+    <Path d="M15.6 12.6c-.1 3 .5 5.9 1.8 8.4" />
+    <Path d="M4.8 9.2a8 8 0 0 1 14.4 0" />
+    <Path d="M2.6 13.2c-.4-1.2-.6-2.4-.6-3.7" />
+    <Path d="M12 6.6a3.6 3.6 0 0 1 3.6 3.6c0 2.9-.4 5.7-1.2 8.3" />
   </Svg>
 );
 
@@ -89,6 +102,8 @@ const Screen: React.FC = () => {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
+  const [biometry, setBiometry] = useState<{available: boolean; type: string} | null>(null);
+  const biometrics = useMemo(() => new ReactNativeBiometrics({allowDeviceCredentials: true}), []);
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const pendingSecret = useRef('');
   const sheetY = useRef(new Animated.Value(0)).current;
@@ -102,6 +117,32 @@ const Screen: React.FC = () => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Déverrouillage biométrique (directive propriétaire 01/12) : à l'ouverture,
+  // si une session du propriétaire est encore vivante (cookie de session) et que
+  // l'appareil offre un capteur (empreinte/visage), l'écran biométrique s'ouvre
+  // d'abord — le mot de passe reste le repli. Aucun secret biométrique n'est
+  // stocké par l'application : le capteur système juge, le serveur confirme.
+  useEffect(() => {
+    let active = true;
+    const sensor = biometrics.isSensorAvailable().catch(() => ({available: false, biometryType: ''}));
+    const session = fetch(SERVICE_ORIGIN + '/api/admin/auth/me')
+      .then(async (r) => {
+        if (r.status !== 200) return null;
+        const payload = await r.json().catch(() => ({}));
+        const user = payload?.data?.user;
+        return String(user?.role ?? '') === 'SUPER_ADMIN' ? user : null;
+      })
+      .catch(() => null);
+    Promise.all([sensor, session]).then(([sensorResult, user]) => {
+      if (!active) return;
+      setBiometry({available: Boolean(sensorResult?.available), type: String(sensorResult?.biometryType || '')});
+      if (!user) return;
+      setIdentity(String(user?.name || user?.email || 'Super Admin'));
+      setPhase(sensorResult?.available ? 'biometric' : 'session');
+    });
+    return () => { active = false; };
+  }, [biometrics]);
 
   // État système réel (coin réseau du verrou : vivant ou pas).
   useEffect(() => {
@@ -238,6 +279,36 @@ const Screen: React.FC = () => {
     setHint({text: HINT_DEFAULT, error: false});
   };
 
+  const unlockBiometric = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const {success} = await biometrics.simplePrompt({
+        promptMessage: 'Déverrouiller Super Admin',
+        cancelButtonText: 'Annuler',
+      });
+      if (!success) return;
+      const r = await fetch(SERVICE_ORIGIN + '/api/admin/auth/me');
+      const payload = r.status === 200 ? await r.json().catch(() => ({})) : null;
+      const user = payload?.data?.user;
+      if (String(user?.role ?? '') !== 'SUPER_ADMIN') {
+        setPhase('lock');
+        return;
+      }
+      setIdentity(String(user?.name || user?.email || 'Super Admin'));
+      setPhase('welcome');
+      Animated.timing(welcomeOp, {toValue: 1, duration: 500, useNativeDriver: true}).start();
+      setTimeout(() => {
+        setPhase('session');
+        welcomeOp.setValue(0);
+      }, 900);
+    } catch {
+      setPhase('lock');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const logout = async () => {
     await postJson('/api/admin/auth/logout', {});
     resetEntry();
@@ -268,11 +339,13 @@ const Screen: React.FC = () => {
           locations={[0, 0.4, 1]}
         />
 
-        {/* date + heure géante */}
+        {/* date + heure géante — verrou uniquement (jamais dans la console) */}
+        {phase === 'lock' ? (
         <View style={[styles.clock, {top: clockTop}]}>
           <Text style={[styles.date, clockShadow]}>{dateLabel(now)}</Text>
           <Text style={[styles.time, clockShadow, {fontSize: clockSize}]}>{timeLabel(now)}</Text>
         </View>
+        ) : null}
 
         {/* ouverture du MODAL quand il est refermé */}
         <Animated.View
@@ -363,6 +436,34 @@ const Screen: React.FC = () => {
               <Text style={styles.link}>Password hint</Text>
             </Pressable>
           </Animated.View>
+        ) : null}
+
+        {/* écran de déverrouillage biométrique — même facture que le verrou */}
+        {phase === 'biometric' ? (
+          <View style={[styles.bioWrap, {paddingBottom: Math.max(34, insets.bottom)}]}>
+            <View style={[styles.avatar, {width: avatarSize, height: avatarSize}]}>
+              <AvatarGlyph size={glyphSize} />
+            </View>
+            <Text style={styles.name}>{identity || 'Super Admin'}</Text>
+            <Text style={styles.bioText}>
+              {biometry?.type === 'FaceID'
+                ? 'Déverrouillez avec Face ID.'
+                : biometry?.type === 'TouchID'
+                  ? 'Déverrouillez avec Touch ID.'
+                  : 'Déverrouillez avec votre empreinte.'}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Déverrouiller avec la biométrie"
+              disabled={busy}
+              style={({pressed}) => [styles.bioButton, pressed && styles.pressed, busy && styles.bioButtonBusy]}
+              onPress={() => void unlockBiometric()}>
+              <BiometricGlyph size={44} />
+            </Pressable>
+            <Pressable onPress={() => setPhase('lock')} accessibilityRole="button">
+              <Text style={styles.link}>Utiliser le mot de passe</Text>
+            </Pressable>
+          </View>
         ) : null}
 
         {/* voile Welcome (500 ms) puis session ouverte */}
@@ -456,6 +557,20 @@ const styles = {
   hintError: {color: '#fff'},
   link: {color: '#fff', fontSize: 14, fontWeight: '500' as const, textDecorationLine: 'underline' as const, marginTop: 2, marginBottom: 6},
   welcome: {...({} as object), position: 'absolute' as const, left: 0, right: 0, top: 0, bottom: 0, zIndex: 6, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: 'rgba(0,10,40,0.5)'},
+  bioWrap: {...({} as object), position: 'absolute' as const, left: 0, right: 0, top: 0, bottom: 0, zIndex: 5, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: 'rgba(6,8,26,0.55)', gap: 4},
+  bioText: {...({} as object), color: 'rgba(255,255,255,0.82)', fontSize: 14.5, fontWeight: '500' as const, marginTop: 2, marginBottom: 16, textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: {width: 0, height: 1}, textShadowRadius: 6},
+  bioButton: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    marginBottom: 14,
+  },
+  bioButtonBusy: {...({} as object), opacity: 0.6},
   welcomeText: {fontSize: 28, fontWeight: '600' as const, color: '#fff'},
   session: {...({} as object), position: 'absolute' as const, left: 0, right: 0, bottom: 0, zIndex: 6, alignItems: 'center' as const},
   stateRow: {flexDirection: 'row' as const, alignItems: 'center' as const, gap: 9, marginTop: 2},
