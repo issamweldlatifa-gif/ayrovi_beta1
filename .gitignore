@@ -60,3 +60,7 @@ image-search/
 # EXE desktop — artifacts de build locaux uniquement
 desktop/superadmin/dist/
 desktop/superadmin/node_modules/
+
+# Surfaces embarquées : build de l'EXE (généré par scripts/build-surface.mjs, CI)
+desktop/superadmin/app/
+desktop/workspaces/app/
