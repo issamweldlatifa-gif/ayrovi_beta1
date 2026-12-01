@@ -257,7 +257,7 @@ export const ZSourcingConsolePage: React.FC = () => {
       </div>
 
       {notice ? <p className="admin-block-small"><CheckCircle2 size={15} /> {notice}</p> : null}
-      {error ? <p className="admin-block-small" style={{ color: 'var(--admin-danger, #b42318)' }}><AlertCircle size={15} /> {error}</p> : null}
+      {error ? <p className="admin-error"><AlertCircle size={15} /> {error}</p> : null}
 
       {tab === 'search' ? (
         <>
