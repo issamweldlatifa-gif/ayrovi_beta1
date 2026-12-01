@@ -14,7 +14,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import Svg, {Circle, Path, Rect} from 'react-native-svg';
+import Svg, {Circle, Path} from 'react-native-svg';
 import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {SERVICE_ORIGIN} from './src/config';
 import {dateLabel, timeLabel} from './src/format';
@@ -51,31 +51,6 @@ async function postJson(path: string, body: unknown) {
 }
 
 /* ── Icônes de la barre d'état (silhouette de la maquette, tracés identiques) ── */
-
-const SignalIcon = () => (
-  <Svg width={18} height={12} viewBox="0 0 18 12" fill="#fff">
-    <Rect x={0} y={8} width={3} height={4} rx={1} />
-    <Rect x={5} y={5} width={3} height={7} rx={1} />
-    <Rect x={10} y={2.5} width={3} height={9.5} rx={1} />
-    <Rect x={15} y={0} width={3} height={12} rx={1} />
-  </Svg>
-);
-
-const WifiIcon = ({opacity = 1}: {opacity?: number}) => (
-  <Svg width={17} height={13} viewBox="0 0 18 14" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" fill="none" opacity={opacity}>
-    <Path d="M1.5 5a11 11 0 0 1 15 0" />
-    <Path d="M4.5 8.2a6.7 6.7 0 0 1 9 0" />
-    <Circle cx={9} cy={11.5} r={1.2} fill="#fff" stroke="none" />
-  </Svg>
-);
-
-const BatteryIcon = () => (
-  <Svg width={26} height={12} viewBox="0 0 26 12">
-    <Rect x={0.75} y={0.75} width={21} height={10.5} rx={3} stroke="#fff" strokeWidth={1.2} opacity={0.6} fill="none" />
-    <Rect x={2} y={2} width={14} height={8} rx={1.8} fill="#fff" />
-    <Rect x={23.2} y={4} width={1.8} height={4} rx={0.9} fill="#fff" opacity={0.6} />
-  </Svg>
-);
 
 const AvatarGlyph = ({size}: {size: number}) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="rgba(255,255,255,0.88)">
@@ -292,16 +267,6 @@ const Screen: React.FC = () => {
           locations={[0, 0.4, 1]}
         />
 
-        {/* barre d'état simulée */}
-        <View style={[styles.statusRow, {top: topOffset}]}>
-          <Text style={styles.statusTime}>{timeLabel(now)}</Text>
-          <View style={styles.statusIcons}>
-            <SignalIcon />
-            <WifiIcon />
-            <BatteryIcon />
-          </View>
-        </View>
-
         {/* date + heure géante */}
         <View style={[styles.clock, {top: clockTop}]}>
           <Text style={[styles.date, clockShadow]}>{dateLabel(now)}</Text>
@@ -438,19 +403,7 @@ const styles = {
   root: {flex: 1 as const, backgroundColor: '#0b1530'},
   wall: {flex: 1 as const},
   wallOverlay: {...({} as object), position: 'absolute' as const, left: 0, right: 0, top: 0, bottom: 0},
-  statusRow: {
-    position: 'absolute' as const,
-    left: 0,
-    right: 0,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'space-between' as const,
-    paddingHorizontal: 28,
-    zIndex: 2,
-  },
-  statusTime: {fontSize: 15, fontWeight: '600' as const, color: '#fff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: {width: 0, height: 1}, textShadowRadius: 3},
-  statusIcons: {flexDirection: 'row' as const, alignItems: 'center' as const, gap: 7},
-  clock: {position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const, zIndex: 2},
+        clock: {position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const, zIndex: 2},
   date: {fontSize: 20, fontWeight: '600' as const, color: '#fff'},
   time: {fontSize: 88, fontWeight: '700' as const, lineHeight: 88, letterSpacing: -1.8, marginTop: 2, color: '#fff'},
   unlockWrap: {position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const, zIndex: 3},

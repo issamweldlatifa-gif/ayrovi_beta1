@@ -37,7 +37,7 @@ function createWindow() {
   Menu.setApplicationMenu(null);
   win.once('ready-to-show', () => { if (win) win.show(); });
 
-  win.loadURL(SERVICE_ORIGIN + '/superadmin');
+  win.loadURL(SERVICE_ORIGIN + '/superadmin?embedded=1');
 
   // Aucune navigation hors du service (le centre unique).
   win.webContents.on('will-navigate', (event, url) => {

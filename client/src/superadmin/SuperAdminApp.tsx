@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import wallpaper from './bigsur-lock.jpg';
+import wallpaper from './lock-wallpaper.jpg';
 import './superadmin-macos.css';
 
 /**
@@ -16,6 +16,11 @@ import './superadmin-macos.css';
 
 type Phase = 'lock' | 'welcome' | 'granted' | 'off';
 type Mode = 'password' | 'otp';
+
+// Ouvert depuis l'application Windows officielle : le système affiche déjà sa
+// propre barre d'états réelle — l'écran ne duplique pas la sienne.
+const EMBEDDED = typeof window !== 'undefined'
+  && new URLSearchParams(window.location.search).get('embedded') === '1';
 
 const DEFAULT_HINT = 'Votre mot de passe est requis pour ouvrir la session.';
 const OTP_HINT = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
@@ -167,6 +172,7 @@ const SuperAdminApp: React.FC = () => {
     <div className="mc-screen" style={{ backgroundImage: `url(${wallpaper})` }}>
       {phase !== 'off' && (
         <>
+          {!EMBEDDED && (
           <div className="mc-status" aria-hidden="true">
             <span>Français – AZERTY</span>
             {battery && (
@@ -186,6 +192,7 @@ const SuperAdminApp: React.FC = () => {
               </svg>
             </span>
           </div>
+          )}
 
           <div className="mc-clock">
             <div className="mc-date">{dateLabel}</div>
