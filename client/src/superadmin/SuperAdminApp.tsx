@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import './superadmin-design-d.css';
 
 /**
- * /superadmin — PAGE DE CONNEXION propriétaire (compte SUPER_ADMIN uniquement).
- * Retour propriétaire 01/12 : c'est un LOGIN — une seule carte centrée, formulaire
- * complet (2FA incluse), zéro marketing. Ciel bleu dégradé, carte arrondie en verre.
- * Aucune donnée métier sur cet écran : identité vérifiée, puis surfaces ouvertes.
+ * /superadmin — LOGIN « NUIT VERRE » (directive propriétaire 01/12, référence
+ * glassmorphism StudioCore) : carte vitrée à aurore bleue sur ciel marine, badge
+ * pilule en haut à gauche, marque en haut à droite, titre blanc massif, formulaire
+ * en verre. Un login, pas une vitrine — aucune donnée métier, 2FA incluse.
  */
 type Phase = 'login' | 'denied' | 'granted';
 
@@ -76,12 +76,18 @@ const SuperAdminApp: React.FC = () => {
   return (
     <div className="sa-sky">
       <main className="sa-card">
-        <span className="sa-brand"><i>Z</i><b>ZAYROVI</b><em>· Super Admin</em></span>
+        <header className="sa-head">
+          <span className="sa-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /></svg>
+            Accès propriétaire · 2FA
+          </span>
+          <span className="sa-brand"><b>ZAYROVI</b> · Super Admin</span>
+        </header>
 
         {phase !== 'granted' ? (
           <>
-            <h1 className="sa-title">Connexion sécurisée</h1>
-            <p className="sa-lede">Entrée propriétaire — identité vérifiée strictement, aucune donnée métier sur cet écran.</p>
+            <h1 className="sa-title"><span>Une identité.</span><span>Un contrôle total.</span></h1>
+            <p className="sa-lede">Vérification stricte avant toute ouverture de surface — aucune donnée métier sur cet écran.</p>
 
             {phase === 'denied' && (
               <p className="sa-alert" role="alert">Ce compte n'est pas Super Admin. La session a été fermée — connectez-vous avec le compte propriétaire.</p>
@@ -114,13 +120,13 @@ const SuperAdminApp: React.FC = () => {
                   </span>
                 </div>
               )}
-              <button className="sa-go" type="submit" disabled={busy}>{busy ? 'Vérification…' : 'Ouvrir la session'}</button>
+              <button className="sa-go" type="submit" disabled={busy}>{busy ? 'Vérification…' : 'Connexion sécurisée'}</button>
               <p className="sa-note">Session chiffrée · protection CSRF · HttpOnly</p>
             </form>
           </>
         ) : (
           <>
-            <h1 className="sa-title">Session ouverte</h1>
+            <h1 className="sa-title"><span>Session ouverte.</span></h1>
             <p className="sa-session"><strong>{identity || 'Super Admin'}</strong> · SUPER_ADMIN — choisissez la surface :</p>
             <nav className="sa-links" aria-label="Surfaces administratives">
               <a href="/admin">
@@ -137,8 +143,8 @@ const SuperAdminApp: React.FC = () => {
         )}
 
         <footer className="sa-foot">
-          <span>Accès réservé au compte propriétaire</span>
-          <span>© ZAYROVI 2026</span>
+          <span>Optimisé pour la gouverne — jamais pour l'exposition</span>
+          <i aria-hidden="true" />
         </footer>
       </main>
     </div>
