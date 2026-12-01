@@ -58,7 +58,7 @@
 |---|---|---|---|
 | **ويب** `/superadmin` | `client/src/superadmin/SuperAdminApp.tsx` + `control/*` | rail جانبي | `fetch` عادي (same-origin) |
 | **EXE Windows** | نفس الكود مضمّن عبر `scripts/build-surface.mjs` → `desktop/superadmin/app/` | نفس rail | **جسر IPC** (`services/apiJson.ts` → preload sandboxed → `net.fetch` بالعملية الرئيسية، jar cookies متتبع، بلا CORS) |
-| **APK Android** | `mobile/superadmin/src/Console.tsx` (RN أصيل — نفس البنية بتابات لتحت) | تابات | `fetch(SERVICE_ORIGIN)` من `src/config.ts` |
+| **APK Android** | `mobile/superadmin/src/Console.tsx` (RN أصيل — نفس الـ14 قسم: 4 عائلات بتابات كبيرة + chips الأقسام فوق المحتوى) | 4 تابات عائلات | `fetch(SERVICE_ORIGIN)` من `src/config.ts` |
 
 **عقد النقل المشترك** (`client/src/services/apiJson.ts`): الويب بلا جسر = fetch تاريخي (صفر ريجريسيون)؛ الEXE بالجسر أوتوماتيكياً. **عقد CSRF**: `/auth/me` يدير **تدوير** الtoken — كل طبقة تلتقط `data.csrfToken` من أي response يجيه (`control/api.ts` ويب/EXE · `Console.tsx` RN) وكل كتابة تمشي بأحدث token.
 
