@@ -118,17 +118,7 @@ const SuperAdminApp: React.FC = () => {
         {phase === 'granted' ? (
           <>
             <h1 className="sa-name">{identity || 'Super Admin'}</h1>
-            <p className="sa-prompt">SUPER_ADMIN — session ouverte. Choisissez la surface :</p>
-            <nav className="sa-surfaces" aria-label="Surfaces administratives">
-              <a href="/admin">
-                <span>Back-office Management<small>Exploitation complète — /admin</small></span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M9 7h8v8" /></svg>
-              </a>
-              <a href="/console">
-                <span>Console de gouvernance<small>Adhésions, changements, politiques — /console</small></span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M9 7h8v8" /></svg>
-              </a>
-            </nav>
+            <p className="sa-prompt">SUPER_ADMIN — session ouverte.</p>
             <button className="sa-out" type="button" onClick={logout}>Fermer la session</button>
           </>
         ) : (
@@ -190,9 +180,6 @@ const SuperAdminApp: React.FC = () => {
         )}
       </main>
 
-      <span className="sa-corner sa-corner--left">
-        <a className="sa-switch" href="/admin">Connexion classique</a>
-      </span>
       <span className="sa-corner sa-corner--right">
         <span className="sa-status">
           <span className={`sa-dot${systemUp === false ? ' sa-dot--down' : ''}`} aria-hidden="true" />
