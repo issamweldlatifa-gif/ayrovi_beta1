@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import officialLogo from './zayrovi-logo.svg';
-import { SuperAdminConsole } from './SuperAdminConsole';
 import './superadmin-design-d.css';
 
 /**
@@ -109,17 +108,31 @@ const SuperAdminApp: React.FC = () => {
       : 'Saisissez le code à 6 chiffres de votre application d\'authentification.';
 
   return (
-    <div className={`sa-wall${phase === 'granted' ? ' sa-wall--console' : ''}`}>
+    <div className="sa-wall">
       <div className="sa-scrim" aria-hidden="true" />
       <div className="sa-beam" aria-hidden="true" />
 
-      {phase === 'granted' ? (
-        <SuperAdminConsole identity={identity} systemUp={systemUp} onLogout={logout} />
-      ) : (
       <main className="sa-session-col">
         <img className="sa-logo" src={officialLogo} alt="ZAYROVI" width="190" height="120" />
 
-        <>
+        {phase === 'granted' ? (
+          <>
+            <h1 className="sa-name">{identity || 'Super Admin'}</h1>
+            <p className="sa-prompt">SUPER_ADMIN — session ouverte. Choisissez la surface :</p>
+            <nav className="sa-surfaces" aria-label="Surfaces administratives">
+              <a href="/admin">
+                <span>Back-office Management<small>Exploitation complète — /admin</small></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M9 7h8v8" /></svg>
+              </a>
+              <a href="/console">
+                <span>Console de gouvernance<small>Adhésions, changements, politiques — /console</small></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M9 7h8v8" /></svg>
+              </a>
+            </nav>
+            <button className="sa-out" type="button" onClick={logout}>Fermer la session</button>
+          </>
+        ) : (
+          <>
             <h1 className="sa-name">Super Admin</h1>
             <p className="sa-prompt">{phase === 'denied'
               ? 'Ce compte n\'est pas Super Admin — la session a été fermée.'
@@ -174,10 +187,9 @@ const SuperAdminApp: React.FC = () => {
               </button>
             </div>
           </>
+        )}
       </main>
-      )}
 
-      <>
       <span className="sa-corner sa-corner--left">
         <a className="sa-switch" href="/admin">Connexion classique</a>
       </span>
@@ -187,7 +199,6 @@ const SuperAdminApp: React.FC = () => {
           {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
         </span>
       </span>
-      </>
     </div>
   );
 };
