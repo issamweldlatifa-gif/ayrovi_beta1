@@ -1,0 +1,35 @@
+{
+  "name": "zayrovi-superadmin",
+  "productName": "ZAYROVI Super Admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZAYROVI — fenêtre Windows officielle de l'écran de session Super Admin. Le service live Render est la seule source (aucune copie embarquée, aucune surface interne).",
+  "main": "main.js",
+  "scripts": {
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.zayrovi.superadmin",
+    "productName": "ZAYROVI Super Admin",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "ZAYROVI-SuperAdmin-${version}-portable.exe"
+    }
+  }
+}

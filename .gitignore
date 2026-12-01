@@ -56,3 +56,7 @@ docs/concepts/
 /explorations/aywebs-mockup/img/
 /design/*.png
 image-search/
+
+# EXE desktop — artifacts de build locaux uniquement
+desktop/superadmin/dist/
+desktop/superadmin/node_modules/
