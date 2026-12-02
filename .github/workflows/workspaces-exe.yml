@@ -31,7 +31,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Stamp build info (commit + heure UTC — visible sur le verrou)
-        run: printf "export const BUILD_INFO = { id: '%s', at: '%s' } as const;\n" "${GITHUB_SHA::7}" "$(date -u +%Y-%m-%dT%H:%MZ)" > client/src/admin/buildInfo.ts
+        run: |
+          printf "export const BUILD_INFO = { id: '%s', at: '%s' } as const;\n" "${GITHUB_SHA::7}" "$(date -u +%Y-%m-%dT%H:%MZ)" > client/src/admin/buildInfo.ts
 
       - name: Build embedded interface (Vite surface)
         run: npm run build:surface:workspaces
