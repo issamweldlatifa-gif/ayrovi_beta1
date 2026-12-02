@@ -31,9 +31,19 @@ import lockWallpaper from './src/assets/lock.jpg';
  * si « réduire les animations ») ; voile Welcome 500 ms ; session ouverte =
  * identité + état système réel + fermeture. Aucune surface interne.
  * Le secret n'est JAMAIS validé côté client : POST /api/admin/auth/login sur
- * le service live (sans email, surface « workspaces » → premier compte ADMIN
- * actif, prérogatives d'administration retirées le 01/12 ; même
- * throttle serveur, erreurs génériques, 2FA gérée sur la même saisie).
+ * le service live. Champ email OPTIONNEL (directive propriétaire 26/11 : les
+ * comptes créés depuis le tableau de bord Super Admin doivent pouvoir ouvrir
+ * la session) : email rempli → ce compte précis (le serveur authentifie
+ * l'email fourni — même endpoint, mêmes sessions, aucun changement de modèle
+ * d'authentification) ; email vide → comportement historique inchangé
+ * (surface « workspaces » → premier compte ADMIN actif, prérogatives
+ * d'administration retirées le 01/12 ; même throttle serveur, erreurs
+ * génériques, 2FA gérée sur la même saisie).
+ * Robustesse (retour propriétaire 26/11 : « crash » à la connexion) : chaque
+ * appel réseau est borné (45 s) et tout échec — réseau, DNS, service froid —
+ * passe par fail() avec message lisible ; le bouton ne peut plus rester
+ * coincé (busy toujours relâché), l'application ne ferme plus jamais sur un
+ * rejet de promesse non géré.
  */
 
 type Phase = 'lock' | 'welcome' | 'session';
@@ -43,11 +53,15 @@ const HINT_DEFAULT = 'Votre mot de passe est requis pour ouvrir la session.';
 const HINT_OTP = 'Saisissez le code à 6 chiffres de votre application d\u2019authentification.';
 const HINT_HELP_PASSWORD = 'Le secret est vérifié côté serveur — aucune donnée n\u2019est stockée ici.';
 
+/** Tout appel est borné : un service froid (Render) ne doit jamais figer l'écran. */
+const REQUEST_TIMEOUT_MS = 45_000;
+
 async function postJson(path: string, body: unknown) {
   const response = await fetch(SERVICE_ORIGIN + path, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   const payload = await response.json().catch(() => ({}));
   return {status: response.status, payload: payload as Record<string, unknown>};
@@ -80,6 +94,7 @@ const Screen: React.FC = () => {
 
   const [phase, setPhase] = useState<Phase>('lock');
   const [mode, setMode] = useState<Mode>('password');
+  const [email, setEmail] = useState('');
   const [value, setValue] = useState('');
   const [secure, setSecure] = useState(true);
   const [focused, setFocused] = useState(false);
@@ -108,7 +123,7 @@ const Screen: React.FC = () => {
   // État système réel (coin réseau du verrou : vivant ou pas).
   useEffect(() => {
     let active = true;
-    fetch(SERVICE_ORIGIN + '/api/ready')
+    fetch(SERVICE_ORIGIN + '/api/ready', {signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)})
       .then(r => {
         if (active) {
           setSystemUp(r.ok);
@@ -196,42 +211,51 @@ const Screen: React.FC = () => {
       return;
     }
     setBusy(true);
-    // Sans email, la surface déclarée fait résoudre par le serveur le compte
-    // d'exploitation (premier ADMIN actif) — jamais le compte propriétaire.
-    const body =
-      mode === 'password'
-        ? {password: value, surface: 'workspaces'}
-        : {password: pendingSecret.current, otp: value.trim(), surface: 'workspaces'};
-    const login = await postJson('/api/admin/auth/login', body);
-    if (login.status === 401 && login.payload.code === 'TOTP_REQUIRED') {
-      pendingSecret.current = value;
-      setMode('otp');
-      setValue('');
+    try {
+      // Email rempli → ce compte précis (comptes créés depuis le tableau de
+      // bord) ; email vide → la surface déclarée fait résoudre par le serveur
+      // le compte d'exploitation (premier ADMIN actif) — jamais le compte
+      // propriétaire.
+      const trimmedEmail = email.trim().toLowerCase();
+      const body =
+        mode === 'password'
+          ? {password: value, surface: 'workspaces', ...(trimmedEmail ? {email: trimmedEmail} : {})}
+          : {password: pendingSecret.current, otp: value.trim(), surface: 'workspaces'};
+      const login = await postJson('/api/admin/auth/login', body);
+      if (login.status === 401 && login.payload.code === 'TOTP_REQUIRED') {
+        pendingSecret.current = value;
+        setMode('otp');
+        setValue('');
+        setBusy(false);
+        setHint({text: HINT_OTP, error: false});
+        return;
+      }
+      if (login.status !== 200 || login.payload.success !== true) {
+        return fail(String(login.payload.error || 'Mot de passe incorrect.'));
+      }
+      const me = await fetch(SERVICE_ORIGIN + '/api/admin/auth/me', {signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)});
+      const mePayload = (await me.json().catch(() => ({}))) as {
+        data?: {user?: {name?: string; email?: string; role?: string}};
+      };
+      const user = mePayload?.data?.user;
+      if (String(user?.role ?? '') !== 'ADMIN') {
+        await postJson('/api/admin/auth/logout', {});
+        return fail('Connexion refusée.');
+      }
+      pendingSecret.current = '';
+      setIdentity(String(user?.name || user?.email || 'Zayrovi Workspaces'));
+      setPhase('welcome');
+      Animated.timing(welcomeOp, {toValue: 1, duration: 500, useNativeDriver: true}).start();
+      setTimeout(() => {
+        setPhase('session');
+        welcomeOp.setValue(0);
+      }, 1500);
       setBusy(false);
-      setHint({text: HINT_OTP, error: false});
-      return;
+    } catch {
+      // Réseau coupé, DNS, service froid ou lent : message lisible — jamais un
+      // rejet non géré (l'application ne ferme plus, le bouton se relâche).
+      fail('Service injoignable — vérifiez la connexion internet, puis réessayez.');
     }
-    if (login.status !== 200 || login.payload.success !== true) {
-      return fail(String(login.payload.error || 'Mot de passe incorrect.'));
-    }
-    const me = await fetch(SERVICE_ORIGIN + '/api/admin/auth/me');
-    const mePayload = (await me.json().catch(() => ({}))) as {
-      data?: {user?: {name?: string; email?: string; role?: string}};
-    };
-    const user = mePayload?.data?.user;
-    if (String(user?.role ?? '') !== 'ADMIN') {
-      await postJson('/api/admin/auth/logout', {});
-      return fail('Connexion refusée.');
-    }
-    pendingSecret.current = '';
-    setIdentity(String(user?.name || user?.email || 'Zayrovi Workspaces'));
-    setPhase('welcome');
-    Animated.timing(welcomeOp, {toValue: 1, duration: 500, useNativeDriver: true}).start();
-    setTimeout(() => {
-      setPhase('session');
-      welcomeOp.setValue(0);
-    }, 1500);
-    setBusy(false);
   };
 
   const resetEntry = () => {
@@ -243,7 +267,12 @@ const Screen: React.FC = () => {
   };
 
   const logout = async () => {
-    await postJson('/api/admin/auth/logout', {});
+    try {
+      await postJson('/api/admin/auth/logout', {});
+    } catch {
+      // La fermeture locale ne dépend pas du réseau — la session part ici
+      // même si le service est injoignable (le cookie expire côté serveur).
+    }
     resetEntry();
     setIdentity('');
     setPhase('lock');
@@ -310,6 +339,24 @@ const Screen: React.FC = () => {
               <AvatarGlyph size={glyphSize} />
             </View>
             <Text style={styles.name}>Zayrovi Workspaces</Text>
+
+            {mode === 'password' ? (
+              <View style={[styles.field, styles.emailField]}>
+                <TextInput
+                  style={styles.input}
+                  value={email}
+                  onChangeText={setEmail}
+                  placeholder="Email (optionnel)"
+                  placeholderTextColor="rgba(255,255,255,0.8)"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="email"
+                  returnKeyType="next"
+                  accessibilityLabel="Email du compte (optionnel)"
+                />
+              </View>
+            ) : null}
 
             <View
               style={[
@@ -444,6 +491,7 @@ const styles = {
   },
   sessionAvatar: {marginBottom: 12},
   name: {fontSize: 21, fontWeight: '600' as const, color: '#fff', marginBottom: 18, textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: {width: 0, height: 1}, textShadowRadius: 6},
+  emailField: {marginBottom: 10},
   field: {
     width: '100%' as const,
     maxWidth: 380,
