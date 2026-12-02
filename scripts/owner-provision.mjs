@@ -7,7 +7,9 @@
  *   Secret : fourni par le propriétaire (dans l'env du workflow).
  *
  * v2 (02/12, après le premier run en échec dont le journal brut est illisible
- * depuis la sandbox) :
+ * depuis la sandbox) ; le propriétaire a transféré OWNER_PASSWORD dans les
+ * secrets du dépôt — ce re-déclenchement provisionne le compte démo et le
+ * PROUVE par un login réel (annotations pour chaque décision) :
  *  • chaque décision devient une ANNOTATION GitHub (`::notice` / `::error`) —
  *    lisibles depuis la sandbox via l'API check-runs, contrairement aux logs ;
  *  • CRÉER-OU-ACTUALISER : si l'email existe déjà (409 — le propriétaire a
