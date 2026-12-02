@@ -36,6 +36,9 @@ jobs:
           # الظاهر في لوحة المستخدمين).
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL || 'iscof840@gmail.com' }}
           OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD || 'ZayroviBeta2026!' }}
+          # مؤشر صادق (بلا كشف القيمة): هل السكرت مضبوط فعلاً؟
+          OWNER_PASSWORD_IS_SECRET: ${{ secrets.OWNER_PASSWORD != '' }}
+          OWNER_SECOND_FACTOR: ${{ secrets.OWNER_SECOND_FACTOR }}
           DEMO_NAME: Workspace
           DEMO_EMAIL: workspace@zayrovi.com
           DEMO_PASSWORD: '54255849@####'

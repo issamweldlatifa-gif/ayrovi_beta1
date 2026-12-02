@@ -95,13 +95,32 @@ if (!OWNER_EMAIL || !OWNER_PASSWORD || !DEMO_PASSWORD) {
 
 try {
   // 1) الدخول بحساب المالك.
-  const login = await call('/api/admin/auth/login', { method: 'POST', body: { email: OWNER_EMAIL, password: OWNER_PASSWORD } });
+  const loginBody = { email: OWNER_EMAIL, password: OWNER_PASSWORD };
+  // Second facteur OPTIONAL (secret OWNER_SECOND_FACTOR — code de récupération
+  // ou TOTP frais) : envoyé tel quel dans le champ `otp` du endpoint standard.
+  // Vide → comportement inchangé. Jamais de secret brut dans les annotations.
+  const secondFactor = String(process.env.OWNER_SECOND_FACTOR ?? '').trim();
+  if (secondFactor) loginBody.otp = secondFactor;
+  const login = await call('/api/admin/auth/login', { method: 'POST', body: loginBody });
   if (login.status === 429) {
     fatal('الدخول محظور مؤقتاً (throttle) — أعد تشغيل الworkflow بعد دقائق.');
     process.exit(1);
   }
-  ok('دخول المالك', login.status === 200 && login.payload?.success === true, `http=${login.status}`);
-  if (login.status !== 200) process.exit(1);
+  const reason = String(login.payload?.error ?? '').slice(0, 80);
+  const code2fa = login.payload?.code ? String(login.payload.code) : '';
+  ok('دخول المالك', login.status === 200 && login.payload?.success === true,
+     `http=${login.status}${reason ? ` — السبب: ${reason}` : ''}${code2fa ? ` [${code2fa}]` : ''}`);
+  if (login.status !== 200) {
+    const secretSet = String(process.env.OWNER_PASSWORD_IS_SECRET ?? '') === 'true';
+    if (!secretSet) {
+      say('تشخيص: السكرت OWNER_PASSWORD ما زال ما ضبطوش في المستودع — الجامع جرّب بيانات الاختبار (fallback) وهي مرفوضة على الحيّ. اضبط السكرت أولاً ثم أعد التشغيل.');
+    } else if (code2fa === 'TOTP_REQUIRED' || code2fa === 'TOTP_INVALID') {
+      say('تشخيص: السكرت مضبوط ✓ والحساب فيه الحماية الثنائية (2FA). الحل: سكرت OWNER_SECOND_FACTOR بكود استرجاع واحد، أو إنشاء الحساب يدوياً من الداش بورد.');
+    } else if (reason.includes('mot de passe')) {
+      say('تشخيص: السكرت مضبوط ✓ لكن قيمتو ما تطابقتش (خطأ كتابة/فراغ/سرّ آخر). أعد ضبط السكرت بالقيمة الحقيقية.');
+    }
+    process.exit(1);
+  }
 
   // 2) /auth/me يدوّر رمز CSRF — نلتقط الرمز الجديد (نفس طبقة الكونسول).
   const me = await call('/api/admin/auth/me');
