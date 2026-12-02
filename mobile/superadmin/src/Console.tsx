@@ -179,6 +179,7 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      signal: AbortSignal.timeout(45_000),
     });
     const payload = await response.json().catch(() => ({}));
     if (payload?.data?.csrfToken) {
@@ -187,16 +188,55 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
     return {status: response.status, payload};
   }, []);
 
+  // Couches de résilience (retours propriétaire 02/12 : « Requête refusée » sans
+  // explication à la création d'un compte) :
+  //  • jeton CSRF périmé (le serveur le fait tourner à chaque /auth/me) → on
+  //    réchauffe puis on retente UNE fois — l'écriture passe sans action manuelle ;
+  //  • 502/503/504 (le service Render redémarre — le proxy répond alors du HTML,
+  //    d'où l'ancien message muet) → une seconde tentative après un court délai ;
+  //  • tout échec reste explicitement nommé : plus jamais un « refus » anonyme.
+  const apiCall = useCallback(async (
+    path: string,
+    options: {method?: 'GET' | 'POST' | 'PUT' | 'DELETE'; body?: unknown} = {},
+    attempt = 0,
+  ): Promise<{status: number; payload: any}> => {
+    let result: {status: number; payload: any};
+    try {
+      result = await apiRaw(path, options);
+    } catch {
+      throw {message: 'Réseau injoignable — vérifiez la connexion internet.', status: 0} as ConsoleApiError;
+    }
+    const errorText = String(result.payload?.error || '');
+    if (result.status === 403 && /CSRF/i.test(errorText) && attempt < 1) {
+      const warmed = await apiRaw('/auth/me').catch(() => null);
+      if (warmed?.payload?.data?.csrfToken) {
+        return apiCall(path, options, attempt + 1);
+      }
+    }
+    if ((result.status === 502 || result.status === 503 || result.status === 504) && attempt < 1) {
+      await new Promise<void>((resolve) => setTimeout(() => resolve(), 2500));
+      return apiCall(path, options, attempt + 1);
+    }
+    return result;
+  }, [apiRaw]);
+
+  const messageFor = (status: number, payload: any) => {
+    if (payload?.error) return String(payload.error);
+    if (status === 401) return 'Session expirée — reconnectez-vous.';
+    if (status === 502 || status === 503 || status === 504) return 'Service injoignable (le serveur redémarre) — réessayez dans quelques secondes.';
+    return `Requête refusée (HTTP ${status}).`;
+  };
+
   const api = useCallback(async <T = any,>(
     path: string,
     options: {method?: 'GET' | 'POST' | 'PUT' | 'DELETE'; body?: unknown} = {},
   ): Promise<T> => {
-    const {status, payload} = await apiRaw(path, options);
+    const {status, payload} = await apiCall(path, options);
     if (status !== 200 || payload?.success !== true) {
-      throw {message: String(payload?.error || 'Requête refusée.'), status} as ConsoleApiError;
+      throw {message: messageFor(status, payload), status} as ConsoleApiError;
     }
     return payload.data as T;
-  }, [apiRaw]);
+  }, [apiCall]);
 
   // Lignes + total réel de la pagination (payload.pagination.total) — pas un
   // total inventé : les endpoints paginés disent leur vrai total.
@@ -204,14 +244,14 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
     path: string,
     options: {method?: 'GET' | 'POST' | 'PUT' | 'DELETE'; body?: unknown} = {},
   ): Promise<{rows: T[]; total: number}> => {
-    const {status, payload} = await apiRaw(path, options);
+    const {status, payload} = await apiCall(path, options);
     if (status !== 200 || payload?.success !== true) {
-      throw {message: String(payload?.error || 'Requête refusée.'), status} as ConsoleApiError;
+      throw {message: messageFor(status, payload), status} as ConsoleApiError;
     }
     const data = payload.data;
     const rows = Array.isArray(data) ? data : Array.isArray(data?.rows) ? data.rows : [];
     return {rows: rows as T[], total: Number(payload?.pagination?.total ?? rows.length)};
-  }, [apiRaw]);
+  }, [apiCall]);
 
   const activeCluster = CLUSTERS.find((item) => item.key === cluster) ?? CLUSTERS[0];
   const activeSection = ALL_SECTIONS.find((item) => item.key === section) ?? ALL_SECTIONS[0];
@@ -797,6 +837,11 @@ const UsersSection: React.FC<{
                 </Pressable>
               ))}
             </ScrollView>
+            <Text style={styles.roleHint}>
+              {form.role === 'ADMIN'
+                ? 'ADMIN ouvre Zayrovi Workspaces (EXE et APK).'
+                : 'CONTENT_MANAGER / ORDER_MANAGER ouvrent la console web /admin uniquement — pas Workspaces.'}
+            </Text>
             <View style={{flexDirection: 'row', gap: 8, marginTop: 10}}>
               <Btn label="Créer le compte" tone="accent" disabled={busy === 'new' || !form.name || !form.email || form.password.length < 12} onPress={() => void create()} />
               <Btn label="Annuler" onPress={() => setCreating(false)} />
@@ -1616,6 +1661,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   formTitle: {color: '#fff', fontSize: 13.5, fontWeight: '700', marginBottom: 2},
+  roleHint: {color: 'rgba(255,255,255,0.6)', fontSize: 11.5, lineHeight: 16, marginTop: 6},
   errorBox: {
     backgroundColor: 'rgba(242,109,109,0.16)',
     borderWidth: 1,

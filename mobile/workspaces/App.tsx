@@ -240,7 +240,7 @@ const Screen: React.FC = () => {
       const user = mePayload?.data?.user;
       if (String(user?.role ?? '') !== 'ADMIN') {
         await postJson('/api/admin/auth/logout', {});
-        return fail('Connexion refusée.');
+        return fail('Connexion refusée — cet écran est réservé aux comptes d\u2019exploitation (rôle ADMIN).');
       }
       pendingSecret.current = '';
       setIdentity(String(user?.name || user?.email || 'Zayrovi Workspaces'));
