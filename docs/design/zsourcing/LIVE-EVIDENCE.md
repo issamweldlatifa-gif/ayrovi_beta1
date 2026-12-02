@@ -55,3 +55,13 @@
 [zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=0 code=- http=200
 [zsourcing-live] ✓ ④ الجاهزية تعلن إلغاء المسار القديم كلياً (أمر المالك 28/11) — configured=true legacyApifyDisabled=true
 [zsourcing-live] النتيجة: الشواهد الثلاثية سليمة ✓
+
+## d262b79 — run 46863983849 — exit=1
+[zsourcing-live] ✗ ① استجابة 200 + منتجات حقيقية — http=502 code=ZS_NEXSCOPE_UPSTREAM_CODE count=0
+[zsourcing-live] ① عينات: 
+[zsourcing-live] ✓ ② البحث بالصورة — نجاح أو سبب حقيقي بأكوادنا — http=502 code=ZS_NEXSCOPE_UPSTREAM_CODE results=0
+[zsourcing-live] ③ تفاصيل: تُختبر عند توفر نتيجة حية من ① — لا تخمين معرّفات.
+[zsourcing-live] ✗ ⑤ بحث غير صيني يمر كما هو — بلا ترجمة بلا AI (تصحيح المالك) — http=502 zh= queryIsChinese=undefined
+[zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=0 code=ZS_NEXSCOPE_UPSTREAM_CODE http=502
+[zsourcing-live] ✓ ④ الجاهزية تعلن إلغاء المسار القديم كلياً (أمر المالك 28/11) — configured=true legacyApifyDisabled=true
+[zsourcing-live] النتيجة: 2 فشل — العوائق موثّقة أعلاه بصدق
