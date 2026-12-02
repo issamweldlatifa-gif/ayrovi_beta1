@@ -52,7 +52,9 @@ try {
   } else {
     const products = Array.isArray(json?.data?.products) ? json.data.products : [];
     ok('① استجابة 200 + منتجات حقيقية', status === 200 && json?.success === true && products.length > 0,
-      `http=${status} code=${json?.code ?? '-'} count=${products.length}`);
+      `http=${status} code=${json?.code ?? '-'} provider=${json?.providerCode ?? '-'} count=${products.length}`
+        + (status !== 200 && json?.error ? ` — ${String(json.error).slice(0, 120)}` : '')
+        + (json?.retryAfterMs != null ? ` — retryAfterMs=${json.retryAfterMs}` : ''));
     // سطر واحد مدمج (حد GitHub: 10 annotations/job) — كل النتائج في سطر الشواهد.
     console.log(`[zsourcing-live] ① عينات: ${products.slice(0, 3).map((p) => `${p.offerId} | ${p.supplier ?? '?'} | ${p.priceCny ?? p.consignPrice ?? '?'} CNY`).join('  ·  ')}`);
     firstOfferId = products[0]?.offerId ?? null;
@@ -119,7 +121,7 @@ try {
     status === 200 && zh === 'sacs à main en cuir pour femme' && isChinese === false,
     `http=${status} zh=${zh.slice(0, 30)} queryIsChinese=${isChinese}`);
   // سلوك المزوّد مع غير الصينية: بيانات حية تُعلن كما هي — لا تُخمَّن ولا تُصحَّح.
-  console.log(`[zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=${count} code=${code} http=${status}`);
+  console.log(`[zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=${count} code=${code} provider=${json?.providerCode ?? '-'} http=${status}`);
 } catch (error) {
   ok('⑤ بحث غير صيني — الخادم يستجيب', false, String(error?.message ?? error));
 }
