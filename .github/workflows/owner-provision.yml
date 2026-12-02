@@ -1,0 +1,39 @@
+# Provisioning حساب تجريبي بأمر المالك (02/12) — runner GitHub يتصل بRender
+# حيث بيئة التطوير محجوبة. Node خالص بلا اعتماديات؛ لا رموز جديدة تُكتب —
+# قيم بيتا معروفة أصلاً في اختبارات المستودع (المستودع خاص) وتدخل عبر env.
+# لا يكتب في المستودع (لا commit آلي) — الشواهد عبر annotations فقط.
+name: "Owner — provisioning compte démo (Workspace)"
+
+on:
+  # إطلاق ذاتي: لمسة على الجامع نفسه أو السكريبت تشغّل التحقق الحي.
+  push:
+    paths:
+      - ".github/workflows/owner-provision.yml"
+      - "scripts/owner-provision.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Provision demo account (pure Node — no install)
+        env:
+          OWNER_PROVISION_BASE_URL: https://ayrovi-beta1-moo8.onrender.com
+          OWNER_EMAIL: admin@zayrovi.com
+          OWNER_PASSWORD: 'ZayroviBeta2026!'
+          DEMO_NAME: Workspace
+          DEMO_EMAIL: workspace@zayrovi.com
+          DEMO_PASSWORD: '54255849@####'
+        run: |
+          set +e
+          node scripts/owner-provision.mjs
+          code=$?
+          exit $code
