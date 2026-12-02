@@ -1,4 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {BUILD_INFO} from './buildInfo';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   Pressable,
@@ -278,6 +279,7 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
         <View>
           <Text style={styles.headerTitle}>{activeSection.label}</Text>
           <Text style={styles.headerBrand}>{activeSection.cluster} · Super Admin · {identity || 'Propriétaire'}</Text>
+          <Text style={styles.headerBuild}>build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
@@ -1508,6 +1510,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {...({} as object), color: '#fff', fontSize: 21, fontWeight: '700' as const},
   headerBrand: {color: 'rgba(255,255,255,0.62)', fontSize: 12.5, marginTop: 2},
+  headerBuild: {color: 'rgba(255,255,255,0.42)', fontSize: 10, marginTop: 2},
   refresh: {
     width: 40,
     height: 40,

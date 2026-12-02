@@ -64,9 +64,14 @@ export async function login(email: string, password: string, otp?: string) {
  * ADMIN actif) grâce à la surface déclarée dans le corps. Même throttle, mêmes
  * erreurs génériques, second facteur (TOTP) inchangé.
  */
-export async function loginWorkspaces(password: string, otp?: string) {
+export async function loginWorkspaces(password: string, otp?: string, email?: string) {
   const body: Record<string, string> = { password, surface: 'workspaces' };
   if (otp && otp.trim()) body.otp = otp.trim();
+  // Email facultatif (retour propriétaire 02/12) : rempli → le serveur
+  // authentifie CE compte précis ; vide → comportement historique (premier
+  // compte ADMIN actif). Aucun changement de modèle d'authentification.
+  const trimmedEmail = String(email ?? '').trim().toLowerCase();
+  if (trimmedEmail) body.email = trimmedEmail;
   // Transport unique (services/apiJson) : fetch natif sur le web, pont IPC du
   // processus principal dans la surface embarquée (application Windows).
   const { status, payload } = await apiJson('/api/admin/auth/login', body);

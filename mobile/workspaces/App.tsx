@@ -17,6 +17,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import Svg, {Circle, Path} from 'react-native-svg';
 import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {SERVICE_ORIGIN} from './src/config';
+import {BUILD_INFO} from './src/buildInfo';
 import {dateLabel, timeLabel} from './src/format';
 import lockWallpaper from './src/assets/lock.jpg';
 
@@ -295,6 +296,9 @@ const Screen: React.FC = () => {
   return (
     <View style={styles.root}>
       <StatusBar hidden />
+      <Text style={styles.buildStamp} accessibilityLabel="Version de la build">
+        build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}
+      </Text>
       <ImageBackground source={lockWallpaper} style={styles.wall} resizeMode="cover">
         {/* assombrissement dégradé — la photo reste lisible sous les textes blancs */}
         <LinearGradient
@@ -455,6 +459,7 @@ const App: React.FC = () => (
 
 const styles = {
   root: {flex: 1 as const, backgroundColor: '#0b1530'},
+  buildStamp: {position: 'absolute' as const, bottom: 8, left: 14, color: 'rgba(255,255,255,0.55)', fontSize: 11, zIndex: 9},
   wall: {flex: 1 as const},
   wallOverlay: {...({} as object), position: 'absolute' as const, left: 0, right: 0, top: 0, bottom: 0},
         clock: {position: 'absolute' as const, left: 0, right: 0, alignItems: 'center' as const, zIndex: 2},

@@ -60,6 +60,10 @@ jobs:
         working-directory: mobile/workspaces
         run: npm ci --no-fund --no-audit
 
+      - name: Stamp build info (commit + heure UTC — visible sur le verrou)
+        working-directory: mobile/workspaces
+        run: printf "export const BUILD_INFO = { id: '%s', at: '%s' } as const;\n" "${GITHUB_SHA::7}" "$(date -u +%Y-%m-%dT%H:%MZ)" > src/buildInfo.ts
+
       - name: Build release APK (signé debug — diffusion propriétaire)
         working-directory: mobile/workspaces/android
         run: sh ./gradlew assembleRelease --no-daemon

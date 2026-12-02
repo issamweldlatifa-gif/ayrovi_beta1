@@ -73,6 +73,11 @@
   border: 1px solid rgba(255, 255, 255, .28);
   transition: background .2s, box-shadow .2s, transform .2s;
 }
+/* Email facultatif : même verre, rangé au-dessus du champ secret. */
+.wl-email-field { margin-bottom: 10px; }
+.wl-email-field input { letter-spacing: 0; }
+/* Sceau de build — le propriétaire voit quelle version il exécute. */
+.wl-build { margin-top: 14px; font-size: 11px; color: rgba(255, 255, 255, .5); letter-spacing: .3px; }
 .wl-field:focus-within { background: var(--wl-glass-focus); box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
 .wl-field input {
   width: 100%; height: 100%; background: none; border: 0; outline: 0; color: #fff;

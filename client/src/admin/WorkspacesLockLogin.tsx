@@ -1,4 +1,5 @@
 import { apiJson } from '../services/apiJson';
+import { BUILD_INFO } from './buildInfo';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import wallpaper from './workspaces-bloom.webp';
 import { ApiError, loginWorkspaces } from './api';
@@ -37,6 +38,7 @@ type WorkspacesUser = { id: string; email: string; name: string; role: string; p
 const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) => void }> = ({ onAuthenticated }) => {
   const [phase, setPhase] = useState<Phase>('lock');
   const [mode, setMode] = useState<Mode>('password');
+  const [email, setEmail] = useState('');
   const [value, setValue] = useState('');
   const [hint, setHint] = useState({ text: DEFAULT_HINT, error: false });
   const [busy, setBusy] = useState(false);
@@ -111,7 +113,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
     setBusy(true);
     try {
       const user = mode === 'password'
-        ? await loginWorkspaces(value)
+        ? await loginWorkspaces(value, undefined, email)
         : await loginWorkspaces(pendingSecret.current, value);
       // Contrat de surface : ce verrou ouvre le compte d'exploitation — un compte
       // propriétaire ne passe PAS par ici (il a son écran Super Admin dédié).
@@ -195,6 +197,19 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
           <div className="wl-name">ZAYROVI Workspace <span className="wl-name-sub">(Management)</span></div>
 
           <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
+            {mode === 'password' ? (
+              <div className="wl-field wl-email-field">
+                <input
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Email (optionnel)"
+                  aria-label="Email du compte (optionnel)"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={busy}
+                />
+              </div>
+            ) : null}
             <div className={`wl-field${value.length > 0 ? ' has-text' : ''}`} ref={fieldRef}>
               <input
                 ref={inputRef}
@@ -218,6 +233,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
             </button>
           </form>
           <p className={`wl-hint${hint.error ? ' wl-hint-error' : ''}`} role="status">{hint.text}</p>
+          <p className="wl-build">build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
         </main>
       )}
 
