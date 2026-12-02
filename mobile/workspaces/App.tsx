@@ -17,6 +17,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import Svg, {Circle, Path} from 'react-native-svg';
 import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {SERVICE_ORIGIN} from './src/config';
+import Console from './src/Console';
 import {BUILD_INFO} from './src/buildInfo';
 import {dateLabel, timeLabel} from './src/format';
 import lockWallpaper from './src/assets/lock.jpg';
@@ -430,21 +431,9 @@ const Screen: React.FC = () => {
         ) : null}
 
         {phase === 'session' ? (
-          <View style={[styles.session, {paddingBottom: Math.max(34, insets.bottom)}]}>
-            <View style={[styles.avatar, styles.sessionAvatar, {width: 84, height: 84}]}>
-              <AvatarGlyph size={54} />
-            </View>
-            <Text style={styles.name}>{identity || 'Zayrovi Workspaces'}</Text>
-            <View style={styles.stateRow}>
-              <View style={[styles.stateDot, systemUp === false && styles.stateDotDown]} />
-              <Text style={styles.stateText}>
-                {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
-              </Text>
-            </View>
-            <Pressable style={({pressed}) => [styles.logout, pressed && styles.pressed]} onPress={() => void logout()}>
-              <Text style={styles.logoutText}>Fermer la session</Text>
-            </Pressable>
-          </View>
+          // Console native réelle (React Native — aucune WebView) : les 12
+          // espaces ZWS-01, données via les mêmes endpoints que la console web.
+          <Console identity={identity} systemUp={systemUp} onLogout={() => void logout()} />
         ) : null}
       </ImageBackground>
     </View>
