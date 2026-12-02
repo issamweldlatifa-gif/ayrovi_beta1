@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAYROVI Workspace — المشروع الكامل v4 · Glass Pastel (سطح الحاسوب)</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   ZAYROVI Workspaces — Desktop Surface v3 · Glass Pastel
+   مرجع: Salesforce "Customer Information" (صورة المالك)
+   - أيقونات line موحّدة (بلا إيموجي) + أزرار دائرية شفافة
+   - تنقل علوي بكبسولات (التبويب النشط أسود) + dock أسود كبسولة
+   - لوحات زجاجية كبيرة + بطاقات ملونة (أزرق/تركواز/أسود/أصفر)
+   - خط أخف وأنظف (وزن 500/600) + أرقام كبيرة بعنوان صغير رمادي
+   الأرقام توضيحية؛ التنفيذ يربط الendpoints الحية بلا بيانات وهمية.
+   العرض: تخطيط ثابت 1440px يتصغّر ليناسب الشاشة.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --blue:#2a4af0; --blue-soft:#e4e9ff;
+  --teal:#4b8fa8; --teal-soft:#dcecf2;
+  --black:#0b0b0d;
+  --yellow:#f2e83c; --yellow-ink:#4a4400;
+  --ink:#121826; --muted:#7a8398; --faint:#a3abbd;
+  --glass:rgba(255,255,255,.46); --glass2:rgba(255,255,255,.62);
+  --gline:rgba(255,255,255,.8); --sep:rgba(18,24,38,.07);
+  --ok:#17a34a; --ok-soft:rgba(23,163,74,.12); --ok-ink:#0e7c3c;
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11);
+  --bad:#dc2626; --bad-soft:rgba(220,38,38,.10);
+  --mono:'Consolas','SF Mono','Cascadia Code',monospace;
+  --sh:0 14px 44px rgba(60,80,140,.10);
+  --font:'Inter','Plus Jakarta Sans','SF Pro Display','Segoe UI',Tahoma,'Noto Kufi Arabic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:var(--font);font-weight:500;color:var(--ink);min-height:100vh;
+  background:#dfe6f4;
+  background-image:
+    radial-gradient(900px 520px at 4% 8%, rgba(150,170,235,.55), transparent 62%),
+    radial-gradient(800px 520px at 100% 0%, rgba(240,238,170,.55), transparent 60%),
+    radial-gradient(900px 560px at 92% 100%, rgba(205,232,190,.55), transparent 60%),
+    linear-gradient(120deg,#cdd9f3 0%,#e2e8f5 38%,#e8f0e6 70%,#f0f2d8 100%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+button{font-family:inherit}
+
+/* ── إطار العرض (تخطيط حاسوب 1440px يتصغّر) ── */
+#viewport{position:relative;width:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1440px;transform-origin:top left}
+.wrap{width:1440px;margin:0 auto;padding:22px 26px 50px}
+
+/* ── أيقونات ── */
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir=rtl] .flipx{transform:scaleX(-1)}
+.cbtn{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;
+  background:var(--glass2);border:1px solid var(--gline);color:var(--ink);transition:.16s;flex:none}
+.cbtn:hover{background:#fff;box-shadow:0 6px 16px rgba(60,80,140,.15)}
+.cbtn .i{width:16px;height:16px}
+
+/* ── التنقل العلوي ── */
+.nav{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--black);color:#fff;font-weight:700;font-size:16px}
+.brand .b1{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.tabs{display:flex;align-items:center;gap:4px;margin:0 auto}
+.tab{font-size:12px;font-weight:500;color:#3c4560;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.55)}
+.tab.on{background:var(--black);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.nav-r{display:flex;align-items:center;gap:8px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,#2a4af0,#7b5cf0);border:2px solid #fff;box-shadow:0 6px 16px rgba(42,74,240,.3)}
+.lang{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--gline);background:var(--glass2);font-size:11.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.lang:hover{background:#fff}
+
+/* ── ترويسة الصفحة + الإحصائيات ── */
+.pagehead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.pagehead h1{font-size:30px;line-height:1.12;font-weight:600;letter-spacing:-.025em}
+.pagehead .sub{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:500}
+.pagehead .grow{flex:1}
+.stats{display:flex;gap:30px;align-items:center}
+.stat{display:flex;align-items:center;gap:11px}
+.stat .si{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--gline);color:var(--ink)}
+.stat .sv{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:600;letter-spacing:-.01em;direction:ltr}
+.stat .sv small{font-size:12px;color:var(--muted);font-weight:500}
+.stat .sl{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.35;max-width:150px;font-weight:500}
+.minipill{font-size:9.5px;font-weight:600;border-radius:7px;padding:3px 7px;letter-spacing:.2px}
+.minipill.g{background:var(--yellow);color:var(--yellow-ink)}
+.minipill.b{background:var(--blue);color:#fff}
+.minipill.n{background:rgba(18,24,38,.08);color:var(--muted)}
+
+/* ── الهيكل ── */
+.shell{display:grid;grid-template-columns:58px 1fr 330px;gap:18px;align-items:start}
+
+/* الدوك: كبسولة سوداء عمودية */
+.dock{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--black);border-radius:30px;padding:14px 7px;margin-top:6px;
+  box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.dock .di{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.55);position:relative;transition:.16s}
+.dock .di:hover{background:rgba(255,255,255,.12);color:#fff}
+.dock .di.on{background:rgba(255,255,255,.16);color:#fff}
+.dock .sep{width:20px;height:1px;background:rgba(255,255,255,.16);margin:4px 0}
+.dock .tip{position:absolute;inset-inline-start:50px;top:50%;transform:translateY(-50%);background:var(--black);color:#fff;font-size:11px;font-weight:500;
+  padding:6px 11px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:60}
+.dock .di:hover .tip{opacity:1}
+
+/* ── اللوحات الزجاجية ── */
+.panel{background:var(--glass);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border:1px solid var(--gline);border-radius:30px;box-shadow:var(--sh);padding:18px 18px 20px;margin-bottom:18px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ph h3{font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+.ph .hint{font-size:11px;color:var(--muted);font-weight:500}
+.ph .grow{flex:1}
+.src{font-family:var(--mono);font-size:9.5px;color:var(--muted);background:rgba(255,255,255,.7);border:1px solid var(--gline);border-radius:8px;padding:3px 8px;direction:ltr;font-weight:500}
+.gcard{background:var(--glass2);border:1px solid var(--gline);border-radius:22px}
+
+/* ── نبض العمليات (بطاقات ملونة) ── */
+.pulse-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pcard{border-radius:22px;padding:15px 16px;color:#fff;position:relative;min-height:128px;cursor:pointer;transition:transform .16s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard .pd{font-size:10px;opacity:.7;font-weight:500;direction:ltr;text-align:start}
+.pcard .pt{font-size:13.5px;font-weight:500;line-height:1.35;margin-top:6px;max-width:75%}
+.pcard .pv{font-size:17px;font-weight:600;position:absolute;bottom:14px;inset-inline-start:16px;direction:ltr;letter-spacing:-.01em}
+.pcard .pb{position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:inherit}
+.pcard .pb .i{width:14px;height:14px}
+.pcard .stack{position:absolute;bottom:13px;inset-inline-end:14px}
+.pc-blue{background:var(--blue)}
+.pc-teal{background:var(--teal)}
+.pc-black{background:var(--black)}
+.pc-black .pb{background:#fff;color:var(--black);border-color:#fff}
+.pc-yellow{background:var(--yellow);color:#1d1b00}
+.pc-yellow .pb{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7)}
+.stack{display:flex;direction:ltr}
+.stack b{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.95);display:grid;place-items:center;font-size:8.5px;font-weight:600;color:#fff;margin-inline-start:-8px}
+.stack b:first-child{margin-inline-start:0}
+
+/* ── المؤشرات ── */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{padding:15px 17px 13px;position:relative}
+.kpi .kl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:500}
+.kpi .kd{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.kpi .kv{font-size:25px;font-weight:600;margin:9px 0 3px;letter-spacing:-.02em;direction:ltr;text-align:start}
+.kpi .kv small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.kpi .krow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.delta{font-size:10.5px;font-weight:600;border-radius:7px;padding:3px 8px}
+.delta.up{color:var(--ok-ink);background:var(--ok-soft)}
+.delta.dn{color:var(--bad);background:var(--bad-soft)}
+.kfoot{display:flex;align-items:center;gap:8px;margin-top:11px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:26px;flex:1}
+.spark i{width:7px;border-radius:3px;background:rgba(42,74,240,.2)}
+.spark i.hi{background:var(--blue)}
+.kpi.pulse .kd{background:var(--ok)}
+.kpi.pulse .spark i{background:rgba(23,163,74,.22)}
+.kpi.pulse .spark i.hi{background:var(--ok)}
+.kmuted{font-size:10.5px;color:var(--faint);font-weight:500}
+
+/* ── المساحات الـ12 (Bento) ── */
+.wsgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ws{padding:14px 15px;border-radius:22px;position:relative;cursor:pointer;transition:transform .16s;background:var(--glass2);border:1px solid var(--gline);min-height:128px}
+.ws:hover{transform:translateY(-3px)}
+.ws .code{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.8px;font-weight:500}
+.ws .name{font-size:14px;font-weight:600;margin:7px 0 5px;letter-spacing:-.005em}
+.ws .hint{font-size:11px;color:var(--muted);line-height:1.55;padding-bottom:22px;font-weight:500}
+.ws .ic{position:absolute;inset-inline-end:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.75);border:1px solid var(--gline);color:var(--ink)}
+.ws .ic .i{width:15px;height:15px}
+.tag{position:absolute;inset-inline-start:15px;bottom:13px;font-size:9px;font-weight:600;border-radius:7px;padding:3px 9px;letter-spacing:.4px}
+.tag.live{color:var(--blue);background:var(--blue-soft)}
+.tag.web{color:var(--muted);background:rgba(18,24,38,.07)}
+.ws-soon{background:rgba(255,255,255,.28);border-style:dashed;border-color:rgba(255,255,255,.9)}
+.ws-soon:hover{transform:none}
+.ws-soon .name,.ws-soon .ic{opacity:.7}
+.ws.feat{grid-column:span 2;grid-row:span 2;background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 18px 40px rgba(42,74,240,.32)}
+.ws.feat .code{color:rgba(255,255,255,.7)}
+.ws.feat .name{font-size:17px}
+.ws.feat .ic{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff}
+.ws.feat .big{font-size:36px;font-weight:600;letter-spacing:-.03em;margin:12px 0 2px;direction:ltr;text-align:start}
+.ws.feat .cap{font-size:11px;color:rgba(255,255,255,.7)}
+.mini-rows{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.mr{display:flex;align-items:center;gap:9px;font-size:11.5px;color:rgba(255,255,255,.8)}
+.mr b{color:#fff;font-weight:600}
+.mr .d{width:7px;height:7px;border-radius:50%;background:#7ff0a8}
+.ws.feat .tag.live{color:#fff;background:rgba(255,255,255,.22)}
+.ws.black{background:var(--black);border-color:var(--black);color:#fff}
+.ws.black .code,.ws.black .hint{color:rgba(255,255,255,.6)}
+.ws.black .ic{background:#fff;color:var(--black);border-color:#fff}
+.ws.black .tag.live{color:#fff;background:rgba(255,255,255,.16)}
+.ws.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.ws.teal .code,.ws.teal .hint{color:rgba(255,255,255,.75)}
+.ws.teal .ic{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)}
+.ws.teal .tag.live{color:#fff;background:rgba(255,255,255,.22)}
+.ws.yellow{background:var(--yellow);border-color:var(--yellow);color:#1d1b00}
+.ws.yellow .code,.ws.yellow .hint{color:rgba(29,27,0,.6)}
+.ws.yellow .tag.live{color:#1d1b00;background:rgba(255,255,255,.55)}
+
+/* ── التجارة ── */
+.trade{display:grid;grid-template-columns:1fr 310px;gap:12px}
+.filters{display:flex;gap:7px;padding:14px 16px 4px;flex-wrap:wrap}
+.fchip{font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--gline);background:rgba(255,255,255,.55);border-radius:999px;padding:7px 15px;cursor:pointer}
+.fchip.on{color:#fff;background:var(--black);border-color:var(--black)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:10.5px;color:var(--faint);font-weight:500;text-align:start;padding:12px 16px 8px}
+td{padding:11.5px 16px;border-top:1px solid var(--sep)}
+tr:hover td{background:rgba(255,255,255,.5)}
+.oref{font-family:var(--mono);font-size:11.5px;color:var(--blue);direction:ltr;display:inline-block;font-weight:600}
+.oclient{display:flex;align-items:center;gap:9px;font-weight:500}
+.oclient .av{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;color:#fff}
+.st{font-size:10.5px;font-weight:600;border-radius:8px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+.st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok-ink);background:var(--ok-soft)}
+.st.pr{color:var(--warn);background:var(--warn-soft)}
+.st.dg{color:var(--bad);background:var(--bad-soft)}
+.st.nt{color:var(--muted);background:rgba(18,24,38,.07)}
+.amt{font-weight:600;direction:ltr;text-align:end}
+.det .drow{display:flex;justify-content:space-between;padding:9px 0;font-size:12px;border-bottom:1px dashed var(--sep)}
+.det .drow:last-child{border:none}
+.det .dk{color:var(--muted)}
+.det .dv{font-weight:600;direction:ltr}
+.det .dv.tot{font-size:15px;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:12px;font-weight:600;padding:10px 18px;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--black);color:#fff}
+.btn-p:hover{background:#26262b}
+.btn-g{background:rgba(255,255,255,.7);border-color:var(--gline);color:var(--ink)}
+.btn-g:hover{background:#fff}
+
+/* ── العمود الجانبي ── */
+.side{display:flex;flex-direction:column;gap:14px}
+.side .panel{margin-bottom:0}
+.profile{text-align:center;padding:24px 18px 20px}
+.profile .pav{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#2a4af0,#9a6bf0);display:grid;place-items:center;
+  font-size:26px;font-weight:600;color:#fff;border:4px solid #fff;box-shadow:0 14px 30px rgba(42,74,240,.28)}
+.profile .pn{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.profile .pr{font-size:11px;color:var(--muted);margin-top:3px;font-weight:500}
+.pacts{display:flex;justify-content:center;gap:8px;margin-top:15px}
+.pacts .cbtn{width:36px;height:36px;background:rgba(255,255,255,.7)}
+.health{display:flex;align-items:center;gap:11px;padding:15px 18px}
+.hdot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(23,163,74,.2);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.health .h1{font-size:13px;font-weight:600}
+.health .h2{font-size:10.5px;color:var(--muted)}
+.act{display:flex;align-items:center;gap:11px;padding:9px 4px}
+.act .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;color:#fff;font-weight:600}
+.act .an{font-size:12.5px;font-weight:600}
+.act .at{font-size:10px;color:var(--faint)}
+.act .av2{margin-inline-start:auto;font-weight:600;font-size:12.5px;direction:ltr}
+.av2.pos{color:var(--ok-ink)}.av2.neg{color:var(--ink)}
+.irow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--sep)}
+.irow:last-child{border:none}
+.irow .ii{width:24px;color:var(--muted);display:grid;place-items:center}
+.irow .il{font-size:10px;color:var(--faint);font-weight:500}
+.irow .iv{font-size:12.5px;font-weight:600;direction:ltr;text-align:start}
+.irow .cbtn{margin-inline-start:auto;width:30px;height:30px}
+.irow .cbtn .i{width:14px;height:14px}
+.state-row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:11.5px;color:var(--muted)}
+.sd{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sd .i{width:13px;height:13px}
+.sd.load{background:var(--blue-soft);color:var(--blue)}
+.sd.empty{background:rgba(18,24,38,.07);color:var(--muted)}
+.sd.err{background:var(--bad-soft);color:var(--bad)}
+.sd.suc{background:var(--ok-soft);color:var(--ok-ink)}
+.note{background:var(--yellow);border-color:var(--yellow);padding:16px 18px;border-radius:26px}
+.note .n1{font-size:12.5px;font-weight:600;color:#1d1b00;margin-bottom:6px}
+.note .n2{font-size:10.5px;color:rgba(29,27,0,.72);line-height:1.8}
+
+/* ── القفل ── */
+.lock{border-radius:32px;padding:34px 34px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(520px 260px at 90% 0%,rgba(42,74,240,.55),transparent 60%),radial-gradient(420px 240px at 5% 110%,rgba(75,143,168,.45),transparent 60%),var(--black);
+  box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.lock .lt{font-size:64px;font-weight:600;letter-spacing:-.03em;direction:ltr;line-height:1}
+.lock .ld{font-size:14px;color:rgba(255,255,255,.62);margin-top:8px}
+.lockform{display:flex;flex-direction:column;gap:11px;width:340px}
+.lf{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 18px;font-size:13px;color:rgba(255,255,255,.55)}
+.lockbtn{background:#fff;border:none;color:var(--black);border-radius:999px;padding:13px;font-size:13px;font-weight:600;cursor:pointer}
+.lockbtn:hover{background:var(--yellow)}
+.locknote{font-size:10px;color:rgba(255,255,255,.5);line-height:1.6}
+
+.foot{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
+.foot .chipt{font-family:var(--mono);font-size:9.5px;border:1px dashed rgba(18,24,38,.18);border-radius:8px;padding:5px 10px;background:rgba(255,255,255,.6)}
+
+/* ═══════════ v4 فوق تصميم v3 ═══════════ */
+:root{--r:26px}
+.fold{}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes foldin{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.view{display:none}
+.view.on{display:block;animation:vin .34s cubic-bezier(.2,.8,.2,1)}
+.view.on .fold{animation:foldin .42s cubic-bezier(.2,.8,.2,1) both}
+.view.on .fold:nth-child(1){animation-delay:.02s}
+.view.on .fold:nth-child(2){animation-delay:.07s}
+.view.on .fold:nth-child(3){animation-delay:.12s}
+.view.on .fold:nth-child(4){animation-delay:.17s}
+@media (prefers-reduced-motion: reduce){.view.on,.view.on .fold{animation:none}}
+main{min-width:0}
+
+/* التنقل */
+.search{display:flex;align-items:center;gap:8px;background:var(--glass2);border:1px solid var(--gline);border-radius:999px;height:34px;padding:0 6px 0 12px;width:200px;color:var(--muted);font-size:11.5px;cursor:text;flex:none}
+.search .i{width:15px;height:15px}
+.search input{border:none;outline:none;background:none;font:inherit;color:var(--ink);width:100%;min-width:0}
+.search input::placeholder{color:var(--muted)}
+kbd{font-family:var(--mono);font-size:9.5px;background:rgba(255,255,255,.7);border:1px solid var(--gline);border-radius:7px;padding:2.5px 8px;color:var(--ink);direction:ltr;white-space:nowrap}
+button.cbtn{padding:0;font:inherit}
+.dock .tip kbd{font-size:9px;background:none;border:none;color:var(--yellow);padding:0;margin-inline-start:7px}
+.dock .di:focus-visible .tip{opacity:1}
+.pagehead .pgcode{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ترويسة كل مساحة */
+.wshead{display:flex;align-items:center;gap:14px;margin:0 0 22px;flex-wrap:wrap}
+.wshead h1{font-size:30px;line-height:1.12;font-weight:600;letter-spacing:-.025em}
+.wshead .wdesc{font-size:11.5px;color:var(--muted)}
+.wshead .wcode{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);background:var(--glass2);border:1px solid var(--gline);border-radius:999px;padding:7px 13px;letter-spacing:.8px}
+.wstag{font-size:9.5px;font-weight:600;border-radius:7px;padding:4px 10px;letter-spacing:.4px}
+.wstag.live{color:var(--blue);background:var(--blue-soft)}
+.wstag.web{color:var(--muted);background:rgba(18,24,38,.07)}
+.wstag.ro{color:var(--yellow-ink);background:var(--yellow)}
+
+/* بطاقات v4 → زجاج v3 */
+.card{background:var(--glass);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--gline);border-radius:26px;box-shadow:var(--sh)}
+.card.panel{padding:0;overflow:hidden}
+.phead{display:flex;align-items:center;gap:10px;padding:18px 20px 6px}
+.phead h3{font-size:13.5px;font-weight:600}
+.phead .sub{font-size:11px;color:var(--muted)}
+.phead .grow{flex:1}
+.more{font-size:11px;font-weight:600;color:var(--ink);background:var(--glass2);border:1px solid var(--gline);border-radius:999px;padding:5px 12px;cursor:pointer}
+.more:hover{background:#fff}
+.kpis{margin-bottom:18px}
+.kpis>.card.kpi{background:var(--glass2);border-radius:22px;box-shadow:none}
+.pcard .pmeta{position:absolute;bottom:14px;inset-inline-start:16px;font-size:11px;font-weight:500;opacity:.85}
+.pcard .pt{max-width:70%}
+.pcard .pd{direction:inherit}
+.pulse-row.fold{margin-bottom:18px}
+.trade{margin-bottom:12px}
+.btn-black{background:var(--black);color:#fff}
+.btn-black:hover{background:#26262b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.person{padding:14px 16px;display:flex;align-items:center;gap:11px;border-radius:22px;background:var(--glass2);box-shadow:none}
+.person .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.person .pn{font-size:12.5px;font-weight:600}
+.person .pm{font-size:10.5px;color:var(--muted);direction:ltr;text-align:start}
+.person .pv{margin-inline-start:auto;font-weight:600;font-size:12.5px;direction:ltr}
+
+.card.panel.webcard{padding:36px 22px 28px;text-align:center}
+.webcard .wic{width:68px;height:68px;border-radius:50%;background:var(--glass2);border:1px solid var(--gline);color:var(--ink);display:grid;place-items:center;margin:0 auto 14px}
+.webcard .wic .i{width:28px;height:28px}
+.webcard h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.webcard p{font-size:11.5px;color:var(--muted);line-height:1.8;max-width:470px;margin:0 auto;font-weight:500}
+.webcard .btnrow{display:flex;gap:9px;justify-content:center;margin-top:16px}
+.greyed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.greyed .g{height:72px;border-radius:22px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.4),rgba(255,255,255,.4) 8px,rgba(255,255,255,.2) 8px,rgba(255,255,255,.2) 16px);border:1px dashed rgba(255,255,255,.95);display:grid;place-items:center;font-size:10px;color:var(--faint);font-weight:600}
+.card.panel .greyed{padding:12px 20px 20px;margin:0}
+.znote{background:var(--yellow);border:1px solid var(--yellow);padding:16px 18px;border-radius:26px}
+.znote .zt{font-size:12.5px;font-weight:600;color:#1d1b00;margin-bottom:6px}
+.znote .zb{font-size:10.5px;color:rgba(29,27,0,.72);line-height:1.8}
+.kbd-list .krow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--sep)}
+.kbd-list .krow:last-child{border:none}
+.foot{margin-top:18px}
+
+/* القفل (بطاقة v3 السوداء فوق الخلفية الباستيل) */
+#lock{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:inherit;background-attachment:fixed;transition:opacity .45s ease,visibility .45s}
+#lock.open{opacity:0;visibility:hidden}
+#lock .lock{width:min(960px,92vw)}
+.lf input{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;color:#fff}
+.lf input::placeholder{color:rgba(255,255,255,.55)}
+.lf:focus-within{background:rgba(255,255,255,.15);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.lf{cursor:text}
+.lock .lbuild{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.4);text-align:center}
+.lock .ld.sm{font-size:11px;margin-top:16px;color:rgba(255,255,255,.45)}
+@media (max-width:820px){#lock .lock{grid-template-columns:1fr;gap:22px;padding:26px}.lockform{width:100%}.lock .lt{font-size:44px}}
+html.locked,html.locked body{overflow:hidden}
+
+/* توست + تركيز لوحة المفاتيح */
+#toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:900;background:var(--black);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:10px 20px;box-shadow:0 14px 34px rgba(11,11,13,.45);opacity:0;pointer-events:none;transition:.25s;direction:rtl}
+#toast.show{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dock .di:focus-visible{outline-color:var(--yellow)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6 6h15l-1.7 8.4H8.2L6 3H3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-8.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c1-3.2 3.3-5 6-5s5 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 15c1.7.7 2.9 2.2 3.5 5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+  <symbol id="i-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-1-1.4-1.4-2.5-1.4-1.4 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.4M12 6.5v1.3M12 16.2v1.3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><rect x="2" y="8" width="13" height="9" rx="2"/><path d="M15 11h4l3 3v3h-7"/><circle cx="7" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9m5 11V4m5 16v-8m5 8V7"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-stock" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18M8 7V5m8 2V5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+  <symbol id="i-empty" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+</svg>
+
+
+<!-- ═════════ القفل ═════════ -->
+<div id="lock">
+  <section class="lock">
+    <div>
+      <div class="lt">ZAYROVI</div>
+      <div class="ld" data-ar="مساحات العمل" data-fr="Espaces de travail">مساحات العمل</div>
+      <div class="ld sm" data-ar="ZAYROVI Workspace (Management) — نموذج المشروع الكامل v4" data-fr="ZAYROVI Workspace (Management) — maquette complète v4">ZAYROVI Workspace (Management) — نموذج المشروع الكامل v4</div>
+    </div>
+    <div class="lockform">
+      <label class="lf"><svg class="i"><use href="#i-mail"/></svg><input id="lockEmail" type="email" autocomplete="off" aria-label="Email" data-ar-ph="الإيميل (اختياري — فارغ = أول ADMIN نشط)" data-fr-ph="Email (optionnel — vide = premier ADMIN actif)" placeholder="الإيميل (اختياري — فارغ = أول ADMIN نشط)"></label>
+      <label class="lf main"><svg class="i"><use href="#i-shield"/></svg><input id="lockPass" type="password" autocomplete="off" aria-label="Password" data-ar-ph="كلمة السر" data-fr-ph="Mot de passe" placeholder="كلمة السر"></label>
+      <button class="lockbtn" id="openBtn" data-ar="فتح مساحة العمل" data-fr="Ouvrir l'espace de travail">فتح مساحة العمل</button>
+      <div class="locknote" data-ar="حسابات التشغيل فقط (دور ADMIN) — حساب المالك يفتح من Super Admin. دخول تجريبي: الزر يفتح النموذج مباشرة." data-fr="Comptes d'exploitation (ADMIN) — le propriétaire ouvre via Super Admin. Démo : le bouton ouvre la maquette.">حسابات التشغيل فقط (دور ADMIN) — حساب المالك يفتح من Super Admin. دخول تجريبي: الزر يفتح النموذج مباشرة.</div>
+      <div class="lbuild">build design-v4</div>
+    </div>
+  </section>
+</div>
+
+<div id="viewport">
+<div id="stage">
+<div class="wrap">
+
+  <!-- ═══ التنقل العلوي ═══ -->
+  <header class="nav">
+    <div class="brand" id="homeBtn" data-go="ws01" style="cursor:pointer">
+      <div class="logo">Z</div>
+      <div class="b1">ZAYROVI</div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <span class="tab on" data-go="ws01" data-ar="مركز القيادة" data-fr="Command Center">مركز القيادة</span>
+      <span class="tab" data-go="ws02" data-ar="التجارة" data-fr="Commerce">التجارة</span>
+      <span class="tab" data-go="ws03" data-ar="المالية" data-fr="Finance">المالية</span>
+      <span class="tab" data-go="ws04" data-ar="الكتالوغ" data-fr="Catalogue">الكتالوغ</span>
+      <span class="tab" data-go="ws10" data-ar="المحتوى" data-fr="Contenu">المحتوى</span>
+      <span class="tab" data-go="ws08" data-ar="العملاء" data-fr="CRM">العملاء</span>
+      <span class="tab" data-go="ws09" data-ar="Z Sourcing (قراءة)" data-fr="Z Sourcing (lecture)">Z Sourcing (قراءة)</span>
+    </nav>
+    <div class="nav-r">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="searchBox" data-ar-ph="قلّب في المساحات، الطلبيات…" data-fr-ph="Rechercher espaces, commandes…" placeholder="قلّب في المساحات، الطلبيات…"><kbd>Ctrl K</kbd></label>
+      <button class="cbtn" id="lockBtn" title="قفل · Alt+L"><svg class="i"><use href="#i-power"/></svg></button>
+      <button class="lang" id="langBtn">FR</button>
+      <div class="avatar">WD</div>
+    </div>
+  </header>
+
+<div class="pagehead" id="homehead">
+    <div>
+      <h1 data-ar="مركز القيادة" data-fr="Command Center">مركز القيادة</h1>
+      <div class="sub" data-ar="أهلا بيك — كل مؤشر عندو مصدره" data-fr="Bienvenue — chaque indicateur a sa source">أهلا بيك — كل مؤشر عندو مصدره</div>
+    </div>
+    <div class="grow"></div>
+    <div class="stats">
+      <div class="stat"><div class="si"><svg class="i"><use href="#i-chart"/></svg></div>
+        <div><div class="sv"><small>TND</small>15 780,0 <span class="minipill g">+5,7%</span></div><div class="sl" data-ar="مبيعات اليوم · /api/admin/dashboard" data-fr="Ventes du jour · /api/admin/dashboard">مبيعات اليوم · /api/admin/dashboard</div></div></div>
+      <div class="stat"><div class="si"><svg class="i"><use href="#i-user"/></svg></div>
+        <div><div class="sv">+89 <span class="minipill b" data-ar="مشتري" data-fr="acheteurs">مشتري</span></div><div class="sl" data-ar="عملاء نشطون · /api/admin/customers" data-fr="Clients actifs · /api/admin/customers">عملاء نشطون · /api/admin/customers</div></div></div>
+      <div class="stat"><div class="si"><svg class="i"><use href="#i-calendar"/></svg></div>
+        <div><div class="sv">+31 <span class="minipill n" data-ar="هذا الأسبوع" data-fr="cette semaine">هذا الأسبوع</span></div><div class="sl" data-ar="طلبيات جديدة · /api/admin/orders" data-fr="Nouvelles commandes · /api/admin/orders">طلبيات جديدة · /api/admin/orders</div></div></div>
+    </div>
+  </div>
+
+  <div class="shell">
+
+    <!-- ═══ الدوك الأسود (كبسولة) ═══ -->
+    <aside class="dock" id="dock">
+      <div class="di on" data-go="ws01"><svg class="i"><use href="#i-home"/></svg><span class="tip" data-ar="مركز القيادة" data-fr="Command Center">مركز القيادة<kbd>Alt+1</kbd></span></div>
+      <div class="di" data-go="ws02"><svg class="i"><use href="#i-cart"/></svg><span class="tip" data-ar="التجارة" data-fr="Commerce">التجارة<kbd>Alt+2</kbd></span></div>
+      <div class="di" data-go="ws03"><svg class="i"><use href="#i-card"/></svg><span class="tip" data-ar="المالية" data-fr="Finance">المالية<kbd>Alt+3</kbd></span></div>
+      <div class="di" data-go="ws04"><svg class="i"><use href="#i-box"/></svg><span class="tip" data-ar="الكتالوغ" data-fr="Catalogue">الكتالوغ<kbd>Alt+4</kbd></span></div>
+      <div class="di" data-go="ws05"><svg class="i"><use href="#i-stock"/></svg><span class="tip" data-ar="المخزون" data-fr="Inventory">المخزون<kbd>Alt+5</kbd></span></div>
+      <div class="di" data-go="ws06"><svg class="i"><use href="#i-bag"/></svg><span class="tip" data-ar="المشتريات" data-fr="Purchasing">المشتريات<kbd>Alt+6</kbd></span></div>
+      <div class="di" data-go="ws07"><svg class="i"><use href="#i-truck"/></svg><span class="tip" data-ar="اللوجستيك" data-fr="Logistics">اللوجستيك<kbd>Alt+7</kbd></span></div>
+      <div class="sep"></div>
+      <div class="di" data-go="ws08"><svg class="i"><use href="#i-users"/></svg><span class="tip" data-ar="العملاء والدعم" data-fr="CRM & Care">العملاء والدعم<kbd>Alt+8</kbd></span></div>
+      <div class="di" data-go="ws09"><svg class="i"><use href="#i-search"/></svg><span class="tip" data-ar="اكتشاف وتوريد" data-fr="Discovery & Sourcing">اكتشاف وتوريد<kbd>Alt+9</kbd></span></div>
+      <div class="di" data-go="ws10"><svg class="i"><use href="#i-send"/></svg><span class="tip" data-ar="المحتوى" data-fr="Content">المحتوى<kbd>Alt+0</kbd></span></div>
+      <div class="sep"></div>
+      <div class="di" data-go="ws11"><svg class="i"><use href="#i-chart"/></svg><span class="tip" data-ar="التحليلات" data-fr="Analytics">التحليلات<kbd>Alt+Q</kbd></span></div>
+      <div class="di" data-go="ws12"><svg class="i"><use href="#i-gear"/></svg><span class="tip" data-ar="المنصة" data-fr="Platform Ops">المنصة<kbd>Alt+P</kbd></span></div>
+    </aside>
+
+    <!-- ═══ الرئيسي ═══ -->
+    <main>
+
+      <!-- ═══ WS01 مركز القيادة ═══ -->
+      <section class="view on" id="v-ws01">
+      <!-- نبض العمليات -->
+      <section class="panel">
+        <div class="ph">
+          <h3 data-ar="نبض العمليات" data-fr="Pouls des opérations">نبض العمليات</h3>
+          <span class="hint" data-ar="أحدث الحركات عبر المساحات الحية" data-fr="Derniers mouvements des espaces live">أحدث الحركات عبر المساحات الحية</span>
+          <div class="grow"></div>
+          <span class="cbtn"><svg class="i"><use href="#i-dots"/></svg></span>
+          <span class="cbtn"><svg class="i"><use href="#i-ur"/></svg></span>
+        </div>
+        <div class="pulse-row">
+          <div class="pcard pc-blue" data-go="ws02">
+            <div class="pd">WS02</div>
+            <div class="pt" data-ar="طلبية جديدة — Nour T." data-fr="Nouvelle commande — Nour T.">طلبية جديدة — Nour T.</div>
+            <div class="pv">1 240 TND</div>
+            <span class="pb"><svg class="i"><use href="#i-dots"/></svg></span>
+            <div class="stack"><b style="background:#7b5cf0">NT</b><b style="background:#0e8f5b">SB</b></div>
+          </div>
+          <div class="pcard pc-teal" data-go="ws08">
+            <div class="pd">WS08</div>
+            <div class="pt" data-ar="محادثة دعم مفتوحة" data-fr="Ticket support ouvert">محادثة دعم مفتوحة</div>
+            <div class="pv">3 <span style="font-size:11px;font-weight:500;opacity:.8" data-ar="مفتوحة" data-fr="ouverts">مفتوحة</span></div>
+            <span class="pb"><svg class="i"><use href="#i-dots"/></svg></span>
+            <div class="stack"><b style="background:#b0541e">KG</b><b style="background:#2a4af0">MA</b><b style="background:#7a22b8">IJ</b></div>
+          </div>
+          <div class="pcard pc-black" data-go="ws09">
+            <div class="pd">WS09</div>
+            <div class="pt" data-ar="Z Sourcing — عملية تقييم" data-fr="Z Sourcing — évaluation">Z Sourcing — عملية تقييم</div>
+            <div class="pv">MOQ 500</div>
+            <span class="pb"><svg class="i"><use href="#i-ur"/></svg></span>
+            <div class="stack"><b style="background:#4b8fa8">ZS</b><b style="background:#2a4af0">AD</b></div>
+          </div>
+          <div class="pcard pc-yellow" data-go="ws10">
+            <div class="pd">WS10</div>
+            <div class="pt" data-ar="منشور نُشر — عرض الأسبوع" data-fr="Publication en ligne — offre semaine">منشور نُشر — عرض الأسبوع</div>
+            <div class="pv">142</div>
+            <span class="pb"><svg class="i"><use href="#i-dots"/></svg></span>
+            <div class="stack"><b style="background:#0b0b0d">CT</b><b style="background:#2a4af0">SM</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المؤشرات الستة -->
+      <section class="panel">
+        <div class="ph">
+          <h3 data-ar="مؤشرات اليوم" data-fr="Indicateurs du jour">مؤشرات اليوم</h3>
+          <span class="hint" data-ar="كل رقم بمصدره المعلن" data-fr="Chaque chiffre avec sa source">كل رقم بمصدره المعلن</span>
+          <div class="grow"></div>
+          <span class="cbtn"><svg class="i"><use href="#i-refresh"/></svg></span>
+          <span class="cbtn"><svg class="i"><use href="#i-ur"/></svg></span>
+        </div>
+        <div class="kpis">
+          <div class="gcard kpi">
+            <div class="kl"><span class="kd"></span><span data-ar="مبيعات اليوم" data-fr="Ventes du jour">مبيعات اليوم</span></div>
+            <div class="kv">15 780,0 <small>TND</small></div>
+            <div class="krow"><span class="delta up">▲ 12,4%</span><span class="kmuted" data-ar="مقابل أمس" data-fr="vs hier">مقابل أمس</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="hi" style="height:92%"></i><i style="height:71%"></i><i style="height:80%"></i></div><span class="src">dashboard</span></div>
+          </div>
+          <div class="gcard kpi">
+            <div class="kl"><span class="kd"></span><span data-ar="طلبيات جديدة" data-fr="Commandes nouvelles">طلبيات جديدة</span></div>
+            <div class="kv">23 <small data-ar="طلبية" data-fr="commandes">طلبية</small></div>
+            <div class="krow"><span class="delta up">▲ 5</span><span class="kmuted" data-ar="في الانتظار" data-fr="en attente">في الانتظار</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i class="hi" style="height:88%"></i><i style="height:55%"></i><i style="height:64%"></i><i style="height:70%"></i></div><span class="src">orders</span></div>
+          </div>
+          <div class="gcard kpi">
+            <div class="kl"><span class="kd"></span><span data-ar="المقبوضات الشهرية" data-fr="Encaissements du mois">المقبوضات الشهرية</span></div>
+            <div class="kv">123 424,0 <small>TND</small></div>
+            <div class="krow"><span class="delta dn">▼ 2,1%</span><span class="kmuted" data-ar="مقابل الشهر الفارط" data-fr="vs mois dernier">مقابل الشهر الفارط</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:70%"></i><i style="height:64%"></i><i style="height:75%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:48%"></i><i class="hi" style="height:82%"></i><i style="height:58%"></i></div><span class="src">reports/finance</span></div>
+          </div>
+          <div class="gcard kpi">
+            <div class="kl"><span class="kd"></span><span data-ar="عملاء نشطون" data-fr="Clients actifs">عملاء نشطون</span></div>
+            <div class="kv">89 <small data-ar="عميل" data-fr="clients">عميل</small></div>
+            <div class="krow"><span class="delta up">▲ 7</span><span class="kmuted" data-ar="هذا الأسبوع" data-fr="cette semaine">هذا الأسبوع</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:42%"></i><i style="height:50%"></i><i style="height:46%"></i><i class="hi" style="height:78%"></i><i style="height:56%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:72%"></i></div><span class="src">customers</span></div>
+          </div>
+          <div class="gcard kpi">
+            <div class="kl"><span class="kd"></span><span data-ar="منشورات مباشرة" data-fr="Publications en ligne">منشورات مباشرة</span></div>
+            <div class="kv">142 <small data-ar="منشور" data-fr="publications">منشور</small></div>
+            <div class="krow"><span class="delta up">▲ 9</span><span class="kmuted" data-ar="جدول النشر" data-fr="programmées">جدول النشر</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:70%"></i><i class="hi" style="height:86%"></i></div><span class="src">publications</span></div>
+          </div>
+          <div class="gcard kpi pulse">
+            <div class="kl"><span class="kd"></span><span data-ar="نبض Z Sourcing" data-fr="Pouls Z Sourcing">نبض Z Sourcing</span></div>
+            <div class="kv">6 <small data-ar="عمليات جارية" data-fr="opérations en cours">عمليات جارية</small></div>
+            <div class="krow"><span class="delta up" data-ar="● قراءة فقط" data-fr="● lecture seule">● قراءة فقط</span><span class="kmuted" data-ar="المحرك مستقل" data-fr="moteur autonome">المحرك مستقل</span></div>
+            <div class="kfoot"><div class="spark"><i style="height:50%"></i><i class="hi" style="height:84%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:66%"></i><i style="height:60%"></i></div><span class="src">zsourcing/operations</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ال12 مساحة -->
+      <section class="panel">
+        <div class="ph">
+          <h3 data-ar="مساحات العمل — 12" data-fr="Espaces de travail — 12">مساحات العمل — 12</h3>
+          <span class="hint" data-ar="خريطة ZWS-01 · الكوابل الناتيف على مراحل بالاعتماد" data-fr="Carte ZWS-01 · câblage natif par étapes validées">خريطة ZWS-01 · الكوابل الناتيف على مراحل بالاعتماد</span>
+          <div class="grow"></div>
+          <span class="cbtn"><svg class="i"><use href="#i-dots"/></svg></span>
+          <span class="cbtn"><svg class="i"><use href="#i-ur"/></svg></span>
+        </div>
+        <div class="wsgrid" data-go="ws01">
+          <div class="ws feat">
+            <div class="ic"><svg class="i"><use href="#i-home"/></svg></div>
+            <div class="code" data-ar="WS01 · البطاقة المتميزة" data-fr="WS01 · carte vedette">WS01 · البطاقة المتميزة</div>
+            <div class="name" data-ar="مركز القيادة" data-fr="Command Center">مركز القيادة</div>
+            <div class="big">98,2%</div><div class="cap" data-ar="صحة الخدمة" data-fr="Santé du service">صحة الخدمة</div>
+            <div class="mini-rows">
+              <div class="mr"><span class="d"></span><b>WS02</b> <span data-ar="طلبيات جديدة: 5" data-fr="Nouvelles commandes : 5">طلبيات جديدة: 5</span></div>
+              <div class="mr"><span class="d"></span><b>WS03</b> <span data-ar="تقرير مالي جاهز" data-fr="Rapport financier prêt">تقرير مالي جاهز</span></div>
+              <div class="mr"><span class="d"></span><b>WS08</b> <span data-ar="3 محادثات دعم مفتوحة" data-fr="3 tickets support ouverts">3 محادثات دعم مفتوحة</span></div>
+            </div>
+            <span class="tag live">NATIF</span>
+          </div>
+          <div class="ws black" data-go="ws02"><div class="ic"><svg class="i"><use href="#i-cart"/></svg></div><div class="code">WS02</div><div class="name" data-ar="التجارة" data-fr="Commerce">التجارة</div><div class="hint" data-ar="الطلبيات، التسعير، العروض" data-fr="Commandes, pricing, promos">الطلبيات، التسعير، العروض</div><span class="tag live">NATIF</span></div>
+          <div class="ws" data-go="ws03"><div class="ic"><svg class="i"><use href="#i-card"/></svg></div><div class="code">WS03</div><div class="name" data-ar="المالية" data-fr="Finance">المالية</div><div class="hint" data-ar="التقارير والمقبوضات" data-fr="Rapports et encaissements">التقارير والمقبوضات</div><span class="tag live">NATIF</span></div>
+          <div class="ws ws-soon" data-go="ws04"><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><div class="code">WS04</div><div class="name" data-ar="الكتالوغ" data-fr="Catalogue">الكتالوغ</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+          <div class="ws ws-soon" data-go="ws05"><div class="ic"><svg class="i"><use href="#i-stock"/></svg></div><div class="code">WS05</div><div class="name" data-ar="المخزون" data-fr="Inventory">المخزون</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+          <div class="ws ws-soon" data-go="ws06"><div class="ic"><svg class="i"><use href="#i-bag"/></svg></div><div class="code">WS06</div><div class="name" data-ar="المشتريات" data-fr="Purchasing">المشتريات</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+          <div class="ws ws-soon" data-go="ws07"><div class="ic"><svg class="i"><use href="#i-truck"/></svg></div><div class="code">WS07</div><div class="name" data-ar="اللوجستيك" data-fr="Logistics">اللوجستيك</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+          <div class="ws" data-go="ws08"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div class="code">WS08</div><div class="name" data-ar="العملاء والدعم" data-fr="CRM & Care">العملاء والدعم</div><div class="hint" data-ar="العملاء + محادثات الدعم" data-fr="Clients + tickets support">العملاء + محادثات الدعم</div><span class="tag live">NATIF</span></div>
+          <div class="ws teal" data-go="ws09"><div class="ic"><svg class="i"><use href="#i-search"/></svg></div><div class="code">WS09</div><div class="name" data-ar="اكتشاف وتوريد" data-fr="Discovery & Sourcing">اكتشاف وتوريد</div><div class="hint" data-ar="نبض Z Sourcing — المحرك مستقل" data-fr="Pouls Z Sourcing — moteur autonome">نبض Z Sourcing — المحرك مستقل</div><span class="tag live">NATIF</span></div>
+          <div class="ws yellow" data-go="ws10"><div class="ic"><svg class="i"><use href="#i-send"/></svg></div><div class="code">WS10</div><div class="name" data-ar="المحتوى والاجتماعي" data-fr="Content & Social">المحتوى والاجتماعي</div><div class="hint" data-ar="المنشورات والقصص" data-fr="Publications et stories">المنشورات والقصص</div><span class="tag live">NATIF</span></div>
+          <div class="ws ws-soon" data-go="ws11"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div class="code">WS11</div><div class="name" data-ar="التحليلات" data-fr="Analytics">التحليلات</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+          <div class="ws ws-soon" data-go="ws12"><div class="ic"><svg class="i"><use href="#i-gear"/></svg></div><div class="code">WS12</div><div class="name" data-ar="عمليات المنصة" data-fr="Platform Ops">عمليات المنصة</div><div class="hint" data-ar="تُدار من كونسول الويب حالياً" data-fr="Gérée depuis la console web">تُدار من كونسول الويب حالياً</div><span class="tag web">WEB</span></div>
+        </div>
+      </section>
+
+
+      </section>
+
+      <!-- ═══ WS02 التجارة ═══ -->
+      <section class="view" id="v-ws02">
+        <div class="wshead fold"><span class="wcode">WS02</span><h1 data-ar="التجارة — الطلبيات" data-fr="Commerce — Commandes">التجارة — الطلبيات</h1><span class="wdesc" data-ar="جدول + تفصيل — نفس بيانات الendpoint الحية" data-fr="Tableau + détail — mêmes données de l'endpoint live">جدول + تفصيل — نفس بيانات الendpoint الحية</span><span class="wstag live">NATIF</span></div>
+        <section class="trade fold">
+          <div class="card">
+            <div class="filters">
+              <span class="fchip on" data-ar="الكل" data-fr="Toutes">الكل</span>
+              <span class="fchip" data-ar="في الانتظار" data-fr="En attente">في الانتظار</span>
+              <span class="fchip" data-ar="مقبولة" data-fr="Validées">مقبولة</span>
+              <span class="fchip" data-ar="مرفوضة" data-fr="Refusées">مرفوضة</span>
+              <span class="fchip" data-ar="أرشيف" data-fr="Archives">أرشيف</span>
+            </div>
+            <table>
+              <thead><tr><th data-ar="المرجع" data-fr="Référence">المرجع</th><th data-ar="العميل" data-fr="Client">العميل</th><th data-ar="الحالة" data-fr="Statut">الحالة</th><th data-ar="التاريخ" data-fr="Date">التاريخ</th><th style="text-align:end" data-ar="المبلغ" data-fr="Montant">المبلغ</th></tr></thead>
+              <tbody>
+                <tr><td><span class="oref">#ZV-2451</span></td><td><div class="oclient"><span class="av" style="background:#3c58ff">NT</span>Nour Trabelsi</div></td><td><span class="st ok" data-ar="مقبولة" data-fr="Validée">مقبولة</span></td><td style="color:var(--muted)">02/12</td><td class="amt">1 240,00 TND</td></tr>
+                <tr><td><span class="oref">#ZV-2450</span></td><td><div class="oclient"><span class="av" style="background:#4B25DB">MA</span>Mohamed Ali</div></td><td><span class="st pr" data-ar="قيد المعالجة" data-fr="En cours">قيد المعالجة</span></td><td style="color:var(--muted)">02/12</td><td class="amt">310,50 TND</td></tr>
+                <tr><td><span class="oref">#ZV-2449</span></td><td><div class="oclient"><span class="av" style="background:#0e8f5b">SB</span>Sonia Ben Amor</div></td><td><span class="st ok" data-ar="مقبولة" data-fr="Validée">مقبولة</span></td><td style="color:var(--muted)">02/12</td><td class="amt">2 980,00 TND</td></tr>
+                <tr><td><span class="oref">#ZV-2448</span></td><td><div class="oclient"><span class="av" style="background:#b0541e">KG</span>Karim Gharbi</div></td><td><span class="st dg" data-ar="مرفوضة" data-fr="Refusée">مرفوضة</span></td><td style="color:var(--muted)">01/12</td><td class="amt">145,00 TND</td></tr>
+                <tr><td><span class="oref">#ZV-2447</span></td><td><div class="oclient"><span class="av" style="background:#7a22b8">IJ</span>Ines Jelassi</div></td><td><span class="st nt" data-ar="مسوّدة" data-fr="Brouillon">مسوّدة</span></td><td style="color:var(--muted)">01/12</td><td class="amt">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card det">
+            <div class="phead"><h3>#ZV-2451</h3><span class="st ok" style="margin-inline-start:4px" data-ar="مقبولة" data-fr="Validée">مقبولة</span><div class="grow"></div><span class="more" data-ar="فتح في الويب" data-fr="Ouvrir dans le web">فتح في الويب</span></div>
+            <div style="padding:8px 18px 16px">
+              <div class="drow"><span class="dk" data-ar="العميل" data-fr="Client">العميل</span><span class="dv">Nour Trabelsi</span></div>
+              <div class="drow"><span class="dk" data-ar="القناة" data-fr="Canal">القناة</span><span class="dv" data-ar="متجر إلكتروني" data-fr="Boutique en ligne">متجر إلكتروني</span></div>
+              <div class="drow"><span class="dk" data-ar="3 أصناف" data-fr="3 articles">3 أصناف</span><span class="dv">890,00</span></div>
+              <div class="drow"><span class="dk" data-ar="التوصيل" data-fr="Livraison">التوصيل</span><span class="dv">350,00</span></div>
+              <div class="drow"><span class="dk" data-ar="الإجمالي" data-fr="Total">الإجمالي</span><span class="dv tot">1 240,00 TND</span></div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <button class="btn btn-p" style="flex:1" data-ar="تأكيد" data-fr="Valider">تأكيد</button>
+                <button class="btn btn-g" data-ar="طباعة" data-fr="Imprimer">طباعة</button>
+                <button class="btn btn-g">⋯</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="grid3 fold" style="margin-top:13px">
+          <div class="card" style="padding:14px 16px"><div style="font-size:11.5px;font-weight:800;margin-bottom:6px" data-ar="التسعير" data-fr="Pricing">التسعير</div><div style="font-size:10.5px;color:var(--muted);line-height:1.7" data-ar="قوائم الأسعار والخصومات — كوابل ناتيف في المرحلة الجاية" data-fr="Grilles tarifaires et remises — câblage natif à l'étape suivante">قوائم الأسعار والخصومات — كوابل ناتيف في المرحلة الجاية</div><div class="src" style="margin-top:8px;display:inline-block">/promos</div></div>
+          <div class="card" style="padding:14px 16px"><div style="font-size:11.5px;font-weight:800;margin-bottom:6px" data-ar="عمليات التجّار" data-fr="Merchant Ops">عمليات التجّار</div><div style="font-size:10.5px;color:var(--muted);line-height:1.7" data-ar="صلاحية خاصّة — تُدار من كونسول الويب" data-fr="Permission dédiée — gérée depuis la console web">صلاحية خاصّة — تُدار من كونسول الويب</div><div class="src" style="margin-top:8px;display:inline-block">merchant-ops†</div></div>
+          <div class="card" style="padding:14px 16px"><div style="font-size:11.5px;font-weight:800;margin-bottom:6px" data-ar="إشعارات الطلبيات" data-fr="Notifications commandes">إشعارات الطلبيات</div><div style="font-size:10.5px;color:var(--muted);line-height:1.7" data-ar="قناة التجارة — بيانات حية" data-fr="Canal commerce — données live">قناة التجارة — بيانات حية</div><div class="src" style="margin-top:8px;display:inline-block">/notifications</div></div>
+        </section>
+      </section>
+
+      <!-- ═══ WS03 المالية ═══ -->
+      <section class="view" id="v-ws03">
+        <div class="wshead fold"><span class="wcode">WS03</span><h1 data-ar="المالية" data-fr="Finance">المالية</h1><span class="wdesc" data-ar="التقارير والمقبوضات — دور ADMIN فقط" data-fr="Rapports et encaissements — rôle ADMIN">التقارير والمقبوضات — دور ADMIN فقط</span><span class="wstag live">NATIF</span></div>
+        <section class="kpis fold">
+          <div class="card kpi"><div class="kl"><span class="kd"></span><span data-ar="المقبوضات الشهرية" data-fr="Encaissements du mois">المقبوضات الشهرية</span></div><div class="kv">123 424,0 <small>TND</small></div><div class="krow"><span class="delta dn">▼ 2,1%</span><span style="font-size:10px;color:var(--faint)" data-ar="vs الشهر الفارط" data-fr="vs mois dernier">vs الشهر الفارط</span></div><div class="kfoot"><span class="src">/reports/finance</span></div></div>
+          <div class="card kpi"><div class="kl"><span class="kd"></span><span data-ar="متوسط زمن الأداء" data-fr="Délai moyen d'encaissement">متوسط زمن الأداء</span></div><div class="kv">12 <small data-ar="يوم" data-fr="jours">يوم</small></div><div class="krow"><span class="delta up">▲ تحسّن 1,5</span><span style="font-size:10px;color:var(--faint)" data-ar="هذا الشهر" data-fr="ce mois">هذا الشهر</span></div><div class="kfoot"><span class="src">/reports/finance</span></div></div>
+          <div class="card kpi"><div class="kl"><span class="kd"></span><span data-ar="متأخرات" data-fr="Retards">متأخرات</span></div><div class="kv">31 211,0 <small>TND</small></div><div class="krow"><span class="delta dn">▲ 4 حسابات</span><span style="font-size:10px;color:var(--faint)" data-ar="متابعة" data-fr="à suivre">متابعة</span></div><div class="kfoot"><span class="src">/reports/finance</span></div></div>
+        </section>
+        <section class="card panel fold">
+          <div class="phead"><h3 data-ar="حركات المقبوضات" data-fr="Mouvements d'encaissement">حركات المقبوضات</h3><div class="grow"></div><span class="src">/reports/finance</span></div>
+          <table>
+            <thead><tr><th data-ar="المرجع" data-fr="Référence">المرجع</th><th data-ar="النوع" data-fr="Type">النوع</th><th data-ar="التاريخ" data-fr="Date">التاريخ</th><th style="text-align:end" data-ar="المبلغ" data-fr="Montant">المبلغ</th><th data-ar="الحالة" data-fr="Statut">الحالة</th></tr></thead>
+            <tbody>
+              <tr><td><span class="oref">ENC-1204</span></td><td data-ar="مقبوضة" data-fr="Encaissé">مقبوضة</td><td style="color:var(--muted)">02/12</td><td class="amt">+8 420,00</td><td><span class="st ok" data-ar="متمّة" data-fr="Terminé">متمّة</span></td></tr>
+              <tr><td><span class="oref">ENC-1203</span></td><td data-ar="مقبوضة" data-fr="Encaissé">مقبوضة</td><td style="color:var(--muted)">01/12</td><td class="amt">+2 310,00</td><td><span class="st ok" data-ar="متمّة" data-fr="Terminé">متمّة</span></td></tr>
+              <tr><td><span class="oref">ENC-1202</span></td><td data-ar="انتظار بنكي" data-fr="Attente banque">انتظار بنكي</td><td style="color:var(--muted)">01/12</td><td class="amt">+1 240,00</td><td><span class="st pr" data-ar="قيد" data-fr="En cours">قيد</span></td></tr>
+              <tr><td><span class="oref">ENC-1201</span></td><td data-ar="تعديل" data-fr="Ajustement">تعديل</td><td style="color:var(--muted)">30/11</td><td class="amt">−145,00</td><td><span class="st nt" data-ar="مراجعة" data-fr="Revu">مراجعة</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ═══ WS08 العملاء والدعم ═══ -->
+      <section class="view" id="v-ws08">
+        <div class="wshead fold"><span class="wcode">WS08</span><h1 data-ar="العملاء والدعم" data-fr="CRM & Customer Care">العملاء والدعم</h1><span class="wdesc" data-ar="العملاء + محادثات الدعم — بيانات حية" data-fr="Clients + tickets support — données live">العملاء + محادثات الدعم — بيانات حية</span><span class="wstag live">NATIF</span></div>
+        <section class="people fold">
+          <div class="card person"><span class="av" style="background:#3c58ff">NT</span><div><div class="pn">Nour Trabelsi</div><div class="pm">nour.t@mail.tn</div></div><span class="pv">3 240</span></div>
+          <div class="card person"><span class="av" style="background:#4B25DB">MA</span><div><div class="pn">Mohamed Ali</div><div class="pm">m.ali@mail.tn</div></div><span class="pv">1 180</span></div>
+          <div class="card person"><span class="av" style="background:#0e8f5b">SB</span><div><div class="pn">Sonia Ben Amor</div><div class="pm">s.benamor@mail.tn</div></div><span class="pv">4 760</span></div>
+          <div class="card person"><span class="av" style="background:#b0541e">KG</span><div><div class="pn">Karim Gharbi</div><div class="pm">k.gharbi@mail.tn</div></div><span class="pv">640</span></div>
+          <div class="card person"><span class="av" style="background:#7a22b8">IJ</span><div><div class="pn">Ines Jelassi</div><div class="pm">i.jelassi@mail.tn</div></div><span class="pv">2 020</span></div>
+          <div class="card person"><span class="av" style="background:#0e8f8f">RH</span><div><div class="pn">Rami Haddad</div><div class="pm">r.haddad@mail.tn</div></div><span class="pv">890</span></div>
+        </section>
+        <section class="card panel fold">
+          <div class="phead"><h3 data-ar="محادثات الدعم" data-fr="Tickets support">محادثات الدعم</h3><div class="sub">3 <span data-ar="مفتوحة" data-fr="ouverts">مفتوحة</span></div><div class="grow"></div><span class="src">/assistant-support</span></div>
+          <table>
+            <thead><tr><th data-ar="الموضوع" data-fr="Sujet">الموضوع</th><th data-ar="القناة" data-fr="Canal">القناة</th><th data-ar="الأولوية" data-fr="Priorité">الأولوية</th></tr></thead>
+            <tbody>
+              <tr><td data-ar="طلبية #ZV-2450 — تأخير توصيل" data-fr="Commande #ZV-2450 — retard livraison">طلبية #ZV-2450 — تأخير توصيل</td><td data-ar="واتساب" data-fr="WhatsApp">واتساب</td><td><span class="st pr" data-ar="عالية" data-fr="Haute">عالية</span></td></tr>
+              <tr><td data-ar="سؤال عن الضمان" data-fr="Question garantie">سؤال عن الضمان</td><td data-ar="الموقع" data-fr="Site">الموقع</td><td><span class="st nt" data-ar="عادية" data-fr="Normale">عادية</span></td></tr>
+              <tr><td data-ar="تبديل منتج" data-fr="Échange produit">تبديل منتج</td><td data-ar="واتساب" data-fr="WhatsApp">واتساب</td><td><span class="st nt" data-ar="عادية" data-fr="Normale">عادية</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ═══ WS09 اكتشاف وتوريد (قراءة فقط) ═══ -->
+      <section class="view" id="v-ws09">
+        <div class="wshead fold"><span class="wcode">WS09</span><h1 data-ar="اكتشاف وتوريد — Z Sourcing" data-fr="Discovery & Sourcing — Z Sourcing">اكتشاف وتوريد — Z Sourcing</h1><span class="wdesc" data-ar="نبض التشغيل فقط — المحرك مستقل بحدوده المحفوظة" data-fr="Pouls d'exploitation uniquement — moteur autonome">نبض التشغيل فقط — المحرك مستقل بحدوده المحفوظة</span><span class="wstag ro" data-ar="قراءة فقط" data-fr="LECTURE SEULE">قراءة فقط</span></div>
+        <section class="pulse-row fold">
+          <div class="pcard pc-blue"><div class="pd">OPERATION</div><div class="pt" data-ar="تقييم مورد — MOQ 500" data-fr="Évaluation fournisseur — MOQ 500">تقييم مورد — MOQ 500</div><div class="pv">6</div><span class="pb"><svg class="i"><use href="#i-ur"/></svg></span></div>
+          <div class="pcard pc-teal"><div class="pd">OPERATION</div><div class="pt" data-ar="بحث سوق — إلكترونيات" data-fr="Recherche marché — électronique">بحث سوق — إلكترونيات</div><div class="pmeta">A–E · B</div><span class="pb"><svg class="i"><use href="#i-ur"/></svg></span></div>
+          <div class="pcard pc-black"><div class="pd">OPERATION</div><div class="pt" data-ar="مقارنة عروض — 3 موردون" data-fr="Comparaison offres — 3 fournisseurs">مقارنة عروض — 3 موردون</div><div class="pv">3</div><span class="pb"><svg class="i"><use href="#i-ur"/></svg></span></div>
+          <div class="pcard pc-yellow"><div class="pd">OPERATION</div><div class="pt" data-ar="طلب أخذ عينات" data-fr="Demande d'échantillon">طلب أخذ عينات</div><div class="pmeta">MOQ 200</div><span class="pb"><svg class="i"><use href="#i-ur"/></svg></span></div>
+        </section>
+        <section class="card panel fold">
+          <div class="phead"><h3 data-ar="العمليات الجارية (قراءة)" data-fr="Opérations en cours (lecture)">العمليات الجارية (قراءة)</h3><div class="grow"></div><span class="src">/zsourcing/operations</span></div>
+          <table>
+            <thead><tr><th data-ar="المرجع" data-fr="Référence">المرجع</th><th data-ar="النطاق" data-fr="Périmètre">النطاق</th><th data-ar="الحالة" data-fr="Statut">الحالة</th></tr></thead>
+            <tbody>
+              <tr><td><span class="oref">OP-2261</span></td><td data-ar="A · بحث" data-fr="A · Recherche">A · بحث</td><td><span class="st pr" data-ar="جارية" data-fr="En cours">جارية</span></td></tr>
+              <tr><td><span class="oref">OP-2260</span></td><td data-ar="B · تقييم" data-fr="B · Évaluation">B · تقييم</td><td><span class="st ok" data-ar="متمّة" data-fr="Terminé">متمّة</span></td></tr>
+              <tr><td><span class="oref">OP-2259</span></td><td data-ar="C · مقارنة" data-fr="C · Comparaison">C · مقارنة</td><td><span class="st pr" data-ar="جارية" data-fr="En cours">جارية</span></td></tr>
+              <tr><td><span class="oref">OP-2258</span></td><td data-ar="E · عينات" data-fr="E · Échantillons">E · عينات</td><td><span class="st nt" data-ar="انتظار" data-fr="Attente">انتظار</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="znote fold" style="border-radius:var(--r)">
+          <div class="zt" data-ar="حدود المالك المحفوظة — Z Sourcing" data-fr="Limites du propriétaire — Z Sourcing">حدود المالك المحفوظة — Z Sourcing</div>
+          <div class="zb" data-ar="هذه المساحة تعرض نبض التشغيل من الendpoint الرسمي فقط. المحرك مستقل: لا دمج مع Purchasing أو Z Lens، لا نقل محرك، لا تعديل منطق البحث/التقييم/MOQ — كل ذلك يحتاج قراراً ومراجعة مستقلة." data-fr="Cette surface affiche le pouls via l'endpoint officiel. Le moteur reste autonome : aucune fusion avec Purchasing ou Z Lens, aucun transfert, aucun changement de logique de recherche/évaluation/MOQ.">هذه المساحة تعرض نبض التشغيل من الendpoint الرسمي فقط. المحرك مستقل: لا دمج مع Purchasing أو Z Lens، لا نقل محرك، لا تعديل منطق البحث/التقييم/MOQ — كل ذلك يحتاج قراراً ومراجعة مستقلة.</div>
+        </div>
+      </section>
+
+      <!-- ═══ WS10 المحتوى ═══ -->
+      <section class="view" id="v-ws10">
+        <div class="wshead fold"><span class="wcode">WS10</span><h1 data-ar="المحتوى والاجتماعي" data-fr="Content & Social Commerce">المحتوى والاجتماعي</h1><span class="wdesc" data-ar="المنشورات والقصص — بيانات حية" data-fr="Publications et stories — données live">المنشورات والقصص — بيانات حية</span><span class="wstag live">NATIF</span></div>
+        <section class="card panel fold">
+          <div class="phead"><h3 data-ar="المنشورات" data-fr="Publications">المنشورات</h3><div class="grow"></div><span class="src">/publications</span><span class="more" data-ar="جدولة" data-fr="Programmer">جدولة</span></div>
+          <table>
+            <thead><tr><th data-ar="العنوان" data-fr="Titre">العنوان</th><th data-ar="القناة" data-fr="Canal">القناة</th><th data-ar="الحالة" data-fr="Statut">الحالة</th></tr></thead>
+            <tbody>
+              <tr><td data-ar="عرض الأسبوع — إلكترونيات" data-fr="Offre de la semaine — électronique">عرض الأسبوع — إلكترونيات</td><td data-ar="إنستغرام" data-fr="Instagram">إنستغرام</td><td><span class="st ok" data-ar="نُشر" data-fr="Publié">نُشر</span></td></tr>
+              <tr><td data-ar="وصل حديثاً — قصص" data-fr="Arrivages — stories">وصل حديثاً — قصص</td><td data-ar="فيسبوك" data-fr="Facebook">فيسبوك</td><td><span class="st pr" data-ar="مجدول" data-fr="Programmé">مجدول</span></td></tr>
+              <tr><td data-ar="مقال المجلة — دليل الاختيار" data-fr="Article magazine — guide d'achat">مقال المجلة — دليل الاختيار</td><td data-ar="الموقع" data-fr="Site">الموقع</td><td><span class="st nt" data-ar="مسوّدة" data-fr="Brouillon">مسوّدة</span></td></tr>
+              <tr><td data-ar="كاروسيل وصل حديثاً" data-fr="Carrousel arrivages">كاروسيل وصل حديثاً</td><td data-ar="إنستغرام" data-fr="Instagram">إنستغرام</td><td><span class="st ok" data-ar="نُشر" data-fr="Publié">نُشر</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card panel fold">
+          <div class="phead"><h3 data-ar="القصص — شاشة العرض" data-fr="Stories — showcase">القصص — شاشة العرض</h3><div class="grow"></div><span class="src">/stories-showcase</span></div>
+          <div class="greyed" style="padding-top:12px">
+            <div class="g">STORY 01</div><div class="g">STORY 02</div><div class="g">STORY 03</div><div class="g">STORY 04</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ═══ WS04 الكتالوغ (WEB) ═══ -->
+      <section class="view" id="v-ws04">
+        <div class="wshead fold"><span class="wcode">WS04</span><h1 data-ar="الكتالوغ" data-fr="Catalogue">الكتالوغ</h1><span class="wdesc" data-ar="المنتجات، الأصناف، الماركات" data-fr="Produits, catégories, marques">المنتجات، الأصناف، الماركات</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-box"/></svg></div>
+          <h4 data-ar="تُدار من كونسول الويب في هذه النسخة" data-fr="Gérée depuis la console web dans cette version">تُدار من كونسول الويب في هذه النسخة</h4>
+          <p data-ar="شاشة الكتالوغ كاملة موجودة في كونسول الويب (/admin) بنفس البيانات والصلاحيات. الكوابل الناتيف لهذه المساحة مبرمج على مراحل بالاعتماد — ما فماش بيانات وهمية هنا." data-fr="L'écran catalogue complet vit dans la console web (/admin) avec les mêmes données et permissions. Le câblage natif est planifié par étapes validées — aucune donnée fictive ici.">شاشة الكتالوغ كاملة موجودة في كونسول الويب (/admin) بنفس البيانات والصلاحيات. الكوابل الناتيف لهذه المساحة مبرمج على مراحل بالاعتماد — ما فماش بيانات وهمية هنا.</p>
+          <div class="btnrow"><button class="btn btn-p" data-ar="فتح كونسول الويب" data-fr="Ouvrir la console web">فتح كونسول الويب</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">PRODUITS</div><div class="g">CATÉGORIES</div><div class="g">MARQUES</div><div class="g">VARIANTS</div></div>
+      </section>
+
+      <!-- ═══ WS05 المخزون (WEB) ═══ -->
+      <section class="view" id="v-ws05">
+        <div class="wshead fold"><span class="wcode">WS05</span><h1 data-ar="المخزون" data-fr="Inventory">المخزون</h1><span class="wdesc" data-ar="الأسطر، الحركات، الجرد" data-fr="Lignes, mouvements, stocktakes">الأسطر، الحركات، الجرد</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-stock"/></svg></div>
+          <h4 data-ar="تُدار من كونسول الويب في هذه النسخة" data-fr="Gérée depuis la console web dans cette version">تُدار من كونسول الويب في هذه النسخة</h4>
+          <p data-ar="المخزون والحركات والجرد تُدار من /admin — نفس الصلاحيات (inventory:read/create). الكوابل الناتيف على مراحل بالاعتماد." data-fr="Stock, mouvements et inventaires gérés depuis /admin — mêmes permissions (inventory:read/create). Câblage natif par étapes validées.">المخزون والحركات والجرد تُدار من /admin — نفس الصلاحيات (inventory:read/create). الكوابل الناتيف على مراحل بالاعتماد.</p>
+          <div class="btnrow"><button class="btn btn-p" data-ar="فتح كونسول الويب" data-fr="Ouvrir la console web">فتح كونسول الويب</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">LIGNES</div><div class="g">MOUVEMENTS</div><div class="g">STOCKTAKES</div><div class="g">ALERTES</div></div>
+      </section>
+
+      <!-- ═══ WS06 المشتريات (WEB) ═══ -->
+      <section class="view" id="v-ws06">
+        <div class="wshead fold"><span class="wcode">WS06</span><h1 data-ar="المشتريات" data-fr="Purchasing">المشتريات</h1><span class="wdesc" data-ar="الأوامر، الاستقبالات، مشتريات AYWEBS" data-fr="Commandes, réceptions, achats AYWEBS">الأوامر، الاستقبالات، مشتريات AYWEBS</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-bag"/></svg></div>
+          <h4 data-ar="تُدار من كونسول الويب في هذه النسخة" data-fr="Gérée depuis la console web dans cette version">تُدار من كونسول الويب في هذه النسخة</h4>
+          <p data-ar="المشتريات ونظام AYWEBS مستقلان — واجهة Workspace وسيط تشغيل ومتابعة، ماشي بديل. الكوابل الناتيف على مراحل بالاعتماد." data-fr="Purchasing et AYWEBS restent autonomes — l'espace Workspace est un moyen de suivi, pas un remplacement. Câblage natif par étapes validées.">المشتريات ونظام AYWEBS مستقلان — واجهة Workspace وسيط تشغيل ومتابعة، ماشي بديل. الكوابل الناتيف على مراحل بالاعتماد.</p>
+          <div class="btnrow"><button class="btn btn-p" data-ar="فتح كونسول الويب" data-fr="Ouvrir la console web">فتح كونسول الويب</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">COMMANDES</div><div class="g">RÉCEPTIONS</div><div class="g">AYWEBS</div><div class="g">FOURNISSEURS</div></div>
+      </section>
+
+      <!-- ═══ WS07 اللوجستيك (WEB) ═══ -->
+      <section class="view" id="v-ws07">
+        <div class="wshead fold"><span class="wcode">WS07</span><h1 data-ar="اللوجستيك والشحن" data-fr="Logistics & Shipping">اللوجستيك والشحن</h1><span class="wdesc" data-ar="الشحنات ووصول البيانات" data-fr="Expéditions et ingestion arrivages">الشحنات ووصول البيانات</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-truck"/></svg></div>
+          <h4 data-ar="تُدار من كونسول الويب في هذه النسخة" data-fr="Gérée depuis la console web dans cette version">تُدار من كونسول الويب في هذه النسخة</h4>
+          <p data-ar="الشحنات وتتبع الوصول تُدار من /admin (Logistics + arrival-ingestion). الكوابل الناتيف على مراحل بالاعتماد." data-fr="Expéditions et suivi gérés depuis /admin (Logistics + arrival-ingestion). Câblage natif par étapes validées.">الشحنات وتتبع الوصول تُدار من /admin (Logistics + arrival-ingestion). الكوابل الناتيف على مراحل بالاعتماد.</p>
+          <div class="btnrow"><button class="btn btn-p" data-ar="فتح كونسول الويب" data-fr="Ouvrir la console web">فتح كونسول الويب</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">EXPÉDITIONS</div><div class="g">ARRIVAGES</div><div class="g">TRANSPORTEURS</div><div class="g">LITIGES</div></div>
+      </section>
+
+      <!-- ═══ WS11 التحليلات (WEB) ═══ -->
+      <section class="view" id="v-ws11">
+        <div class="wshead fold"><span class="wcode">WS11</span><h1 data-ar="التحليلات والذكاء" data-fr="Analytics & Intelligence">التحليلات والذكاء</h1><span class="wdesc" data-ar="صلاحية Super Admin — تُدار من الويب" data-fr="Permission Super Admin — gérée depuis le web">صلاحية Super Admin — تُدار من الويب</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-chart"/></svg></div>
+          <h4 data-ar="مساحة حصرية للمالك — تُدار من كونسول الويب" data-fr="Espace réservé au propriétaire — console web">مساحة حصرية للمالك — تُدار من كونسول الويب</h4>
+          <p data-ar="التحليلات والذكاء (intelligence + assistant) بصلاحية SUPER_ADMIN. من حساب تشغيل ADMIN تشوف الحالة الصادقة هنا، والشاشة الكاملة في الويب بحساب المالك." data-fr="Analytics et intelligence (SUPER_ADMIN). Depuis un compte ADMIN, l'état honnête s'affiche ici ; l'écran complet vit dans la console web du propriétaire.">التحليلات والذكاء (intelligence + assistant) بصلاحية SUPER_ADMIN. من حساب تشغيل ADMIN تشوف الحالة الصادقة هنا، والشاشة الكاملة في الويب بحساب المالك.</p>
+          <div class="btnrow"><button class="btn btn-black" data-ar="فتح بحساب المالك (ويب)" data-fr="Ouvrir en propriétaire (web)">فتح بحساب المالك (ويب)</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">INTELLIGENCE</div><div class="g">ASSISTANT</div><div class="g">RAPPORTS</div><div class="g">TENDANCES</div></div>
+      </section>
+
+      <!-- ═══ WS12 عمليات المنصة (WEB) ═══ -->
+      <section class="view" id="v-ws12">
+        <div class="wshead fold"><span class="wcode">WS12</span><h1 data-ar="عمليات المنصة" data-fr="Platform Operations">عمليات المنصة</h1><span class="wdesc" data-ar="المستخدمون، الصلاحيات، الأحداث — حسّاسة" data-fr="Utilisateurs, permissions, événements — sensibles">المستخدمون، الصلاحيات، الأحداث — حسّاسة</span><span class="wstag web">WEB</span></div>
+        <section class="card panel webcard fold">
+          <div class="wic"><svg class="i"><use href="#i-shield"/></svg></div>
+          <h4 data-ar="الحسّاس — تُدار من كونسول الويب بصلاحية المالك" data-fr="Sensible — gérée depuis la console web (propriétaire)">الحسّاس — تُدار من كونسول الويب بصلاحية المالك</h4>
+          <p data-ar="إدارة المستخدمين والصلاحيات والأحداث (users, erp-permissions, audit) صلاحيتها SUPER_ADMIN أو settings:write. من حساب تشغيل: حالة صادقة + إحصائيات للقراءة فقط في المستقبل." data-fr="Gestion des utilisateurs, permissions et événements (SUPER_ADMIN / settings:write). Depuis un compte d'exploitation : état honnête + lecture seule à venir.">إدارة المستخدمين والصلاحيات والأحداث (users, erp-permissions, audit) صلاحيتها SUPER_ADMIN أو settings:write. من حساب تشغيل: حالة صادقة + إحصائيات للقراءة فقط في المستقبل.</p>
+          <div class="btnrow"><button class="btn btn-black" data-ar="فتح بحساب المالك (ويب)" data-fr="Ouvrir en propriétaire (web)">فتح بحساب المالك (ويب)</button><button class="btn btn-g" data-ar="الرجوع للمركز" data-fr="Retour au Command">الرجوع للمركز</button></div>
+        </section>
+        <div class="greyed fold"><div class="g">UTILISATEURS</div><div class="g">PERMISSIONS</div><div class="g">AUDIT</div><div class="g">ENVIRONNEMENT</div></div>
+      </section>
+
+    </main>
+
+    <!-- ═══ العمود الجانبي ═══ -->
+    <aside class="side">
+      <div class="panel profile">
+        <div class="pav">WD</div>
+        <div class="pn">Workspace démo</div>
+        <div class="pr" data-ar="حساب تشغيل · دور ADMIN" data-fr="Compte d'exploitation · rôle ADMIN">حساب تشغيل · دور ADMIN</div>
+        <div class="pacts">
+          <span class="cbtn" title="Actualiser"><svg class="i"><use href="#i-refresh"/></svg></span>
+          <span class="cbtn" title="Notifications"><svg class="i"><use href="#i-bell"/></svg></span>
+          <span class="cbtn" title="Messages"><svg class="i"><use href="#i-mail"/></svg></span>
+          <span class="cbtn" title="Paramètres"><svg class="i"><use href="#i-gear"/></svg></span>
+          <span class="cbtn" id="sideLock" title="قفل" role="button" tabindex="0"><svg class="i"><use href="#i-power"/></svg></span>
+        </div>
+      </div>
+
+      <div class="panel health">
+        <span class="hdot"></span>
+        <div><div class="h1" data-ar="النظام يعمل" data-fr="Système opérationnel">النظام يعمل</div>
+        <div class="h2" data-ar="الخدمة الحية · زمن الاستجابة 240ms" data-fr="Service live · latence 240 ms">الخدمة الحية · زمن الاستجابة 240ms</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3 data-ar="الحركات الأخيرة" data-fr="Mouvements récents">الحركات الأخيرة</h3><div class="grow"></div><span class="cbtn" style="width:30px;height:30px"><svg class="i"><use href="#i-ur"/></svg></span></div>
+        <div class="act"><span class="av" style="background:#2f7bff">NT</span><div><div class="an">Nour Trabelsi</div><div class="at" data-ar="طلبية #ZV-2451" data-fr="Commande #ZV-2451">طلبية #ZV-2451</div></div><span class="av2 pos">+1 240</span></div>
+        <div class="act"><span class="av" style="background:#0e8f5b">SB</span><div><div class="an">Sonia Ben Amor</div><div class="at" data-ar="طلبية #ZV-2449" data-fr="Commande #ZV-2449">طلبية #ZV-2449</div></div><span class="av2 pos">+2 980</span></div>
+        <div class="act"><span class="av" style="background:#b0541e">KG</span><div><div class="an">Karim Gharbi</div><div class="at" data-ar="رفض #ZV-2448" data-fr="Refus #ZV-2448">رفض #ZV-2448</div></div><span class="av2 neg">145</span></div>
+        <div class="act"><span class="av" style="background:#7a22b8">IJ</span><div><div class="an">Ines Jelassi</div><div class="at" data-ar="مسوّدة #ZV-2447" data-fr="Brouillon #ZV-2447">مسوّدة #ZV-2447</div></div><span class="av2 neg">—</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3 data-ar="معلومات تفصيلية" data-fr="Informations détaillées">معلومات تفصيلية</h3><div class="grow"></div><span class="cbtn" style="width:30px;height:30px"><svg class="i"><use href="#i-edit"/></svg></span></div>
+        <div class="irow"><span class="ii"><svg class="i"><use href="#i-building"/></svg></span><div><div class="il" data-ar="المساحة" data-fr="Espace">المساحة</div><div class="iv">WS01 · Command</div></div></div>
+        <div class="irow"><span class="ii"><svg class="i"><use href="#i-hash"/></svg></span><div><div class="il" data-ar="البنية" data-fr="Build">البنية</div><div class="iv">6e9ba06</div></div></div>
+        <div class="irow"><span class="ii"><svg class="i"><use href="#i-shield"/></svg></span><div><div class="il" data-ar="الصلاحيات" data-fr="Permissions">الصلاحيات</div><div class="iv">commerce:read …</div></div></div>
+      </div>
+
+
+      <div class="panel">
+        <div class="ph"><h3 data-ar="الاختصارات" data-fr="Raccourcis">الاختصارات</h3></div>
+        <div class="kbd-list">
+          <div class="krow"><span data-ar="بحث عام" data-fr="Recherche">بحث عام</span><kbd>Ctrl K</kbd></div>
+          <div class="krow"><span data-ar="مركز القيادة" data-fr="Command Center">مركز القيادة</span><kbd>Alt+1</kbd></div>
+          <div class="krow"><span data-ar="التجارة → المحتوى" data-fr="Commerce → Content">التجارة → المحتوى</span><kbd>Alt+2…0</kbd></div>
+          <div class="krow"><span data-ar="التحليلات" data-fr="Analytics">التحليلات</span><kbd>Alt+Q</kbd></div>
+          <div class="krow"><span data-ar="المنصة" data-fr="Plateforme">المنصة</span><kbd>Alt+P</kbd></div>
+          <div class="krow"><span data-ar="المساحة السابقة/التالية" data-fr="Espace préc./suiv.">المساحة السابقة/التالية</span><kbd>← →</kbd></div>
+          <div class="krow"><span data-ar="قفل الجلسة" data-fr="Verrouiller">قفل الجلسة</span><kbd>Alt+L</kbd></div>
+          <div class="krow"><span data-ar="اللغة" data-fr="Langue">اللغة</span><kbd>Alt+D</kbd></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h3 data-ar="الحالات الصادقة — عقد الواجهة" data-fr="États honnêtes — contrat">الحالات الصادقة — عقد الواجهة</h3></div>
+        <div class="state-row"><span class="sd load"><svg class="i"><use href="#i-spin"/></svg></span><span data-ar="تحميل — بلا تزييف" data-fr="Chargement — sans fard">تحميل — بلا تزييف</span></div>
+        <div class="state-row"><span class="sd empty"><svg class="i"><use href="#i-empty"/></svg></span><span data-ar="فارغة — نص واضح" data-fr="Vide — texte clair">فارغة — نص واضح</span></div>
+        <div class="state-row"><span class="sd err"><svg class="i"><use href="#i-x"/></svg></span><span data-ar="خطأ — رقم HTTP وسبب" data-fr="Erreur — code HTTP et cause">خطأ — رقم HTTP وسبب</span></div>
+        <div class="state-row"><span class="sd suc"><svg class="i"><use href="#i-check"/></svg></span><span data-ar="نجاح — البيانات الحية" data-fr="Succès — données live">نجاح — البيانات الحية</span></div>
+      </div>
+
+      <div class="panel note">
+        <div class="n1" data-ar="Z Sourcing — قراءة فقط" data-fr="Z Sourcing — lecture seule">Z Sourcing — قراءة فقط</div>
+        <div class="n2" data-ar="المساحة تعرض نبض التشغيل من الendpoint الرسمي. المحرك مستقل: لا دمج، لا نقل، لا تعديل منطق — بحدود المالك المحفوظة." data-fr="La surface affiche le pouls via l'endpoint officiel. Le moteur reste autonome : aucune fusion, aucun transfert, aucun changement de logique.">المساحة تعرض نبض التشغيل من الendpoint الرسمي. المحرك مستقل: لا دمج، لا نقل، لا تعديل منطق — بحدود المالك المحفوظة.</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span class="chipt">design-v4 · 12 مساحة · Glass Pastel (على نمط v3)</span>
+    <span data-ar="نموذج تصميم: الأرقام والأسماء توضيحية للعرض فقط — التنفيذ يربط نفس الendpoints الحية (/api/admin/*) بلا بيانات وهمية، وبلا مساس بالجلسات والأدوار وحدود المالك (لا حذف وظائف · Z Sourcing مستقل · /admin محفوظ)." data-fr="Maquette : chiffres et noms illustratifs — l'implémentation branchera les mêmes endpoints live (/api/admin/*), sans données fictives, sans toucher aux sessions, rôles et limites du propriétaire.">نموذج تصميم: الأرقام والأسماء توضيحية للعرض فقط — التنفيذ يربط نفس الendpoints الحية (/api/admin/*) بلا بيانات وهمية، وبلا مساس بالجلسات والأدوار وحدود المالك (لا حذف وظائف · Z Sourcing مستقل · /admin محفوظ).</span>
+  </div>
+</div>
+</div><!-- /#stage -->
+</div><!-- /#viewport -->
+
+<div id="toast"></div>
+
+<script>
+/* ═══ التنقل: تابات + دوك + طيّات ═══ */
+const ORDER = ['ws01','ws02','ws03','ws04','ws05','ws06','ws07','ws08','ws09','ws10','ws11','ws12'];
+const TITLES = {
+  ws01:'WS01 · ' + (document.documentElement.lang==='ar'?'مركز القيادة':'Command Center'),
+  ws02:'WS02 · ' + 'Commerce', ws03:'WS03 · ' + 'Finance', ws04:'WS04 · ' + 'Catalogue',
+  ws05:'WS05 · ' + 'Inventory', ws06:'WS06 · ' + 'Purchasing', ws07:'WS07 · ' + 'Logistics',
+  ws08:'WS08 · ' + 'CRM', ws09:'WS09 · ' + 'Z Sourcing', ws10:'WS10 · ' + 'Content',
+  ws11:'WS11 · ' + 'Analytics', ws12:'WS12 · ' + 'Platform'
+};
+let current = 'ws01';
+function go(id){
+  if (!document.getElementById('v-'+id)) return;
+  current = id;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const view = document.getElementById('v-'+id);
+  void view.offsetWidth; /* إعادة تشغيل طيّة العناصر */
+  view.classList.add('on');
+  document.querySelectorAll('#tabs .tab, #dock .di').forEach(el => el.classList.toggle('on', el.dataset.go === id));
+  const hh = document.getElementById('homehead'); if (hh) hh.style.display = id === 'ws01' ? '' : 'none';
+  window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => go(el.dataset.go)));
+
+/* ═══ أدوات ═══ */
+const $ = (id) => document.getElementById(id);
+const searchBox = $('searchBox');
+const lockEl = $('lock');
+const appEl = document.getElementById('viewport');
+const isLocked = () => !lockEl.classList.contains('open');
+const isTyping = (t) => !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+const toast = (msg) => {
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600);
+};
+/* يحفظ العناصر الداخلية (مثل <kbd>) عند تغيير النص */
+function setText(el, txt){
+  if (el.children.length) {
+    const n = Array.from(el.childNodes).find(x => x.nodeType === 3);
+    if (n) n.nodeValue = txt; else el.insertBefore(document.createTextNode(txt), el.firstChild);
+  } else el.textContent = txt;
+}
+
+/* ═══ القفل: دخول وخروج بطيّة ═══ */
+function setLocked(v){
+  lockEl.classList.toggle('open', !v);
+  document.documentElement.classList.toggle('locked', v);
+  appEl.inert = v;                       /* ما يتنقلش بالـTab ورا شاشة القفل */
+  if (v) setTimeout(() => $('lockPass').focus(), 80);
+  else if (document.activeElement) document.activeElement.blur();
+}
+function lock(){ setLocked(true); }
+function openApp(){
+  setLocked(false);
+  toast(document.documentElement.lang==='ar'?'أهلا بيك في ZAYROVI Workspace 👋':'Bienvenue dans ZAYROVI Workspace 👋');
+  go('ws01');
+}
+$('openBtn').addEventListener('click', openApp);
+$('lockBtn').addEventListener('click', lock);
+$('sideLock').addEventListener('click', lock);
+lockEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') openApp(); });
+setLocked(true);
+
+/* ═══ الاختصارات (لوحة المفاتيح) ═══ */
+function shortcutKey(e){
+  const d = /^Digit(\d)$/.exec(e.code);          /* أرقام: نفس الزر في QWERTY وAZERTY */
+  if (d) return d[1];
+  if (/^[a-z]$/i.test(e.key)) return e.key.toLowerCase();
+  const c = /^Key([A-Z])$/.exec(e.code);         /* ماك: Option يغيّر الحرف */
+  return c ? c[1].toLowerCase() : '';
+}
+const ALT_MAP = {'1':'ws01','2':'ws02','3':'ws03','4':'ws04','5':'ws05','6':'ws06','7':'ws07','8':'ws08','9':'ws09','0':'ws10','q':'ws11','p':'ws12'};
+document.addEventListener('keydown', (e) => {
+  if (isLocked()) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); searchBox.focus(); searchBox.select(); return; }
+  if (e.altKey && !mod) {                          /* AltGr = Ctrl+Alt → مستثنى */
+    const k = shortcutKey(e);
+    if (ALT_MAP[k]) { e.preventDefault(); go(ALT_MAP[k]); toast(TITLES[ALT_MAP[k]]); return; }
+    if (k === 'l') { e.preventDefault(); lock(); return; }
+    if (k === 'd') { e.preventDefault(); $('langBtn').click(); return; }
+  }
+  if (isTyping(e.target)) { if (e.key === 'Escape') e.target.blur(); return; }   /* ما نسرقوش الأسهم من حقل الكتابة */
+  if (!mod && !e.altKey && !e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const rtl = document.documentElement.dir === 'rtl';
+    const fwd = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight');
+    const i = ORDER.indexOf(current);
+    const next = ORDER[(i + (fwd ? 1 : ORDER.length - 1)) % ORDER.length];
+    go(next); toast(TITLES[next]);
+    return;
+  }
+  if (e.key === 'Escape') go('ws01');
+});
+
+/* ═══ إمكانية الوصول بالكيبورد + تفاصيل الحاسوب ═══ */
+document.querySelectorAll('[data-go], #sideLock').forEach(el => {
+  if (!el.hasAttribute('tabindex')) el.tabIndex = 0; el.setAttribute('role', 'button');
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+});
+if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+  document.querySelectorAll('kbd').forEach(k => { if (k.textContent.trim() === 'Ctrl K') k.textContent = '⌘ K'; });
+}
+
+/* ═══ اللغة: عربي RTL ⇄ فرنسي LTR ═══ */
+const btn = $('langBtn');
+btn.addEventListener('click', () => {
+  const ar = document.documentElement.lang === 'ar';
+  document.documentElement.lang = ar ? 'fr' : 'ar';
+  document.documentElement.dir = ar ? 'ltr' : 'rtl';
+  btn.textContent = ar ? 'AR' : 'FR';
+  document.querySelectorAll('[data-ar]').forEach(el => setText(el, ar ? el.getAttribute('data-fr') : el.getAttribute('data-ar')));
+  document.querySelectorAll('[data-ar-ph]').forEach(el => { el.placeholder = ar ? el.getAttribute('data-fr-ph') : el.getAttribute('data-ar-ph'); });
+  TITLES.ws01 = 'WS01 · ' + (ar ? 'Command Center' : 'مركز القيادة');
+  go(current);
+  fit();
+});
+
+/* ═══ عرض حاسوب: تخطيط ثابت 1440px يتصغّر ليناسب الشاشة (نفس نموذج v3) ═══ */
+const DESKTOP_W = 1440;
+const vp = document.getElementById('viewport');
+const stage = document.getElementById('stage');
+function fit() {
+  const w = document.documentElement.clientWidth || window.innerWidth;
+  const s = Math.min(1, w / DESKTOP_W);
+  stage.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+  stage.style.left = s < 1 ? '0px' : Math.max(0, (w - DESKTOP_W) / 2) + 'px';
+  vp.style.height = Math.ceil(stage.offsetHeight * s) + 'px';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', fit);
+window.addEventListener('load', fit);
+if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+fit();
+</script>
+</body>
+</html>
