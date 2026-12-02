@@ -27,8 +27,13 @@ jobs:
       - name: Provision demo account (pure Node — no install)
         env:
           OWNER_PROVISION_BASE_URL: https://ayrovi-beta1-moo8.onrender.com
-          OWNER_EMAIL: admin@zayrovi.com
-          OWNER_PASSWORD: 'ZayroviBeta2026!'
+          # بيانات المالك الحي: أولاً سكرتات المستودع (OWNER_EMAIL / OWNER_PASSWORD
+          # — يضبطهما المالك في Settings → Secrets → Actions)، وإلا fallback بيتا
+          # (02/12: شهادة annotation «دخول المالك http=401» أثبتت أن بيانات
+          # admin@zayrovi.com هي fixture اختبار — الحساب الحي هو صاحب الإيميل
+          # الظاهر في لوحة المستخدمين).
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL || 'iscof840@gmail.com' }}
+          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD || 'ZayroviBeta2026!' }}
           DEMO_NAME: Workspace
           DEMO_EMAIL: workspace@zayrovi.com
           DEMO_PASSWORD: '54255849@####'
