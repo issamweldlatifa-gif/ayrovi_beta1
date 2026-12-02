@@ -188,6 +188,9 @@ const Console: React.FC<{identity: string; onLogout: () => void}> = ({identity, 
     return {status: response.status, payload};
   }, []);
 
+  // Contrat serveur revérifié de bout en bout le 02/12 (login → rotation CSRF
+  // → POST /users = 201 ; jeton périmé = message honnête) — ces couches
+  // soignent uniquement la couche APK.
   // Couches de résilience (retours propriétaire 02/12 : « Requête refusée » sans
   // explication à la création d'un compte) :
   //  • jeton CSRF périmé (le serveur le fait tourner à chaque /auth/me) → on

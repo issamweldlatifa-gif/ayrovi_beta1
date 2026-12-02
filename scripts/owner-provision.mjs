@@ -15,6 +15,9 @@
  * aucune donnée sensible n'est imprimée : le journal ne montre que les
  * décisions [owner-provision] et les codes HTTP.
  *
+ * Retour 02/12 : GitHub a écarté les événements push de 13:26+ (aucun run
+ * créé sur trois commits consécutifs) — cette touche documentée relance
+ * l'événement avec tout le contenu correctif depuis 2103750.
  * Sortie : 0 succès (créé ou déjà existant + vérification par login réel),
  * 1 échec. Idempotent : un compte déjà existant (409) n'est pas une erreur.
  */

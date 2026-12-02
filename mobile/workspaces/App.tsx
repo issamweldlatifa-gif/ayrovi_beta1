@@ -39,6 +39,8 @@ import lockWallpaper from './src/assets/lock.jpg';
  * (surface « workspaces » → premier compte ADMIN actif, prérogatives
  * d'administration retirées le 01/12 ; même throttle serveur, erreurs
  * génériques, 2FA gérée sur la même saisie).
+ * Vérification console 02/12 : le serveur authentifie l'email fourni avec la
+ * même session et le même throttle (flux testé de bout en bout côté tests).
  * Robustesse (retour propriétaire 26/11 : « crash » à la connexion) : chaque
  * appel réseau est borné (45 s) et tout échec — réseau, DNS, service froid —
  * passe par fail() avec message lisible ; le bouton ne peut plus rester
