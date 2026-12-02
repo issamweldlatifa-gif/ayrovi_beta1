@@ -65,3 +65,13 @@
 [zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=0 code=ZS_NEXSCOPE_UPSTREAM_CODE http=502
 [zsourcing-live] ✓ ④ الجاهزية تعلن إلغاء المسار القديم كلياً (أمر المالك 28/11) — configured=true legacyApifyDisabled=true
 [zsourcing-live] النتيجة: 2 فشل — العوائق موثّقة أعلاه بصدق
+
+## efc1994 — run 46864360867 — exit=1
+[zsourcing-live] ✗ ① استجابة 200 + منتجات حقيقية — http=502 code=ZS_NEXSCOPE_UPSTREAM_CODE provider=13011 count=0 — Not enough credits. Add credits or subscribe to continue
+[zsourcing-live] ① عينات: 
+[zsourcing-live] ✓ ② البحث بالصورة — نجاح أو سبب حقيقي بأكوادنا — http=502 code=ZS_NEXSCOPE_UPSTREAM_CODE results=0
+[zsourcing-live] ③ تفاصيل: تُختبر عند توفر نتيجة حية من ① — لا تخمين معرّفات.
+[zsourcing-live] ✗ ⑤ بحث غير صيني يمر كما هو — بلا ترجمة بلا AI (تصحيح المالك) — http=502 zh= queryIsChinese=undefined
+[zsourcing-live] ⑤ سلوك المزوّد مع الفرنسية (بيانات لا حكم): count=0 code=ZS_NEXSCOPE_UPSTREAM_CODE provider=13011 http=502
+[zsourcing-live] ✓ ④ الجاهزية تعلن إلغاء المسار القديم كلياً (أمر المالك 28/11) — configured=true legacyApifyDisabled=true
+[zsourcing-live] النتيجة: 2 فشل — العوائق موثّقة أعلاه بصدق
