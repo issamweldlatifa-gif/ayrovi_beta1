@@ -39,6 +39,8 @@ import '../styles/workspaces-skin.css';
 // aucune règle, route, API, session ou logique n'est touchée.
 import '../styles/admin-v5-skin.css';
 import WorkspacesLockLogin from './WorkspacesLockLogin';
+// Phase 3 — shell v6 G01 (bibliothèque de tuiles approuvée) ; interrupteur de session réversible.
+import { G01V6Shell } from './v6/G01V6Shell';
 import { OfficeIcon } from '../design/admin/OfficeIcon';
 import { OfficeListToolbar } from '../design/admin/OfficeListToolbar';
 import { OfficeViewSwitch } from '../design/admin/OfficeViewSwitch';
@@ -1149,5 +1151,28 @@ export const AdminApp:React.FC=()=>{
   if(loading)return <div className="admin-boot"><img src="/media/logo-zayrovi-loading.svg?v=9.0" alt="" className="ay-boot-mark" style={{width:52,height:52,objectFit:'contain'}} /><span/></div>;
   if(!user)return <WorkspacesLockLogin onAuthenticated={setUser}/>;
   // Un seul provider pour tout le back office : contexte, navigation et descripteurs partagés.
-  return <BackOfficeProvider><AdminShell user={user} onLogout={async()=>{await logout();setUser(null);}}/></BackOfficeProvider>;
+  return <BackOfficeProvider><AdminShellV6Toggle user={user} onLogout={async()=>{await logout();setUser(null);}}/></BackOfficeProvider>;
+};
+
+/**
+ * Phase 3 — G01 v6 : interrupteur de session (aucune route, aucun endpoint).
+ * OFF par défaut : la console actuelle telle quelle. ON : le shell v6 G01 vivant
+ * (v6/G01V6Shell) superpose l'écran ; en sortie on rend le shell actuel à
+ * l'identique. Réversible et invisible pour les autres comptes tant qu'ils
+ * n'activent pas l'aperçu.
+ */
+const V6_FLAG='zayrovi.v6.preview';
+const AdminShellV6Toggle:React.FC<{user:UserIdentity,onLogout:()=>void}>=({user,onLogout})=>{
+  const[v6,setV6]=useState<boolean>(()=>{try{return window.sessionStorage.getItem(V6_FLAG)==='1';}catch{return false;}});
+  if(v6)return <G01V6Shell userLabel={user.name||'ZAYROVI Admin'} onExit={()=>{try{window.sessionStorage.removeItem(V6_FLAG);}catch{/* noop */}setV6(false);}}/>;
+  return (
+    <>
+      <AdminShell user={user} onLogout={onLogout}/>
+      <button
+        onClick={()=>{try{window.sessionStorage.setItem(V6_FLAG,'1');}catch{/* noop */}setV6(true);}}
+        title="Master Workspace v6 — aperçu G01 (réversible, session only)"
+        style={{position:'fixed',bottom:14,insetInlineStart:14,zIndex:60,background:'#0b0b0d',color:'#f2e83c',borderRadius:12,padding:'7px 12px',fontSize:11,fontWeight:800,letterSpacing:'.04em',boxShadow:'0 10px 26px rgba(18,24,38,.30)'}}
+      >v6 ▸</button>
+    </>
+  );
 };
