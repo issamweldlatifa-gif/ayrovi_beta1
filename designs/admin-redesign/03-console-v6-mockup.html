@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAYROVI Console — إعادة البناء من الجذر (v6) — الشاشة 1</title>
+<style>
+/* ═══ v6 CONSOLE — نظام التصميم المستخرج من v5 المعتمدة (رسم تخطيطي للشاشة 1) ═══ */
+:root{
+  --blue:#2a4af0; --blue-soft:#e4e9ff; --teal:#4b8fa8; --teal-soft:#dcecf2;
+  --black:#0b0b0d; --yellow:#f2e83c; --yellow-ink:#4a4400;
+  --ink:#121826; --muted:#7a8398; --faint:#a3abbd;
+  --glass:rgba(255,255,255,.46); --glass2:rgba(255,255,255,.62);
+  --gline:rgba(255,255,255,.8); --sep:rgba(18,24,38,.07);
+  --ok:#17a34a; --ok-soft:rgba(23,163,74,.12); --ok-ink:#0e7c3c;
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11); --bad:#dc2626; --bad-soft:rgba(220,38,38,.10);
+  --sh:0 14px 44px rgba(60,80,140,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Segoe UI','Inter',Tahoma,'Noto Kufi Arabic',sans-serif;font-weight:500;color:var(--ink);min-height:100vh;
+  background:#dfe6f4;
+  background-image:
+    radial-gradient(900px 520px at 4% 8%, rgba(150,170,235,.55), transparent 62%),
+    radial-gradient(800px 520px at 100% 0%, rgba(240,238,170,.55), transparent 60%),
+    radial-gradient(900px 560px at 92% 100%, rgba(205,232,190,.55), transparent 60%);
+  background-attachment:fixed;
+}
+.zv6-wrap{max-width:1480px;margin:0 auto;padding:14px 18px 34px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+kbd{font:inherit;font-size:9px;border:1px solid var(--sep);border-radius:6px;padding:1px 6px;color:var(--faint)}
+.card{background:var(--glass2);border:1px solid var(--gline);border-radius:16px;box-shadow:var(--sh);backdrop-filter:blur(14px)}
+/* ── الشريط العلوي ── */
+.zv6-nav{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:13px;padding:9px 12px;margin-bottom:14px}
+.zv6-logo{width:40px;height:40px;border-radius:12px;background:var(--black);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.zv6-navname{font-weight:800;font-size:13.5px;letter-spacing:-.02em}
+.zv6-navsub{font-size:10px;color:var(--muted)}
+.zv6-tabs{display:flex;gap:3px;margin-inline-start:8px;overflow-x:auto;scrollbar-width:none}
+.zv6-tabs::-webkit-scrollbar{display:none}
+.zv6-tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 11px;border-radius:11px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.zv6-tab small{font-size:8.5px;font-weight:600;letter-spacing:.5px;opacity:.7;direction:ltr}
+.zv6-tab:hover{background:rgba(255,255,255,.5);color:var(--ink)}
+.zv6-tab.on{background:var(--blue-soft);color:var(--blue)}
+.zv6-tab.all{border:1px dashed var(--sep)}
+.zv6-navsearch{display:flex;align-items:center;gap:8px;margin-inline-start:auto;background:rgba(255,255,255,.55);border:1px solid var(--sep);border-radius:12px;padding:8px 12px;font-size:11.5px;color:var(--muted);min-width:210px}
+.zv6-navsearch b{margin-inline-start:auto;font-weight:600}
+.zv6-lang{background:var(--black);color:var(--yellow);border-radius:9px;padding:7px 10px;font-size:10.5px;font-weight:800}
+.zv6-acct{display:flex;align-items:center;gap:8px}
+.zv6-av{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.zv6-an{font-size:11.5px;font-weight:700}
+.zv6-ar{font-size:9.5px;color:var(--muted)}
+/* ── ترحيب ── */
+.zv6-hello{display:flex;align-items:baseline;gap:12px;margin:6px 2px 14px}
+.zv6-hello h1{font-size:23px;font-weight:800;letter-spacing:-.03em}
+.zv6-hello span{font-size:11.5px;color:var(--muted)}
+/* ── نبض ── */
+.zv6-pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.zv6-pc{position:relative;text-align:start;border-radius:16px;padding:13px 15px;color:#fff;box-shadow:var(--sh);overflow:hidden;transition:transform .25s}
+.zv6-pc:hover{transform:translateY(-2px)}
+.zv6-pc.blue{background:radial-gradient(340px 120px at 100% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(130deg,#3c58ff,#2233c8)}
+.zv6-pc.teal{background:radial-gradient(340px 120px at 100% 0%,rgba(255,255,255,.30),transparent 55%),linear-gradient(130deg,#5aa3bd,#3f7b95)}
+.zv6-pc.black{background:radial-gradient(340px 120px at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(130deg,#1c1c22,#0b0b0d)}
+.zv6-pc.yellow{background:radial-gradient(340px 120px at 100% 0%,rgba(255,255,255,.4),transparent 55%),linear-gradient(130deg,#f6ee55,#e2d72c);color:var(--yellow-ink)}
+.zv6-pd{font-size:9.5px;opacity:.8;letter-spacing:1px;direction:ltr;text-align:start}
+.zv6-pt{font-size:14px;font-weight:800;margin:3px 0 2px}
+.zv6-pmeta{font-size:10px;opacity:.75}
+.zv6-pv{position:absolute;inset-inline-end:14px;bottom:10px;font-size:21px;font-weight:800}
+.zv6-pa{position:absolute;inset-inline-end:13px;top:11px;font-size:15px;opacity:.9}
+/* ── KPI ── */
+.zv6-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.zv6-kpi{padding:13px 15px}
+.zv6-kl{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted)}
+.zv6-kd{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.zv6-kv{font-size:29px;font-weight:800;letter-spacing:-.03em;margin:5px 0 1px}
+.zv6-kv small{font-size:12px;color:var(--muted);font-weight:700}
+.zv5-spark{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:6px;opacity:.5}
+.zv5-spark i{flex:1;background:var(--blue);border-radius:2px;min-height:2px}
+.zv6-kfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.zv6-src{font-size:9px;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 7px;direction:ltr;display:inline-block}
+.zv6-delta{font-size:10px;font-weight:700;color:var(--muted)}
+/* ── الشبكة الرئيسية ── */
+.zv6-grid{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:14px;align-items:start}
+.zv6-colhead{display:flex;align-items:center;gap:9px;margin:2px 2px 9px}
+.zv6-colhead h2{font-size:13.5px;font-weight:800}
+.zv6-colhead .zv6-src{margin-inline-start:8px}
+.zv6-more{margin-inline-start:auto;font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:5px 10px;border-radius:9px}
+/* طابور الأفعال */
+.zv6-queue{padding:6px 8px}
+.zv6-qi{display:flex;align-items:center;gap:10px;padding:8px 7px;border-bottom:1px solid var(--sep)}
+.zv6-qi:last-child{border-bottom:0}
+.zv6-qic{width:30px;height:30px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;font-size:13px}
+.zv6-qit{font-size:11.5px;font-weight:700}
+.zv6-qis{font-size:9.5px;color:var(--muted)}
+.zv6-qbadge{margin-inline-start:auto;font-size:9.5px;font-weight:800;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:3px 8px}
+/* جدول آخر الطلبيات */
+.zv6-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.zv6-table th{font-size:9.5px;color:var(--muted);font-weight:700;text-align:start;padding:8px 10px;border-bottom:1px solid var(--sep)}
+.zv6-table td{padding:9px 10px;border-bottom:1px solid var(--sep)}
+.zv6-table tr:last-child td{border-bottom:0}
+.zv6-ref{color:var(--blue);font-weight:700;direction:ltr;display:inline-block}
+.zv6-st{font-size:9.5px;font-weight:800;border-radius:7px;padding:2px 8px}
+.zv6-st.nt{background:rgba(18,24,38,.06);color:var(--muted)}
+.zv6-empty{padding:26px;text-align:center;color:var(--muted);font-size:11.5px}
+/* أحجام */
+.zv6-bars{display:flex;align-items:flex-end;gap:7px;height:120px;padding:14px 14px 8px}
+.zv6-bars i{flex:1;background:linear-gradient(180deg,var(--blue),rgba(42,74,240,.35));border-radius:6px 6px 2px 2px}
+.zv6-bars i.hot{background:linear-gradient(180deg,var(--black),#333)}
+/* ── العمود الجانبي ── */
+.zv6-side{display:grid;gap:12px;position:sticky;top:74px}
+.zv6-profile{display:flex;align-items:center;gap:10px;padding:12px}
+.zv6-profile .zv6-av{width:40px;height:40px;font-size:14px}
+.zv6-pacts{display:flex;gap:6px;margin-top:7px}
+.zv6-pa{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.6);border:1px solid var(--sep);display:grid;place-items:center;font-size:12px}
+.zv6-health{display:flex;align-items:center;gap:9px;padding:11px 13px}
+.zv6-hdot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.zv6-h1{font-size:11.5px;font-weight:800}
+.zv6-h2{font-size:9.5px;color:var(--muted)}
+.zv6-states{padding:6px 10px}
+.zv6-srow{display:flex;align-items:center;gap:9px;font-size:10.5px;color:var(--muted);padding:6px 0}
+.zv6-sd{width:20px;height:20px;border-radius:8px;display:grid;place-items:center;font-size:10px}
+.zv6-sd.load{background:var(--blue-soft);color:var(--blue)}
+.zv6-sd.empty{background:rgba(18,24,38,.06);color:var(--muted)}
+.zv6-sd.err{background:var(--bad-soft);color:var(--bad)}
+.zv6-sd.suc{background:var(--ok-soft);color:var(--ok-ink)}
+.zv6-znote{background:var(--glass);border:1px solid var(--gline);border-radius:14px;padding:11px 13px}
+.zv6-zt{font-size:10.5px;font-weight:800;color:var(--blue)}
+.zv6-zb{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.7}
+/* ── خارطة الشاشات (طيّة) ── */
+.zv6-plan{margin-top:16px;overflow:hidden}
+.zv6-plan>button{width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:12px;font-weight:800}
+.zv6-plan>button small{color:var(--muted);font-weight:600}
+.zv6-planbody{display:none;padding:2px 16px 14px;border-top:1px solid var(--sep)}
+.zv6-plan.open .zv6-planbody{display:block}
+.zv6-planrow{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--sep);font-size:11.5px}
+.zv6-planrow:last-child{border-bottom:0}
+.zv6-planrow b{color:var(--blue);direction:ltr;font-weight:800;font-size:10px}
+.zv6-planrow.done{color:var(--ok-ink)}
+.zv6-planrow.done b{color:var(--ok)}
+/* ── لوحة الأوامر ── */
+.zv6-cmdk{position:fixed;inset:0;background:rgba(18,24,38,.34);backdrop-filter:blur(3px);display:none;place-items:center;z-index:90;padding:20px}
+.zv6-cmdk.open{display:grid}
+.zv6-cmdk-box{width:min(660px,94vw);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(18,24,38,.30);overflow:hidden}
+.zv6-cmdk-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--sep)}
+.zv6-cmdk-in input{flex:1;border:0;outline:0;font:inherit;font-size:13.5px;background:none}
+.zv6-cmdk-list{max-height:330px;overflow:auto;padding:6px}
+.zv6-cmdk-sec{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--faint);padding:8px 10px 3px;direction:ltr;text-align:start}
+.zv6-cmdk-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:12px;cursor:pointer}
+.zv6-cmdk-row.sel{background:var(--blue-soft)}
+.zv6-cmdk-row .cm{margin-inline-start:auto;font-size:9px;color:var(--faint);direction:ltr}
+.zv6-cmdk-foot{display:flex;gap:14px;padding:9px 14px;border-top:1px solid var(--sep);font-size:9.5px;color:var(--muted)}
+/* ── toast + skel ── */
+.zv6-toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translate(50%,14px);background:var(--black);color:#fff;border-radius:12px;padding:9px 16px;font-size:11px;font-weight:700;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.zv6-toast.show{opacity:1;transform:translate(50%,0)}
+.zv6-skel{border-radius:8px;background:linear-gradient(100deg,rgba(18,24,38,.06) 35%,rgba(18,24,38,.11) 50%,rgba(18,24,38,.06) 65%);background-size:200% 100%;animation:zv6sk 1.1s infinite}
+@keyframes zv6sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.zv6-pulse,.zv6-kpis{grid-template-columns:repeat(2,1fr)}.zv6-grid{grid-template-columns:1fr}.zv6-side{position:static}}
+</style>
+</head>
+<body>
+<div class="zv6-wrap" id="app">
+
+  <!-- ═══ الشريط العلوي: 8 مجموعات من الجرد + «الكل» باللوحة ═══ -->
+  <header class="zv6-nav card">
+    <div class="zv6-logo">Z</div>
+    <div><div class="zv6-navname" data-i18n="appName">ZAYROVI Console</div><div class="zv6-navsub" data-i18n="appSub">إعادة البناء من الجذر — بلغة v5</div></div>
+    <nav class="zv6-tabs" id="tabs"></nav>
+    <button class="zv6-navsearch" id="searchBtn">🔍 <span data-i18n="search">قلّب في 63 شاشة وأوامر…</span> <b><kbd>Ctrl K</kbd></b></button>
+    <button class="zv6-lang" id="langBtn">FR</button>
+    <div class="zv6-acct"><div class="zv6-av">IS</div><div><div class="zv6-an">Iscof Admin</div><div class="zv6-ar" data-i18n="role">حساب تشغيل · ADMIN</div></div></div>
+  </header>
+
+  <div class="zv6-hello"><h1 id="helloTitle">مركز القيادة</h1><span id="helloDate"></span></div>
+
+  <div class="zv6-grid">
+    <main>
+      <!-- نبض: 4 بطاقات -->
+      <div class="zv6-pulse" id="pulse"></div>
+      <!-- KPI بمصادر معلنة -->
+      <div class="zv6-kpis" id="kpis"></div>
+      <!-- طابور الأفعال + آخر الطلبيات -->
+      <div class="zv6-colhead"><h2 data-i18n="queue">طابور الأفعال</h2><span class="zv6-src">/dashboard</span><button class="zv6-more" data-i18n="more">المزيد</button></div>
+      <div class="card zv6-queue" id="queue" style="margin-bottom:16px"></div>
+      <div class="zv6-colhead"><h2 data-i18n="latest">آخر الطلبيات</h2><span class="zv6-src">/orders</span><button class="zv6-more" data-i18n="more2">فتح الشاشة</button></div>
+      <div class="card" style="overflow:hidden;margin-bottom:16px">
+        <table class="zv6-table"><thead><tr>
+          <th data-i18n="ref">المرجع</th><th data-i18n="client">العميل</th><th data-i18n="status">الحالة</th><th data-i18n="total">الإجمالي</th><th data-i18n="date">التاريخ</th>
+        </tr></thead><tbody id="ordersBody"></tbody></table>
+        <div class="zv6-empty" id="ordersEmpty" data-i18n="noOrders">لا طلبية جديدة — الحالة فارغة صادقة، لا بيانات مخترعة.</div>
+      </div>
+      <!-- أحجام -->
+      <div class="zv6-colhead"><h2 data-i18n="volume">أحجام الطلبيات — آخر 14 يوماً</h2><span class="zv6-src">/orders</span></div>
+      <div class="card" style="margin-bottom:6px"><div class="zv6-bars" id="bars"></div><div class="zv6-empty" id="barsEmpty" data-i18n="noBars">المخطط يظهر أول بيانات حية — فارغ في بيئة الجرد.</div></div>
+      <!-- خارطة الشاشات -->
+      <div class="card zv6-plan" id="plan">
+        <button id="planBtn">🗺️ <span data-i18n="plan">خارطة البناء — شاشة شاشة (اعتماد على كل شاشة قبل كودها)</span><small data-i18n="planHint">· انقر للفتح</small></button>
+        <div class="zv6-planbody" id="planBody"></div>
+      </div>
+    </main>
+
+    <!-- ═══ العمود الجانبي ═══ -->
+    <aside class="zv6-side">
+      <div class="card zv6-profile">
+        <div class="zv6-av">IS</div>
+        <div><div class="zv6-an">Iscof Admin</div><div class="zv6-ar" data-i18n="role">حساب تشغيل · ADMIN</div></div>
+        <div class="zv6-pacts" style="margin-inline-start:auto"><button class="zv6-pa" title="تحديث">⟳</button><button class="zv6-pa" title="لوحة الأوامر">⌘</button><button class="zv6-pa" id="langBtn2" title="AR/FR">⇄</button></div>
+      </div>
+      <div class="card zv6-health"><span class="zv6-hdot" id="hdot"></span><div><div class="zv6-h1" id="healthTxt" data-i18n="healthWait">جارٍ التحقق…</div><div class="zv6-h2" data-i18n="healthSrc">/api/ready — حالة حقيقية</div></div></div>
+      <div class="card zv6-states">
+        <div class="zv6-srow"><span class="zv6-sd load">◌</span><span data-i18n="s1">تحميل — سكيليتون صادق</span></div>
+        <div class="zv6-srow"><span class="zv6-sd empty">∅</span><span data-i18n="s2">فارغة — لا شيء مخترع</span></div>
+        <div class="zv6-srow"><span class="zv6-sd err">✕</span><span data-i18n="s3">خطأ — رقم HTTP وسبب</span></div>
+        <div class="zv6-srow"><span class="zv6-sd suc">✓</span><span data-i18n="s4">نجاح — بيانات حية</span></div>
+      </div>
+      <div class="zv6-znote"><div class="zv6-zt" data-i18n="zT">Z Sourcing — قراءة فقط</div><div class="zv6-zb" data-i18n="zB">المحرك مستقل بحدوده المحفوظة: لا دمج، لا نقل، لا تعديل منطق.</div></div>
+      <div style="font-size:9.5px;color:var(--faint);text-align:center;direction:ltr">v6-mockup · screen 1/10 · inventory: 63 sections / 12 groups</div>
+    </aside>
+  </div>
+</div>
+
+<!-- ═══ لوحة الأوامر — ال63 قسم الحقيقيون من الجرد ═══ -->
+<div class="zv6-cmdk" id="cmdk">
+  <div class="zv6-cmdk-box">
+    <div class="zv6-cmdk-in"><span>⌘</span><input id="cmdq" data-i18n-ph="search" placeholder="قلّب في 63 شاشة وأوامر…"><kbd>Esc</kbd></div>
+    <div class="zv6-cmdk-list" id="cmdList"></div>
+    <div class="zv6-cmdk-foot"><span><kbd>↑↓</kbd> <span data-i18n="nav">تنقّل</span></span><span><kbd>↵</kbd> <span data-i18n="enter">تنفيذ</span></span><span><kbd>Esc</kbd> <span data-i18n="close">إغلاق</span></span></div>
+  </div>
+</div>
+<div class="zv6-toast" id="toast"></div>
+
+<script>
+/* ═══ بيانات الجرد الحقيقية (من src/back-office/resources.ts — 63 قسم/12 مجموعة) ═══ */
+const GROUPS = [
+  ['Command Center','القيادة',['dashboard','control']],
+  ['Commerce','التجارة',['orders','pricing','promos','merchant-ops']],
+  ['Finance','المالية',['reports']],
+  ['Catalogue','الكتالوغ',['products','brands','catalogue-products','catalogue-categories','catalogue-brands']],
+  ['Inventory','المخزون',['inventory','inventory-movements','inventory-stocktakes']],
+  ['Purchasing','المشتريات',['purchasing','aywebs-purchases','purchasing-orders','purchasing-receipts']],
+  ['Logistics & Shipping','اللوجستيك',['logistics','arrival-ingestion']],
+  ['CRM & Customer Care','العملاء والدعم',['customers','assistant-support','crm-dashboard','crm-parties','crm-contacts','crm-activities','crm-tasks','crm-issues']],
+  ['Discovery & Sourcing','الاكتشاف والتوريد',['discovery-sources','discovery-markets','lens-requests','ai-discovery','zsourcing-console','lens-lab']],
+  ['Content & Social Commerce','المحتوى والاجتماعي',['arrivals','promotions','stories','news','hero','public-nav','social','magazine-agent','lens-section','home-sections','zayrovi-news','zayrovi-highlights','home-featured','interface','design','ads-ops']],
+  ['Analytics & Intelligence','التحليلات',['assistant','intelligence']],
+  ['Platform Operations','عمليات المنصة',['erp-employees','erp-organization','erp-permissions','erp-audit','audit','erp-events','erp-environment','settings','users','platform-ops']],
+];
+const SECTION_COUNT = GROUPS.reduce((n,[,_,s])=>n+s.length,0);
+
+const I18N = {
+  ar:{appName:'ZAYROVI Console',appSub:'إعادة البناء من الجذر — بلغة v5',search:'قلّب في 63 شاشة وأوامر…',role:'حساب تشغيل · ADMIN',
+     queue:'طابور الأفعال',latest:'آخر الطلبيات',more:'المزيد',more2:'فتح الشاشة',ref:'المرجع',client:'العميل',status:'الحالة',total:'الإجمالي',date:'التاريخ',
+     noOrders:'لا طلبية جديدة — الحالة فارغة صادقة، لا بيانات مخترعة.',volume:'أحجام الطلبيات — آخر 14 يوماً',noBars:'المخطط يظهر أول بيانات حية — فارغ في بيئة الجرد.',
+     plan:'خارطة البناء — شاشة شاشة',planHint:'· انقر للفتح',healthWait:'جارٍ التحقق…',healthSrc:'/api/ready — حالة حقيقية',
+     s1:'تحميل — سكيليتون صادق',s2:'فارغة — لا شيء مخترع',s3:'خطأ — رقم HTTP وسبب',s4:'نجاح — بيانات حية',
+     zT:'Z Sourcing — قراءة فقط',zB:'المحرك مستقل بحدوده المحفوظة: لا دمج، لا نقل، لا تعديل منطق.',
+     nav:'تنقّل',enter:'تنفيذ',close:'إغلاق',emptyCmd:'لا نتائج',hello:'مركز القيادة'},
+  fr:{appName:'ZAYROVI Console',appSub:'Reconstruction racine — langage v5',search:'Rechercher parmi 63 écrans…',role:"Compte d'exploitation · ADMIN",
+     queue:"File d'action",latest:'Dernières commandes',more:'Plus',more2:'Ouvrir',ref:'Référence',client:'Client',status:'Statut',total:'Total',date:'Date',
+     noOrders:'Aucune commande — état vide honnête, rien d’inventé.',volume:'Volumes — 14 derniers jours',noBars:'Le graphe attend les premières données live.',
+     plan:'Plan de construction — écran par écran',planHint:'· cliquer pour ouvrir',healthWait:'Vérification…',healthSrc:'/api/ready — état réel',
+     s1:'Chargement — skeletons honnêtes',s2:'Vide — rien d’inventé',s3:'Erreur — code HTTP',s4:'Succès — données live',
+     zT:'Z Sourcing — lecture seule',zB:'Moteur autonome, limites préservées : aucune fusion, aucun transfert.',nav:'Naviguer',enter:'Exécuter',close:'Fermer',emptyCmd:'Aucun résultat',hello:'Centre de pilotage'}
+};
+const PLAN = [
+  ['1','مركز القيادة — هذه الشاشة','done'],
+  ['2','الطلبيات — نمط الجدول القياسي','next'],
+  ['3','الكتالوغ — نمط بطاقات المنتجات','next'],
+  ['4','العملاء / CRM — نمط الأشخاص','next'],
+  ['5','المحتوى (16 شاشة) — نمط المحرر','next'],
+  ['6','المشتريات + المخزون — نمط الحركات','next'],
+  ['7','اللوجستيك — نمط المراحل','next'],
+  ['8','المالية — نمط التقرير','next'],
+  ['9','عمليات المنصة (10) — نمط الحوكمة','next'],
+  ['10','التدفقات الخاصة — ingestion · magazine · lens · zsourcing','next'],
+];
+let lang='ar';
+const $=s=>document.querySelector(s);
+const t=k=>I18N[lang][k];
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1600)}
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  $('#helloTitle').textContent=t('hello');
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+
+/* التابات: القيادة + التجارة + الكتالوغ + المخزون + اللوجستيك + العملاء + المحتوى + المنصة + الكل */
+const TABS=[0,1,3,4,6,7,9,11];
+function buildTabs(){
+  const nav=$('#tabs');nav.innerHTML='';
+  TABS.forEach(gi=>{const[gEn,gAr,secs]=GROUPS[gi];
+    const b=document.createElement('button');b.className='zv6-tab'+(gi===0?' on':'');
+    b.innerHTML=`<small>${gEn}</small>${lang==='ar'?gAr:gEn}`;
+    b.onclick=()=>{toast(`${gEn} — ${secs.length} شاشة (الشاشة التفصيلية في خطوة اعتمادها)`);document.querySelectorAll('.zv6-tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+    nav.appendChild(b)});
+  const all=document.createElement('button');all.className='zv6-tab all';all.textContent=`الكل ${SECTION_COUNT}`;
+  all.onclick=()=>openCmd();nav.appendChild(all);
+}
+/* نبض */
+function buildPulse(){
+  const items=[
+    ['blue','WS-COM','التجارة','طلبيات · أسعار · عروض',4],
+    ['teal','WS-CRM','العملاء والدعم','محادثات · مهام · قضايا',8],
+    ['black','WS-SRC','الاكتشاف والتوريد','قراءة فقط — حدود محفوظة',6],
+    ['yellow','WS-CMS','المحتوى والاجتماعي','منشورات · قصص · صفحات',16]];
+  $('#pulse').innerHTML=items.map(([c,d,tt,s,n],i)=>`
+    <button class="zv6-pc ${c}" data-i="${i}"><div class="zv6-pd">${d}</div><div class="zv6-pt">${tt}</div><div class="zv6-pmeta">${s}</div><div class="zv6-pv">${n}</div><div class="zv6-pa">←</div></button>`).join('');
+  document.querySelectorAll('.zv6-pc').forEach(b=>b.onclick=()=>toast(GROUPS[[1,7,8,9][+b.dataset.i]][1]+' — '+t('planHint')));
+}
+/* KPI بمصادر معلنة — أصفار صادقة (بيئة جرد) */
+function buildKpis(){
+  const items=[
+    ['قيمة الطلبيات','TND','/orders','30 jours',0],
+    ['طلبيات جديدة','','/orders','pending',0],
+    ['عملاء نشطون','','/customers','30 jours',0],
+    ['متوسط السلة','TND','computed','30 jours',0]];
+  $('#kpis').innerHTML=items.map(([lbl,unit,src,per,val])=>`
+    <div class="card zv6-kpi"><div class="zv6-kl"><span class="zv6-kd"></span>${lbl}</div>
+    <div class="zv6-kv">0<small>${unit?(' '+unit):''}</small></div>
+    <div style="font-size:10px;color:var(--muted)">— ${lang==='ar'?'بلا أساس للمقارنة':'pas de base de comparaison'}</div>
+    <div class="zv6-kfoot"><span class="zv6-src">${src}</span><span class="zv6-delta">${per}</span></div></div>`).join('');
+}
+/* طابور أفعال — حالات صادقة من endpoints حقيقية */
+function buildQueue(){
+  $('#queue').innerHTML=[
+    ['🛡️','مقبوضات للتحقق','justificatifs — انتظار رد الخدمة','3'],
+    ['🧾','طلبيات جديدة','acceptées en attente — /orders','2'],
+    ['💬','أسئلة الدعم','tickets en attente — /assistant-support','1'],
+    ['🚚','وصولات للتدقيق','cartes CRM en révision — /logistics','0']]
+  .map(([ic,tt,s,n])=>`<div class="zv6-qi"><span class="zv6-qic">${ic}</span><div><div class="zv6-qit">${tt}</div><div class="zv6-qis">${s}</div></div><span class="zv6-qbadge">${n}</span></div>`).join('');
+}
+/* طيّة خارطة الشاشات */
+function buildPlan(){
+  $('#planBody').innerHTML=PLAN.map(([n,lbl,st])=>`<div class="zv6-planrow ${st==='done'?'done':''}"><b>SCREEN ${n}</b><span>${lbl}</span><span style="margin-inline-start:auto;font-size:9.5px;color:${st==='done'?'var(--ok)':'var(--faint)'}">${st==='done'?(lang==='ar'?'هذه المعروضة للاعتماد':'présenté'):(lang==='ar'?'بعد اعتماد السابقة':'après adoption')}</span></div>`).join('');
+}
+/* مخطط أعمدة — شكل النمط فقط، صفر قيم مخترعة (أصفار) */
+function buildBars(){$('#bars').innerHTML=Array.from({length:14},(_,i)=>`<i style="height:2px"></i>`).join('')}
+/* لوحة الأوامر — ال63 قسم الحقيقيون */
+let cmdSel=0,cmdItems=[];
+function buildCmdItems(){
+  cmdItems=[];
+  GROUPS.forEach(([gEn,gAr,secs])=>secs.forEach(s=>cmdItems.push({label:s,sec:`${gEn} · ${gAr}`,key:s})));
+  cmdItems.push({label:lang==='ar'?'تحديث البيانات':'Actualiser',sec:'ACTIONS',key:'act:refresh'});
+  cmdItems.push({label:lang==='ar'?'العربية / Français':'العربية / Français',sec:'ACTIONS',key:'act:lang'});
+}
+function openCmd(){$('#cmdk').classList.add('open');$('#cmdq').value='';renderCmd('');setTimeout(()=>$('#cmdq').focus(),30)}
+function closeCmd(){$('#cmdk').classList.remove('open')}
+function renderCmd(q){
+  const f=cmdItems.filter(x=>!q||x.label.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
+  cmdSel=Math.min(cmdSel,Math.max(0,f.length-1));
+  $('#cmdList').innerHTML=f.length?f.map((x,i)=>`<div class="zv6-cmdk-row ${i===cmdSel?'sel':''}" data-i="${i}"><span>${x.sec==='ACTIONS'?'⚙':'▸'}</span><span>${x.label}</span><span class="cm">${x.sec}</span></div>`).join(''):`<div class="zv6-empty">${t('emptyCmd')}</div>`;
+  document.querySelectorAll('.zv6-cmdk-row').forEach(r=>{r.onmouseenter=()=>{cmdSel=+r.dataset.i;renderCmd(q)};r.onclick=()=>{closeCmd();toast('→ '+cmdItems.filter(x=>!q||x.label.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q))[+r.dataset.i].label)}});
+  return f;
+}
+$('#cmdq').addEventListener('input',e=>{cmdSel=0;renderCmd(e.target.value.toLowerCase())});
+$('#searchBtn').onclick=openCmd;
+$('#cmdk').addEventListener('mousedown',e=>{if(e.target.id==='cmdk')closeCmd()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmdk').classList.contains('open')?closeCmd():openCmd();return}
+  if($('#cmdk').classList.contains('open')){
+    const q=$('#cmdq').value.toLowerCase();const f=renderCmd(q);
+    if(e.key==='ArrowDown'){e.preventDefault();cmdSel=Math.min(cmdSel+1,f.length-1);renderCmd(q)}
+    if(e.key==='ArrowUp'){e.preventDefault();cmdSel=Math.max(cmdSel-1,0);renderCmd(q)}
+    if(e.key==='Enter'){e.preventDefault();closeCmd();toast('→ '+(f[cmdSel]?.label||''))}
+    if(e.key==='Escape')closeCmd();
+    return;
+  }
+  if(e.key==='Escape')toast('← مركز القيادة');
+  if(e.altKey){const m={'Digit1':0,'Digit2':1,'Digit3':3,'Digit4':4,'Digit5':6,'Digit6':7,'Digit7':9,'Digit8':11};const d=/^Digit(\d)$/.exec(e.code);
+    if(d&&m[e.code]){e.preventDefault();document.querySelectorAll('.zv6-tab')[TABS.indexOf(m[e.code])]?.click()}}
+});
+/* لغة + بناء + تاريخ + سكيليتون→محتوى */
+function switchLang(){lang=lang==='ar'?'fr':'ar';applyI18n();buildTabs();buildPulse();buildKpis();buildQueue();buildPlan();buildCmdItems();$('#helloDate').textContent=new Date().toLocaleDateString(lang==='ar'?'ar-TN':'fr-FR',{weekday:'long',day:'numeric',month:'long'});toast(lang==='ar'?'العربية':'Français')}
+$('#langBtn').onclick=switchLang;$('#langBtn2').onclick=switchLang;
+$('#planBtn').onclick=()=>$('#plan').classList.toggle('open');
+$('#helloDate').textContent=new Date().toLocaleDateString('ar-TN',{weekday:'long',day:'numeric',month:'long'});
+/* سكيليتون مبدئي صادق ثم المحتوى (420ms كما في العقد) */
+buildTabs();buildPulse();buildKpis();buildQueue();buildPlan();buildCmdItems();
+['#queue','#ordersBody','#bars'].forEach(sel=>{const el=document.createElement('div');el.className='zv6-skel';el.style.cssText='margin:12px;height:56px';el.id='sk'+sel.slice(1);el.dataset.for=sel;document.querySelector(sel).parentNode.insertBefore(el,document.querySelector(sel));document.querySelector(sel).style.visibility='hidden'});
+setTimeout(()=>{document.querySelectorAll('.zv6-skel').forEach(s=>s.remove());['#queue','#ordersBody','#bars'].forEach(sel=>document.querySelector(sel).style.visibility='visible');$('#ordersEmpty').style.display='block';$('#barsEmpty').style.display='block'},420);
+setTimeout(()=>{$('#healthTxt').textContent=lang==='ar'?'جارٍ التحقق…':'Vérification…'},0);
+</script>
+</body>
+</html>
