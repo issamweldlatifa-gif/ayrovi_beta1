@@ -40,7 +40,7 @@ import '../styles/workspaces-skin.css';
 import '../styles/admin-v5-skin.css';
 import WorkspacesLockLogin from './WorkspacesLockLogin';
 // Phase 3 — shell v6 G01 (bibliothèque de tuiles approuvée) ; interrupteur de session réversible.
-import { G01V6Shell } from './v6/G01V6Shell';
+import { V6Workspace } from './v6/V6Workspace';
 import { OfficeIcon } from '../design/admin/OfficeIcon';
 import { OfficeListToolbar } from '../design/admin/OfficeListToolbar';
 import { OfficeViewSwitch } from '../design/admin/OfficeViewSwitch';
@@ -1164,7 +1164,7 @@ export const AdminApp:React.FC=()=>{
 const V6_FLAG='zayrovi.v6.preview';
 const AdminShellV6Toggle:React.FC<{user:UserIdentity,onLogout:()=>void}>=({user,onLogout})=>{
   const[v6,setV6]=useState<boolean>(()=>{try{return window.sessionStorage.getItem(V6_FLAG)==='1';}catch{return false;}});
-  if(v6)return <G01V6Shell userLabel={user.name||'ZAYROVI Admin'} onExit={()=>{try{window.sessionStorage.removeItem(V6_FLAG);}catch{/* noop */}setV6(false);}}/>;
+  if(v6)return <V6Workspace userLabel={user.name||'ZAYROVI Admin'} onExit={()=>{try{window.sessionStorage.removeItem(V6_FLAG);}catch{/* noop */}setV6(false);}}/>;
   return (
     <>
       <AdminShell user={user} onLogout={onLogout}/>
