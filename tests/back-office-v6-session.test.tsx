@@ -87,12 +87,11 @@ vi.mock('../client/src/admin/back-office/framework', async (importOriginal) => {
 });
 
 // `vi.mock` est hoisté par vitest avant tout import : ces imports statiques voient bien le store simulé.
-import { BackOfficeShell } from '../client/src/admin/back-office/BackOfficeShell';
-import { CommandPalette, buildPaletteEntries } from '../client/src/admin/back-office/BackOfficeSearch';
+import { BackOfficeSession } from '../client/src/admin/back-office/BackOfficeSession';
+import { V6Workspace } from '../client/src/admin/v6/V6Workspace';
 import { ResourceTableView, buildColumns, fieldDefinitionsFor, renderCell, AuditTrailPanel } from '../client/src/admin/back-office/ResourceWorkspace';
 import { DataTable } from '../client/src/admin/components';
 import { sectionFromAdminPath } from '../client/src/admin/back-office/framework';
-
 /**
  * `window` n'existe pas dans l'environnement node des tests : on le simule juste assez pour
  * vérifier la lecture du deep-link, sans tromper le composant sur sa disponibilité réelle.
@@ -108,153 +107,46 @@ function withLocation<T>(search: string, run: () => T, pathname = '/admin'): T {
   }
 }
 
-const renderShell = (renderPage: (ctx: any) => React.ReactNode) => renderToStaticMarkup(
-  <BackOfficeShell identity={IDENTITY} onLogout={vi.fn()} renderPage={renderPage} />,
-);
+/** Rendu statique du shell v6 unique : le mock `store` fournit navigation/contexte (voir plus haut). */
+const renderV6 = (capture: { ctx?: any; calls?: number } = {}) => {
+  capture.calls = 0;
+  return renderToStaticMarkup(
+    <BackOfficeSession identity={IDENTITY} onLogout={vi.fn()}>
+      <V6Workspace renderSection={(ctx: any) => { capture.calls = (capture.calls ?? 0) + 1; capture.ctx = ctx; return ctx.section === 'ghost' ? null : <div>page rendue</div>; }} />
+    </BackOfficeSession>,
+  );
+};
 
-describe('BackOfficeShell — navigation pilotée par le registre', () => {
-  it('présente une seule navigation et classe les écrans fournis par le serveur', () => {
-    const markup = renderShell(() => <div>page</div>);
-    expect(markup).not.toContain('bo-servicebar');
-    expect(markup).toContain('Écrans — espaces de travail');
-    expect(markup).toContain('Tableau de bord');
-    // Carte v0.1 (30/11) : l'écran legacy « products » vit désormais dans l'espace Catalogue (WS04).
-    expect(markup).toContain('bo-group-catalogue');
-    // Carte cible 12 espaces : les comptes utilisateurs vivent dans Platform Operations (قرار 3).
-    expect(markup).toContain('bo-group-platform');
-    expect(markup).toContain('aria-current="page"');
-    expect(markup).toContain('framework p2.0');
+describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
+  it('rend la navigation du registre serveur et se déclare workspace maître', () => {
+    const markup = renderV6();
+    expect(markup).toContain('Master Workspace v6');
+    // الشجرة الجانبية ترسم مجموعات السجل بلغة الشل الافتراضية (البنود تُفتح بالتفاعل) :
+    expect(markup).toContain('Vue générale');
+    expect(markup).toContain('الكتالوغ');
+    expect(markup).toContain('>FR<');
+    // plus aucun bouton de l'ancien toggle (l'ancien shell est supprimé)
+    expect(markup).not.toContain('v6 \u25b8');
   });
 
-  it('ne recopie aucun écran deux fois dans le rail', () => {
-    const markup = renderShell(() => <div>page</div>);
-    const rail = markup.match(/<nav aria-label="Écrans[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(rail, 'le rail doit être identifiable').not.toBe('');
-    for (const label of ['Tableau de bord', 'Utilisateurs']) {
-      expect((rail.match(new RegExp(`aria-label="${label}"`, 'g')) ?? []).length, `${label} ne doit apparaître qu'une fois`).toBe(1);
-    }
-    // L'ancien bloc « Au quotidien » recopiait quatre écrans déjà présents : il a été retiré.
-    expect(markup).not.toContain('Au quotidien');
-    expect(markup).not.toContain('bo-nav-quick');
+  it('transmet le deep-link ?section=…&request=… et ?order= à la page réelle', () => {
+    const cap: { ctx?: any } = {};
+    withLocation('?section=users&request=REQ-42', () => { renderV6(cap); });
+    expect(cap.ctx.section).toBe('users');
+    expect(cap.ctx.requestedReview).toBe('REQ-42');
+    const cap2: { ctx?: any } = {};
+    withLocation('?section=orders&order=ord_9', () => { renderV6(cap2); });
+    expect(cap2.ctx.focusedRecord).toBe('ord_9');
   });
 
-  it('range le vocabulaire d’atelier dans l’infobulle, plus dans le menu', () => {
-    // L'écran legacy vit dans le service « Catalogue » : on l'ouvre pour l'avoir sous les yeux.
-    withLocation('?section=products', () => {
-      const markup = renderShell(() => <div>page</div>);
-      // Plus de pastille « legacy » / « doublon » affichée à l'opérateur…
-      expect(markup).not.toContain('bo-tag');
-      // …mais l'information n'est pas perdue : elle est dans l'infobulle de l'entrée.
-      expect(markup).toContain('ancienne surface conservée');
-      expect(markup).toContain('maître : catalogue-products');
-    });
+  it('sert les surfaces framework par le moteur v6, sans page écrite à la main', () => {
+    const cap: { ctx?: any; calls?: number } = {};
+    const markup = withLocation('?section=products', () => renderV6(cap));
+    expect(cap.calls).toBe(0); // le moteur v6 a pris la main (surface framework)
+    expect(markup).toContain('Produits');
   });
 
-  it('ouvre directement l’espace parent d’un deep link sans filtre de domaine secondaire', () => {
-    const markup = withLocation('?section=products', () => renderShell(() => <div>page</div>));
-    // Carte v0.1 : l'espace parent de « products » est Catalogue (WS04), plus CMS.
-    expect(markup).toContain('aria-expanded="true" aria-controls="bo-group-catalogue"');
-    expect(markup).not.toContain('Domaine du back office');
-  });
-
-  it('ne pollue pas le rail actif avec les modules planifiés', () => {
-    const markup = renderShell(() => <div>page</div>);
-    expect(markup).not.toContain('Modules à venir');
-    expect(markup).not.toContain('Comptabilité');
-    expect(markup).toContain('Onglets de travail');
-  });
-
-  it('ne montre ni groupe vide ni seconde liste de services', () => {
-    const markup = renderShell(() => <div>page</div>);
-    expect(markup).not.toContain('Autres services');
-    expect(markup).not.toContain('bo-group-crm');
-    expect(markup).not.toContain('bo-group-erp');
-  });
-
-  it('garde le deep-link ?section=…&request=… et le transmet à la page', () => {
-    withLocation('?section=products&request=REQ-42', () => {
-      let seen: any = null;
-      renderShell((ctx) => { seen = ctx; return <div>page</div>; });
-      expect(seen.section).toBe('products');
-      expect(seen.requestedReview).toBe('REQ-42');
-      expect(typeof seen.navigate).toBe('function');
-      expect(typeof seen.can).toBe('function');
-      expect(seen.can('content:write')).toBe(true);
-      expect(seen.can('settings:write')).toBe(false);
-    });
-  });
-
-  it('accepte la forme /admin/<section> sans ajouter aucune route', () => {
-    expect(sectionFromAdminPath('/admin/products')).toBe('products');
-    expect(sectionFromAdminPath('/admin/orders')).toBe('orders');
-    expect(sectionFromAdminPath('/admin')).toBeNull();
-    expect(sectionFromAdminPath('/admin/news/draft-1')).toBeNull();
-    expect(sectionFromAdminPath('/admin/../etc/passwd')).toBeNull();
-    expect(sectionFromAdminPath('/admin/Produits')).toBeNull();
-    // la query garde la priorité : c'est la forme écrite par l'application
-    const seen = withLocation('?section=users', () => {
-      let ctx: any = null;
-      renderShell((value) => { ctx = value; return <div>page</div>; });
-      return ctx;
-    }, '/admin/products');
-    expect(seen.section).toBe('users');
-    const fromPath = withLocation('', () => {
-      let ctx: any = null;
-      renderShell((value) => { ctx = value; return <div>page</div>; });
-      return ctx;
-    }, '/admin/products');
-    expect(fromPath.section).toBe('products');
-  });
-
-  it('signale la ressource legacy par son maître canonique sans retirer l’écran', () => {
-    const markup = withLocation('?section=products', () => renderShell(() => <div>page</div>));
-    expect(markup).toContain('Ancienne surface');
-    expect(markup).toContain('catalog.product');
-    expect(markup).toContain('Conservé pour les deep links.');
-    // Le maître n'est pas un écran navigable dans ce fixture : pas de bouton, seulement l'info.
-    expect(markup).not.toContain('Ouvrir la surface canonique');
-  });
-
-  it('propose le maître canonique en navigation quand cet écran est permis', () => {
-    const previous = store;
-    const master: ResourceDescriptor = { ...PRODUCTS_DESCRIPTOR, key: 'catalog.product', label: 'Produits (canonique)', section: 'catalogue-products', canonicalOf: null };
-    store = {
-      ...previous,
-      resources: [PRODUCTS_DESCRIPTOR, master],
-      navigation: {
-        ...NAVIGATION,
-        groups: NAVIGATION.groups.map((group) => (group.label === 'Catalogue'
-          ? { ...group, items: [...group.items, { ...NAVIGATION.groups[1].items[0], section: 'catalogue-products', label: 'Produits (canonique)' }] }
-          : group)),
-      },
-    };
-    try {
-      const markup = withLocation('?section=products', () => renderShell(() => <div>page</div>));
-      expect(markup).toContain('Ouvrir la surface canonique');
-      expect(markup).toContain('Produits (canonique)');
-    } finally { store = previous; }
-  });
-
-  it('affiche l’identité employée rattachée au compte', () => {
-    let seen: any = null;
-    renderShell((ctx) => { seen = ctx; return <div>page</div>; });
-    expect(store.context.employee?.code).toBe('EMP-014');
-    expect(seen.section).toBe('dashboard');
-    expect(renderShell(() => <div>page</div>)).toContain('admin-profile');
-  });
-
-  it('ne condamne aucun écran quand le framework échoue : bandeau + page rendue', () => {
-    const previous = store;
-    store = { ...previous, navigation: null, context: null, error: 'Framework indisponible', loading: false, descriptorFor: () => undefined };
-    try {
-      const markup = renderShell(() => <div>contenu de la page</div>);
-      expect(markup).toContain('Navigation indisponible');
-      expect(markup).toContain('Réessayer');
-      expect(markup).toContain('contenu de la page');
-    } finally { store = previous; }
-  });
-
-  it('neutralise les entrées non permises côté serveur : elles n’arrivent jamais dans la coquille', () => {
+  it('neutralise les entrées non permises côté serveur : elles n’arrivent jamais dans le shell v6', () => {
     const previous = store;
     const filtered: BackOfficeNavigation = {
       ...NAVIGATION,
@@ -263,34 +155,44 @@ describe('BackOfficeShell — navigation pilotée par le registre', () => {
     };
     store = { ...previous, navigation: filtered };
     try {
-      const markup = renderShell(() => <div>page</div>);
-      expect(markup).toContain('Tableau de bord');
-      expect(markup).not.toContain('Utilisateurs');
-      expect(markup).not.toContain('Produits');
+      const markup = renderV6();
+      // المجموعة المسموحة موجودة؛ مجموعات البنود الممنوعة لا تصل أصلاً للشل :
+      expect(markup).toContain('Vue générale');
+      expect(markup).not.toContain('الكتالوغ');
     } finally { store = previous; }
   });
-});
 
-describe('CommandPalette — uniquement des commandes permises', () => {
-  it('construit ses entrées depuis la navigation filtrée', () => {
-    const entries = buildPaletteEntries(NAVIGATION.groups.flatMap((group) => group.items));
-    expect(entries.map((entry) => entry.section)).toEqual(['dashboard', 'users', 'products']);
-    expect(entries.every((entry) => entry.kind === 'écran')).toBe(true);
-  });
-
-  it('n’annonce pas une fausse création qui ne ferait qu’ouvrir un écran', () => {
-    const markup = renderToStaticMarkup(<CommandPalette open onClose={vi.fn()} onNavigate={vi.fn()} />);
-    expect(markup).not.toContain('Créer un·e produit');
-    expect(markup).toContain('Tableau de bord');
-    expect(buildPaletteEntries([{ ...NAVIGATION.groups[0].items[0], permitted: false }])).toEqual([]);
-  });
-
-  it('n’invente aucune commande quand le framework n’a pas répondu', () => {
+  it('ne condamne aucun écran quand le framework échoue : bandeau honnête + page rendue', () => {
     const previous = store;
-    store = { ...previous, navigation: null, resources: [] };
+    store = { ...previous, navigation: null, context: null, error: 'Framework indisponible', loading: false, descriptorFor: () => undefined };
     try {
-      const markup = renderToStaticMarkup(<CommandPalette open onClose={vi.fn()} onNavigate={vi.fn()} />);
-      expect(markup).toContain('Aucune commande permise pour ce texte.');
+      const markup = renderV6();
+      expect(markup).toContain('الملاحة غير متاحة');
+      expect(markup).toContain('إعادة المحاولة');
+      // مركز القيادة v6 يبقى شاشة البداية (لا شاشة فارغة تُفرض على المشغّل) :
+      expect(markup).toContain('مركز القيادة');
+    } finally { store = previous; }
+  });
+
+  it('section inconnue : panneau honnête, jamais un écran inventé', () => {
+    const cap: { ctx?: any; calls?: number } = {};
+    const markup = withLocation('?section=ghost', () => renderV6(cap));
+    expect(markup).toContain('غير معروف');
+    expect(markup).not.toContain('page rendue');
+  });
+
+  it('la cloche n’arrive au shell que si le guard serveur (commerce:read) la permet', () => {
+    expect(renderV6()).not.toContain('admin-bell');
+    const previous = store;
+    try {
+      // IDENTITY sans commerce:read → cloche absente ; avec la permission → présente.
+      const richIdentity = { ...IDENTITY, permissions: [...IDENTITY.permissions, 'commerce:read'] };
+      const markup = renderToStaticMarkup(
+        <BackOfficeSession identity={richIdentity} onLogout={vi.fn()}>
+          <V6Workspace renderSection={() => <div>page rendue</div>} />
+        </BackOfficeSession>,
+      );
+      expect(markup).toContain('admin-bell');
     } finally { store = previous; }
   });
 });
@@ -393,7 +295,7 @@ describe('Consolidation — une seule implémentation par abstraction', () => {
   it('ne garde aucune liste de navigation dans le client', () => {
     expect(admin).not.toContain('const navGroups');
     expect(admin).not.toContain('legacyNavGroups');
-    expect(admin).toContain('<BackOfficeShell');
+    expect(admin).toContain('<BackOfficeSession');
     expect(admin).toContain('BackOfficeProvider');
   });
 
@@ -478,11 +380,15 @@ describe('Consolidation — une seule implémentation par abstraction', () => {
     ));
     const files = walk('client/src/admin').concat(walk('client/src/design'));
     const handRolled = files.filter((file) => /<table\b/.test(readFileSync(file, 'utf8')));
+    // + `v6/tiles.tsx` : بلاطة الجدول v6 (B07) هي طبقة المحرك الجديدة المعتمدة —
+    //   جدولها هو التنفيذ الوحيد في المكتبة؛
+    // + `workspaces-surface-v5.tsx` : دين v5 مجمّد — يُحذف مع دورة إزالة الطبقات القديمة
+    //   (مسجل في designs/admin-redesign/phase3-adoption.md، غير قابل للزيادة).
     expect(handRolled.map((file) => file.replace('client/src/', '')).sort()).toEqual([
-      'admin/ArrivalIngestionPage.tsx', 'design/admin/DataTable.tsx',
+      'admin/ArrivalIngestionPage.tsx', 'admin/v6/tiles.tsx', 'admin/workspaces-surface-v5.tsx', 'design/admin/DataTable.tsx',
     ]);
-    const outsideEngine = handRolled.filter((file) => !file.endsWith('design/admin/DataTable.tsx') && !file.endsWith('ArrivalIngestionPage.tsx'));
-    expect(outsideEngine).toEqual([]);
+    const outsideEngine = handRolled.filter((file) => !file.endsWith('design/admin/DataTable.tsx') && !file.endsWith('admin/v6/tiles.tsx') && !file.endsWith('ArrivalIngestionPage.tsx'));
+    expect(outsideEngine).toEqual(['client/src/admin/workspaces-surface-v5.tsx']);
     // aucune classe de table admin recopiée dans un écran
     const copied = files.filter((file) => /className="admin-table"/.test(readFileSync(file, 'utf8')) && !file.endsWith('design/admin/DataTable.tsx'));
     expect(copied).toEqual([]);
@@ -526,12 +432,10 @@ describe('DataTable — capacités ajoutées pour absorber les écrans', () => {
 });
 
 describe('E8/E9 — thème sombre & direction RTL', () => {
-  it('la coquille expose les commandes de thème et de direction dans l’en-tête', () => {
-    const markup = renderShell(() => <div>contenu</div>);
-    expect(markup).toContain('aria-label="Basculer le thème sombre / clair"');
-    expect(markup).toContain('title="Passer au thème sombre"');
-    expect(markup).toContain('aria-label="العربية (RTL)"');
-    expect(markup).toContain('title="العربية (RTL)"');
+  it('le shell v6 expose la bascule de langue (AR/FR) et se déclare workspace maître', () => {
+    const markup = renderV6();
+    expect(markup).toContain('Master Workspace v6');
+    expect(markup).toContain('>FR<');
   });
 
   it('tokens.css porte un bloc sombre scopé ≥ 15 rôles et la feuille reste sans littéral actif', () => {

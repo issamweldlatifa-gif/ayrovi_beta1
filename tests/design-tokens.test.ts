@@ -251,7 +251,7 @@ describe('aucune indirection morte ajoutée par la migration', () => {
       };
       walk(dir);
     }
-    for (const text of [read('client/src/admin/AdminApp.tsx'), read('client/src/admin/back-office/BackOfficeShell.tsx')]) {
+    for (const text of [read('client/src/admin/AdminApp.tsx'), read('client/src/admin/v6/V6Workspace.tsx'), read('client/src/admin/v6/tiles.tsx'), read('client/src/admin/v6/ZcV6ResourceScreen.tsx')]) {
       for (const m of text.matchAll(/['"](--[a-zA-Z0-9-]+)['"]/g)) defined.add(m[1]);
     }
     const unresolved = new Map<string, string[]>();

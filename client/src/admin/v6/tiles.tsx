@@ -19,7 +19,8 @@ export const ZC_TOKENS = {
   blue: '#2a4af0', blueSoft: '#e4e9ff', blueStrong: '#1f38c2',
   teal: '#4b8fa8', tealSoft: '#dcecf2',
   black: '#0b0b0d', yellow: '#f2e83c', yellowInk: '#4a4400',
-  ink: '#121826', muted: '#7a8398', faint: '#a3abbd',
+  ink: '#121826', muted: '#7a8398', faint: '#a3abbd', canvas: '#dfe6f4',
+  white: '#ffffff',
   glass: 'rgba(255,255,255,.62)', gline: 'rgba(255,255,255,.8)',
   sep: 'rgba(18,24,38,.07)',
   ok: '#17a34a', okSoft: 'rgba(23,163,74,.12)', okInk: '#0e7c3c',
@@ -30,8 +31,8 @@ export const ZC_TOKENS = {
 
 export const ZC_CSS = `
 .zc-root{--zc-blue:#2a4af0;--zc-blue-soft:#e4e9ff;--zc-blue-strong:#1f38c2;--zc-teal:#4b8fa8;--zc-teal-soft:#dcecf2;
---zc-black:#0b0b0d;--zc-yellow:#f2e83c;--zc-yellow-ink:#4a4400;--zc-ink:#121826;--zc-muted:#7a8398;--zc-faint:#a3abbd;
---zc-glass:rgba(255,255,255,.62);--zc-gline:rgba(255,255,255,.8);--zc-sep:rgba(18,24,38,.07);
+--zc-black:#0b0b0d;--zc-yellow:#f2e83c;--zc-yellow-ink:#4a4400;--zc-ink:#121826;--zc-muted:#7a8398;--zc-faint:#a3abbd;--zc-canvas:#dfe6f4;
+--zc-white:#ffffff;--zc-glass:rgba(255,255,255,.62);--zc-gline:rgba(255,255,255,.8);--zc-sep:rgba(18,24,38,.07);
 --zc-ok:#17a34a;--zc-ok-soft:rgba(23,163,74,.12);--zc-ok-ink:#0e7c3c;--zc-warn:#b45309;--zc-warn-soft:rgba(180,83,9,.11);
 --zc-bad:#dc2626;--zc-bad-soft:rgba(220,38,38,.10);--zc-sh:0 14px 44px rgba(60,80,140,.10);
 color:var(--zc-ink);font-weight:500;}
@@ -73,8 +74,12 @@ export const ZcShell: React.FC<{
   notifications?: number;
   onNotifications?: () => void;
   user: { name: string; roleLabel: string };
+  /** فتحة الهيدر: الإشعارات الحقيقية وأي إضافات — قبل شريحة المستخدم. */
+  headerExtra?: React.ReactNode;
+  /** نقرة شريحة المستخدم: تفتح قائمة الحساب (2FA، خروج) التي يرسمها الشل. */
+  onUser?: () => void;
   children: React.ReactNode;
-}> = ({ lang, onLang, onOpenAll, onCommand, notifications, onNotifications, user, children }) => (
+}> = ({ lang, onLang, onOpenAll, onCommand, notifications, onNotifications, user, headerExtra, onUser, children }) => (
   <>
     <header className="zc-card" style={{ position: 'sticky', top: 8, zIndex: 40, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px' }}>
       <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--zc-black)', color: 'var(--zc-yellow)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 18 }}>Z</button>
@@ -90,8 +95,9 @@ export const ZcShell: React.FC<{
           🔔<span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: '#fff', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span>
         </button>
       ) : null}
+      {headerExtra}
       <button onClick={onLang} style={{ background: 'var(--zc-black)', color: 'var(--zc-yellow)', borderRadius: 9, padding: '6px 10px', fontSize: 10.5, fontWeight: 800 }}>{lang === 'ar' ? 'FR' : 'AR'}</button>
-      <div className="zc-acct" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div className="zc-acct" onClick={onUser} role={onUser ? 'button' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: onUser ? 'pointer' : 'default' }}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--zc-blue)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 11 }}>{(user.name || '??').slice(0, 2).toUpperCase()}</div>
         <div>
           <div style={{ fontWeight: 800, fontSize: 11.5 }}>{user.name}</div>

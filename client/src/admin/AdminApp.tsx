@@ -78,7 +78,7 @@ import { ControlPage, LogisticsPage, MerchantOpsPage, AdsOpsPage, IntelligencePa
 import { pushUrlPreservingNavigation } from '../navigation/NavigationHistory';
 // P3/T2d : la feuille `interface-studio.css` a été fondue dans `admin.css` (même couche d'application).
 import { BackOfficeProvider, useBackOffice } from './back-office/framework';
-import { BackOfficeShell, type BackOfficeRenderContext } from './back-office/BackOfficeShell';
+import { BackOfficeSession, type BackOfficeRenderContext } from './back-office/BackOfficeSession';
 import { NotificationsBell } from './back-office/NotificationsBell';
 import { formatMoney, formatDate, labels, nowPlus, options, ResourceForm, type FieldDefinition, type Permission, type ResourceDefinition } from './back-office/resource-ui';
 import { renderCell, ResourceWorkspace } from './back-office/ResourceWorkspace';
@@ -1091,14 +1091,18 @@ const DesignPage:React.FC<{canWrite:boolean}>=({canWrite})=>{
 };
 
 /**
- * P2.0 — `AdminShell` n'est plus la mise en page : il fournit la page du `section` demandé et
- * laisse la coquille (`BackOfficeShell`) gérer navigation, recherche, palette, notifications et
- * identité employé. La résolution d'écran est inchangée, écran par écran — seuls les états de
- * navigation viennent maintenant de la coquille (deep links `?section=&request=` conservés).
+ * P3 — الاستبدال الكامل: `AdminSectionHost` هو سجل الشاشات الحقيقية فقط (بدون أي إطار)؛
+ * الإطار هو الشل v6 المعتمد، والجلسة (روابط العمق، الصلاحيات، اللغة) في `BackOfficeSession`.
+ * حل الشاشة لم يتغير، شاشة بشاشة — صفر مساس بالمنطق.
  */
-const AdminShell:React.FC<{user:UserIdentity;onLogout:()=>void}>=({user,onLogout})=>{
+/**
+ * P3 — الاستبدال الكامل (توجيه المالك «Shell قديم يحذف ويعوض كله بل جديد» 03/12):
+ * سجل الشاشات الحقيقية يبقى حرفياً كما كان (صفر مساس بالمنطق) — فقط الإطار القديم
+ * حُذف؛ الشاشات تُستضاف الآن داخل الشل v6 المعتمد عبر BackOfficeSession.
+ */
+const AdminSectionHost:React.FC<{ctx:BackOfficeRenderContext;user:UserIdentity}>=({ctx,user})=>{
   const { descriptorFor } = useBackOffice();
-  const renderSection=(ctx:BackOfficeRenderContext)=>{
+  {
     const {section,requestedReview,focusedRecord,pendingMagazineDraft,openMagazineDraft,clearPendingMagazineDraft,can:has}=ctx;
   let page:React.ReactNode;if(section==='dashboard')page=<DashboardPage navigate={ctx.navigate}/>;else if(section==='news')page=<MagazinePage canWrite={has('content:write')} pendingDraftId={pendingMagazineDraft||undefined} onPendingHandled={clearPendingMagazineDraft}/>;else if(section==='magazine-agent')page=<MagazineAgentPage canWrite={has('content:write')} onOpenMagazine={openMagazineDraft}/>;else if(section==='hero')page=<HeroSlidesManagePage canWrite={has('content:write')}/>;else if(section==='stories')page=<StoriesStudioPage canWrite={has('content:write')}/>;else if(resources[section])page=<ContentPage resource={section} canWrite={has(resources[section].permission)}/>;else if(section==='arrival-ingestion')page=<ArrivalIngestionPage canWrite={has('orders:write')} canManageStores={has('settings:write')} initialStatus={requestedReview}/>;else if(section==='orders')page=<OrdersPage canWrite={has('orders:write')} canPay={has('payments:write')} initialStatus={requestedReview||undefined} focusedId={focusedRecord||undefined}/>;else if(section==='lens-requests')page=<LensRequestsPage canWrite={has('orders:write')} requestedId={requestedReview||undefined}/>;else if(section==='assistant-support')page=<AssistantSupportPage canWrite={has('orders:write')} requestedId={focusedRecord || (requestedReview !== 'PENDING' ? requestedReview : undefined)} initialStatus={requestedReview === 'PENDING' ? 'PENDING' : undefined}/>;else if(section==='lens-section')page=<LensSectionPage canWrite={has('content:write')}/>;else if(section==='home-sections')page=<HomeSectionsPage canWrite={has('content:write')}/>;else if(section==='zayrovi-highlights')page=<ZayroviHighlightsStudio canWrite={has('content:write')}/>;else if(section==='zayrovi-news')page=<ZayroviNewsStudio canWrite={has('content:write')}/>;else if(section==='home-featured')page=<div className="admin-grid"><HomeFeaturedPage canWrite={has('content:write')}/><BlackFridayStudio canWrite={has('content:write')} canPrice={has('pricing:write')}/></div>;else if(section==='social')page=<SocialAdminPage canWrite={has('content:write')}/>;else if(section==='lens-lab')page=<LensLabPage/>;else if(section==='ai-discovery')page=<AiDiscoveryPage/>;else if(section==='zsourcing-console')page=<ZSourcingConsolePage/>;else if(section==='customers')page=<CustomersPage canWrite={has('orders:write')}/>;else if(section==='pricing')page=<PricingPage canWrite={has('pricing:write')}/>;else if(section==='promos')page=<PromosPage canWrite={has('pricing:write')}/>;else if(section==='reports')page=<FinanceWorkspace navigate={ctx.navigate} canRead={has('reports:read')} canWrite={has('reports:write')} renderReports={() => <ReportsPage canWrite={has('reports:write')}/>}/>;else if(section==='interface')page=<InterfaceStudio canWrite={has('settings:write')}/>;else if(section==='design')page=<DesignPage canWrite={has('settings:write')}/>;else if(section==='settings')page=<SettingsPage canWrite={has('settings:write')}/>;else if(section==='users')page=<UsersPage/>;else if(section==='audit')page=<AuditPage/>;else if(section==='catalogue-products')page=<CatalogueProductsPage/>;else if(section==='catalogue-categories')page=<CatalogueCategoriesPage/>;else if(section==='catalogue-brands')page=<CatalogueBrandsPage/>;else if(section==='erp-employees')page=<ErpEmployeesPage canManage={has('users:write')}/>;else if(section==='erp-organization')page=<ErpOrganizationPage canManage={has('users:write')}/>;else if(section==='erp-permissions')page=<ErpPermissionsPage canManage={has('users:write')} role={user.role}/>;else if(section==='erp-audit')page=<ErpAuditPage onOpenLegacy={()=>ctx.navigate('audit')}/>;else if(section==='erp-events')page=<ErpEventsPage/>;else if(section==='erp-environment')page=<ErpEnvironmentPage canInspect={has('settings:read')} onNavigate={ctx.navigate}/>;
     // ── Organisation « 16 systèmes » (ordre MALK 30/11) : agrégats/cadres au-dessus des
@@ -1130,8 +1134,7 @@ const AdminShell:React.FC<{user:UserIdentity;onLogout:()=>void}>=({user,onLogout
     // de page dédiée, elle EST le descripteur serveur (colonnes, tri, droits, audit).
     else { const descriptor = descriptorFor(section); if (descriptor?.surface === 'framework') page = <ResourceWorkspace descriptor={descriptor} />; }
     return page;
-  };
-  return <BackOfficeShell identity={user} onLogout={onLogout} renderPage={renderSection}/>;
+  }
 };
 
 export const AdminApp:React.FC=()=>{
@@ -1151,28 +1154,14 @@ export const AdminApp:React.FC=()=>{
   if(loading)return <div className="admin-boot"><img src="/media/logo-zayrovi-loading.svg?v=9.0" alt="" className="ay-boot-mark" style={{width:52,height:52,objectFit:'contain'}} /><span/></div>;
   if(!user)return <WorkspacesLockLogin onAuthenticated={setUser}/>;
   // Un seul provider pour tout le back office : contexte, navigation et descripteurs partagés.
-  return <BackOfficeProvider><AdminShellV6Toggle user={user} onLogout={async()=>{await logout();setUser(null);}}/></BackOfficeProvider>;
-};
-
-/**
- * Phase 3 — G01 v6 : interrupteur de session (aucune route, aucun endpoint).
- * OFF par défaut : la console actuelle telle quelle. ON : le shell v6 G01 vivant
- * (v6/G01V6Shell) superpose l'écran ; en sortie on rend le shell actuel à
- * l'identique. Réversible et invisible pour les autres comptes tant qu'ils
- * n'activent pas l'aperçu.
- */
-const V6_FLAG='zayrovi.v6.preview';
-const AdminShellV6Toggle:React.FC<{user:UserIdentity,onLogout:()=>void}>=({user,onLogout})=>{
-  const[v6,setV6]=useState<boolean>(()=>{try{return window.sessionStorage.getItem(V6_FLAG)==='1';}catch{return false;}});
-  if(v6)return <V6Workspace userLabel={user.name||'ZAYROVI Admin'} onExit={()=>{try{window.sessionStorage.removeItem(V6_FLAG);}catch{/* noop */}setV6(false);}}/>;
+  const renderSection=(ctx:BackOfficeRenderContext)=> <AdminSectionHost ctx={ctx} user={user}/>;
   return (
-    <>
-      <AdminShell user={user} onLogout={onLogout}/>
-      <button
-        onClick={()=>{try{window.sessionStorage.setItem(V6_FLAG,'1');}catch{/* noop */}setV6(true);}}
-        title="Master Workspace v6 — aperçu G01 (réversible, session only)"
-        style={{position:'fixed',bottom:14,insetInlineStart:14,zIndex:60,background:'#0b0b0d',color:'#f2e83c',borderRadius:12,padding:'7px 12px',fontSize:11,fontWeight:800,letterSpacing:'.04em',boxShadow:'0 10px 26px rgba(18,24,38,.30)'}}
-      >v6 ▸</button>
-    </>
+    <BackOfficeProvider>
+      <BackOfficeSession identity={user} onLogout={async()=>{await logout();setUser(null);}}>
+        <V6Workspace renderSection={renderSection}/>
+      </BackOfficeSession>
+    </BackOfficeProvider>
   );
 };
+
+/* الشل v6 هو الشل الوحيد — لا toggle ولا راية: حُذفا بأمر المالك (الاستبدال الكامل). */

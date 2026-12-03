@@ -76,10 +76,7 @@ const FieldInput: React.FC<{ field: BackOfficeFieldDef; value: unknown; onChange
 export const ZcV6ResourceScreen: React.FC<{
   descriptor: ResourceDescriptor;
   lang: 'ar' | 'fr';
-  userLabel: string;
-  onOpenReal: (section: string, focus?: string) => void;
-  onToast: (message: string) => void;
-}> = ({ descriptor, lang, userLabel: _userLabel, onOpenReal, onToast }) => {
+}> = ({ descriptor, lang }) => {
   const t = (ar: string, fr: string) => (lang === 'ar' ? ar : fr);
   const prefix = descriptor.api.prefix;
   const isGeneric = descriptor.api.kind === 'generic' && Boolean(prefix);
@@ -171,7 +168,7 @@ export const ZcV6ResourceScreen: React.FC<{
     if (descriptor.actions.includes('view')) actions.push({ action: 'view', title: 'view', icon: '👁', onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) setModal({ kind: 'view', row }); } });
     if (descriptor.actions.includes('edit') && may('edit', true)) actions.push({ action: 'edit', title: 'edit', icon: '✎', onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) { setForm({ ...row }); setModal({ kind: 'edit', row }); } } });
     for (const action of ['approve', 'assign', 'delete', 'export'] as const) {
-      if (descriptor.actions.includes(action)) actions.push({ action, title: action, icon: action === 'delete' ? '🗑' : action === 'export' ? '⇩' : '✓', onRun: () => { toast(t('هذا الإجراء بمنطقه الكامل في الشاشة الحية — تُعاد على البلاطات في دورة مجموعتها', 'action complète dans l’écran réel — reconstruite à son tour')); onOpenReal(descriptor.section); } });
+      if (descriptor.actions.includes(action)) actions.push({ action, title: action, icon: action === 'delete' ? '🗑' : action === 'export' ? '⇩' : '✓', onRun: () => toast(t('منطق هذا الإجراء يُعاد على البلاطات في دورة مجموعته — لا شيء يُحاكى هنا', 'logique de cette action reconstruite en tuiles à son tour — rien n’est simulé ici')) });
     }
     return actions;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -185,7 +182,7 @@ export const ZcV6ResourceScreen: React.FC<{
           title={descriptor.label}
           description={descriptor.description}
           source={descriptor.section}
-          actions={<button className="zc-btn p sm" onClick={() => onOpenReal(descriptor.section)}>{t('الشاشة الحية الكاملة', 'Écran réel complet')} ↗</button>}
+          actions={null}
         />
         <div className="zc-card" style={{ padding: 16 }}>
           <ZcEmpty icon="🧩" text={t('هذا السطح مخصص بمنطق خاص (ويزارد/استوديو/محرك) — بياناته وإجراءاته تُعاد ببلاطات v6 في دورة مجموعتها. لا شيء يُحاكى هنا.', 'Surface dédiée à logique propre — reconstruite en tuiles v6 à son tour. Rien n’est simulé ici.')} />
@@ -208,7 +205,6 @@ export const ZcV6ResourceScreen: React.FC<{
               <button className="zc-btn p sm" onClick={() => { setForm({}); setModal({ kind: 'create' }); }}>＋ {t('جديد', 'Nouveau')}</button>
             ) : null}
             <button className="zc-btn g sm" onClick={() => void load(page)}>⟳</button>
-            <button className="zc-btn g sm" onClick={() => onOpenReal(descriptor.section)}>{t('الشاشة الحية', 'Écran réel')} ↗</button>
           </>
         }
       />

@@ -1,7 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { WorkTabStrip } from '../client/src/admin/back-office/WorkTabStrip';
 import { closeWorkTab, isSecondaryOfficeScreen, MAX_WORK_TABS, visitWorkTab } from '../client/src/admin/back-office/workTabs';
 import { OrderVolumeChart, orderVolumeBuckets } from '../client/src/admin/back-office/OrderVolumeChart';
 
@@ -16,13 +15,6 @@ describe('Admin workbench', () => {
     expect(tabs.at(-1)?.section).toBe('tool-11');
     expect(closeWorkTab(tabs, 'tool-11').fallback?.section).toBe('tool-10');
     expect(closeWorkTab(tabs, 'dashboard').tabs).toBe(tabs);
-  });
-
-  it('exposes separate focusable close controls and marks one active route', () => {
-    const markup = renderToStaticMarkup(<WorkTabStrip tabs={[{ section: 'dashboard' }, { section: 'orders' }]} active="orders" label={id => id} icon={() => null} go={() => {}} close={() => {}} open={() => {}} />);
-    expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(markup).toContain('aria-label="Fermer orders"');
-    expect(markup).not.toContain('Fermer dashboard');
   });
 
   it('only demotes duplicate and explicitly historical surfaces', () => {

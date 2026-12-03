@@ -8,7 +8,7 @@ import { adminApi, queryString } from './api';
 import { Button, DataTable, Field, PageHeader, Pagination, Select, StatusBadge } from './components';
 import { useOfficeText } from './back-office/OfficeLocale';
 import { formatDate, formatMoney, options } from './back-office/resource-ui';
-import type { BackOfficeRenderContext } from './back-office/BackOfficeShell';
+import type { BackOfficeRenderContext } from './back-office/BackOfficeSession';
 import { FINANCE_REGISTER_PERIODS, FINANCE_TRANSACTION_STATUSES, type FinanceRegisterResult, type FinanceRegisterRow } from '../../../shared/financeTransactionRegister';
 
 export function FinanceWorkspace({ navigate, canRead, canWrite, renderReports }: { navigate: BackOfficeRenderContext['navigate']; canRead: boolean; canWrite: boolean; renderReports: () => React.ReactNode }) {

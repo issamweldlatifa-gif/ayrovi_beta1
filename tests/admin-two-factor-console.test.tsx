@@ -20,9 +20,9 @@ describe('console — double authentification', () => {
     expect(app).toContain('{otpNeeded && (');
   });
 
-  it('« Sécurité du compte » est dans le menu du profil (tous les rôles)', () => {
-    const shell = read('client/src/admin/back-office/BackOfficeShell.tsx');
-    expect(shell).toContain('<AccountSecurity open={security}');
+  it('« Sécurité du compte » est dans le menu du profil v6 (tous les rôles)', () => {
+    const shell = read('client/src/admin/v6/V6Workspace.tsx');
+    expect(shell).toContain('<AccountSecurity open={securityOpen}');
     expect(shell).toContain('data-testid="bo-account-security"');
     const security = read('client/src/admin/back-office/AccountSecurity.tsx');
     for (const endpoint of ['/auth/2fa', '/auth/2fa/setup', '/auth/2fa/enable', '/auth/2fa/disable', '/auth/2fa/recovery']) {

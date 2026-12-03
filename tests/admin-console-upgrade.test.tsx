@@ -214,7 +214,6 @@ describe('5. Durcissement de la console', () => {
 
 describe('6. Chaque état de la coquille reste lisible', () => {
   const css = read('client/src/styles/admin-console.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  const shell = read('client/src/admin/back-office/BackOfficeShell.tsx');
 
   /** Contenu d'un bloc `@media …` (accolades équilibrées). */
   const atBlock = (prelude: string): string => {
@@ -263,8 +262,6 @@ describe('6. Chaque état de la coquille reste lisible', () => {
     const scrims = [...css.matchAll(/([^{};]+)\{[^}]*100vmax[^}]*\}/g)].map((match) => match[1].trim());
     expect(scrims).toEqual(['.bo-shell .admin-sidebar.is-open']);
     // `is-open` et le fond cliquable suivent le même état que le bouton « Ouvrir le menu »
-    expect(shell).toContain("<aside id=\"office-navigation\" className={`admin-sidebar ${mobile ? 'is-open' : ''}`}>");
-    expect(shell).toContain('{mobile && <button className="admin-sidebar-overlay" onClick={() => setMobile(false)}');
     expect(read('client/src/styles/admin-unified.css')).toMatch(/\.bo-unified \.admin-sidebar\.is-open \{visibility:visible;box-shadow:none\}/);
   });
 

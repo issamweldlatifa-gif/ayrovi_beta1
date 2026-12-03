@@ -17,7 +17,7 @@ describe('cible d’une notification de la console', () => {
     expect(notificationTarget('/admin?section=orders&order=%3Cscript%3E')).toEqual({ section: 'orders' });
   });
   it('la coquille transporte `focus` et Commandes ouvre la fiche demandée', () => {
-    const shell = readFileSync('client/src/admin/back-office/BackOfficeShell.tsx', 'utf8');
+    const shell = readFileSync('client/src/admin/back-office/BackOfficeSession.tsx', 'utf8');
     expect(shell).toContain("params.set('focus', focus)");
     expect(shell).toContain('focusedRecord');
     const bell = readFileSync('client/src/admin/back-office/NotificationsBell.tsx', 'utf8');

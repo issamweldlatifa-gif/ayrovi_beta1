@@ -1,22 +1,27 @@
 /* ════════════════════════════════════════════════════════════════════════════════
- * V6Workspace — مساحة العمل v6 الكاملة (Phase 3 · كل المجموعات)
+ * V6Workspace — الشل الوحيد للكونسول (الاستبدال الكامل — توجيه المالك 03/12
+ * «Shell قديم يحذف ويعوض كله بل جديد» بعد اعتماده «انا اعتمدها موافق»).
  *
- * الغلاف من القالب الأم المعتمد؛ الملاحة من **حقيقة السيرفر** المفلترة بالدور
- * (/back-office/navigation — نفس endpoint الكونسول الحالية)؛ كل قسم يُعرض إما:
- *   · مركز القيادة (dashboard) — من /api/admin/dashboard + /orders الحية؛
- *   · محرك الشاشة العام v6 (ZcV6ResourceScreen) من إعلان المورد — لكل الأقسام
- *     ذات prefix حي (G02..G08 + G-ZS + G03…)؛
- *   · لوحة صادقة للأسطح المخصصة الكاملة (ويزارد/استوديو) مع فتح الشاشة الحية.
- * صفر endpoint جديد · صفر مساس بالجلسة · الخروج يعيد الشل الحالي حرفياً.
+ * · الملاحة من حقيقة السيرفر المفلترة بالدور (/back-office/navigation عبر الجلسة).
+ * · كل قسم يُعرض إما: مركز القيادة v6 (dashboard) — أو محرك الشاشة العام v6
+ *   (أسطح framework) — أو **الشاشة الحقيقية المخصصة مدمجة داخل إطار v6** عبر
+ *   renderSection (نفس عقد ctx السابق — صفر تغيير في منطق أي شاشة).
+ * · الإشعارات الحقيقية + أمان الحساب (2FA) + الخروج مستضافة في الهيدر v6.
+ * · روابط العمق ?section=&request=&focus= يعملها BackOfficeSession (كما كانت).
+ * صفر route/endpoint جديد — نفس endpoints وصلاحيات الكونسول الحية.
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { adminApi } from '../api';
-import type { BackOfficeNavigation, BackOfficeNavItem, ResourceDescriptor } from '../back-office/framework';
-import { ZC_CSS, ZcShell, ZcTopNav, ZcSidebar, ZcToast, ZcEmpty } from './tiles';
+import type { BackOfficeRenderContext } from '../back-office/BackOfficeSession';
+import { useBackOfficeSession } from '../back-office/BackOfficeSession';
+import { NotificationsBell } from '../back-office/NotificationsBell';
+import { AccountSecurity } from '../back-office/AccountSecurity';
+import { labels } from '../back-office/resource-ui';
+import type { BackOfficeNavItem, ResourceDescriptor } from '../back-office/framework';
+import { ZC_CSS, ZcShell, ZcTopNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, type ZcCallState, type ZcRow } from './tiles';
 import { ZcV6ResourceScreen } from './ZcV6ResourceScreen';
 
 type Row = Record<string, unknown>;
-type ApiResult = { status: number; payload: Row };
 
 const pick = (row: Row, keys: string[]): string => {
   for (const k of keys) {
@@ -58,15 +63,10 @@ const GROUP_LABELS: Record<string, [string, string]> = {
   'Platform Operations': ['عمليات المنصة', 'Platform Ops'],
 };
 
-const navigateToSection = (section: string): void => {
-  window.history.pushState({}, '', `/admin?section=${encodeURIComponent(section)}`);
-  window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
-};
-
 /* ── مركز القيادة (الشاشة 1 المعتمدة — حية من نفس endpoints) ── */
-const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navItems: BackOfficeNavItem[]; onOpenReal: (s: string) => void; onToast: (m: string) => void }> = ({ lang, navItems, onOpenReal, onToast }) => {
+const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navigate: (s: string) => void; can: (p: string) => boolean }> = ({ lang, navigate, can }) => {
   const t = (ar: string, fr: string) => (lang === 'ar' ? ar : fr);
-  const [dash, setDash] = useState<ApiResult | null>(null);
+  const [dash, setDash] = useState<{ status: number; payload: Row } | null>(null);
   const [dashErr, setDashErr] = useState<{ http?: number; message: string } | null>(null);
   const [orders, setOrders] = useState<Row[] | null>(null);
   const [ordersErr, setOrdersErr] = useState<{ http?: number; message: string } | null>(null);
@@ -93,7 +93,6 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navItems: BackOfficeNavIt
   }, [tick, lang]);
 
   const kpis = dash ? pairsOf(dash.payload) : [];
-  const ordersNav = navItems.find((n) => n.section === 'orders');
 
   return (
     <div style={{ padding: '0 2px' }}>
@@ -107,7 +106,7 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navItems: BackOfficeNavIt
           <div style={{ fontSize: 11.5, color: 'var(--zc-muted)', marginTop: 3 }}>{t('كل رقم من الendpoints الحية — لا افتراض.', 'Chaque chiffre depuis les endpoints réels — sans supposition.')}</div>
         </div>
         <div style={{ marginInlineStart: 'auto', display: 'flex', gap: 7 }}>
-          <button className="zc-btn g sm" onClick={() => { setTick((x) => x + 1); onToast(t('⟳ تحديث — بيانات حية', '⟳ Actualisé — live')); }}>⟳</button>
+          <button className="zc-btn g sm" onClick={() => { setTick((x) => x + 1); }}>⟳</button>
         </div>
       </div>
 
@@ -139,47 +138,44 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navItems: BackOfficeNavIt
           <div className="zc-card" style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '10px 12px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: 11.5, fontWeight: 800 }}>{t('آخر الطلبيات', 'Dernières commandes')}</span>
             <span className="zc-src" style={{ marginInlineStart: 'auto' }}>/api/admin/orders · list</span>
-            {ordersNav?.permitted ? <button className="zc-btn p sm" onClick={() => onOpenReal('orders')}>{t('فتح شاشة الطلبيات', 'Ouvrir Commandes')} ↗</button> : null}
+            {can('commerce:read') ? <button className="zc-btn p sm" onClick={() => navigate('orders')}>{t('فتح شاشة الطلبيات', 'Ouvrir Commandes')} ↗</button> : null}
           </div>
           <div style={{ height: 10 }} />
-          <div className="zc-card" style={{ overflow: 'hidden' }}>
-            {ordersErr ? (
-              <div style={{ margin: 12, borderRadius: 12, background: 'var(--zc-bad-soft)', border: '1px solid rgba(220,38,38,.25)', padding: '12px 14px', fontSize: 11.5 }}>
-                ✕ <b style={{ color: 'var(--zc-bad)', direction: 'ltr', display: 'inline-block' }}>HTTP {ordersErr.http ?? '—'}</b> — {ordersErr.message}
-              </div>
-            ) : !orders ? (
-              <div style={{ padding: 14 }}>{[0, 1, 2].map((i) => <div key={i} className="zc-skel" style={{ height: 38, marginBottom: 8 }} />)}</div>
-            ) : orders.length === 0 ? (
-              <ZcEmpty text={t('لا طلبية — فارغة صادقة.', 'Aucune commande — vide honnête.')} />
-            ) : (
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
-                <thead><tr>
-                  {[t('المرجع', 'Référence'), t('العميل', 'Client'), t('الولاية', 'Gouvernorat'), t('الدفع', 'Paiement'), t('الإجمالي', 'Total'), t('التاريخ', 'Date'), t('الحالة', 'Statut')].map((h) => (
-                    <th key={h} style={{ fontSize: 9.5, color: 'var(--zc-muted)', fontWeight: 800, textAlign: 'start', padding: '9px 12px', borderBottom: '1px solid var(--zc-sep)' }}>{h}</th>
-                  ))}
-                </tr></thead>
-                <tbody>
-                  {orders.map((row, i) => {
-                    const status = pick(row, ['status', 'state']);
-                    const payment = pick(row, ['payment_status']);
-                    const stTone = /REFUS|CANCEL/i.test(status) ? 'dg' : /PEND|ATTENTE/i.test(status) ? 'pr' : 'nt';
-                    const payTone = /PAID|PAYE/i.test(payment) ? 'ok' : 'nt';
-                    return (
-                      <tr key={String(row.id ?? i)}>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}><span style={{ color: 'var(--zc-blue)', fontWeight: 800, direction: 'ltr', display: 'inline-block' }}>{pick(row, ['order_number', 'reference', 'number', 'id']) || `#${i + 1}`}</span></td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}>{pick(row, ['customer_name', 'client', 'customer']) || '—'}</td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}>{pick(row, ['governorate']) || '—'}</td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}>{payment ? <span className={`zc-st ${payTone}`}>{payment}</span> : '—'}</td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}><b style={{ direction: 'ltr', display: 'inline-block' }}>{pick(row, ['total_tnd', 'total', 'grand_total']) || '—'}</b></td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)', color: 'var(--zc-muted)', direction: 'ltr' }}>{pick(row, ['created_at', 'createdAt', 'date']).slice(0, 16).replace('T', ' ')}</td>
-                        <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--zc-sep)' }}><span className={`zc-st ${stTone}`}>{status || '—'}</span></td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            )}
-          </div>
+          <ZcTable
+            columns={[
+              { key: 'ref', label: t('المرجع', 'Référence') },
+              { key: 'client', label: t('العميل', 'Client') },
+              { key: 'gov', label: t('الولاية', 'Gouvernorat') },
+              { key: 'pay', label: t('الدفع', 'Paiement') },
+              { key: 'total', label: t('الإجمالي', 'Total'), align: 'end' },
+              { key: 'date', label: t('التاريخ', 'Date') },
+              { key: 'status', label: t('الحالة', 'Statut') },
+            ]}
+            state={ordersErr
+              ? { phase: 'error', http: ordersErr.http, message: ordersErr.message }
+              : !orders ? { phase: 'loading' } : orders.length === 0 ? { phase: 'empty' } : { phase: 'ready' }}
+            rows={(orders ?? []).map((row, i) => {
+              const status = pick(row, ['status', 'state']);
+              const payment = pick(row, ['payment_status']);
+              const stTone = /REFUS|CANCEL/i.test(status) ? 'dg' : /PEND|ATTENTE/i.test(status) ? 'pr' : 'nt';
+              const payTone = /PAID|PAYE/i.test(payment) ? 'ok' : 'nt';
+              return {
+                id: String(row.id ?? i),
+                cells: [
+                  <span key="ref" style={{ color: 'var(--zc-blue)', fontWeight: 800, direction: 'ltr', display: 'inline-block' }}>{pick(row, ['order_number', 'reference', 'number', 'id']) || `#${i + 1}`}</span>,
+                  pick(row, ['customer_name', 'client', 'customer']) || '—',
+                  pick(row, ['governorate']) || '—',
+                  payment ? <span key="pay" className={`zc-st ${payTone}`}>{payment}</span> : '—',
+                  <b key="total" style={{ direction: 'ltr', display: 'inline-block' }}>{pick(row, ['total_tnd', 'total', 'grand_total']) || '—'}</b>,
+                  <span key="date" style={{ color: 'var(--zc-muted)', direction: 'ltr' }}>{pick(row, ['created_at', 'createdAt', 'date']).slice(0, 16).replace('T', ' ')}</span>,
+                  <span key="st" className={`zc-st ${stTone}`}>{status || '—'}</span>,
+                ],
+              } as ZcRow;
+            })}
+            emptyText={t('لا طلبية — فارغة صادقة.', 'Aucune commande — vide honnête.')}
+            errorRetry={() => setTick((x) => x + 1)}
+            retryLabel={t('إعادة المحاولة', 'Réessayer')}
+          />
         </main>
 
         <aside style={{ display: 'grid', gap: 11, position: 'sticky', top: 70 }}>
@@ -202,139 +198,102 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navItems: BackOfficeNavIt
   );
 };
 
-/* ── المساحة الكاملة ── */
-export const V6Workspace: React.FC<{ onExit: () => void; userLabel: string }> = ({ onExit, userLabel }) => {
-  const [lang, setLang] = useState<'ar' | 'fr'>('ar');
-  const [nav, setNav] = useState<BackOfficeNavigation | null>(null);
-  const [resources, setResources] = useState<ResourceDescriptor[]>([]);
-  const [navErr, setNavErr] = useState('');
-  const [active, setActive] = useState<string>('dashboard');
+/* ══════════════════════════ الشل الوحيد v6 ══════════════════════════ */
+export const V6Workspace: React.FC<{
+  /** مُوجّه الشاشات الحقيقية (سجل الأقسام من AdminApp) — يُستضاف داخل إطار v6. */
+  renderSection: (ctx: BackOfficeRenderContext) => React.ReactNode;
+}> = ({ renderSection }) => {
+  const session = useBackOfficeSession();
+  const { identity, onLogout, ctx, lang, setLang, employee, store } = session;
+  const { navigation, resources, descriptorFor, loading, error, retry } = store;
+  const t = (ar: string, fr: string) => (lang === 'ar' ? ar : fr);
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [cmdSel, setCmdSel] = useState(0);
   const [toastMsg, setToastMsg] = useState('');
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [securityOpen, setSecurityOpen] = useState(false);
 
   const toast = useCallback((m: string) => setToastMsg(m), []);
-  const t = (ar: string, fr: string) => (lang === 'ar' ? ar : fr);
 
-  useEffect(() => {
-    let alive = true;
-    Promise.all([
-      adminApi<BackOfficeNavigation>('/back-office/navigation').catch(() => null),
-      adminApi<{ resources: ResourceDescriptor[] }>('/back-office/resources').catch(() => null),
-    ]).then(([navigation, res]) => {
-      if (!alive) return;
-      if (navigation) setNav(navigation); else setNavErr(t('الملاحة من الخدمة غير متاحة — تُفتح الشاشات من الكونسول الحية', 'navigation indisponible — les écrans s’ouvrent depuis la console réelle'));
-      if (res) setResources(res.resources ?? []);
-    });
-    return () => { alive = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const groups = useMemo(() => nav?.groups ?? [], [nav]);
+  const groups = useMemo(() => navigation?.groups ?? [], [navigation]);
   const allItems = useMemo(() => groups.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))), [groups]);
-  const totalCount = allItems.length || nav?.counts?.visible || 63;
+  const totalCount = allItems.length || navigation?.counts?.visible || 63;
 
-  const descriptorFor = useCallback((section: string) => resources.find((r) => r.section === section), [resources]);
-
-  const openReal = useCallback((section: string) => {
-    onExit();
-    navigateToSection(section);
-  }, [onExit]);
-
-  const runCmd = (index: number) => {
-    const item = filteredCmd[index];
-    if (!item) return;
-    setCmdOpen(false);
-    setActive(item.section);
-    toast(`→ ${item.label}`);
+  const active = ctx.section;
+  const descriptor: ResourceDescriptor | undefined = descriptorFor(active);
+  const activeItem: BackOfficeNavItem | undefined = allItems.find((x) => x.section === active);
+  const groupLabelOf = (sectionId: string): string => {
+    const g = groups.find((grp) => grp.items.some((i) => i.section === sectionId));
+    return g ? GROUP_LABELS[g.label]?.[lang === 'ar' ? 0 : 1] ?? g.label : '';
   };
 
+  /* لوحة الأوامر Ctrl+K — على الأقسام المسموحة لهذا الدور فقط (حقيقة السيرفر) */
   const filteredCmd = useMemo(() => {
     const q = cmdQuery.trim().toLowerCase();
     return q ? allItems.filter((x) => x.label.toLowerCase().includes(q) || x.section.toLowerCase().includes(q)) : allItems;
   }, [allItems, cmdQuery]);
-
   useEffect(() => { setCmdSel(0); }, [cmdQuery]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmdOpen((v) => !v); return; }
-      if (e.key === 'Escape') { setCmdOpen(false); setSidebarOpen(false); return; }
+      if (e.key === 'Escape') { setCmdOpen(false); setSidebarOpen(false); setProfileOpen(false); return; }
       if (cmdOpen) {
         if (e.key === 'ArrowDown') { e.preventDefault(); setCmdSel((s) => Math.min(s + 1, filteredCmd.length - 1)); return; }
         if (e.key === 'ArrowUp') { e.preventDefault(); setCmdSel((s) => Math.max(s - 1, 0)); return; }
-        if (e.key === 'Enter') { e.preventDefault(); runCmd(cmdSel); return; }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const item = filteredCmd[cmdSel];
+          if (item) { setCmdOpen(false); ctx.navigate(item.section); toast(`→ ${item.label}`); }
+        }
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cmdOpen, cmdSel, filteredCmd.length]);
+  }, [cmdOpen, cmdSel, filteredCmd.length, ctx.navigate]);
 
-  const activeItem = allItems.find((x) => x.section === active);
-  const activeDescriptor = descriptorFor(active);
+  /* موجّه القسم: مركز القيادة v6 → محرك v6 (أسطح framework) → الشاشة الحقيقية المدمجة */
+  const body: React.ReactNode = (() => {
+    if (active === 'dashboard') {
+      return <CommandCenterHome lang={lang} navigate={ctx.navigate} can={ctx.can} />;
+    }
+    if (descriptor?.surface === 'framework') {
+      return <ZcV6ResourceScreen key={descriptor.key} descriptor={descriptor} lang={lang} />;
+    }
+    const page = renderSection(ctx);
+    if (page) return page;
+    return (
+      <div style={{ padding: '0 2px' }}>
+        <ZcPageHeader eyebrow={active} title={activeItem?.label ?? active} description={activeItem?.description} source={active} actions={null} />
+        <div className="zc-card" style={{ padding: 16 }}><ZcEmpty icon="🧭" text={t('هذا القسم غير معروف للجلسة — رجعنا لمركز القيادة.', 'Section inconnue de la session — retour au centre de pilotage.')} /></div>
+      </div>
+    );
+  })();
+
   const topTabs = groups.slice(0, 9).map((g) => ({ key: g.label, labelAr: GROUP_LABELS[g.label]?.[0] ?? g.label, labelFr: GROUP_LABELS[g.label]?.[1] ?? g.label }));
 
   return (
     <div className="zc-root" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <style>{ZC_CSS}</style>
       <div style={{
-        minHeight: '100vh', background: '#dfe6f4',
+        minHeight: '100vh', background: 'var(--zc-canvas)',
         backgroundImage: 'radial-gradient(900px 520px at 4% 8%, rgba(150,170,235,.55), transparent 62%),radial-gradient(800px 520px at 100% 0%, rgba(240,238,170,.55), transparent 60%),radial-gradient(900px 560px at 92% 100%, rgba(205,232,190,.55), transparent 60%)',
       }}>
         <div style={{ maxWidth: 1480, margin: '0 auto', padding: '12px 18px 40px' }}>
           <ZcShell
             lang={lang}
-            onLang={() => setLang((l) => (l === 'ar' ? 'fr' : 'ar'))}
+            onLang={() => setLang(lang === 'ar' ? 'fr' : 'ar')}
             onOpenAll={() => setSidebarOpen(true)}
             onCommand={() => setCmdOpen(true)}
-            user={{ name: userLabel, roleLabel: nav?.role ? `${nav.role}` : t('حساب تشغيل', 'compte exploitation') }}
+            headerExtra={ctx.can('commerce:read') ? <NotificationsBell onNavigate={ctx.navigate} /> : null}
+            onUser={() => setProfileOpen((v) => !v)}
+            user={{ name: identity.name || 'ZAYROVI Admin', roleLabel: labels[identity.role] || identity.role }}
           >
-            <div style={{ display: 'flex', gap: 7, alignItems: 'center', margin: '6px 2px 0' }}>
-              <button className="zc-btn g sm" onClick={onExit}>⏻ {t('الشل الحالي', 'Shell actuel')}</button>
-              <span style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>
-                {t('Master Workspace v6 — كل قسم بمساره وصلاحياته الحقيقية', 'Master Workspace v6 — chaque section garde sa route et son guard réels')}
-              </span>
-            </div>
-            <div style={{ marginTop: 6 }}>
-              <ZcTopNav
-                lang={lang}
-                active={groups.find((g) => g.items.some((i) => i.section === active))?.label ?? null}
-                tabs={topTabs}
-                allCount={totalCount}
-                onAll={() => setSidebarOpen(true)}
-                onSelect={(groupLabel) => {
-                  const items = groups.find((g) => g.label === groupLabel)?.items ?? [];
-                  if (items.length) { setActive(items[0].section); toast(`→ ${groupLabel}`); }
-                }}
-              />
-            </div>
-
-            {navErr ? (
-              <div className="zc-card" style={{ margin: '12px 2px', padding: 14, fontSize: 11.5, color: 'var(--zc-muted)' }}>ℹ️ {navErr}</div>
-            ) : null}
-
-            {active === 'dashboard' ? (
-              <CommandCenterHome lang={lang} navItems={allItems} onOpenReal={openReal} onToast={toast} />
-            ) : activeDescriptor ? (
-              <ZcV6ResourceScreen key={activeDescriptor.key} descriptor={activeDescriptor} lang={lang} userLabel={userLabel} onOpenReal={openReal} onToast={toast} />
-            ) : (
-              <div style={{ padding: '0 2px' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, margin: '14px 2px' }}>
-                  <div>
-                    <div style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: '.1em', color: 'var(--zc-blue)' }}>{active}</div>
-                    <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-.03em', marginTop: 3 }}>{activeItem?.label ?? active}</h1>
-                    <div style={{ fontSize: 11.5, color: 'var(--zc-muted)', marginTop: 3 }}>{activeItem?.description}</div>
-                  </div>
-                  <button className="zc-btn p sm" style={{ marginInlineStart: 'auto' }} onClick={() => openReal(active)}>{t('الشاشة الحية الكاملة', 'Écran réel complet')} ↗</button>
-                </div>
-                <div className="zc-card" style={{ padding: 16 }}>
-                  <ZcEmpty icon="🧩" text={t('هذا السطح مخصص بمنطق خاص — يُعاد ببلاطات v6 في دورة مجموعته. لا شيء يُحاكى هنا.', 'Surface à logique dédiée — reconstruite en tuiles v6 à son tour. Rien n’est simulé ici.')} />
-                </div>
-              </div>
-            )}
+            {body}
           </ZcShell>
         </div>
       </div>
@@ -344,8 +303,43 @@ export const V6Workspace: React.FC<{ onExit: () => void; userLabel: string }> = 
         onClose={() => setSidebarOpen(false)}
         lang={lang}
         groups={groups.map((g) => ({ key: g.label, labelAr: GROUP_LABELS[g.label]?.[0] ?? g.label, labelFr: GROUP_LABELS[g.label]?.[1] ?? g.label, sections: g.items.map((i) => ({ section: i.section, label: i.label })) }))}
-        onNavigate={(_gk, section) => { setSidebarOpen(false); setActive(section); }}
+        onNavigate={(_gk, section) => { setSidebarOpen(false); ctx.navigate(section); toast(`→ ${section}`); }}
       />
+
+      {loading && !navigation ? (
+        <div style={{ position: 'fixed', bottom: 16, insetInlineStart: 16, zIndex: 60 }} className="zc-card" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="zc-skel" style={{ height: 10, width: 180 }} />
+        </div>
+      ) : null}
+      {error ? (
+        <div style={{ position: 'fixed', bottom: 16, insetInlineStart: 16, zIndex: 60 }} className="zc-card" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <div style={{ fontSize: 11, color: 'var(--zc-bad)', fontWeight: 800 }}>✕ {t('الملاحة غير متاحة', 'Navigation indisponible')}</div>
+          <button className="zc-btn g sm" style={{ marginTop: 6 }} onClick={() => retry()}>{t('إعادة المحاولة', 'Réessayer')}</button>
+        </div>
+      ) : null}
+
+      {profileOpen ? (
+        <>
+          <div onClick={() => setProfileOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 90 }} />
+          <div dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ position: 'fixed', top: 62, insetInlineEnd: 18, zIndex: 95, width: 290, background: '#fff', borderRadius: 16, boxShadow: '0 24px 60px rgba(18,24,38,.28)', padding: 14 }}>
+            <div style={{ fontWeight: 800, fontSize: 12.5 }}>{identity.name}</div>
+            <div style={{ fontSize: 10.5, color: 'var(--zc-muted)', marginTop: 2, direction: 'ltr', textAlign: 'start' }}>{identity.email}</div>
+            <div style={{ fontSize: 10, color: 'var(--zc-muted)', marginTop: 6, borderTop: '1px solid var(--zc-sep)', paddingTop: 8 }}>
+              {employee
+                ? <>{employee.label ?? '—'} · <code>{employee.code}</code>{employee.branch ? ` · ${employee.branch}` : ''}</>
+                : t('لا توجد بطاقة موظف مربوطة بهذا الحساب', 'Aucune fiche employée rattachée à ce compte')}
+            </div>
+            <button className="zc-btn g sm" style={{ width: '100%', marginTop: 10, justifyContent: 'center' }} data-testid="bo-account-security" onClick={() => { setProfileOpen(false); setSecurityOpen(true); }}>
+              🛡 {t('أمان الحساب (2FA)', 'Sécurité du compte (2FA)')}
+            </button>
+            <button className="zc-btn sm" style={{ width: '100%', marginTop: 6, justifyContent: 'center', background: 'var(--zc-bad-soft)', color: 'var(--zc-bad)' }} onClick={onLogout}>
+              ⏻ {t('خروج', 'Se déconnecter')}
+            </button>
+          </div>
+        </>
+      ) : null}
+      <AccountSecurity open={securityOpen} onClose={() => setSecurityOpen(false)} />
+
       {cmdOpen ? (
         <div onMouseDown={(e) => { if (e.target === e.currentTarget) setCmdOpen(false); }} style={{ position: 'fixed', inset: 0, background: 'rgba(18,24,38,.34)', backdropFilter: 'blur(3px)', display: 'grid', placeItems: 'center', zIndex: 95, padding: 20 }}>
           <div dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ width: 'min(640px,94vw)', background: '#fff', borderRadius: 18, boxShadow: '0 30px 80px rgba(18,24,38,.30)', overflow: 'hidden' }}>
@@ -359,11 +353,11 @@ export const V6Workspace: React.FC<{ onExit: () => void; userLabel: string }> = 
                 <button
                   key={`${item.section}-${i}`}
                   onMouseEnter={() => setCmdSel(i)}
-                  onClick={() => runCmd(i)}
+                  onClick={() => { setCmdOpen(false); ctx.navigate(item.section); toast(`→ ${item.label}`); }}
                   style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', textAlign: 'start', padding: '8px 10px', borderRadius: 10, fontSize: 12, background: i === cmdSel ? 'var(--zc-blue-soft)' : 'transparent', color: i === cmdSel ? 'var(--zc-blue)' : 'var(--zc-ink)' }}
                 >
                   <span>▸</span>{item.label}
-                  <code style={{ marginInlineStart: 'auto', fontSize: 9, color: 'var(--zc-faint)', direction: 'ltr' }}>{GROUP_LABELS[item.group]?.[1] ?? item.group} · {item.section}</code>
+                  <code style={{ marginInlineStart: 'auto', fontSize: 9, color: 'var(--zc-faint)', direction: 'ltr' }}>{groupLabelOf(item.section) || item.group} · {item.section}</code>
                 </button>
               )) : <ZcEmpty text={t('لا نتائج', 'Aucun résultat')} />}
             </div>
