@@ -14,9 +14,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { adminApi } from '../api';
 import type { BackOfficeRenderContext } from '../back-office/BackOfficeSession';
 import { useBackOfficeSession } from '../back-office/BackOfficeSession';
-import { NotificationsBell } from '../back-office/NotificationsBell';
 import { AccountSecurity } from '../back-office/AccountSecurity';
-import { labels } from '../back-office/resource-ui';
+import { labels, formatDate } from '../back-office/resource-ui';
+import { notificationTarget } from '../back-office/notificationTarget';
 import type { BackOfficeNavItem, ResourceDescriptor } from '../back-office/framework';
 import { ZC_CSS, ZcShell, ZcTopNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, type ZcCallState, type ZcRow } from './tiles';
 import { ZcV6ResourceScreen } from './ZcV6ResourceScreen';
@@ -215,8 +215,32 @@ export const V6Workspace: React.FC<{
   const [toastMsg, setToastMsg] = useState('');
   const [profileOpen, setProfileOpen] = useState(false);
   const [securityOpen, setSecurityOpen] = useState(false);
+  // جرس الإشعارات v6 — نفس endpoints الكونسول (/api/admin/notifications) بلاستضافة ماركب:
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifCount, setNotifCount] = useState(0);
+  const [notifRows, setNotifRows] = useState<Row[]>([]);
+  const bellAllowed = ctx.can('commerce:read');
 
   const toast = useCallback((m: string) => setToastMsg(m), []);
+
+  const loadNotifs = useCallback(() => {
+    if (!bellAllowed) return;
+    adminApi<{ data?: Row[]; unread?: number }>('/notifications?limit=20')
+      .then((r) => { setNotifRows(r.data ?? []); setNotifCount(Number(r.unread) || 0); })
+      .catch(() => { /* مثل الجرس القديم: الإشعار لا يعطّل الشاشة أبداً */ });
+  }, [bellAllowed]);
+  useEffect(() => { loadNotifs(); const timer = setInterval(loadNotifs, 30000); return () => clearInterval(timer); }, [loadNotifs]);
+  const openNotif = async (item: Row) => {
+    try { await adminApi<{ unread?: number }>(`/notifications/${String(item.id)}/read`, { method: 'POST' }); } catch { /* */ }
+    setNotifOpen(false);
+    loadNotifs();
+    const target = notificationTarget(String(item.action_url || ''), window.location.origin);
+    if (target) ctx.navigate(target.section, target.request, target.focus);
+  };
+  const markAllNotifs = async () => {
+    try { await adminApi('/notifications/read-all', { method: 'POST' }); } catch { /* */ }
+    loadNotifs();
+  };
 
   const groups = useMemo(() => navigation?.groups ?? [], [navigation]);
   const allItems = useMemo(() => groups.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))), [groups]);
@@ -256,47 +280,66 @@ export const V6Workspace: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cmdOpen, cmdSel, filteredCmd.length, ctx.navigate]);
 
-  /* موجّه القسم: مركز القيادة v6 → محرك v6 (أسطح framework) → الشاشة الحقيقية المدمجة */
-  const body: React.ReactNode = (() => {
-    if (active === 'dashboard') {
-      return <CommandCenterHome lang={lang} navigate={ctx.navigate} can={ctx.can} />;
-    }
-    if (descriptor?.surface === 'framework') {
-      return <ZcV6ResourceScreen key={descriptor.key} descriptor={descriptor} lang={lang} />;
-    }
+  /* موجّه القسم: مركز القيادة v6 → محرك v6 (أسطح framework) → الشاشة الحقيقية المدمجة.
+     الشاشات المدمجة تُستضاف خارج نطاق .zc-root (الreset العام) وبنفس حاويات CSS التي
+     بُنيت عليها (.bo-shell .admin-workspace .admin-main) — فتبدو كما كانت حرفياً. */
+  let v6Body: React.ReactNode = null;
+  let hostedNode: React.ReactNode = null;
+  if (active === 'dashboard') {
+    v6Body = <CommandCenterHome lang={lang} navigate={ctx.navigate} can={ctx.can} />;
+  } else if (descriptor?.surface === 'framework') {
+    v6Body = <ZcV6ResourceScreen key={descriptor.key} descriptor={descriptor} lang={lang} />;
+  } else {
     const page = renderSection(ctx);
-    if (page) return page;
-    return (
+    if (page) hostedNode = page;
+    else v6Body = (
       <div style={{ padding: '0 2px' }}>
         <ZcPageHeader eyebrow={active} title={activeItem?.label ?? active} description={activeItem?.description} source={active} actions={null} />
         <div className="zc-card" style={{ padding: 16 }}><ZcEmpty icon="🧭" text={t('هذا القسم غير معروف للجلسة — رجعنا لمركز القيادة.', 'Section inconnue de la session — retour au centre de pilotage.')} /></div>
       </div>
     );
-  })();
+  }
+  const activeGroupLabel = groups.find((grp) => grp.items.some((i) => i.section === active))?.label ?? null;
 
   const topTabs = groups.slice(0, 9).map((g) => ({ key: g.label, labelAr: GROUP_LABELS[g.label]?.[0] ?? g.label, labelFr: GROUP_LABELS[g.label]?.[1] ?? g.label }));
 
   return (
-    <div className="zc-root" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <style>{ZC_CSS}</style>
       <div style={{
         minHeight: '100vh', background: 'var(--zc-canvas)',
         backgroundImage: 'radial-gradient(900px 520px at 4% 8%, rgba(150,170,235,.55), transparent 62%),radial-gradient(800px 520px at 100% 0%, rgba(240,238,170,.55), transparent 60%),radial-gradient(900px 560px at 92% 100%, rgba(205,232,190,.55), transparent 60%)',
       }}>
-        <div style={{ maxWidth: 1480, margin: '0 auto', padding: '12px 18px 40px' }}>
-          <ZcShell
-            lang={lang}
-            onLang={() => setLang(lang === 'ar' ? 'fr' : 'ar')}
-            onOpenAll={() => setSidebarOpen(true)}
-            onCommand={() => setCmdOpen(true)}
-            headerExtra={ctx.can('commerce:read') ? <NotificationsBell onNavigate={ctx.navigate} /> : null}
-            onUser={() => setProfileOpen((v) => !v)}
-            user={{ name: identity.name || 'ZAYROVI Admin', roleLabel: labels[identity.role] || identity.role }}
-          >
-            {body}
-          </ZcShell>
-        </div>
-      </div>
+        {/* نطاق الشل v6 فقط (reset وأدواته) — الشاشات المدمجة أشباه خارج هذا النطاق عمداً */}
+        <div className="zc-root" style={{ display: 'contents' }}>
+          <div style={{ maxWidth: 1480, margin: '0 auto', padding: '12px 18px 40px' }}>
+            <ZcShell
+              lang={lang}
+              onLang={() => setLang(lang === 'ar' ? 'fr' : 'ar')}
+              onOpenAll={() => setSidebarOpen(true)}
+              onCommand={() => setCmdOpen(true)}
+              showNotifications={bellAllowed}
+              notifications={notifCount}
+              onNotifications={() => { setNotifOpen((v) => !v); loadNotifs(); }}
+              onUser={() => setProfileOpen((v) => !v)}
+              user={{ name: identity.name || 'ZAYROVI Admin', roleLabel: labels[identity.role] || identity.role }}
+            >
+              <ZcTopNav
+                lang={lang}
+                active={activeGroupLabel}
+                tabs={groups.slice(0, 9).map((g) => ({ key: g.label, labelAr: GROUP_LABELS[g.label]?.[0] ?? g.label, labelFr: GROUP_LABELS[g.label]?.[1] ?? g.label }))}
+                allCount={totalCount}
+                onAll={() => setSidebarOpen(true)}
+                onSelect={(groupLabel) => {
+                  const items = groups.find((g) => g.label === groupLabel)?.items ?? [];
+                  if (items.length) { ctx.navigate(items[0].section); toast(`→ ${groupLabel}`); }
+                }}
+              />
+              {v6Body}
+            </ZcShell>
+          </div>
+
+          {/* لوحات الشل v6 الثابتة (داخل النطاق) — الشاشات المدمجة تُضاف بعد إغلاق النطاق */}
 
       <ZcSidebar
         open={sidebarOpen}
@@ -340,6 +383,25 @@ export const V6Workspace: React.FC<{
       ) : null}
       <AccountSecurity open={securityOpen} onClose={() => setSecurityOpen(false)} />
 
+      {notifOpen ? (
+        <>
+          <div onClick={() => setNotifOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 90 }} />
+          <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="zc-card" style={{ position: 'fixed', top: 62, insetInlineEnd: 18, zIndex: 95, width: 340, background: '#fff', borderRadius: 16, boxShadow: '0 24px 60px rgba(18,24,38,.28)', padding: 12, maxHeight: '70vh', overflow: 'auto' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+              <b style={{ fontSize: 12 }}>{t('الإشعارات', 'Notifications')}</b>
+              {notifCount > 0 ? <button className="zc-btn g sm" style={{ marginInlineStart: 'auto' }} onClick={() => void markAllNotifs()}>{t('علّم الكل مقروء', 'Tout marquer lu')}</button> : null}
+            </div>
+            {notifRows.length === 0 ? <ZcEmpty text={t('لا إشعار.', 'Aucune notification.')} /> : notifRows.map((item, i) => (
+              <button key={String(item.id ?? i)} onClick={() => void openNotif(item)} style={{ display: 'block', width: '100%', textAlign: 'start', padding: '8px 10px', borderRadius: 10, background: item.read_at ? 'transparent' : 'var(--zc-blue-soft)', marginBottom: 6, fontSize: 11.5 }}>
+                <b style={{ display: 'block' }}>{String(item.title ?? '')}</b>
+                <span style={{ color: 'var(--zc-muted)', display: 'block', marginTop: 2 }}>{String(item.message ?? '')}</span>
+                <time style={{ fontSize: 9, color: 'var(--zc-faint)', direction: 'ltr', display: 'inline-block', marginTop: 2 }}>{formatDate(item.created_at, true)}</time>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
+
       {cmdOpen ? (
         <div onMouseDown={(e) => { if (e.target === e.currentTarget) setCmdOpen(false); }} style={{ position: 'fixed', inset: 0, background: 'rgba(18,24,38,.34)', backdropFilter: 'blur(3px)', display: 'grid', placeItems: 'center', zIndex: 95, padding: 20 }}>
           <div dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ width: 'min(640px,94vw)', background: '#fff', borderRadius: 18, boxShadow: '0 30px 80px rgba(18,24,38,.30)', overflow: 'hidden' }}>
@@ -368,7 +430,18 @@ export const V6Workspace: React.FC<{
         </div>
       ) : null}
 
-      <ZcToast message={toastMsg} />
+          <ZcToast message={toastMsg} />
+        </div>
+
+        {/* استضافة الشاشات الحقيقية: خارج نطاق reset v6، بنفس حاويات CSS القديمة */}
+        {hostedNode ? (
+          <div className="zc-host bo-shell bo-unified is-compact" data-host="v6">
+            <div className="admin-workspace" style={{ marginInlineStart: 0 }}>
+              <main className="admin-main">{hostedNode}</main>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 };

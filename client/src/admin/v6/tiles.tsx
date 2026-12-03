@@ -56,6 +56,7 @@ color:var(--zc-ink);font-weight:500;}
 .zc-skel{border-radius:8px;background:linear-gradient(100deg,rgba(18,24,38,.06) 35%,rgba(18,24,38,.11) 50%,rgba(18,24,38,.06) 65%);background-size:200% 100%;animation:zcSk 1.1s infinite}
 @keyframes zcSk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.zc-root *{animation:none!important;transition:none!important}}
+@media (max-width:900px){.zc-hide-sm{display:none!important}}
 `;
 
 /* ── أنواع الحالة الصادقة الموحدة (تغلف كل بلاطة بيانات) ── */
@@ -72,6 +73,8 @@ export const ZcShell: React.FC<{
   onOpenAll: () => void;
   onCommand: () => void;
   notifications?: number;
+  /** جرس الإشعارات ظاهر حتى بعداد 0 — القرار للشل حسب صلاحية الدور. */
+  showNotifications?: boolean;
   onNotifications?: () => void;
   user: { name: string; roleLabel: string };
   /** فتحة الهيدر: الإشعارات الحقيقية وأي إضافات — قبل شريحة المستخدم. */
@@ -79,7 +82,7 @@ export const ZcShell: React.FC<{
   /** نقرة شريحة المستخدم: تفتح قائمة الحساب (2FA، خروج) التي يرسمها الشل. */
   onUser?: () => void;
   children: React.ReactNode;
-}> = ({ lang, onLang, onOpenAll, onCommand, notifications, onNotifications, user, headerExtra, onUser, children }) => (
+}> = ({ lang, onLang, onOpenAll, onCommand, notifications, showNotifications, onNotifications, user, headerExtra, onUser, children }) => (
   <>
     <header className="zc-card" style={{ position: 'sticky', top: 8, zIndex: 40, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px' }}>
       <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--zc-black)', color: 'var(--zc-yellow)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 18 }}>Z</button>
@@ -87,12 +90,12 @@ export const ZcShell: React.FC<{
         <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-.02em' }}>ZAYROVI Console</div>
         <div style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>Master Workspace v6</div>
       </div>
-      <button className="zc-btn g sm" onClick={onCommand} style={{ marginInlineStart: 'auto', minWidth: 200, justifyContent: 'space-between' }}>
+      <button className="zc-btn g sm zc-hide-sm" onClick={onCommand} style={{ marginInlineStart: 'auto', minWidth: 200, justifyContent: 'space-between' }}>
         🔍 <span>{lang === 'ar' ? 'قلّب في الشاشات والأوامر…' : 'Rechercher écrans, actions…'}</span><kbd>Ctrl K</kbd>
       </button>
-      {notifications ? (
+      {(showNotifications || notifications) ? (
         <button onClick={onNotifications} title={lang === 'ar' ? 'الإشعارات' : 'Notifications'} style={{ position: 'relative', fontSize: 16 }}>
-          🔔<span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: '#fff', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span>
+          🔔{notifications ? <span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: 'var(--zc-white)', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span> : null}
         </button>
       ) : null}
       {headerExtra}

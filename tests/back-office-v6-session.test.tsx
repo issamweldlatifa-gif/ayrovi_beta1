@@ -181,19 +181,27 @@ describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
     expect(markup).not.toContain('page rendue');
   });
 
-  it('la cloche n’arrive au shell que si le guard serveur (commerce:read) la permet', () => {
-    expect(renderV6()).not.toContain('admin-bell');
-    const previous = store;
-    try {
-      // IDENTITY sans commerce:read → cloche absente ; avec la permission → présente.
-      const richIdentity = { ...IDENTITY, permissions: [...IDENTITY.permissions, 'commerce:read'] };
-      const markup = renderToStaticMarkup(
-        <BackOfficeSession identity={richIdentity} onLogout={vi.fn()}>
-          <V6Workspace renderSection={() => <div>page rendue</div>} />
-        </BackOfficeSession>,
-      );
-      expect(markup).toContain('admin-bell');
-    } finally { store = previous; }
+  it('le garde du shell v6 : la cloche n’arrive au shell que si le guard serveur (commerce:read) la permet', () => {
+    // Le titre du bouton « الإشعارات » ne rend que pour un rôle autorisé (même contrat que l’ancien shell).
+    expect(renderV6()).not.toContain('الإشعارات');
+    const richIdentity = { ...IDENTITY, permissions: [...IDENTITY.permissions, 'commerce:read'] };
+    const markup = renderToStaticMarkup(
+      <BackOfficeSession identity={richIdentity} onLogout={vi.fn()}>
+        <V6Workspace renderSection={() => <div>page rendue</div>} />
+      </BackOfficeSession>,
+    );
+    expect(markup).toContain('الإشعارات');
+  });
+
+  it('les écrans réels embarqués sont hébergés hors du reset v6, dans les conteneurs CSS d’origine', () => {
+    // La couche hôte porte les ancêtres que le CSS des écrans attend (bo-shell/admin-workspace/admin-main).
+    // Une section CUSTOM (users) est hébergée ; le centre de pilotage v6 ne l'est pas.
+    const cap: { ctx?: any } = {};
+    const hosted = withLocation('?section=users', () => renderV6(cap));
+    expect(cap.ctx.section).toBe('users');
+    expect(hosted).toContain('zc-host');
+    expect(hosted).toContain('admin-workspace');
+    expect(hosted).toContain('page rendue');
   });
 });
 
