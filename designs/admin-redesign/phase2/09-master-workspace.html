@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAYROVI — Master Workspace v6 · القالب الأم (14 بلاطة) — للاعتماد</title>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   MASTER WORKSPACE v6 — القالب الأم (Phase 2)
+   لغة التصميم الموحدة المستخرجة من v5 المعتمدة — تُبنى منها كل الأسطح الـ172.
+   14 بلاطة: Shell · TopNav · SidebarNav · PageHeader · KPI · Table · Search&Filters
+   · Forms · DetailsPanels · Modals · Notifications · Loading&Empty · Error · Permission
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --blue:#2a4af0; --blue-soft:#e4e9ff; --blue-strong:#1f38c2;
+  --teal:#4b8fa8; --teal-soft:#dcecf2;
+  --black:#0b0b0d; --yellow:#f2e83c; --yellow-ink:#4a4400;
+  --ink:#121826; --muted:#7a8398; --faint:#a3abbd;
+  --glass:rgba(255,255,255,.46); --glass2:rgba(255,255,255,.62);
+  --gline:rgba(255,255,255,.8); --sep:rgba(18,24,38,.07);
+  --ok:#17a34a; --ok-soft:rgba(23,163,74,.12); --ok-ink:#0e7c3c;
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11);
+  --bad:#dc2626; --bad-soft:rgba(220,38,38,.10);
+  --sh:0 14px 44px rgba(60,80,140,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Segoe UI','Inter',Tahoma,'Noto Kufi Arabic',sans-serif;font-weight:500;color:var(--ink);min-height:100vh;
+  background:#dfe6f4;
+  background-image:
+    radial-gradient(900px 520px at 4% 8%, rgba(150,170,235,.55), transparent 62%),
+    radial-gradient(800px 520px at 100% 0%, rgba(240,238,170,.55), transparent 60%),
+    radial-gradient(900px 560px at 92% 100%, rgba(205,232,190,.55), transparent 60%);
+  background-attachment:fixed;
+}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+kbd{font-size:9px;border:1px solid var(--sep);border-radius:6px;padding:1px 6px;color:var(--faint)}
+.card{background:var(--glass2);border:1px solid var(--gline);border-radius:16px;box-shadow:var(--sh);backdrop-filter:blur(14px)}
+.src{font-size:9px;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 7px;direction:ltr;display:inline-block}
+.st{font-size:9.5px;font-weight:800;border-radius:7px;padding:2px 8px}
+.st.ok{background:var(--ok-soft);color:var(--ok-ink)}
+.st.pr{background:var(--warn-soft);color:var(--warn)}
+.st.dg{background:var(--bad-soft);color:var(--bad)}
+.st.nt{background:rgba(18,24,38,.06);color:var(--muted)}
+.wrap{max-width:1480px;margin:0 auto;padding:12px 18px 40px}
+
+/* ═══ B01 — SHELL ═══ */
+.shell-nav{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:6px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px}
+.navname{font-weight:800;font-size:13px;letter-spacing:-.02em}
+.navsub{font-size:9.5px;color:var(--muted)}
+.navsearch{display:flex;align-items:center;gap:8px;margin-inline-start:auto;background:rgba(255,255,255,.55);border:1px solid var(--sep);border-radius:12px;padding:7px 12px;font-size:11px;color:var(--muted);min-width:200px}
+.navsearch b{margin-inline-start:auto;font-weight:600}
+.lang{background:var(--black);color:var(--yellow);border-radius:9px;padding:6px 10px;font-size:10.5px;font-weight:800}
+.acct{display:flex;align-items:center;gap:8px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11px}
+/* ═══ B02 — TOP NAVIGATION ═══ */
+.topnav{display:flex;gap:4px;padding:7px 10px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.ttab{display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:11px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ttab small{font-size:8px;font-weight:600;opacity:.7;direction:ltr}
+.ttab:hover{background:rgba(255,255,255,.5);color:var(--ink)}
+.ttab.on{background:var(--blue-soft);color:var(--blue)}
+/* ═══ B03 — SIDEBAR NAVIGATION (drawer) ═══ */
+.sidebar{position:fixed;inset-inline-start:0;top:0;bottom:0;width:302px;background:#fff;box-shadow:22px 0 60px rgba(18,24,38,.16);z-index:80;transform:translateX(105%);transition:transform .28s;overflow:auto;padding:14px 12px}
+[dir=ltr] .sidebar{transform:translateX(-105%)}
+.sidebar.open{transform:translateX(0)!important}
+.sb-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sb-close{margin-inline-start:auto;font-size:16px;color:var(--muted)}
+.sb-group{margin-bottom:6px}
+.sb-gbtn{width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:800}
+.sb-gbtn:hover{background:var(--blue-soft)}
+.sb-gbtn .n{margin-inline-start:auto;font-size:9px;color:var(--faint);background:rgba(18,24,38,.05);border-radius:7px;padding:2px 7px}
+.sb-secs{display:none;padding:3px 0 4px 0}
+.sb-group.open .sb-secs{display:block}
+.sb-sec{display:flex;gap:8px;align-items:center;padding:6px 10px 6px 16px;border-radius:9px;font-size:11px;color:var(--muted);width:100%;text-align:start}
+.sb-sec:hover{background:rgba(42,74,240,.07);color:var(--blue)}
+.sb-sec code{font-size:8.5px;color:var(--faint);margin-inline-start:auto;direction:ltr}
+.scrim{position:fixed;inset:0;background:rgba(18,24,38,.32);z-index:70;display:none}
+.scrim.open{display:block}
+/* ═══ B04 — PAGE HEADER ═══ */
+.phead{display:flex;align-items:flex-start;gap:14px;margin:14px 2px 14px}
+.phead .eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--blue);display:flex;align-items:center;gap:6px}
+.phead .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.phead h1{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:3px}
+.phead .desc{font-size:11.5px;color:var(--muted);margin-top:3px}
+.phead-actions{margin-inline-start:auto;display:flex;gap:7px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:8px 14px;font-size:11.5px;font-weight:700}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(42,74,240,.30)}
+.btn.p:hover{background:var(--blue-strong)}
+.btn.g{background:rgba(255,255,255,.6);border:1px solid var(--sep);color:var(--ink)}
+.btn.d{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:10.5px;border-radius:9px}
+/* ═══ B05 — KPI CARDS ═══ */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}
+.kpi{padding:13px 15px}
+.kl{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted)}
+.kd{width:8px;height:8px;border-radius:50%}
+.kv{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:5px 0 1px}
+.kv small{font-size:11px;color:var(--muted);font-weight:700}
+.kdelta{font-size:10px;font-weight:700}
+.kdelta.up{color:var(--ok-ink)} .kdelta.dn{color:var(--bad)}
+.kfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:20px;margin-top:7px;opacity:.5}
+.spark i{flex:1;background:var(--blue);border-radius:2px;min-height:2px}
+/* ═══ B06 — SEARCH & FILTERS ═══ */
+.filters{display:flex;gap:8px;align-items:center;padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.fchip{border-radius:10px;padding:5px 12px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.55);border:1px solid var(--sep);color:var(--muted)}
+.fchip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fsearch{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.6);border:1px solid var(--sep);border-radius:10px;padding:6px 11px;font-size:11px;color:var(--muted);min-width:180px}
+.fselect{border:1px solid var(--sep);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;font-size:11px;color:var(--ink)}
+/* ═══ B07 — DATA TABLE ═══ */
+.tablecard{overflow:hidden;margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th{font-size:9.5px;color:var(--muted);font-weight:800;text-align:start;padding:9px 12px;border-bottom:1px solid var(--sep);white-space:nowrap}
+.tbl th .arr{opacity:.5;font-size:8px}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--sep)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:rgba(42,74,240,.04)}
+.ref{color:var(--blue);font-weight:800;direction:ltr;display:inline-block}
+.rowacts{display:flex;gap:5px;justify-content:flex-end}
+.ra{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.6);border:1px solid var(--sep)}
+.ra:hover{background:var(--blue-soft)}
+.tf{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:10.5px;color:var(--muted)}
+/* ═══ B08 — FORMS (داخل modal التجريبي) ═══ */
+.field{margin-bottom:12px}
+.field label{display:flex;gap:5px;font-size:10.5px;font-weight:800;margin-bottom:5px}
+.field label em{color:var(--bad);font-style:normal}
+.field .inp{width:100%;border:1px solid var(--sep);background:#fff;border-radius:10px;padding:9px 12px;font-size:12px;outline:0}
+.field .inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,74,240,.15)}
+.field .hint{font-size:9.5px;color:var(--faint);margin-top:4px}
+.field.err .inp{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.field .err-msg{font-size:9.5px;color:var(--bad);margin-top:4px;font-weight:700}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* ═══ B09 — DETAILS PANEL ═══ */
+.det{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:4px 14px 10px}
+.drow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--sep);font-size:11.5px}
+.dk{color:var(--muted);font-size:10.5px}
+.dv{font-weight:700}
+/* ═══ B10 — MODALS ═══ */
+.modal-scrim{position:fixed;inset:0;background:rgba(18,24,38,.34);backdrop-filter:blur(3px);display:none;place-items:center;z-index:90;padding:20px}
+.modal-scrim.open{display:grid}
+.modal{width:min(560px,94vw);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(18,24,38,.30);overflow:hidden;max-height:88vh;display:flex;flex-direction:column}
+.modal.sm{width:min(380px,92vw)}
+.modal.lg{width:min(760px,94vw)}
+.m-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--sep)}
+.m-head h3{font-size:14px;font-weight:800}
+.m-x{margin-inline-start:auto;color:var(--muted);font-size:15px}
+.m-body{padding:16px 18px;overflow:auto}
+.m-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--sep)}
+/* ═══ B11 — NOTIFICATIONS ═══ */
+.toast{position:fixed;bottom:16px;inset-inline-start:50%;transform:translate(50%,14px);background:var(--black);color:#fff;border-radius:12px;padding:9px 16px;font-size:11px;font-weight:700;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.bell{position:relative}
+.bell .dot{position:absolute;top:-3px;inset-inline-end:-3px;background:var(--bad);color:#fff;font-size:8px;font-weight:800;border-radius:8px;padding:1px 5px}
+.notif-pop{position:fixed;top:64px;inset-inline-end:26px;width:320px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(18,24,38,.25);z-index:85;display:none;overflow:hidden}
+.notif-pop.open{display:block}
+.ni{display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--sep);font-size:11px}
+.ni:last-child{border-bottom:0}
+.ni .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);flex:0 0 auto}
+.ni small{color:var(--muted);font-size:9.5px;display:block;margin-top:2px}
+/* ═══ B12 — LOADING & EMPTY ═══ */
+.skel{border-radius:8px;background:linear-gradient(100deg,rgba(18,24,38,.06) 35%,rgba(18,24,38,.11) 50%,rgba(18,24,38,.06) 65%);background-size:200% 100%;animation:sk 1.1s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:11.5px}
+.empty .eic{font-size:22px;margin-bottom:6px;opacity:.6}
+/* ═══ B13 — ERROR ═══ */
+.errbox{margin:0 12px 12px;border-radius:12px;background:var(--bad-soft);border:1px solid rgba(220,38,38,.25);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:11.5px}
+.errbox .code{font-weight:800;color:var(--bad);direction:ltr}
+/* ═══ B14 — PERMISSION ═══ */
+.perm{margin:0 12px 12px;border-radius:12px;background:rgba(18,24,38,.04);border:1px dashed rgba(18,24,38,.2);padding:16px;text-align:center;font-size:11.5px;color:var(--muted)}
+.perm b{color:var(--ink)}
+.perm .pic{font-size:20px;opacity:.5;margin-bottom:6px}
+/* ── عرض البلاطات (معرض القالب) ── */
+.tile{margin-top:18px}
+.tile-tag{display:flex;align-items:center;gap:9px;margin:0 2px 9px}
+.tile-tag .tn{background:var(--black);color:var(--yellow);font-size:9px;font-weight:800;border-radius:8px;padding:3px 9px;direction:ltr}
+.tile-tag h2{font-size:13.5px;font-weight:800}
+.tile-tag .src{margin-inline-start:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}
+.pc{position:relative;text-align:start;border-radius:16px;padding:12px 14px;color:#fff;box-shadow:var(--sh);overflow:hidden}
+.pc.blue{background:linear-gradient(130deg,#3c58ff,#2233c8)}
+.pc.teal{background:linear-gradient(130deg,#5aa3bd,#3f7b95)}
+.pc.black{background:linear-gradient(130deg,#1c1c22,#0b0b0d)}
+.pc.yellow{background:linear-gradient(130deg,#f6ee55,#e2d72c);color:var(--yellow-ink)}
+.pc .pd{font-size:9px;opacity:.8;letter-spacing:1px;direction:ltr}
+.pc .pt{font-size:13.5px;font-weight:800;margin:2px 0}
+.pc .pm{font-size:9.5px;opacity:.75}
+.pc .pv{position:absolute;inset-inline-end:13px;bottom:9px;font-size:19px;font-weight:800}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:14px;align-items:start}
+.rail{display:grid;gap:11px;position:sticky;top:70px}
+.railcard{padding:11px 13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.kpis,.pulse{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr}.rail{position:static}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- ══════════ B01 + B02 — SHELL + TOP NAV ══════════ -->
+  <header class="card shell-nav">
+    <button class="logo" id="sbOpen" title="كل الشاشات (شريط جانبي)">Z</button>
+    <div><div class="navname" data-i18n="app">ZAYROVI Console</div><div class="navsub" data-i18n="appSub">القالب الأم — Master Workspace v6</div></div>
+    <button class="navsearch" id="cmdOpen">🔍 <span data-i18n="search">قلّب في 68 مساراً وأوامر…</span><b><kbd>Ctrl K</kbd></b></button>
+    <button class="bell" id="bellBtn" title="الإشعارات">🔔<span class="dot">3</span></button>
+    <button class="lang" id="langBtn">FR</button>
+    <div class="acct"><div class="av">IS</div><div><div class="navname">Iscof Admin</div><div class="navsub" data-i18n="role">حساب تشغيل · ADMIN</div></div></div>
+  </header>
+  <nav class="card topnav" id="topnav"></nav>
+
+  <!-- ══════════ B04 — PAGE HEADER ══════════ -->
+  <div class="phead">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">القيادة · COMMAND CENTER</div>
+      <h1 data-i18n="title">مركز القيادة</h1>
+      <div class="desc" data-i18n="desc">النشاط الأخير، المؤشرات والمهام اللي تستنّى — كل مؤشر بمصدره المعلن.</div>
+    </div>
+    <div class="phead-actions">
+      <select class="fselect"><option>30 jours</option><option>7 jours</option><option>90 jours</option></select>
+      <button class="btn g sm" onclick="toast(M.t.refreshed)">⟳</button>
+      <button class="btn p sm" onclick="openModal('mForm')">＋ <span data-i18n="new">جديد</span></button>
+    </div>
+  </div>
+
+  <div class="side">
+    <main>
+      <!-- نبض (استعمال البلاطات في الشاشة المرجعية) -->
+      <div class="pulse">
+        <button class="pc blue" onclick="toast(M.t.navTo+'Commerce')"><div class="pd">WS-COM</div><div class="pt" data-i18n="p1">التجارة</div><div class="pm" data-i18n="p1s">طلبيات · أسعار · عروض</div><div class="pv">5</div></button>
+        <button class="pc teal" onclick="toast(M.t.navTo+'CRM')"><div class="pd">WS-CRM</div><div class="pt" data-i18n="p2">العملاء والدعم</div><div class="pm" data-i18n="p2s">محادثات · مهام · قضايا</div><div class="pv">8</div></button>
+        <button class="pc black" onclick="toast(M.t.navTo+'G-ZS')"><div class="pd">WS-SRC</div><div class="pt" data-i18n="p3">الاكتشاف والتوريد</div><div class="pm" data-i18n="p3s">قراءة فقط — حدود محفوظة</div><div class="pv">6</div></button>
+        <button class="pc yellow" onclick="toast(M.t.navTo+'CMS')"><div class="pd">WS-CMS</div><div class="pt" data-i18n="p4">المحتوى والاجتماعي</div><div class="pm" data-i18n="p4s">منشورات · قصص · صفحات</div><div class="pv">16</div></button>
+      </div>
+
+      <!-- ══════════ B05 — KPI CARDS ══════════ -->
+      <div class="kpis" id="kpis"></div>
+
+      <!-- ══════════ B06 — SEARCH & FILTERS + B07 — DATA TABLE ══════════ -->
+      <div class="card filters">
+        <div class="fsearch">🔍 <span data-i18n="fSearch">بحث في الجدول…</span></div>
+        <button class="fchip on" data-i18n="fAll">الكل</button>
+        <button class="fchip" data-i18n="fPend">قيد الانتظار</button>
+        <button class="fchip" data-i18n="fOk">مقبولة</button>
+        <button class="fchip" data-i18n="fRef">مرفوضة</button>
+        <span style="margin-inline-start:auto" class="src">/orders · list</span>
+      </div>
+      <div class="card tablecard">
+        <table class="tbl">
+          <thead><tr>
+            <th data-i18n="thRef">المرجع <span class="arr">↕</span></th>
+            <th data-i18n="thCli">العميل</th>
+            <th data-i18n="thGov">الولاية</th>
+            <th data-i18n="thPay">الدفع</th>
+            <th data-i18n="thTot">الإجمالي</th>
+            <th data-i18n="thDate">التاريخ</th>
+            <th style="text-align:end" data-i18n="thActs">إجراءات</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="tf"><span data-i18n="range">0–4 من نتيجة صادقة</span><span><button class="btn g sm">‹</button> <button class="btn g sm">›</button></span></div>
+        <!-- ══════════ B13 — ERROR STATE (تجريبي داخل الجدول) ══════════ -->
+        <div class="errbox"><span style="font-size:14px">✕</span><div><b class="code">HTTP 503</b> — <span data-i18n="errSrv">الخدمة غير متاحة الآن — بيانات حية، لا شيء مخترع.</span></div><button class="btn g sm" style="margin-inline-start:auto" onclick="toast(M.t.retried)" data-i18n="retry">إعادة المحاولة</button></div>
+        <!-- ══════════ B12 — EMPTY STATE ══════════ -->
+        <div class="empty"><div class="eic">∅</div><span data-i18n="emptyT">لا طلبية في هذه الفترة — الحالة فارغة صادقة.</span></div>
+        <!-- ══════════ B14 — PERMISSION STATE ══════════ -->
+        <div class="perm"><div class="pic">🔒</div><span data-i18n="permT">هذا الإجراء يتطلب</span> <b>sales:write</b> — <span data-i18n="permS">صلاحيتك لا تشمله؛ الخيار مخفي لديك والحارس يمنعه في الخلف.</span></div>
+      </div>
+
+      <!-- ══════════ B09 — DETAILS PANEL ══════════ -->
+      <div class="tile-tag"><span class="tn">B09</span><h2 data-i18n="tDet">لوحة التفاصيل — أسطر مفتاح ← قيمة</h2><span class="src">S-NNN/V</span></div>
+      <div class="card" style="padding-top:8px;margin-bottom:10px">
+        <div class="det">
+          <div class="drow"><span class="dk" data-i18n="dRef">المرجع</span><span class="dv ref">CMD-2411-0087</span></div>
+          <div class="drow"><span class="dk" data-i18n="dCli">العميل</span><span class="dv">Amine Trabelsi</span></div>
+          <div class="drow"><span class="dk" data-i18n="dStatus">الحالة</span><span class="st pr" data-i18n="stPend">قيد الانتظار</span></div>
+          <div class="drow"><span class="dk" data-i18n="dPay">الدفع</span><span class="st ok" data-i18n="stPaid">مدفوع</span></div>
+          <div class="drow"><span class="dk" data-i18n="dTot">الإجمالي</span><span class="dv">1,240.500 TND</span></div>
+          <div class="drow"><span class="dk" data-i18n="dAcom">العربون</span><span class="dv">300.000 TND</span></div>
+        </div>
+      </div>
+
+      <!-- معرض الحالات: B12 ثلاثة أطوار -->
+      <div class="tile-tag"><span class="tn">B12</span><h2 data-i18n="tSkel">السكيليتون → المحتوى (عقد 420ms)</h2></div>
+      <div class="grid3" id="skelDemo" style="margin-bottom:10px">
+        <div class="card" style="padding:13px"><div class="skel" style="height:12px;width:40%;margin-bottom:10px"></div><div class="skel" style="height:34px;margin-bottom:8px"></div><div class="skel" style="height:9px;width:70%"></div></div>
+        <div class="card" style="padding:13px"><div class="skel" style="height:12px;width:55%;margin-bottom:10px"></div><div class="skel" style="height:34px;margin-bottom:8px"></div><div class="skel" style="height:9px;width:60%"></div></div>
+        <div class="card" style="padding:13px"><div class="skel" style="height:12px;width:35%;margin-bottom:10px"></div><div class="skel" style="height:34px;margin-bottom:8px"></div><div class="skel" style="height:9px;width:75%"></div></div>
+      </div>
+    </main>
+
+    <!-- العمود الجانبي (تركيب البلاطات في الشل) -->
+    <aside class="rail">
+      <div class="card railcard" style="display:flex;align-items:center;gap:10px">
+        <div class="av" style="width:38px;height:38px">IS</div>
+        <div><div class="navname">Iscof Admin</div><div class="navsub" data-i18n="role">حساب تشغيل · ADMIN</div></div>
+        <div style="display:flex;gap:5px;margin-inline-start:auto"><button class="btn g sm" onclick="openModal('mForm')">⤴</button></div>
+      </div>
+      <div class="card railcard" style="display:flex;gap:9px;align-items:center">
+        <span style="width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)"></span>
+        <div><div class="navname" data-i18n="hUp">النظام يعمل</div><div class="navsub">/api/ready · <span data-i18n="hLive">حالة حقيقية</span></div></div>
+      </div>
+      <div class="card railcard">
+        <div style="font-size:11px;font-weight:800;margin-bottom:7px" data-i18n="tQueue">طابور الأفعال</div>
+        <div class="ni" style="padding:7px 2px"><span class="ic">🛡️</span><div style="font-size:10.5px">مقبوضات للتحقق<small>/payments · 3</small></div></div>
+        <div class="ni" style="padding:7px 2px"><span class="ic">🧾</span><div style="font-size:10.5px">طلبيات جديدة<small>/orders · 2</small></div></div>
+        <div class="ni" style="padding:7px 2px;border-bottom:0"><span class="ic">💬</span><div style="font-size:10.5px">أسئلة الدعم<small>/assistant-support · 1</small></div></div>
+      </div>
+      <div class="card railcard" style="background:var(--glass);border-style:dashed">
+        <div style="font-size:10px;font-weight:800;color:var(--blue)" data-i18n="zT">Z Sourcing — قراءة فقط</div>
+        <div style="font-size:9.5px;color:var(--muted);margin-top:3px;line-height:1.7" data-i18n="zB">المحرك مستقل بحدوده المحفوظة — لا دمج، لا نقل، لا تعديل منطق.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ══════════ فهرس البلاطات ══════════ -->
+  <div class="card" style="margin-top:16px;padding:13px 16px">
+    <div style="font-size:12px;font-weight:800;margin-bottom:8px" data-i18n="tIndex">فهرس القالب — 14 بلاطة، كلها معروضة في هذه الصفحة</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px" id="tileIndex"></div>
+  </div>
+</div>
+
+<!-- ══════════ B03 — SIDEBAR NAVIGATION (12 مجموعة × 63 قسم حقيقي) ══════════ -->
+<div class="scrim" id="scrim"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head"><div class="logo" style="width:32px;height:32px;font-size:15px">Z</div><div><div class="navname" data-i18n="allScreens">كل الشاشات</div><div class="navsub">63 · G01–G08 + G-ZS</div></div><button class="sb-close" id="sbClose">✕</button></div>
+  <div id="sbGroups"></div>
+</aside>
+
+<!-- ══════════ لوحة الأوامر ══════════ -->
+<div class="modal-scrim" id="cmdk">
+  <div class="modal" style="width:min(640px,94vw)">
+    <div class="m-head"><span>⌘</span><input id="cmdq" data-i18n-ph="search" style="flex:1;border:0;outline:0;font-size:13px;background:none" placeholder="قلّب…"><kbd>Esc</kbd></div>
+    <div class="m-body" id="cmdList" style="padding:8px;max-height:320px"></div>
+    <div class="m-foot" style="font-size:9.5px;color:var(--muted);gap:14px"><span><kbd>↑↓</kbd> <span data-i18n="nav">تنقّل</span></span><span><kbd>↵</kbd> <span data-i18n="enter">تنفيذ</span></span></div>
+  </div>
+</div>
+
+<!-- ══════════ B08 + B10 — FORMS داخل MODAL ══════════ -->
+<div class="modal-scrim" id="mForm">
+  <div class="modal">
+    <div class="m-head"><h3 data-i18n="fTitle">طلبية جديدة — نموذج الإنشاء (B08)</h3><button class="m-x" onclick="closeModal('mForm')">✕</button></div>
+    <div class="m-body">
+      <div class="frow">
+        <div class="field"><label data-i18n="fCli">العميل <em>*</em></label><input class="inp" placeholder="Amine Trabelsi"></div>
+        <div class="field"><label data-i18n="fGov">الولاية</label><select class="inp"><option>Tunis</option><option>Sfax</option><option>Sousse</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label data-i18n="fTot">الإجمالي (TND) <em>*</em></label><input class="inp" type="number" placeholder="0.000"><div class="hint" data-i18n="fHint">3 فواصل عشرية — عملة TND</div></div>
+        <div class="field err"><label data-i18n="fAcom">العربون</label><input class="inp" type="number" value="99999"><div class="err-msg" data-i18n="fErr">العربون لا يتجاوز الإجمالي — خطأ تحقق حقيقي.</div></div>
+      </div>
+      <div class="field"><label data-i18n="fNote">ملاحظة داخلية</label><textarea class="inp" rows="2" placeholder="…"></textarea></div>
+    </div>
+    <div class="m-foot"><button class="btn g" onclick="closeModal('mForm')" data-i18n="cancel">إلغاء</button><button class="btn p" onclick="closeModal('mForm');toast(M.t.saved)" data-i18n="save">حفظ</button></div>
+  </div>
+</div>
+
+<!-- ══════════ B10 — MODAL تأكيد خطر ══════════ -->
+<div class="modal-scrim" id="mDanger">
+  <div class="modal sm">
+    <div class="m-head" style="border-inline-start:4px solid var(--bad)"><h3 data-i18n="dTitle">تأكيد إجراء حسّاس</h3><button class="m-x" onclick="closeModal('mDanger')">✕</button></div>
+    <div class="m-body" style="font-size:11.5px;color:var(--muted)" data-i18n="dBody">هذا الإجراء يسجّل في التدقيق (audit:read) ولا يمكن التراجع عنه من الواجهة. اكتب المرجع للتأكيد.</div>
+    <div class="m-body" style="padding-top:0"><input class="inp" style="width:100%" placeholder="CMD-…"></div>
+    <div class="m-foot"><button class="btn g" onclick="closeModal('mDanger')" data-i18n="cancel">إلغاء</button><button class="btn d" onclick="closeModal('mDanger');toast(M.t.done)" data-i18n="confirm">تأكيد</button></div>
+  </div>
+</div>
+
+<!-- ══════════ B11 — NOTIFICATIONS ══════════ -->
+<div class="notif-pop" id="notifPop">
+  <div style="padding:11px 14px;font-weight:800;font-size:12px;border-bottom:1px solid var(--sep)" data-i18n="nTitle">الإشعارات — طابور حي</div>
+  <div class="ni"><span class="ic">🧾</span><div>طلبية جديدة CMD-2411-0091<small>/orders · قبل 4 دقائق</small></div></div>
+  <div class="ni"><span class="ic">🛡️</span><div>إشعار وصول أموال<small>/payments · قبل 12 دقيقة</small></div></div>
+  <div class="ni"><span class="ic">💬</span><div>تذكرة دعم مرتفعة الأولوية<small>/assistant-support · قبل ساعة</small></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══ بيانات الجرد المعتمدة (Phase 1) ═══ */
+const GROUPS=[
+ ['Command Center','القيادة',['dashboard','control']],
+ ['Commerce','التجارة',['orders','pricing','promos','merchant-ops','ads-ops']],
+ ['Finance','المالية',['reports']],
+ ['Catalogue','الكتالوغ',['products','brands','catalogue-products','catalogue-categories','catalogue-brands']],
+ ['Inventory','المخزون',['inventory','inventory-movements','inventory-stocktakes']],
+ ['Purchasing','المشتريات',['purchasing','aywebs-purchases','purchasing-orders','purchasing-receipts']],
+ ['Logistics & Shipping','اللوجستيك',['logistics','arrival-ingestion']],
+ ['CRM & Customer Care','العملاء والدعم',['customers','assistant-support','crm-dashboard','crm-parties','crm-contacts','crm-activities','crm-tasks','crm-issues']],
+ ['Discovery & Sourcing','الاكتشاف والتوريد',['discovery-sources','discovery-markets','lens-requests','ai-discovery','zsourcing-console','lens-lab']],
+ ['Content & Social Commerce','المحتوى والاجتماعي',['arrivals','promotions','stories','news','hero','public-nav','social','magazine-agent','lens-section','home-sections','zayrovi-news','zayrovi-highlights','home-featured','interface','design']],
+ ['Analytics & Intelligence','التحليلات',['assistant','intelligence']],
+ ['Platform Operations','عمليات المنصة',['erp-employees','erp-organization','erp-permissions','erp-audit','audit','erp-events','erp-environment','settings','users','platform-ops']],
+];
+const TOTAL=GROUPS.reduce((n,g)=>n+g[2].length,0);
+const TILES=['B01 Shell','B02 TopNav','B03 SidebarNav','B04 PageHeader','B05 KPI Cards','B06 Search & Filters','B07 Data Table','B08 Forms','B09 Details Panels','B10 Modal System','B11 Notifications','B12 Loading & Empty','B13 Error States','B14 Permission States'];
+const I18N={
+ ar:{app:'ZAYROVI Console',appSub:'القالب الأم — Master Workspace v6',search:'قلّب في 68 مساراً وأوامر…',role:'حساب تشغيل · ADMIN',
+  eyebrow:'القيادة · COMMAND CENTER',title:'مركز القيادة',desc:'النشاط الأخير، المؤشرات والمهام اللي تستنّى — كل مؤشر بمصدره المعلن.',new:'جديد',
+  p1:'التجارة',p1s:'طلبيات · أسعار · عروض',p2:'العملاء والدعم',p2s:'محادثات · مهام · قضايا',p3:'الاكتشاف والتوريد',p3s:'قراءة فقط — حدود محفوظة',p4:'المحتوى والاجتماعي',p4s:'منشورات · قصص · صفحات',
+  fSearch:'بحث في الجدول…',fAll:'الكل',fPend:'قيد الانتظار',fOk:'مقبولة',fRef:'مرفوضة',
+  thRef:'المرجع ↕',thCli:'العميل',thGov:'الولاية',thPay:'الدفع',thTot:'الإجمالي',thDate:'التاريخ',thActs:'إجراءات',
+  range:'0–4 من نتيجة صادقة',errSrv:'الخدمة غير متاحة الآن — بيانات حية، لا شيء مخترع.',retry:'إعادة المحاولة',emptyT:'لا طلبية في هذه الفترة — الحالة فارغة صادقة.',
+  permT:'هذا الإجراء يتطلب',permS:'صلاحيتك لا تشمله؛ الخيار مخفي لديك والحارس يمنعه في الخلف.',
+  tDet:'لوحة التفاصيل — أسطر مفتاح ← قيمة',dRef:'المرجع',dCli:'العميل',dStatus:'الحالة',dPay:'الدفع',dTot:'الإجمالي',dAcom:'العربون',stPend:'قيد الانتظار',stPaid:'مدفوع',
+  tSkel:'السكيليتون → المحتوى (عقد 420ms)',tQueue:'طابور الأفعال',hUp:'النظام يعمل',hLive:'حالة حقيقية',
+  zT:'Z Sourcing — قراءة فقط',zB:'المحرك مستقل بحدوده المحفوظة — لا دمج، لا نقل، لا تعديل منطق.',
+  tIndex:'فهرس القالب — 14 بلاطة، كلها معروضة في هذه الصفحة',allScreens:'كل الشاشات',nav:'تنقّل',enter:'تنفيذ',
+  fTitle:'طلبية جديدة — نموذج الإنشاء (B08)',fCli:'العميل',fGov:'الولاية',fTot:'الإجمالي (TND)',fHint:'3 فواصل عشرية — عملة TND',fAcom:'العربون',fErr:'العربون لا يتجاوز الإجمالي — خطأ تحقق حقيقي.',fNote:'ملاحظة داخلية',
+  dTitle:'تأكيد إجراء حسّاس',dBody:'هذا الإجراء يسجّل في التدقيق ولا يمكن التراجع عنه من الواجهة. اكتب المرجع للتأكيد.',confirm:'تأكيد',cancel:'إلغاء',save:'حفظ',
+  nTitle:'الإشعارات — طابور حي',
+  refreshed:'⟳ تحديث — بيانات حية',retried:'↻ إعادة المحاولة…',saved:'✓ محفوظ — POST حقيقي',done:'✓ تم — مسجّل في التدقيق',navTo:'→ ',cmdJump:'فتح'},
+ fr:{app:'ZAYROVI Console',appSub:'Template maître — Master Workspace v6',search:'Rechercher parmi 68 routes…',role:"Compte d'exploitation · ADMIN",
+  eyebrow:'PILOTAGE · COMMAND CENTER',title:'Centre de pilotage',desc:"Activité récente, indicateurs et tâches à traiter — chaque KPI affiche sa source.",new:'Nouveau',
+  p1:'Commerce',p1s:'Commandes · prix · promos',p2:'CRM & Care',p2s:'Tickets · tâches · issues',p3:'Discovery & Sourcing',p3s:'Lecture seule — limites préservées',p4:'Contenu & Social',p4s:'Publications · stories · pages',
+  fSearch:'Rechercher dans le tableau…',fAll:'Toutes',fPend:'En attente',fOk:'Validées',fRef:'Refusées',
+  thRef:'Référence ↕',thCli:'Client',thGov:'Gouvernorat',thPay:'Paiement',thTot:'Total',thDate:'Date',thActs:'Actions',
+  range:'0–4 sur résultat réel',errSrv:'Service indisponible — données live, rien d’inventé.',retry:'Réessayer',emptyT:'Aucune commande sur la période — état vide honnête.',
+  permT:'Cette action requiert',permS:'votre permission ne la couvre pas ; l’option est masquée et le backend la refuse.',
+  tDet:'Panneau de détails — clé ← valeur',dRef:'Référence',dCli:'Client',dStatus:'Statut',dPay:'Paiement',dTot:'Total',dAcom:'Acompte',stPend:'En attente',stPaid:'Payé',
+  tSkel:'Skeletons → contenu (contrat 420ms)',tQueue:"File d'action",hUp:'Système opérationnel',hLive:'état réel',
+  zT:'Z Sourcing — lecture seule',zB:'Moteur autonome, limites préservées — aucune fusion, aucun transfert.',
+  tIndex:'Index du template — 14 briques, toutes démontrées ici',allScreens:'Tous les écrans',nav:'Naviguer',enter:'Exécuter',
+  fTitle:'Nouvelle commande — formulaire (B08)',fCli:'Client',fGov:'Gouvernorat',fTot:'Total (TND)',fHint:'3 décimales — devise TND',fAcom:'Acompte',fErr:"L'acompte ne dépasse pas le total — erreur de validation réelle.",fNote:'Note interne',
+  dTitle:"Confirmer une action sensible",dBody:"L'action est journalisée (audit) et irréversible depuis l'interface. Saisissez la référence.",confirm:'Confirmer',cancel:'Annuler',save:'Enregistrer',
+  nTitle:'Notifications — file live',
+  refreshed:'⟳ Actualisé — données live',retried:'↻ Nouvelle tentative…',saved:'✓ Enregistré — POST réel',done:'✓ Fait — journalisé',navTo:'→ ',cmdJump:'Ouvrir'}
+};
+let lang='ar', M=I18N.ar;
+const $=s=>document.querySelector(s);
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)}
+function applyI18n(){
+  M=I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=M[el.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=M[el.dataset.i18nPh]);
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+/* B02 — TopNav: 8 مجموعات + الكل */
+const TABS=[0,1,2,3,4,5,7,9,11];
+function buildTopnav(){
+  $('#topnav').innerHTML=TABS.map((gi,i)=>`<button class="ttab ${i===0?'on':''}" onclick="toast(M.navTo+'${GROUPS[gi][0]}')"><small>${GROUPS[gi][0]}</small>${lang==='ar'?GROUPS[gi][1]:GROUPS[gi][0]}</button>`).join('')
+  +`<button class="ttab" style="border:1px dashed var(--sep)" onclick="openSidebar()">${lang==='ar'?'الكل ':'Tout '}${TOTAL}</button>`;
+}
+/* B03 — Sidebar: 12 مجموعة × 63 قسم */
+function buildSidebar(){
+  $('#sbGroups').innerHTML=GROUPS.map(([gEn,gAr,secs],gi)=>`
+   <div class="sb-group" id="sg${gi}">
+     <button class="sb-gbtn" onclick="document.getElementById('sg${gi}').classList.toggle('open')"><span>${lang==='ar'?gAr:gEn}</span><span class="n">${secs.length}</span></button>
+     <div class="sb-secs">${secs.map(s=>`<button class="sb-sec" onclick="closeSidebar();toast(M.navTo+'${s}')">${s}<code>${s}</code></button>`).join('')}</div>
+   </div>`).join('');
+}
+/* B05 — KPI */
+const KPIS=[
+ ['قيمة الطلبيات','TND','/orders','+12.4%',1,3400],
+ ['طلبيات جديدة','','/orders','+3',1,12],
+ ['عملاء نشطون','','/customers','-1.8%',0,86],
+ ['متوسط السلة','TND','computed','+0.9%',1,246.5]];
+function buildKpis(){
+  $('#kpis').innerHTML=KPIS.map(([l,u,src,d,up,v])=>`
+   <div class="card kpi"><div class="kl"><span class="kd" style="background:${up?'var(--ok)':'var(--bad)'}"></span>${l}</div>
+   <div class="kv">${v.toLocaleString(lang==='ar'?'ar-TN':'fr-FR')}${u?` <small>${u}</small>`:''}</div>
+   <div class="kdelta ${up?'up':'dn'}">${d} · ${lang==='ar'?'مقابل الفترة السابقة':'vs période précédente'}</div>
+   <div class="spark">${Array.from({length:14},(_,i)=>`<i style="height:${3+Math.abs(Math.sin(i*1.7+ (up?1:2.3)))*(up?17:12)}px"></i>`).join('')}</div>
+   <div class="kfoot"><span class="src">${src}</span><span style="font-size:9px;color:var(--faint)">${lang==='ar'?'30 jours':'30 jours'}</span></div></div>`).join('');
+}
+/* B07 — جدول بصفوف صادقة الصياغة (نموذج تجريبي واضح) */
+const DEMO_ROWS=[
+ ['CMD-2411-0091','Amine Trabelsi','Tunis','pr','مدفوع جزئياً','1,240.500','03/12 14:02'],
+ ['CMD-2411-0090','Sonia Ben Ali','Sfax','ok','مدفوع','860.000','03/12 12:47'],
+ ['CMD-2411-0089','Mehdi Gharbi','Sousse','nt','بانتظار التأكيد','2,105.250','03/12 11:31'],
+ ['CMD-2411-0088','Fatma Jelassi','Nabeul','dg','مرفوض','315.750','03/12 09:12']];
+function buildTable(){
+  $('#tbody').innerHTML=DEMO_ROWS.map(([r,c,g,st,p,t,d])=>`
+   <tr><td><span class="ref">${r}</span></td><td>${c}</td><td>${g}</td><td><span class="st ${st}">${lang==='ar'?p:M2(p)}</span></td><td><b>${t}</b> TND</td><td style="color:var(--muted)">${d}</td>
+   <td><div class="rowacts"><button class="ra" title="view" onclick="toast(M.navTo+'${r}/view')">👁</button><button class="ra" title="edit" onclick="openModal('mForm')">✎</button><button class="ra" title="approve" onclick="openModal('mDanger')">✓</button></div></td></tr>`).join('');
+}
+function M2(p){return {'مدفوع جزئياً':'Partiel','مدفوع':'Payé','بانتظار التأكيد':'À confirmer','مرفوض':'Refusé'}[p]||p}
+/* فهرس البلاطات */
+$('#tileIndex').innerHTML=TILES.map(t=>`<span class="src" style="font-size:9px">${t}</span>`).join('');
+/* Sidebar open/close */
+function openSidebar(){$('#sidebar').classList.add('open');$('#scrim').classList.add('open')}
+function closeSidebar(){$('#sidebar').classList.remove('open');$('#scrim').classList.remove('open')}
+$('#sbOpen').onclick=openSidebar; $('#sbClose').onclick=closeSidebar; $('#scrim').onclick=closeSidebar;
+/* Modals */
+function openModal(id){$('#'+id).classList.add('open')}
+function closeModal(id){$('#'+id).classList.remove('open')}
+document.querySelectorAll('.modal-scrim').forEach(sc=>sc.addEventListener('mousedown',e=>{if(e.target===sc)sc.classList.remove('open')}));
+/* Notifications */
+$('#bellBtn').onclick=()=>$('#notifPop').classList.toggle('open');
+document.addEventListener('click',e=>{if(!e.target.closest('#bellBtn')&&!e.target.closest('#notifPop'))$('#notifPop').classList.remove('open')});
+/* Ctrl+K */
+let cmdSel=0;
+function buildCmd(){return GROUPS.flatMap(([gEn,gAr,secs])=>secs.map(s=>({label:s,sec:gEn}))).concat([{label:'— '+M.refreshed,sec:'ACTIONS'},{label:lang==='ar'?'العربية / Français':'العربية / Français',sec:'ACTIONS'}])}
+function renderCmd(q){
+  const items=buildCmd().filter(x=>!q||x.label.toLowerCase().includes(q)||x.sec.toLowerCase().includes(q));
+  cmdSel=Math.min(cmdSel,Math.max(0,items.length-1));
+  $('#cmdList').innerHTML=items.length?items.map((x,i)=>`<div class="sb-sec ${i===cmdSel?'on':''}" style="${i===cmdSel?'background:var(--blue-soft);color:var(--blue)':''}" data-i="${i}"><span>${x.sec==='ACTIONS'?'⚙':'▸'}</span>${x.label}<code>${x.sec}</code></div>`).join(''):`<div class="empty">∅ ${lang==='ar'?'لا نتائج':'Aucun résultat'}</div>`;
+  $('#cmdList').querySelectorAll('.sb-sec').forEach(r=>{r.onmouseenter=()=>{cmdSel=+r.dataset.i;renderCmd(q)};r.onclick=()=>{$('#cmdk').classList.remove('open');toast(M.navTo+items[+r.dataset.i].label)}});
+  return items;
+}
+function openCmd(){$('#cmdk').classList.add('open');$('#cmdq').value='';cmdSel=0;renderCmd('');setTimeout(()=>$('#cmdq').focus(),40)}
+function closeCmd(){$('#cmdk').classList.remove('open')}
+$('#cmdOpen').onclick=openCmd;
+$('#cmdk').addEventListener('mousedown',e=>{if(e.target.id==='cmdk')closeCmd()});
+$('#cmdq').addEventListener('input',e=>{cmdSel=0;renderCmd(e.target.value.toLowerCase())});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmdk').classList.contains('open')?closeCmd():openCmd();return}
+  if($('#cmdk').classList.contains('open')){
+    const q=$('#cmdq').value.toLowerCase();const items=renderCmd(q);
+    if(e.key==='ArrowDown'){e.preventDefault();cmdSel=Math.min(cmdSel+1,items.length-1);renderCmd(q)}
+    if(e.key==='ArrowUp'){e.preventDefault();cmdSel=Math.max(cmdSel-1,0);renderCmd(q)}
+    if(e.key==='Enter'){e.preventDefault();closeCmd();toast(M.navTo+(items[cmdSel]?.label||''))}
+    if(e.key==='Escape')closeCmd();
+    return;
+  }
+  if(e.key==='Escape'){closeSidebar();$('#notifPop').classList.remove('open')}
+  if(e.altKey){const m={'Digit1':0,'Digit2':1,'Digit3':2,'Digit4':3,'Digit5':4,'Digit6':5,'Digit7':7,'Digit8':9,'Digit9':11};const d=/^Digit(\d)$/.exec(e.code);
+    if(d&&m[e.code]!==undefined){e.preventDefault();toast(M.navTo+GROUPS[m[e.code]][0])}}
+});
+/* اللغة */
+function switchLang(){lang=lang==='ar'?'fr':'ar';applyI18n();buildTopnav();buildSidebar();buildKpis();buildTable();$('#langBtn').textContent=lang==='ar'?'FR':'AR';toast(lang==='ar'?'العربية':'Français')}
+$('#langBtn').onclick=switchLang;
+/* البناء + سكيليتون → محتوى (عقد 420ms) */
+buildTopnav();buildSidebar();buildKpis();buildTable();applyI18n();
+setTimeout(()=>{$('#skelDemo').style.opacity='.35'},150);
+</script>
+</body>
+</html>
