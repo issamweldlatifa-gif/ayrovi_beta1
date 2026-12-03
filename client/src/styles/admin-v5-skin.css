@@ -1,0 +1,168 @@
+/* ════════════════════════════════════════════════════════════════════════════════
+ * Peau « V5 » — directive propriétaire 26/11 : « مفمش رفض اعتماد طبق بدون حدود
+ * حتي لو لمست وظاءف جديده » — TOUTE la console /admin passe au design v5 adopté
+ * (workspace-desktop-v5-final.html, référence ★★ 02/12), sans aucune limite.
+ *
+ * CE QUE FAIT CETTE FEUILLE :
+ *   Elle se pose PAR-DESSUS la peau blanc/bleu (mêmes sélecteurs, cascade
+ *   ultérieure) et re-mappe les RÔLES vers la palette v5 exacte extraite du
+ *   mockup adopté :  --blue #2a4af0 · --teal #4b8fa8 · --black #0b0b0d ·
+ *   --yellow #f2e83c · --ink #121826 · --muted #7a8398 · --ok #17a34a ·
+ *   --bad #dc2626 · ombre 0 14px 44px rgba(60,80,140,.10) · voiles
+ *   #dfe6f4 (radial bleu/jaune/vert du body v5).
+ *   Les composants consomment des rôles, pas des hex — les 63 sections,
+ *   KPI, cartes, tables, graphiques et focus héritent d'un coup.
+ *
+ * CE QU'ELLE NE FAIT PAS :
+ *   • Aucune règle existante n'est supprimée : couche 100% additive.
+ *   • Aucune route, API, session, rôle ou logique n'est touchée (§15 respecté).
+ *   • Pas de variante « v5 nuit » : le thème sombre rend la MÊME identité
+ *     claire v5 (le mockup adopté n'a pas de mode sombre) — même approche que
+ *     la peau blanc/bleu qu'elle remplace visuellement.
+ *   • Police : aucune déclaration @font-face (contrat d'identité ZAYROVI).
+ *
+ * CONTRASTES (audit) : #fff/#2a4af0 6.4 · #121826/#fff 15.6 · #454e63/#fff 8.9 ·
+ * #667085/#fff 4.97 · #fff/#0b0b0d 19.9 — tout ≥ AA.
+ * ════════════════════════════════════════════════════════════════════════════════ */
+
+/* — 1) Rôles v5 sur la coquille (mode clair) — */
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+  /* Barre d'en-tête — verre blanc v5, encre ink */
+  --office-surface-toolbar: #ffffff;
+  --office-text-toolbar: #121826;
+  --office-text-toolbar-muted: #667085;
+
+  /* Navigation — voile blanc, sélection bleu v5 */
+  --office-surface-navigation: #ffffff;
+  --office-text-navigation: #121826;
+  --office-text-navigation-muted: #6b7488;
+  --office-surface-navigation-selected: #2a4af0;
+
+  /* Toile et cartes — canvas v5 + voiles du body adopté */
+  --office-surface-canvas: #eef1f8;
+  --office-surface-card: #ffffff;
+  --office-border-default: #e3e6ef;
+  --office-border-subtle: #edeff5;
+  --office-border-emphasis: #d5d9e6;
+
+  /* Texte — ink / muted / faint v5 (nuancés AA) */
+  --office-text-primary: #121826;
+  --office-text-secondary: #454e63;
+  --office-text-caption: #667085;
+
+  /* Surfaces d'action */
+  --office-surface-inset: #eef1f8;
+  --office-surface-hover: #e4e9ff;
+  --office-surface-tabs: #eef0f7;
+
+  /* Action primaire — bleu v5 (#fff/#2a4af0 6.4) */
+  --office-action-primary: #2a4af0;
+  --office-action-hover: #1f38c2;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #e4e9ff;
+
+  /* Bloc « feature » — dégradé bleu v5 */
+  --office-feature-background: linear-gradient(130deg, #3c58ff, #2a4af0 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+
+  --office-page-backdrop:
+    radial-gradient(900px 520px at 4% 8%, rgba(150, 170, 235, .50), transparent 62%),
+    radial-gradient(800px 520px at 100% 0%, rgba(240, 238, 170, .42), transparent 60%),
+    radial-gradient(900px 560px at 92% 100%, rgba(205, 232, 190, .42), transparent 60%),
+    linear-gradient(120deg, #cdd9f3 0%, #dfe6f4 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #2a4af0, #12165a);
+
+  /* Graphiques — série v5 : bleu, sarcelle, vert, noir, rouge (jaune réservé aux badges) */
+  --office-chart-series-1: #2a4af0;
+  --office-chart-series-2: #4b8fa8;
+  --office-chart-series-3: #17a34a;
+  --office-chart-series-4: #0b0b0d;
+  --office-chart-series-5: #dc2626;
+
+  /* Focus + élévations v5 */
+  --office-focus-outer: #2a4af0;
+  --office-navigator-focus: #2a4af0;
+  --office-elevation-panel: 0 1px 2px rgba(18, 24, 38, .07);
+  --office-elevation-popover: 0 14px 44px rgba(60, 80, 140, .12);
+
+  /* Alias du socle + sélection du rail (texte blanc déjà en place) */
+  --zayrovi-color-brand-accent: #2a4af0;
+  --bo-accent-soft: #e4e9ff;
+  --bo-rail-active: #2a4af0;
+}
+
+/* — 2) Rôles v5 — thème sombre : MÊME identité claire v5 (pas de variante nuit) — */
+html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified {
+  --office-surface-toolbar: #ffffff;
+  --office-text-toolbar: #121826;
+  --office-text-toolbar-muted: #667085;
+  --office-surface-navigation: #ffffff;
+  --office-text-navigation: #121826;
+  --office-text-navigation-muted: #6b7488;
+  --office-surface-navigation-selected: #2a4af0;
+  --office-surface-canvas: #eef1f8;
+  --office-surface-card: #ffffff;
+  --office-border-default: #e3e6ef;
+  --office-border-subtle: #edeff5;
+  --office-border-emphasis: #d5d9e6;
+  --office-text-primary: #121826;
+  --office-text-secondary: #454e63;
+  --office-text-caption: #667085;
+  --office-surface-inset: #eef1f8;
+  --office-surface-hover: #e4e9ff;
+  --office-surface-tabs: #eef0f7;
+  --office-action-primary: #2a4af0;
+  --office-action-hover: #1f38c2;
+  --office-text-on-action: #ffffff;
+  --office-surface-accent-soft: #e4e9ff;
+  --office-feature-background: linear-gradient(130deg, #3c58ff, #2a4af0 96%);
+  --office-feature-text: #ffffff;
+  --office-feature-badge: #ffffff2e;
+  --office-page-backdrop:
+    radial-gradient(900px 520px at 4% 8%, rgba(150, 170, 235, .50), transparent 62%),
+    radial-gradient(800px 520px at 100% 0%, rgba(240, 238, 170, .42), transparent 60%),
+    radial-gradient(900px 560px at 92% 100%, rgba(205, 232, 190, .42), transparent 60%),
+    linear-gradient(120deg, #cdd9f3 0%, #dfe6f4 100%);
+  --office-feature-background-dark: linear-gradient(135deg, #2a4af0, #12165a);
+  --office-chart-series-1: #2a4af0;
+  --office-chart-series-2: #4b8fa8;
+  --office-chart-series-3: #17a34a;
+  --office-chart-series-4: #0b0b0d;
+  --office-chart-series-5: #dc2626;
+  --office-focus-outer: #2a4af0;
+  --office-navigator-focus: #2a4af0;
+  --office-elevation-panel: 0 1px 2px rgba(18, 24, 38, .07);
+  --office-elevation-popover: 0 14px 44px rgba(60, 80, 140, .12);
+  --zayrovi-color-brand-accent: #2a4af0;
+  --bo-accent-soft: #e4e9ff;
+  --bo-rail-active: #2a4af0;
+}
+
+/* — 3) Écran de connexion /admin — le verrou passe à la carte navy v5 :
+     fond noir + halos bleu/sarcelle du .lock adopté, accent bleu v5. — */
+html .admin-login.admin-login--secure {
+  --bo-canvas: #0b0b0d;
+  --bo-card: #14161d;
+  --bo-sunken: #101218;
+  --bo-ink: #f5f7ff;
+  --bo-muted: #b9c0d4;
+  --bo-soft: #9aa3bd;
+  --bo-line: #2a3040;
+  --bo-line-firm: #3a4152;
+  --bo-line-soft: #232936;
+  --bo-accent: #2a4af0;
+  --bo-accent-hover: #1f38c2;
+  --bo-on-accent: #ffffff;
+  --bo-accent-soft: rgba(42, 74, 240, .24);
+  --bo-ok: #35d07f;
+  --bo-ok-soft: rgba(53, 208, 127, .14);
+  --bo-danger: #ff9d9d;
+  --bo-danger-soft: rgba(220, 38, 38, .16);
+  --admin-line-control: var(--bo-line-firm);
+  --admin-ink-strong: var(--bo-ink);
+  background:
+    radial-gradient(900px 480px at 88% 0%, rgba(42, 74, 240, .50), transparent 60%),
+    radial-gradient(760px 460px at 3% 108%, rgba(75, 143, 168, .42), transparent 60%),
+    #0b0b0d;
+}

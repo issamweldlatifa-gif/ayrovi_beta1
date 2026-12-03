@@ -33,6 +33,11 @@ import '../design/management-skin.css';
 // PAR-DESSUS la peau Management (mêmes sélecteurs, cascade ultérieure) — le violet et
 // le noir laissent place au bleu Meta sur surfaces blanches.
 import '../styles/workspaces-skin.css';
+// Directive propriétaire (26/11) — « مفمش رفض اعتماد طبق بدون حدود » : la peau V5 se
+// pose PAR-DESSUS tout (mêmes sélecteurs, cascade ultérieure) — TOUTE la console /admin
+// (63 sections + écran de connexion) adopte le design v5 approuvé, couche additive :
+// aucune règle, route, API, session ou logique n'est touchée.
+import '../styles/admin-v5-skin.css';
 import WorkspacesLockLogin from './WorkspacesLockLogin';
 import { OfficeIcon } from '../design/admin/OfficeIcon';
 import { OfficeListToolbar } from '../design/admin/OfficeListToolbar';
