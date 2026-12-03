@@ -54,3 +54,9 @@
 - **LensLabPage**: بنك اختبار بعدسات متعددة (تبويبات أدوات).
 - **InterfaceStudio / DesignPage / ZayroviNewsStudio / ZayroviHighlightsStudio / HomeSectionsPage**: استوديوهات تحرير بأقسام شاشة داخلية.
 - **OrdersPage**: KPI صف C + جدول + تفصيل أدراج + إجراءات صف (approve...).
+
+## ملاحظة قياس حاكمة (صدق البيانات)
+
+عدة مكونات معرّفة في نفس الملف المضيف — القياس إذن **على مستوى الملف المضيف** ويشترك بين مكوناته:
+`AdminApp.tsx` (10 مكونات) · `ErpCorePages.tsx` (6) · `CrmPages.tsx` (6) · `SystemsSixteen.tsx` (6) · وغيرها.
+الأرقام صادقة كحجم مضيف، لكن **تفكيك الأسطر لكل مكون على حدة** يقع عند تصميم كل شاشة في Phase 2 (يستحضر الكود مباشرة).
