@@ -193,6 +193,9 @@ kbd{font-size:9px;border:1px solid var(--sep);border-radius:6px;padding:1px 6px;
 .side{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:14px;align-items:start}
 .rail{display:grid;gap:11px;position:sticky;top:70px}
 .railcard{padding:11px 13px}
+/* ── مؤشر وضع العرض الحي (برهان سطح المكتب أولاً) ── */
+.vpmode{position:fixed;bottom:10px;inset-inline-start:10px;z-index:98;background:var(--black);color:#fff;border-radius:10px;padding:6px 11px;font-size:9.5px;font-weight:700;direction:ltr;opacity:.92}
+.vpmode b{color:var(--yellow)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1100px){.kpis,.pulse{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr}.rail{position:static}.grid2,.grid3{grid-template-columns:1fr}}
 </style>
@@ -375,6 +378,7 @@ kbd{font-size:9px;border:1px solid var(--sep);border-radius:6px;padding:1px 6px;
   <div class="ni"><span class="ic">💬</span><div>تذكرة دعم مرتفعة الأولوية<small>/assistant-support · قبل ساعة</small></div></div>
 </div>
 
+<div class="vpmode" id="vpmode">viewport: …</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -521,6 +525,15 @@ document.addEventListener('keydown',e=>{
 /* اللغة */
 function switchLang(){lang=lang==='ar'?'fr':'ar';applyI18n();buildTopnav();buildSidebar();buildKpis();buildTable();$('#langBtn').textContent=lang==='ar'?'FR':'AR';toast(lang==='ar'?'العربية':'Français')}
 $('#langBtn').onclick=switchLang;
+/* مؤشر وضع العرض: سطح مكتب (عمودان) / لوحي / هاتف (عمود واحد) */
+function vpmode(){
+  const w=window.innerWidth;
+  const el=document.getElementById('vpmode');
+  if(w>1100) el.innerHTML=`viewport: <b>${w}px</b> — DESKTOP · عمودان (محتوى + rail 272px) · KPI ×4`;
+  else if(w>720) el.innerHTML=`viewport: <b>${w}px</b> — TABLET · KPI ×2`;
+  else el.innerHTML=`viewport: <b>${w}px</b> — PHONE · عمود واحد (fallback — الكونسول هدفها سطح المكتب)`;
+}
+window.addEventListener('resize',vpmode);vpmode();
 /* البناء + سكيليتون → محتوى (عقد 420ms) */
 buildTopnav();buildSidebar();buildKpis();buildTable();applyI18n();
 setTimeout(()=>{$('#skelDemo').style.opacity='.35'},150);
