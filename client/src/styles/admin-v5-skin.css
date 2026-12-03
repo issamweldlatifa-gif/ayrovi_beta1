@@ -26,7 +26,8 @@
  * ════════════════════════════════════════════════════════════════════════════════ */
 
 /* — 1) Rôles v5 sur la coquille (mode clair) — */
-html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified {
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified,
+html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-unified.bo-unified {
   /* Barre d'en-tête — verre blanc v5, encre ink */
   --office-surface-toolbar: #ffffff;
   --office-text-toolbar: #121826;
@@ -93,7 +94,8 @@ html[data-console-skin='mg']:not([data-theme='dark']) .admin-shell.bo-shell.bo-u
 }
 
 /* — 2) Rôles v5 — thème sombre : MÊME identité claire v5 (pas de variante nuit) — */
-html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified {
+html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified,
+html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified.bo-unified {
   --office-surface-toolbar: #ffffff;
   --office-text-toolbar: #121826;
   --office-text-toolbar-muted: #667085;
@@ -141,7 +143,8 @@ html[data-console-skin='mg'][data-theme='dark'] .admin-shell.bo-shell.bo-unified
 
 /* — 3) Écran de connexion /admin — le verrou passe à la carte navy v5 :
      fond noir + halos bleu/sarcelle du .lock adopté, accent bleu v5. — */
-html .admin-login.admin-login--secure {
+html .admin-login.admin-login--secure,
+html .admin-login.admin-login--secure.admin-login--secure {
   --bo-canvas: #0b0b0d;
   --bo-card: #14161d;
   --bo-sunken: #101218;
@@ -165,4 +168,78 @@ html .admin-login.admin-login--secure {
     radial-gradient(900px 480px at 88% 0%, rgba(42, 74, 240, .50), transparent 60%),
     radial-gradient(760px 460px at 3% 108%, rgba(75, 143, 168, .42), transparent 60%),
     #0b0b0d;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+ * PARTIE 2 — Les familles de jetons LEGACY que la partie 1 ne couvrait pas :
+ * la coque authentifiée consomme aussi --admin-* (rail sombre, encre partagée,
+ * accents « violet », teintes) défini dans design/tokens.css. Sans ce remap,
+ * le rail reste l'ancien navy et les marqueurs restent violets (constaté en
+ * production 03/12). Le rail passe à l'ENCRE v5 (#121826 — même logique
+ * « une seule valeur » du fichier d'origine : rail sombre + texte ink),
+ * les violets deviennent le bleu v5, les accents le jaune v5.
+ * Sélecteur durci (+1 classe) : gagne quel que soit l'ordre du bundler.
+ * ══════════════════════════════════════════════════════════════════════════════ */
+
+html[data-console-skin='mg'] .admin-shell.bo-shell.bo-unified,
+html[data-console-skin='mg'] .admin-shell.bo-shell.bo-unified.bo-unified {
+  /* Encre + rail — la valeur partagée du fichier d'origine devient l'ink v5 */
+  --admin-ink: #121826;
+  --admin-ink-strong: #121826;
+  --admin-ink-black: #0b0b0d;
+  --admin-rail: #121826;
+  --admin-sidebar: #121826;
+  --admin-on-dark: #ffffff;
+  --admin-ink-muted: #a3abbd;
+  --admin-muted: #667085;
+  --admin-text: #454e63;
+  --admin-text-soft: #667085;
+
+  /* Accents — le « violet » historique devient le bleu v5, l'accent chaud le bleu v5 */
+  --admin-purple: #2a4af0;
+  --admin-purple-dark: #1f38c2;
+  --admin-violet: #2a4af0;
+  --admin-warm-accent: #2a4af0;
+  --admin-yellow: #f2e83c;
+
+  /* Surfaces de la coque authentifiée — canvas v5 + cartes blanches */
+  --admin-bg: #eef1f8;
+  --admin-surface-page: #eef1f8;
+  --admin-card: #ffffff;
+  --admin-surface-card: #ffffff;
+  --admin-surface-soft: #f4f6fc;
+  --admin-surface-tint: #f4f6fc;
+  --admin-surface-sunken: #edeff6;
+
+  /* Filets */
+  --admin-line: #e3e6ef;
+  --admin-line-soft: #edeff5;
+  --admin-line-firm: #d5d9e6;
+  --admin-line-control: #d5d9e6;
+
+  /* Teintes d'accent — alphas du bleu v5 */
+  --admin-accent-tint-06: rgba(42, 74, 240, .06);
+  --admin-accent-tint-08: rgba(42, 74, 240, .08);
+  --admin-accent-tint-12: rgba(42, 74, 240, .12);
+  --admin-accent-tint-14: rgba(42, 74, 240, .14);
+  --admin-accent-tint-16: rgba(42, 74, 240, .16);
+  --admin-accent-tint-24: rgba(42, 74, 240, .24);
+  --admin-accent-tint-32: rgba(42, 74, 240, .32);
+  --admin-accent-tint-35: rgba(42, 74, 240, .35);
+
+  /* Danger — rouge v5 */
+  --admin-danger: #dc2626;
+  --admin-danger-strong: #dc2626;
+  --admin-danger-text: #dc2626;
+  --admin-danger-ink: #7f1d1d;
+
+  /* Tones nommés — verts v5, gris v5, danger doux */
+  --admin-tone-047857: #17a34a;
+  --admin-tone-059669: #17a34a;
+  --admin-tone-0b7044: #0e7c3c;
+  --admin-tone-aaa6b1: #a3abbd;
+  --admin-tone-918c9d: #7a8398;
+  --admin-tone-8f8c98: #7a8398;
+  --admin-tone-fff1f2: #fdecec;
 }

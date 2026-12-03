@@ -20,7 +20,7 @@ on:
         required: true
         default: "https://ayrovi-beta1-moo8.onrender.com"
   push:
-    branches: [arena/9fd9a9fc-ayrovi-beta1]
+    branches: [arena/9fd9a9fc-ayrovi-beta1, arena/e328c2d5-ayrovi-beta1]
     paths:
       - '.github/workflows/server-probe.yml'
       # La configuration Render fait partie du comportement publié (notamment
@@ -65,6 +65,47 @@ jobs:
           done
           echo "::warning title=Déploiement non terminé::Le serveur ne sert pas encore $EXPECTED après 7 minutes; le diagnostic ci-dessous montrera le commit réellement servi."
           exit 0
+
+
+      - name: Sonde console /admin — marqueurs du design v5
+        run: |
+          # Lecture seule : mesure CE QUE LE SERVEUR PUBLIE réellement pour /admin
+          # (fichier CSS du bundle admin + compteurs des marqueurs de peau), pour
+          # trancher « le design a-t-il atteint la production ? » sans supposition.
+          set +e +o pipefail
+          set -u
+          S="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          BASE="${BASES%%,*}"
+          HTML=$(mktemp); CSSF=$(mktemp)
+          CODE=$(curl -s -o "$HTML" -w '%{http_code}' --max-time 45 "$BASE/admin" 2>/dev/null); [ -z "$CODE" ] && CODE=000
+          CSSPATH=$(grep -oE '/assets/AdminApp-[^"]+\.css' "$HTML" | head -1)
+          printf '## Peau /admin servie (%s)\n\n' "$BASE" >> "$S"
+          printf '| mesure | valeur |\n|---|---|\n' >> "$S"
+          printf '| HTTP /admin | %s |\n' "$CODE" >> "$S"
+          if [ -n "$CSSPATH" ]; then
+            CCODE=$(curl -s -o "$CSSF" -w '%{http_code}' --max-time 45 "$BASE$CSSPATH" 2>/dev/null); [ -z "$CCODE" ] && CCODE=000
+            V5=$(grep -o '2a4af0' "$CSSF" | wc -l)
+            MG=$(grep -o '4b25db' "$CSSF" | wc -l)
+            META=$(grep -o '0866ff' "$CSSF" | wc -l)
+            RAIL=$(grep -o 'admin-rail:#121826' "$CSSF" | wc -l)
+            FEATURE=$(grep -o 'office-feature-background:linear-gradient(130deg,#3c58ff' "$CSSF" | wc -l)
+            printf '| CSS admin servi | `%s` (HTTP %s) |\n' "$CSSPATH" "$CCODE" >> "$S"
+            printf '| marqueurs v5 (#2a4af0) | %s |\n' "$V5" >> "$S"
+            printf '| rail v5 (--admin-rail:#121826) | %s |\n' "$RAIL" >> "$S"
+            printf '| feature v5 (dégradé #3c58ff→#2a4af0) | %s |\n' "$FEATURE" >> "$S"
+            printf '| management violet (#4b25db) | %s |\n' "$MG" >> "$S"
+            printf '| bleu Meta (#0866ff) | %s |\n' "$META" >> "$S"
+            if [ "$V5" -ge 10 ] && [ "$RAIL" -ge 1 ]; then
+              printf '\n**Lecture : la peau v5 est bien celle servie en production.**\n' >> "$S"
+            elif [ "$MG" -ge 1 ] && [ "$V5" -lt 10 ]; then
+              printf '\n**Lecture : la production sert encore une peau antérieure (management) — déploiement pas encore propagé ou cache.**\n' >> "$S"
+            else
+              printf '\n**Lecture : état mixte — voir les compteurs ci-dessus.**\n' >> "$S"
+            fi
+          else
+            printf '| CSS admin | introuvable dans le HTML servi |\n' >> "$S"
+          fi
+          echo "CSSPATH=$CSSPATH"
 
       - name: Lire chaque serveur et comparer au branch et à main
         run: |
