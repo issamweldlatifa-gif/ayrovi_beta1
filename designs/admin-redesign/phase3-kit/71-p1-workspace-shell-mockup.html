@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 — الشل الذكي وأنت workspace@ · mockup للاعتماد</title>
+<style>
+:root{--zc-blue:#2a4af0;--zc-blue-strong:#1f38c2;--zc-teal:#4b8fa8;--zc-black:#0b0b0d;--zc-yellow:#f2e83c;--zc-yellow-ink:#4a4400;
+--bg:#dfe6f4;--bg-ink:#121826;--surface:#fff;--raised:rgba(255,255,255,.72);--glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.85);
+--line:rgba(255,255,255,.8);--line-ink:rgba(18,24,38,.09);--muted:#7a8398;--faint:#a3abbd;--blue-soft:rgba(42,74,240,.10);--well:rgba(18,24,38,.045);
+--ok:#17a34a;--ok-soft:rgba(23,163,74,.12);--ok-ink:#0e7c3c;--warn:#b45309;--warn-soft:rgba(180,83,9,.11);--bad:#dc2626;--bad-soft:rgba(220,38,38,.10);
+--grad:linear-gradient(135deg,#2a4af0,#1f38c2);--ease:cubic-bezier(.4,0,.2,1);--ease-in:cubic-bezier(0,0,.2,1);--fast:125ms;--medium:200ms;--slow:300ms;
+--r-ctl:11px;--r-card:16px;--sh-2:0 8px 24px rgba(60,80,140,.10);--sh-3:0 24px 64px rgba(40,60,120,.16)}
+[data-theme="dark"]{--bg:#0d0f15;--bg-ink:#e8ebf4;--surface:#14171f;--raised:rgba(26,30,40,.75);--glass:rgba(20,23,31,.66);--glass-strong:rgba(20,23,31,.88);
+--line:rgba(255,255,255,.08);--line-ink:rgba(255,255,255,.09);--muted:#8b93a7;--faint:#5d6577;--zc-blue:#5a74ff;--blue-soft:rgba(90,116,255,.16);--well:rgba(255,255,255,.05);
+--ok:#2fbf63;--ok-soft:rgba(47,191,99,.14);--ok-ink:#6fda93;--warn:#e8930c;--warn-soft:rgba(232,147,12,.14);--bad:#f05252;--bad-soft:rgba(240,82,82,.13);
+--grad:linear-gradient(135deg,#5a74ff,#2a4af0);--sh-2:0 8px 24px rgba(0,0,0,.45);--sh-3:0 24px 64px rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--bg-ink);font-family:'Zayrovi Extracted Sans','Noto Sans Arabic',sans-serif;font-weight:500;direction:rtl;line-height:1.85;padding:24px 16px 80px;transition:background var(--slow) var(--ease),color var(--slow) var(--ease)}
+.wrap{max-width:1200px;margin:0 auto}
+.note{font-size:10.5px;color:var(--muted);background:var(--well);border:1px dashed var(--line-ink);border-radius:10px;padding:9px 13px;line-height:1.9;margin-bottom:14px}
+.kbd{font-size:9px;border:1px solid var(--line-ink);border-radius:6px;padding:1px 7px;background:var(--surface);color:var(--muted);direction:ltr;unicode-bidi:embed;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border-radius:999px;padding:2px 9px}
+.chip.ok{background:var(--ok-soft);color:var(--ok-ink)}.chip.pr{background:var(--blue-soft);color:var(--zc-blue)}
+.chip.wa{background:var(--warn-soft);color:var(--warn)}.chip.bd{background:var(--bad-soft);color:var(--bad)}.chip.nt{background:var(--well);color:var(--muted)}
+.money{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;font-weight:700}
+/* الإطار — نفس هندسة P0 المعتمدة */
+.frame{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-3);background:var(--glass);display:grid;grid-template-columns:250px 1fr;min-height:600px}
+.side{background:var(--glass-strong);border-inline-end:1px solid var(--line-ink);padding:12px;overflow:hidden}
+.mono{width:36px;height:36px;border-radius:12px;background:var(--zc-black);color:var(--zc-yellow);display:grid;place-items:center;font-weight:800;font-size:17px}
+[data-theme="dark"] .mono{background:var(--zc-yellow);color:var(--zc-black)}
+.sbrand{display:flex;align-items:center;gap:9px;padding:4px 6px 14px}
+.sbrand b{font-size:13px;display:block;line-height:1.3}
+.sbrand span{font-size:9px;color:var(--muted);display:block}
+.ghead{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--faint);margin:12px 6px 5px}
+.sitem{display:flex;align-items:center;gap:9px;height:37px;padding:0 11px;border-radius:var(--r-ctl);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.sitem:hover{background:var(--well);color:var(--bg-ink)}
+.sitem.on{background:var(--blue-soft);color:var(--zc-blue)}
+.sitem.on::before{content:'';position:absolute;inset-inline-start:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--zc-blue)}
+.sitem .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex-shrink:0}
+.sitem .dot.off{background:var(--faint)}
+.sitem.dim{color:var(--faint);cursor:default;height:33px;font-size:11.5px}
+.sitem.dim:hover{background:transparent;color:var(--faint)}
+.hiddenbox{font-size:9px;color:var(--muted);line-height:1.8;background:var(--well);border-radius:9px;padding:7px 9px;margin:2px 2px 0}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:11px;padding:10px 16px;border-bottom:1px solid var(--line-ink);background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.4)}
+.spill{display:flex;align-items:center;gap:9px;border:1px solid var(--line-ink);background:var(--raised);border-radius:var(--r-ctl);padding:7px 13px;font-size:11.5px;font-weight:700;color:var(--muted);min-width:190px;justify-content:space-between}
+.hbtn{width:34px;height:34px;border-radius:var(--r-ctl);display:grid;place-items:center;border:1px solid var(--line-ink);background:var(--raised);color:var(--bg-ink);cursor:pointer;position:relative;transition:color var(--fast),border-color var(--fast)}
+.hbtn:hover{color:var(--zc-blue);border-color:var(--zc-blue)}
+.hbtn .bdg{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--bad);color:#fff;font-size:8px;font-weight:800;border-radius:999px;padding:1px 5px}
+.hspace{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+.themesw{display:flex;gap:2px;background:var(--well);border:1px solid var(--line-ink);border-radius:999px;padding:3px}
+.themesw button{border:none;background:transparent;font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.themesw button.on{background:var(--surface);color:var(--zc-blue);box-shadow:var(--sh-2)}
+.acct{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 4px;border:1px solid var(--line-ink);background:var(--raised);border-radius:999px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5px}
+.acct b{font-size:11px;display:block;line-height:1.25}
+.acct span{font-size:8.5px;color:var(--muted);display:block;line-height:1.2}
+.envp{font-size:9px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--zc-blue)}
+.board{padding:16px 18px;display:grid;gap:14px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.panel{background:var(--surface);border:1px solid var(--line-ink);border-radius:var(--r-card);padding:15px 16px;transition:opacity var(--medium) var(--ease-in),transform var(--medium) var(--ease-in)}
+.sec{display:none}.sec.on{display:block;animation:secIn var(--medium) var(--ease-in)}
+@keyframes secIn{from{opacity:0;transform:translateY(6px)}}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line-ink)}
+td{padding:0 10px;height:42px;border-bottom:1px solid var(--line-ink)}
+tr:last-child td{border:0}
+tbody tr{transition:background var(--fast)}
+tbody tr:hover{background:var(--well)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:var(--r-ctl);font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;border:1px solid var(--line-ink);background:var(--raised);color:var(--bg-ink);transition:all var(--fast) var(--ease)}
+.btn:hover{border-color:var(--zc-blue);color:var(--zc-blue)}
+.btn.p{background:var(--grad);color:#fff;border-color:transparent}
+.btn.d{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line-ink);border-radius:var(--r-card);padding:13px 15px}
+.kpi small{font-size:9px;font-weight:800;color:var(--muted);display:block}
+.kpi b{font-size:20px;display:block;line-height:1.4;letter-spacing:-.02em}
+.kpi .src{font-size:8px;color:var(--faint);direction:ltr;unicode-bidi:embed;display:block}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.state{border-radius:12px;padding:10px 12px;font-size:10px;font-weight:800;line-height:1.7}
+.state b{display:block;font-size:11px}
+.state.ok{background:var(--ok-soft);color:var(--ok-ink)}.state.em{background:var(--well);color:var(--muted)}
+.state.er{background:var(--bad-soft);color:var(--bad)}.state.ld{background:var(--blue-soft);color:var(--zc-blue)}
+.twocol{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.syscard{display:flex;align-items:center;gap:11px;background:var(--well);border:1px solid var(--line-ink);border-radius:12px;padding:11px 13px}
+.syscard b{font-size:12px;display:block}
+.syscard span{font-size:9.5px;color:var(--muted)}
+/* عمود الهاتف — الهدف: نفس البلاطات على APK بلا شغل ثانٍ */
+.duo{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+.phone{border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--sh-3);padding:10px 10px 14px;position:sticky;top:16px}
+.pscreen{background:var(--surface);border:1px solid var(--line-ink);border-radius:18px;overflow:hidden}
+.pnotch{width:86px;height:5px;border-radius:3px;background:var(--line-ink);margin:7px auto}
+.ptop{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line-ink);background:var(--glass-strong)}
+.ptop .pmono{width:24px;height:24px;border-radius:8px;background:var(--zc-black);color:var(--zc-yellow);display:grid;place-items:center;font-weight:800;font-size:11px}
+.ptop b{font-size:10.5px;display:block;line-height:1.3}
+.ptop span{font-size:8px;color:var(--muted);display:block}
+.ptabs{display:flex;gap:6px;padding:8px 12px;overflow:hidden;border-bottom:1px solid var(--line-ink)}
+.ptabs span{font-size:9px;font-weight:800;color:var(--muted);background:var(--well);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ptabs span.on{background:var(--blue-soft);color:var(--zc-blue)}
+.pcard{margin:10px 12px;background:var(--well);border:1px solid var(--line-ink);border-radius:12px;padding:10px 12px}
+.pcard b{font-size:10.5px;display:block}
+.prow{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);padding:5px 0;border-bottom:1px dashed var(--line-ink)}
+.prow:last-child{border:0}
+.pnote{font-size:8.5px;color:var(--muted);text-align:center;line-height:1.8;padding:4px 10px 0}
+footer{font-size:10px;color:var(--muted);text-align:center;margin-top:18px;line-height:2}
+</style></head><body><div class="wrap">
+
+<div class="note"><b>P1 — نفس الشل الذكي، وأنت workspace@ (حساب تشغيل · دور ADMIN) داخلها · mockup للاعتماد، لا كود تطبيق.</b>
+هذا نفس الشل الذي اعتمدته في P0 — لا برنامج ثانٍ: <b>الصلاحيات هي من يرسم القائمة</b>. أنت ترى مساحات التشغيل ال12 لأن دورك يرسمها،
+وأبواب الحوكمة <b>لا تُرسم لك أصلاً</b> (لا أزرار رمادية مقفولة — الأبواب غير موجودة، كما أكدت لقطة admin@ الإنتاجية 17:43).
+المساحات ال12 هي نفس تابات الشل الحية في الإنتاج (لقطة 04/12): ال6 الحية مربوطة بendpoints الحية، والبقية تقول الصدق «غير مربوطة».
+عمود الهاتف يثبت هدف المرحلة: APK يبني من نفس كود العميل — نفس البلاطات بلا شغل ثانٍ.
+بيانات العرض وهمية معلنة — لا endpoint ولا كود تطبيق. جرّب: التنقل · فاتح/داكن · التحويم.</div>
+
+<div class="duo">
+<div class="frame">
+  <div class="side">
+    <div class="sbrand"><div class="mono">Z</div><div><b>ZAYROVI Console</b><span>الشل الذكي · نفس الشل للكل</span></div></div>
+    <div class="ghead">مساحات التشغيل — تظهر لك لأنك حساب تشغيل (ADMIN)</div>
+    <div class="sitem on" data-sec="ws01" onclick="go('ws01')"><span class="dot"></span>مركز القيادة</div>
+    <div class="sitem" data-sec="ws02" onclick="go('ws02')"><span class="dot"></span>التجارة</div>
+    <div class="sitem" data-sec="ws08" onclick="go('ws08')"><span class="dot"></span>العملاء والدعم</div>
+    <div class="sitem" data-sec="ws09" onclick="go('ws09')"><span class="dot"></span>Z Sourcing — قراءة فقط</div>
+    <div class="sitem" onclick="go('ws03')"><span class="dot"></span>المالية</div>
+    <div class="sitem" onclick="go('ws04')"><span class="dot"></span>الكتالوغ</div>
+    <div class="sitem" onclick="go('ws05')"><span class="dot"></span>المخزون</div>
+    <div class="sitem" onclick="go('ws06')"><span class="dot"></span>المشتريات</div>
+    <div class="sitem" onclick="go('ws07')"><span class="dot"></span>اللوجستيك</div>
+    <div class="sitem" onclick="go('ws10')"><span class="dot"></span>المحتوى والاجتماعي</div>
+    <div class="sitem" data-sec="ws11" onclick="go('ws11')"><span class="dot off"></span>التحليلات والذكاء</div>
+    <div class="sitem" onclick="go('ws12')"><span class="dot off"></span>عمليات المنصة</div>
+    <div class="ghead">لا يُرسم لك أصلاً — صلاحية أعلى</div>
+    <div class="sitem dim"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>غرفة التحكم والحوكمة</div>
+    <div class="sitem dim"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>إدارة الحسابات والأدوار</div>
+    <div class="sitem dim"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>سجل التدقيق الكامل</div>
+    <div class="hiddenbox">هذه ليست أزراراً معطلة — العناصر غير مرسومة في قائمتك أصلاً. الذكاء: الصلاحيات ترسم التجربة (RBAC 17/4).</div>
+    <div class="ghead">حسابك</div>
+    <div class="sitem" data-sec="acct" onclick="go('acct')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> أمان الحساب (2FA)</div>
+    <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M10 3H3v18h7M8 12h13M16 7l5 5-5 5"/></svg> خروج</div>
+  </div>
+  <div class="main">
+    <div class="top">
+      <span class="crumb" style="font-size:11px;color:var(--muted)">مساحات التشغيل › <b style="color:var(--bg-ink)">مركز القيادة</b></span>
+      <div class="hspace">
+        <span class="envp">نفس الكود: ويب · EXE · APK</span>
+        <div class="themesw"><button class="on" onclick="setTheme('light',this)">فاتح</button><button onclick="setTheme('dark',this)">داكن</button></div>
+        <button class="hbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4ZM10 21h4M12 3V2"/></svg><span class="bdg">2</span></button>
+        <div class="acct"><div class="av">WS</div><div><b>workspace@</b><span>ADMIN · حساب تشغيل</span></div><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></div>
+      </div>
+    </div>
+    <div class="board">
+
+      <div class="sec on" data-name="ws01">
+        <div class="ph"><h2>مركز القيادة</h2><span class="chip ok">مربوطة — بيانات حية</span><span class="chip nt">بيانات العرض هنا وهمية معلنة</span><button class="btn" style="margin-inline-start:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 4M20 3v7h-7"/></svg> تحديث</button></div>
+        <div class="kpis" style="margin-top:10px">
+          <div class="kpi"><small>طلبات اليوم</small><b>32</b><span class="src">GET /api/admin/dashboard</span></div>
+          <div class="kpi"><small>مبيعات الأسبوع</small><b class="money">TND 4,280.50</b><span class="src">GET /api/admin/dashboard</span></div>
+          <div class="kpi"><small>سلال قيد الدفع</small><b>7</b><span class="src">GET /api/admin/dashboard</span></div>
+          <div class="kpi"><small>عملاء جدد</small><b>12</b><span class="src">GET /api/admin/customers</span></div>
+        </div>
+        <div class="states" style="margin-top:12px">
+          <div class="state ok"><b>✓ نجاح</b>بيانات حية من الendpoint</div>
+          <div class="state ld"><b>◌ تحميل</b>سكيليتون صادق — لا مؤشر بلا مصدر</div>
+          <div class="state em"><b>∅ فارغة</b>لا شيء مخترع — قاعدة فارغة قولها</div>
+          <div class="state er"><b>✕ خطأ</b>رقم HTTP والسبب — لا صمت</div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <table><thead><tr><th>آخر الطلبيات</th><th>الحالة</th><th>الإجمالي</th></tr></thead><tbody>
+            <tr><td class="money">#4821</td><td><span class="chip ok">مسددة</span></td><td class="money">TND 320.00</td></tr>
+            <tr><td class="money">#4820</td><td><span class="chip wa">تنتظر تحقق الدفع</span></td><td class="money">TND 145.50</td></tr>
+            <tr><td class="money">#4819</td><td><span class="chip pr">دفع جزئي</span></td><td class="money">TND 610.00</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="sec" data-name="ws02">
+        <div class="ph"><h2>التجارة</h2><span class="chip ok">مربوطة — نفس endpoint الحي</span><button class="btn" style="margin-inline-start:auto">CSV</button></div>
+        <div class="twocol" style="margin-top:10px">
+          <div class="panel"><table>
+            <thead><tr><th>المرجع</th><th>العميل</th><th>الولاية</th><th>الحالة</th><th>الإجمالي</th></tr></thead><tbody>
+              <tr><td class="money">#4821</td><td>أمينة ب.</td><td>تونس</td><td><span class="chip ok">مسددة</span></td><td class="money">320.00</td></tr>
+              <tr><td class="money">#4820</td><td>محمد ت.</td><td>صفاقس</td><td><span class="chip wa">تنتظر الدفع</span></td><td class="money">145.50</td></tr>
+              <tr><td class="money">#4819</td><td>ولاء م.</td><td>سوسة</td><td><span class="chip pr">دفع جزئي</span></td><td class="money">610.00</td></tr>
+              <tr><td class="money">#4818</td><td>كريم ز.</td><td>بنزرت</td><td><span class="chip pr">قيد الشحن</span></td><td class="money">89.90</td></tr>
+              <tr><td class="money">#4817</td><td>سيرين ع.</td><td>نابل</td><td><span class="chip bd">ملغاة</span></td><td class="money">240.00</td></tr>
+            </tbody></table></div>
+          <div class="panel"><b style="font-size:12px">تفصيل — #4820</b>
+            <table style="margin-top:8px"><tbody>
+              <tr><td style="color:var(--muted);font-size:10px">العميل</td><td>محمد ت.</td></tr>
+              <tr><td style="color:var(--muted);font-size:10px">المنتجات</td><td>3 أصناف</td></tr>
+              <tr><td style="color:var(--muted);font-size:10px">الدفع</td><td><span class="chip wa">تنتظر تحقق الدفع</span></td></tr>
+              <tr><td style="color:var(--muted);font-size:10px">الإجمالي</td><td class="money">TND 145.50</td></tr>
+            </tbody></table>
+            <div style="display:flex;gap:8px;margin-top:12px"><button class="btn p">تأكيد الدفع</button><button class="btn">فتح الكاملة</button></div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:10px">نفس شاشة الطلبيات الحية التي أكدتها بلقطة 04/12 داخل الشل — تُستضاف كما هي بمنطقها وحرسها، لا إعادة كتابة أثناء الترحيل.</div>
+      </div>
+
+      <div class="sec" data-name="ws08">
+        <div class="ph"><h2>العملاء والدعم</h2><span class="chip ok">مربوطة — بيانات حية</span></div>
+        <div class="twocol" style="margin-top:10px">
+          <div class="panel"><table>
+            <thead><tr><th>العميل</th><th>الولاية</th><th>طلبياته</th><th></th></tr></thead><tbody>
+              <tr><td>أمينة ب.</td><td>تونس</td><td class="money">14</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px">ملف</button></td></tr>
+              <tr><td>محمد ت.</td><td>صفاقس</td><td class="money">6</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px">ملف</button></td></tr>
+              <tr><td>ولاء م.</td><td>سوسة</td><td class="money">9</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px">ملف</button></td></tr>
+            </tbody></table></div>
+          <div class="panel"><b style="font-size:12px">تذاكر الدعم</b>
+            <table style="margin-top:8px"><tbody>
+              <tr><td>تأخير شحنة — بنزرت</td><td><span class="chip ok">محلولة</span></td></tr>
+              <tr><td>تعديل عنوان — نابل</td><td><span class="chip wa">جارية</span></td></tr>
+              <tr><td>فاتورة — سوسة</td><td><span class="chip nt">جديدة</span></td></tr>
+            </tbody></table></div>
+        </div>
+      </div>
+
+      <div class="sec" data-name="ws09">
+        <div class="ph"><h2>Z Sourcing — قراءة فقط</h2><span class="chip pr">المحرك مستقل بحدوده المحفوظة</span></div>
+        <div class="kpis" style="margin-top:10px">
+          <div class="kpi"><small>نبض التشغيل</small><b>✓</b><span class="src">سليم</span></div>
+          <div class="kpi"><small>آخر مسح</small><b>قبل 12د</b><span class="src">read-only</span></div>
+          <div class="kpi"><small>الوضع</small><b>قراءة فقط</b><span class="src">لا كتابة</span></div>
+          <div class="kpi"><small>الحدود</small><b>مثبتة</b><span class="src">قرار المالك</span></div>
+        </div>
+        <div class="note" style="margin-top:12px">لا دمج، لا نقل، لا تعديل منطق — بحدود المالك المحفوظة. هذا نبض تشغيل فقط، والمحرك نفسه لا يُمس من هذا الشل.</div>
+      </div>
+
+      <div class="sec" data-name="ws11">
+        <div class="ph"><h2>التحليلات والذكاء</h2><span class="chip nt">غير مربوطة — صدق</span></div>
+        <div class="panel" style="margin-top:10px;display:grid;place-items:center;min-height:180px;text-align:center">
+          <div><div style="font-size:26px;color:var(--faint);font-weight:800;line-height:2.2">∅</div>
+          <b style="font-size:13px">هذه المساحة غير مربوطة بعد</b>
+          <div style="font-size:10.5px;color:var(--muted);max-width:420px;line-height:2">الباب موجود في سجل الشل، والشاشة تُرفع عندما يربطها عملها الحي — لا بيانات وهمية هنا ولا مؤشر بلا مصدر.</div></div>
+        </div>
+        <div class="note" style="margin-top:10px">كل مساحة غير مربوطة تقول ذلك صراحة — نفس قاعدة سطح workspaces الحالي الحية ال6 (ws01·02·03·08·09·10) والبقية صادقة.</div>
+      </div>
+
+      <div class="sec" data-name="acct">
+        <div class="ph"><h2>أمان الحساب</h2><span class="chip nt">workspace@zayrovi.com</span></div>
+        <div class="panel" style="margin-top:10px">
+          <table><tbody>
+            <tr><td style="color:var(--muted);font-size:10px">التحقق بخطوتين (2FA)</td><td><span class="chip ok">مفعّل — إلزامي لحسابات التشغيل</span></td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px">إعادة الإعداد</button></td></tr>
+            <tr><td style="color:var(--muted);font-size:10px">اللغة</td><td>العربية · Français</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px">تبديل</button></td></tr>
+            <tr><td style="color:var(--muted);font-size:10px">الجلسة</td><td><span class="chip ok">جارية — هذا الجهاز</span></td><td style="text-align:end"><button class="btn d" style="height:26px;font-size:9.5px">خروج</button></td></tr>
+          </tbody></table>
+        </div>
+        <div class="note" style="margin-top:10px">نفس عقد الجلسة الحي (2FA وجلسات محمية) — لا تغيير في المصادقة ولا الأدوار، الرداثة عرض فقط.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="phone">
+  <div class="pscreen">
+    <div class="pnotch"></div>
+    <div class="ptop"><div class="pmono">Z</div><div><b>الصالة · workspace@</b><span>نفس الشل — عرض هاتف</span></div><span class="envp" style="margin-inline-start:auto">APK</span></div>
+    <div class="ptabs"><span class="on">المركز</span><span>التجارة</span><span>المالية</span><span>المخزون</span><span>اللوجستيك</span></div>
+    <div class="pcard"><b>طلبات اليوم</b>
+      <div class="prow"><span>مسددة</span><span class="money">18</span></div>
+      <div class="prow"><span>تنتظر الدفع</span><span class="money">7</span></div>
+      <div class="prow"><span>قيد الشحن</span><span class="money">7</span></div>
+    </div>
+    <div class="pcard"><b>#4820 — تنتظر تحقق الدفع</b>
+      <div class="prow"><span>الإجمالي</span><span class="money">TND 145.50</span></div>
+      <div class="prow"><span>الولاية</span><span>صفاقس</span></div>
+    </div>
+    <div class="pnote">نفس البلاطات · نفس التوكنز · نفس الكود<br>Capacitor يبني من نفس كود العميل — لا واجهة ثانية للهاتف</div>
+  </div>
+</div>
+</div>
+
+<footer>ZAYROVI · P1 mockup — نفس الشل الذكي بدور تشغيل ADMIN · بيانات وهمية معلنة · لا endpoint ولا كود تطبيق<br>بعد اعتمادك (زيد/نقص): تنفيذ رندر بالصلاحيات في الشل الحي بنفس الendpoints → تحققك من moo8 + APK → تقاعد سطح workspaces المضمن وكونسول /console في commit منفصل قابل للرجوع</footer>
+</div>
+
+<script>
+function go(sec){
+  var items=document.querySelectorAll('.sitem[data-sec]');
+  for(var i=0;i<items.length;i++) items[i].classList.toggle('on',items[i].dataset.sec===sec);
+  var secs=document.querySelectorAll('.sec');
+  for(var j=0;j<secs.length;j++) secs[j].classList.toggle('on',secs[j].dataset.name===sec);
+  var names={ws01:'مركز القيادة',ws02:'التجارة',ws08:'العملاء والدعم',ws09:'Z Sourcing — قراءة فقط',ws11:'التحليلات والذكاء',acct:'أمان الحساب'};
+  var c=document.querySelector('.crumb b');if(c&&names[sec])c.textContent=names[sec];
+}
+function setTheme(m,btn){
+  var bs=document.querySelectorAll('.themesw button');
+  for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+  btn.classList.add('on');document.documentElement.dataset.theme=m;
+}
+</script>
+</body></html>
