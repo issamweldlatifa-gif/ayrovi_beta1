@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>74 — الباب الواحد للمالك والموظف — mockup الإصلاح</title>
+<style>
+:root{--blue:#2a4af0;--blue2:#5a74ff;--yellow:#f2e83c;--black:#0b0b0d}
+[data-mode="dark"]{--bg:#0d0f15;--panel:#14171f;--ink:#e8ebf4;--sub:#b6bfd2;--mute:#8b93a7;--line:#26324a;--field:#0f1522;--pri:#5a74ff;--pri-h:#2a4af0;--pri-t:rgba(90,116,255,.14);--ok:#2fbf63;--ok-t:rgba(47,191,99,.14);--bad:#f05252;--bad-t:rgba(240,82,82,.12);--sh:0 18px 50px rgba(0,0,0,.5)}
+[data-mode="light"]{--bg:#eef2f8;--panel:#fff;--ink:#121826;--sub:#4a5568;--mute:#7a8398;--line:#d9e0ec;--field:#fff;--pri:#2a4af0;--pri-h:#1f38c2;--pri-t:rgba(42,74,240,.10);--ok:#17a34a;--ok-t:rgba(23,163,74,.12);--bad:#dc2626;--bad-t:rgba(220,38,38,.08);--sh:0 18px 50px rgba(40,60,120,.16)}
+*{margin:0;padding:0;box-sizing:border-box}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:8px}
+body{background:var(--bg);color:var(--ink);min-height:100dvh;transition:background .25s,color .25s}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 18px 60px}
+.note{font-size:10.5px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;line-height:2;margin-bottom:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.brandline{display:inline-flex;align-items:center;gap:10px}
+.mono{width:42px;height:42px;border-radius:12px;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px}
+[data-mode="dark"] .mono{background:var(--yellow);color:var(--black)}
+.brandline b{font-size:17px}
+.brandline span{display:block;font-size:10px;color:var(--mute)}
+.tools{display:flex;gap:7px}
+.tbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 13px;font-size:10.5px;font-weight:800}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:880px){.duo{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 20px 18px;box-shadow:var(--sh)}
+.card h2{font-size:16px;margin-bottom:4px}
+.lead{font-size:11.5px;color:var(--mute);line-height:1.9;margin-bottom:14px}
+.paths{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--field);margin-bottom:16px}
+.paths button{flex:1;padding:10px;font-size:11.5px;font-weight:800;color:var(--mute);display:grid;gap:2px;place-items:center}
+.paths button small{font-size:8.5px;font-weight:600}
+.paths button.on{background:var(--pri);color:#fff}
+.avrow{display:flex;align-items:center;justify-content:space-between;background:var(--pri-t);border:1px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:14px}
+.avrow .who{display:flex;align-items:center;gap:9px;min-width:0}
+.av{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5px;flex:none}
+.avrow b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avrow span{font-size:9.5px;color:var(--mute);display:block}
+.avrow .chg{font-size:10px;font-weight:800;color:var(--pri);flex:none}
+.lbl{font-size:11px;font-weight:800;color:var(--sub);margin-bottom:6px;display:block}
+.pwrap{position:relative;margin-bottom:12px}
+.pwrap input{width:100%;padding:13px 42px 13px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:13px;outline:none;transition:border-color .2s}
+[data-dir="ltr"] .pwrap input{padding:13px 14px 13px 42px}
+.pwrap input:focus{border-color:var(--pri)}
+.eye{position:absolute;top:50%;inset-inline-end:9px;transform:translateY(-50%);padding:7px;color:var(--mute);display:grid;place-items:center}
+.go{width:100%;padding:13px;border-radius:13px;background:var(--pri);color:#fff;font-weight:800;font-size:12.5px;transition:background .2s}
+.go:hover{background:var(--pri-h)}.go:disabled{opacity:.6}
+.errline{font-size:10.5px;color:var(--bad);background:var(--bad-t);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-top:12px;display:none;text-align:start}
+.errline.on{display:block}
+.otp input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:18px;letter-spacing:.5em;text-align:center;outline:none;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.otp{display:none}.otp.on{display:block}.loginonly.off{display:none}
+.after{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.after h3{font-size:11px;color:var(--sub);margin-bottom:9px}
+.after .lanes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:520px){.after .lanes{grid-template-columns:1fr}}
+.lane{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:var(--field)}
+.lane b{font-size:11px;display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.lane .pill{font-size:8px;font-weight:800;border-radius:999px;padding:2px 8px}
+.lane.owner b .pill{background:rgba(242,232,60,.18);color:var(--yellow)}
+[data-mode="light"] .lane.owner b .pill{color:#8a7a00}
+.lane.staff b .pill{background:var(--pri-t);color:var(--pri)}
+.lane ul{list-style:none;font-size:9.8px;color:var(--mute);line-height:2.1}
+.lane ul li::before{content:'· ';color:var(--pri);font-weight:800}
+.lane.owner ul li.gov{color:var(--ok);font-weight:700}
+.lane.staff ul li.gov{opacity:.45;text-decoration:line-through}
+.contract{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:var(--mute);background:var(--ok-t);border-radius:11px;padding:8px 11px;margin-top:14px;line-height:1.9}
+.contract svg{flex:none;margin-top:2px}
+.demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.demo button{border:1px solid var(--line);background:var(--field);border-radius:9px;padding:6px 11px;font-size:9.5px;font-weight:800;color:var(--ink)}
+.veil{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;flex-direction:column;gap:8px;z-index:9}
+.veil.on{display:grid}.veil b{font-size:17px;color:var(--pri)}.veil span{font-size:11px;color:var(--mute)}
+footer{font-size:9.5px;color:var(--mute);text-align:center;margin-top:20px;line-height:2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="wrap">
+  <div class="note"><b>نموذج 74 — إصلاح ثغرة باب المالك (UI فقط، السيرفر بلا مساس).</b>
+  البلاغ: القفل الحي يرفض حسابك (سوبر أدمن) لأنه مبنى للتشغيل فقط — وجلستك القديمة هي الوحيدة داخلك.
+  الإصلاح: <b>نفس الباب يقبل الدورين</b> — كلمة سر + بريد اختياري (للتمييز إن تعددت الحسابات)، بعد الباب الشل يرسم حسب الدور بنفس الصلاحيات المعتمدة:
+  أنت = غرفة التحكم + كل الشاشات، الموظف = التشغيل فقط. جرّب المسارين بالزرين، وشوف «ما بعد الباب» تحت البطاقة.</div>
+
+  <div class="head">
+    <div class="brandline"><div class="mono">Z</div><div><b>Zayrovi</b><span id="bsub">منصة العمل — الباب الواحد</span></div></div>
+    <div class="tools"><button class="tbtn" onclick="setMode(document.documentElement.dataset.mode==='dark'?'light':'dark')">فاتح/داكن</button>
+    <span style="display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden"><button class="tbtn" style="border:0;border-inline-end:1px solid var(--line)" id="la" onclick="setLang('ar')">عربي</button><button class="tbtn" style="border:0" id="lf" onclick="setLang('fr')">Français</button></span></div>
+  </div>
+
+  <div class="duo">
+    <div class="card">
+      <h2 id="ttl">تسجيل الدخول</h2>
+      <p class="lead" id="lead">نفس القفل للجمين — البريد اختياري للتمييز، والسيرفر يُحل الحساب ويُسجّل كل محاولة.</p>
+      <div class="paths">
+        <button id="pOwner" class="on" onclick="setRole('owner')"><b id="pt1">كمالك</b><small id="ps1">SUPER_ADMIN — غرفة التحكم</small></button>
+        <button id="pStaff" onclick="setRole('staff')"><b id="pt2">كموظف</b><small id="ps2">ADMIN — التشغيل</small></button>
+      </div>
+      <div class="loginonly" id="sLogin">
+        <div class="avrow"><div class="who"><div class="av" id="av">SA</div><div><b id="who">iscof840@gmail.com</b><span id="whosub">حساب المالك — غرفة التحكم بعد الباب</span></div></div><span class="chg" id="chg">تغيير</span></div>
+        <label class="lbl" for="pin" id="plbl">كلمة السر</label>
+        <div class="pwrap" id="pwrap">
+          <input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryGo()">
+          <button class="eye" onclick="toggleEye()" aria-label="إظهار كلمة السر"><svg id="eyeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+        </div>
+        <button class="go" id="gobtn" onclick="tryGo()"><span id="gotxt">دخول</span></button>
+        <div class="errline" id="errline"></div>
+      </div>
+      <div class="otp" id="sVerify">
+        <input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" style="text-align:center">
+        <p style="font-size:10px;color:var(--mute);text-align:center;margin-bottom:10px" id="vnote">الرمز الستّي من تطبيق المصادقة (TOTP) — عرض تجريبي</p>
+        <button class="go" onclick="success()" id="vbtn">تأكيد</button>
+      </div>
+      <div class="after">
+        <h3 id="aft">ما بعد الباب — الشل يرسم حسب الدور</h3>
+        <div class="lanes">
+          <div class="lane owner"><b id="l1">المالك <span class="pill">SUPER_ADMIN</span></b>
+            <ul><li class="gov" id="li1">غرفة التحكم والحوكمة</li><li id="li2">القيادة · الطلبيات · المالية</li><li id="li3">الكتالوغ · المخزون · اللوجستيك</li><li id="li4">الأمان · الجلسات · سجل النشاط</li></ul></div>
+          <div class="lane staff"><b id="l2">الموظف <span class="pill">ADMIN</span></b>
+            <ul><li id="li5">الطلبيات · التشغيل اليومي</li><li id="li6">الكتالوغ · المخزون</li><li id="li7">العملاء · الإشعارات</li><li class="gov" id="li8">غرفة التحكم — لصاحبها فقط</li></ul></div>
+        </div>
+        <div class="contract"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/></svg>
+        <span id="ctext">السيرفر بلا مساس: نفس POST ونفس التهدئة وال2FA — القفل يوسع قبول الأدوار فقط، والشل يرسم بالصلاحيات المعتمدة أصلاً.</span></div>
+      </div>
+      <div class="demo">
+        <button onclick="err('كلمة السر غير صحيحة — المحاولة 1 من 5')" id="d1">خطأ</button>
+        <button onclick="err('السيرفر منقطع — سنحتاج إعادة المحاولة')" id="d2">انقطاع</button>
+        <button onclick="showVerify()" id="d3">شاشة 2FA</button>
+        <button onclick="success()" id="d4">نجاح</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="how">كيف يشتغل الباب — بالبسيط</h2>
+      <p class="lead" id="howlead">ثلاث خطوات واحدة، بلا تابات وبلا شاشات جديدة:</p>
+      <div class="lane" style="margin-bottom:9px"><b id="s1h">1 — تفتح /admin وتشوف القفل نفسه</b><ul><li id="s1b">موقعك · إطار التجربة · الEXE — الباب واحد</li></ul></div>
+      <div class="lane" style="margin-bottom:9px"><b id="s2h">2 — تكتب كلمة السر (والبريد عند التعدد)</b><ul><li id="s2b">بلا بريد = السيرفر يحل حسابك تلقائياً · ببريد = الحساب المحدد بدقة</li></ul></div>
+      <div class="lane" style="margin-bottom:9px"><b id="s3h">3 — الشل يرسم عالمك حسب دورك</b><ul><li id="s3b">أنت: غرفة التحكم بجوار كل الشاشات · الموظف: التشغيل فقط — الحوكمة مخفية عنه (لصاحبها)</li></ul></div>
+      <div class="lane"><b id="s4h">الحماية كما هي بلا نقصان</b><ul><li id="s4b">تهدئة المحاولات (429) · 2FA · كل دخول يُسجّل في سجل النشاط</li></ul></div>
+    </div>
+  </div>
+  <footer id="foot">ZAYROVI · mockup 74 — إصلاح باب المالك · عرض تجريبي معلن · بعد «موافق»: تنفيذ UI بعقد اختبار، تتحقق من تلفونك</footer>
+</div>
+<div class="veil" id="veil"><b id="vt">أهلاً بك</b><span id="vsub">عرض تجريبي — الدخول الحقيقي يفتح الشل</span></div>
+<script>
+var AR={bsub:'منصة العمل - الباب الواحد',ttl:'تسجيل الدخول',lead:'نفس القفل للجمين - البريد اختياري للتمييز، والسيرفر يحل الحساب ويسجل كل محاولة.',pt1:'كمالك',ps1:'SUPER_ADMIN - غرفة التحكم',pt2:'كموظف',ps2:'ADMIN - التشغيل',ownerWho:'iscof840@gmail.com',ownerSub:'حساب المالك - غرفة التحكم بعد الباب',staffWho:'workspace@zayrovi.com',staffSub:'حساب التشغيل - يُحل تلقائياً بلا بريد',plbl:'كلمة السر',ph:'كلمة السر',go:'دخول',aft:'ما بعد الباب - الشل يرسم حسب الدور',l1:'المالك',l2:'الموظف',li1:'غرفة التحكم والحوكمة',li2:'القيادة · الطلبيات · المالية',li3:'الكتالوغ · المخزون · اللوجستيك',li4:'الأمان · الجلسات · سجل النشاط',li5:'الطلبيات · التشغيل اليومي',li6:'الكتالوغ · المخزون',li7:'العملاء · الإشعارات',li8:'غرفة التحكم - لصاحبها فقط',ctext:'السيرفر بلا مساس: نفس POST ونفس التهدئة وال2FA - القفل يوسع قبول الأدوار فقط، والشل يرسم بالصلاحيات المعتمدة أصلاً.',how:'كيف يشتغل الباب - بالبسيط',howlead:'ثلاث خطوات واحدة، بلا تابات وبلا شاشات جديدة:',s1h:'1 - تفتح /admin وتشوف القفل نفسه',s1b:'موقعك · إطار التجربة · الEXE - الباب واحد',s2h:'2 - تكتب كلمة السر (والبريد عند التعدد)',s2b:'بلا بريد = السيرفر يحل حسابك تلقائياً · ببريد = الحساب المحدد بدقة',s3h:'3 - الشل يرسم عالمك حسب دورك',s3b:'أنت: غرفة التحكم بجوار كل الشاشات · الموظف: التشغيل فقط - الحوكمة مخفية عنه',s4h:'الحماية كما هي بلا نقصان',s4b:'تهدئة المحاولات (429) · 2FA · كل دخول يُسجّل في سجل النشاط',empty:'اكتب كلمة السر أولاً',e1:'كلمة السر غير صحيحة - المحاولة 1 من 5',e2:'السيرفر منقطع - سنحتاج إعادة المحاولة',vnote:'الرمز الستّي من تطبيق المصادقة (TOTP) - عرض تجريبي',vbtn:'تأكيد',d1:'خطأ',d2:'انقطاع',d3:'شاشة 2FA',d4:'نجاح',vt:'أهلاً بك',vsub:'عرض تجريبي - الدخول الحقيقي يفتح الشل',foot:'ZAYROVI · mockup 74 - إصلاح باب المالك · عرض تجريبي معلن · بعد موافق: تنفيذ UI بعقد اختبار'};
+var FR={bsub:'Plateforme de travail - LA porte unique',ttl:'Connexion',lead:'Le même verrou pour tous - e-mail optionnel pour distinguer; le serveur résout et journalise.',pt1:'En propriétaire',ps1:'SUPER_ADMIN - salle de contrôle',pt2:'En employé',ps2:'ADMIN - exploitation',ownerWho:'iscof840@gmail.com',ownerSub:'Compte propriétaire - salle de contrôle après la porte',staffWho:'workspace@zayrovi.com',staffSub:'Compte exploitation - résolu sans e-mail',plbl:'Mot de passe',ph:'Mot de passe',go:'Entrer',aft:'Après la porte - le shell dessine selon le rôle',l1:'Propriétaire',l2:'Employé',li1:'Salle de contrôle & gouvernance',li2:'Pilotage · Commandes · Finance',li3:'Catalogue · Stock · Logistique',li4:'Sécurité · Sessions · Journal',li5:'Commandes · exploitation',li6:'Catalogue · Stock',li7:'Clients · Notifications',li8:'Salle de contrôle - pour son titulaire',ctext:'Serveur intact: même POST, même throttle et 2FA - le verrou accepte les deux rôles, le shell dessine avec les permissions ratifiées.',how:'Comment la porte marche - simplement',howlead:'Trois étapes, sans onglets ni écrans nouveaux:',s1h:'1 - Ouvrez /admin, le même verrou',s1b:'Site · cadre propriétaire · EXE - une seule porte',s2h:'2 - Tapez le mot de passe (e-mail si plusieurs comptes)',s2b:'Sans e-mail = résolution automatique · avec e-mail = compte exact',s3h:'3 - Le shell dessine votre monde selon le rôle',s3b:'Vous: salle de contrôle à côté de tout · Employé: exploitation seule',s4h:'La protection intacte',s4b:'Throttle (429) · 2FA · chaque tentative journalisée',empty:"Tapez d'abord le mot de passe",e1:'Mot de passe incorrect - tentative 1 sur 5',e2:'Serveur injoignable - réessayez',vnote:'Code à 6 chiffres de votre application TOTP - aperçu',vbtn:'Confirmer',d1:'Erreur',d2:'Coupure',d3:'Écran 2FA',d4:'Succès',vt:'Bienvenue',vsub:'Aperçu mockup - la vraie connexion ouvre le shell',foot:'ZAYROVI · mockup 74 - la porte du propriétaire · aperçu déclaré'};
+var lang='ar',role='owner';
+function g(i){return document.getElementById(i)}
+function T(){return lang==='ar'?AR:FR}
+function apply(){var t=T();g('bsub').textContent=t.bsub;g('ttl').textContent=t.ttl;g('lead').textContent=t.lead;g('pt1').textContent=t.pt1;g('ps1').textContent=t.ps1;g('pt2').textContent=t.pt2;g('ps2').textContent=t.ps2;g('who').textContent=role==='owner'?t.ownerWho:t.staffWho;g('whosub').textContent=role==='owner'?t.ownerSub:t.staffSub;g('plbl').textContent=t.plbl;g('pin').placeholder=t.ph;g('gotxt').textContent=t.go;g('aft').textContent=t.aft;g('l1').childNodes[0].textContent=t.l1+' ';g('l2').childNodes[0].textContent=t.l2+' ';g('li1').textContent=t.li1;g('li2').textContent=t.li2;g('li3').textContent=t.li3;g('li4').textContent=t.li4;g('li5').textContent=t.li5;g('li6').textContent=t.li6;g('li7').textContent=t.li7;g('li8').textContent=t.li8;g('ctext').textContent=t.ctext;g('how').textContent=t.how;g('howlead').textContent=t.howlead;g('s1h').textContent=t.s1h;g('s1b').textContent=t.s1b;g('s2h').textContent=t.s2h;g('s2b').textContent=t.s2b;g('s3h').textContent=t.s3h;g('s3b').textContent=t.s3b;g('s4h').textContent=t.s4h;g('s4b').textContent=t.s4b;g('vnote').textContent=t.vnote;g('vbtn').textContent=t.vbtn;g('d1').textContent=t.d1;g('d2').textContent=t.d2;g('d3').textContent=t.d3;g('d4').textContent=t.d4;g('vt').textContent=t.vt;g('vsub').textContent=t.vsub;g('foot').textContent=t.foot;g('la').classList.toggle('on',lang==='ar');g('lf').classList.toggle('on',lang==='fr')}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';apply()}
+function setRole(r){role=r;g('pOwner').classList.toggle('on',r==='owner');g('pStaff').classList.toggle('on',r==='staff');g('av').textContent=r==='owner'?'SA':'WS';apply()}
+function setMode(m){document.documentElement.dataset.mode=m}
+function toggleEye(){var p=g('pin');var s=p.type==='password';p.type=s?'text':'password';g('eyeIco').style.opacity=s?'.45':'1'}
+function showVerify(){g('sLogin').classList.add('off');g('sVerify').classList.add('on');g('otp').focus()}
+function showLogin(){g('sVerify').classList.remove('on');g('sLogin').classList.remove('off')}
+function err(m){g('pwrap').classList.add('err');var e=g('errline');e.textContent=m;e.classList.add('on')}
+function clearErr(){g('pwrap').classList.remove('err');g('errline').classList.remove('on')}
+function tryGo(){clearErr();var p=g('pin');if(!p.value){err(T().empty);return}var b=g('gobtn');b.disabled=true;setTimeout(function(){b.disabled=false;showVerify()},500)}
+function success(){clearErr();showLogin();g('veil').classList.add('on');setTimeout(function(){g('veil').classList.remove('on')},1600)}
+document.addEventListener('input',clearErr);apply();
+</script>
+</body></html>
