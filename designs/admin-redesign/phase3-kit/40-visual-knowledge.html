@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAYROVI — المعرفة البصرية المهنية · العرض 40</title>
+<style>
+/* ═══ التوكنز: الهوية + المقترنة (shadcn pattern) + الحركة (directus/twenty) ═══ */
+:root{
+  --zc-blue:#2a4af0;--zc-blue-strong:#1f38c2;--zc-teal:#4b8fa8;--zc-black:#0b0b0d;--zc-yellow:#f2e83c;--zc-yellow-ink:#4a4400;
+  --bg:#dfe6f4;--bg-ink:#121826;--surface:#ffffff;--surface-ink:#121826;--raised:rgba(255,255,255,.72);
+  --glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.85);--line:rgba(255,255,255,.8);--line-ink:rgba(18,24,38,.09);
+  --muted-ink:#7a8398;--faint-ink:#a3abbd;--blue-soft:rgba(42,74,240,.10);--teal-soft:rgba(75,143,168,.13);--well:rgba(18,24,38,.045);
+  --ok:#17a34a;--ok-soft:rgba(23,163,74,.12);--ok-ink:#0e7c3c;--warn:#b45309;--warn-soft:rgba(180,83,9,.11);
+  --bad:#dc2626;--bad-soft:rgba(220,38,38,.10);
+  --grad-blue:linear-gradient(135deg,#2a4af0,#1f38c2);
+  --ease:cubic-bezier(.4,0,.2,1);--ease-in:cubic-bezier(0,0,.2,1);--ease-out-2:cubic-bezier(.4,0,1,1);--expo:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.22,1,.36,1);
+  --fast:125ms;--medium:200ms;--slow:300ms;
+  --r-sm:8px;--r-ctl:11px;--r-card:16px;--r-pill:999px;
+  --sh-1:0 1px 2px rgba(60,80,140,.08),0 2px 8px rgba(60,80,140,.06);
+  --sh-2:0 8px 24px rgba(60,80,140,.10),0 2px 6px rgba(60,80,140,.07);
+  --sh-3:0 24px 64px rgba(40,60,120,.18),0 6px 18px rgba(60,80,140,.10);
+  --wash:radial-gradient(900px 520px at 6% 4%,rgba(150,170,235,.42),transparent 60%),radial-gradient(820px 540px at 100% 0%,rgba(242,232,60,.18),transparent 55%),radial-gradient(700px 500px at 60% 110%,rgba(75,143,168,.2),transparent 60%);
+}
+[data-theme="dark"]{
+  --bg:#0d0f15;--bg-ink:#e8ebf4;--surface:#14171f;--surface-ink:#e8ebf4;--raised:rgba(26,30,40,.75);
+  --glass:rgba(20,23,31,.66);--glass-strong:rgba(20,23,31,.88);--line:rgba(255,255,255,.08);--line-ink:rgba(255,255,255,.09);
+  --muted-ink:#8b93a7;--faint-ink:#5d6577;--zc-blue:#5a74ff;--blue-soft:rgba(90,116,255,.16);--teal-soft:rgba(111,179,201,.14);--well:rgba(255,255,255,.05);
+  --ok:#2fbf63;--ok-soft:rgba(47,191,99,.14);--ok-ink:#6fda93;--warn:#e8930c;--warn-soft:rgba(232,147,12,.14);--bad:#f05252;--bad-soft:rgba(240,82,82,.13);
+  --grad-blue:linear-gradient(135deg,#5a74ff,#2a4af0);
+  --sh-1:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);--sh-2:0 8px 24px rgba(0,0,0,.45);--sh-3:0 24px 64px rgba(0,0,0,.6);
+  --wash:radial-gradient(900px 520px at 6% 4%,rgba(90,116,255,.12),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(75,143,168,.1),transparent 60%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);background-image:var(--wash);background-attachment:fixed;color:var(--bg-ink);font-family:'Zayrovi Extracted Sans','Noto Sans Arabic',sans-serif;font-weight:500;direction:rtl;padding:26px 16px 90px;line-height:1.85;transition:background var(--slow) var(--ease),color var(--slow) var(--ease)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-2);backdrop-filter:blur(12px);padding:20px 22px;margin-bottom:16px}
+.eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--zc-blue);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--zc-blue);box-shadow:0 0 8px var(--zc-blue)}
+h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:2px 0 10px}
+h3{font-size:13.5px;font-weight:800;margin:12px 0 6px}
+.lead{font-size:12px;color:var(--muted-ink)}
+.note{font-size:10.5px;color:var(--muted-ink);background:var(--well);border:1px dashed var(--line-ink);border-radius:var(--r-sm);padding:8px 12px;margin-top:10px;line-height:1.8}
+.src{font-size:8.5px;color:var(--faint-ink);font-family:monospace;direction:ltr;unicode-bidi:embed}
+.kbd{font-size:9px;border:1px solid var(--line-ink);border-radius:6px;padding:1px 7px;background:var(--surface);color:var(--muted-ink);direction:ltr;unicode-bidi:embed;font-weight:700}
+.badge-src{font-size:8.5px;font-weight:800;border-radius:var(--r-pill);padding:2px 9px;background:var(--blue-soft);color:var(--zc-blue);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border-radius:var(--r-pill);padding:2px 9px}
+.chip.ok{background:var(--ok-soft);color:var(--ok-ink)}.chip.pr{background:var(--blue-soft);color:var(--zc-blue)}
+.chip.wa{background:var(--warn-soft);color:var(--warn)}.chip.bd{background:var(--bad-soft);color:var(--bad)}.chip.nt{background:var(--well);color:var(--muted-ink)}
+.money{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:var(--r-ctl);font-size:11.5px;font-weight:800;font-family:inherit;border:none;cursor:pointer;background:var(--raised);border:1px solid var(--line);color:var(--bg-ink);transition:all var(--fast) var(--ease)}
+.btn:hover{border-color:var(--zc-blue);color:var(--zc-blue)}
+.btn.p{background:var(--grad-blue);color:#fff;border-color:transparent}
+.btn.p:hover{box-shadow:0 0 0 1px var(--zc-blue),0 6px 22px rgba(42,74,240,.3);color:#fff}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--zc-blue)}
+
+/* ── الأودومتر (react-bits CountUp: خلايا 1.2em + تسلسل 0.07 + spring) ── */
+.odo{display:inline-flex;direction:ltr;unicode-bidi:embed;font-weight:800;letter-spacing:-.01em;line-height:1.2;align-items:baseline}
+.odo .d{display:inline-block;height:1.2em;overflow:hidden;width:.64em;text-align:center}
+.odo .col{display:inline-block;transition:transform 620ms var(--spring)}
+.odo .col div{height:1.2em}
+.odo .c{display:inline-block}
+
+/* ── إطار التطبيق ── */
+.frame{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-2);background:var(--glass);display:grid;grid-template-columns:auto 1fr;min-height:560px}
+.side{background:var(--glass-strong);border-inline-end:1px solid var(--line-ink);padding:12px;width:240px;transition:width var(--slow) var(--ease-out-2),padding var(--slow) var(--ease-out-2);overflow:hidden}
+.side.rail{width:64px;padding:12px 8px}
+.sgrp{margin-bottom:4px}
+.ghead{width:100%;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:none;background:transparent;font-family:inherit;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--faint-ink);cursor:pointer;border-radius:var(--r-ctl)}
+.ghead:hover{color:var(--bg-ink)}
+.ghead .chev{transition:transform var(--medium) var(--ease);display:grid}
+.ghead.closed .chev{transform:rotate(-90deg)}
+.gitems{overflow:hidden;max-height:260px;transition:max-height var(--slow) var(--ease)}
+.gitems.closed{max-height:0}
+.sitem{display:flex;align-items:center;gap:9px;height:36px;padding:0 10px;border-radius:var(--r-ctl);font-size:12px;font-weight:700;color:var(--muted-ink);position:relative;white-space:nowrap;cursor:pointer;transition:background var(--fast),color var(--fast)}
+.sitem:hover{background:var(--well);color:var(--bg-ink)}
+.sitem.on{background:var(--blue-soft);color:var(--zc-blue)}
+.sitem.on::before{content:'';position:absolute;inset-inline-start:-10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--zc-blue)}
+.sitem .bd{margin-inline-start:auto;font-size:9px;font-weight:800;background:var(--well);color:var(--muted-ink);border-radius:var(--r-pill);padding:1px 7px}
+.sitem .tip{position:absolute;inset-inline-start:calc(100% + 8px);background:var(--surface);color:var(--bg-ink);border:1px solid var(--line-ink);border-radius:8px;padding:4px 10px;font-size:10.5px;opacity:0;pointer-events:none;transition:opacity var(--fast);box-shadow:var(--sh-2);z-index:6;white-space:nowrap}
+.side.rail .sitem:hover .tip{opacity:1}
+.side.rail .gitems,.side.rail .sitem .bd,.side.rail .ghead span{opacity:0}
+.main{padding:0;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line-ink);background:var(--glass-strong);backdrop-filter:blur(12px)}
+.crumb{font-size:11px;color:var(--muted-ink)}
+.crumb b{color:var(--bg-ink)}
+.gran{display:flex;gap:3px;background:var(--well);border-radius:var(--r-ctl);padding:3px;border:1px solid var(--line-ink);margin-inline-start:auto}
+.gran button{border:none;background:transparent;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--muted-ink);border-radius:9px;padding:5px 11px;cursor:pointer;transition:background var(--fast),color var(--fast)}
+.gran button.on{background:var(--surface);color:var(--zc-blue);box-shadow:var(--sh-1)}
+.pagehead{display:flex;align-items:center;gap:12px;padding:14px 18px 10px;flex-wrap:wrap}
+.pagehead h3{margin:0;font-size:17px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 12px}
+.fchip{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;border:1px solid var(--line-ink);background:var(--raised);border-radius:var(--r-pill);padding:6px 12px;cursor:pointer;color:var(--muted-ink);transition:all var(--fast) var(--ease)}
+.fchip:hover{border-color:var(--zc-blue);color:var(--zc-blue)}
+.fchip.on{background:var(--blue-soft);border-color:var(--zc-blue);color:var(--zc-blue)}
+.fchip .dot{width:7px;height:7px;border-radius:50%}
+.board{padding:4px 18px 18px;display:grid;gap:12px}
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:980px){.krow{grid-template-columns:repeat(2,1fr)}}
+.kpi{position:relative;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line-ink);padding:14px 15px;overflow:hidden;transition:transform var(--slow) var(--ease-out-2),box-shadow var(--slow)}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.kpi .lbl{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted-ink)}
+.kpi .val{font-size:23px;margin:3px 0;color:var(--surface-ink)}
+.kpi .sub{display:flex;gap:8px;align-items:center}
+.kpi svg.spark{position:absolute;bottom:0;inset-inline-start:0;width:100%;height:32px;opacity:.5}
+.panel{border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line-ink);padding:16px;position:relative}
+.panel .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.panel .ph b{font-size:13px}
+.panel .ph .hint{font-size:9.5px;color:var(--faint-ink)}
+
+/* ── الرسم البياني ── */
+.chartbox{position:relative;height:280px}
+.chartbox svg{position:absolute;inset:0;width:100%;height:100%}
+.crosshair{position:absolute;top:0;bottom:24px;width:1px;background:var(--line-ink);pointer-events:none;opacity:0;transition:opacity var(--fast)}
+.chartbox:hover .crosshair{opacity:1}
+.cdot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--zc-blue);border:2px solid var(--surface);box-shadow:0 0 0 3px var(--blue-soft);transform:translate(-50%,-50%);transition:transform var(--medium) var(--spring);pointer-events:none}
+.ctip{position:absolute;top:8px;pointer-events:none;background:var(--glass-strong);backdrop-filter:blur(10px);border:1px solid var(--line-ink);border-radius:var(--r-ctl);box-shadow:var(--sh-2);padding:9px 12px;font-size:10.5px;min-width:130px;transition:transform var(--medium) var(--spring);z-index:5}
+.ctip .tt{color:var(--faint-ink);font-size:9px;font-weight:800;letter-spacing:.06em}
+.ctip .tv{font-size:15px;font-weight:800;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+.ctip .ts{font-size:9.5px;color:var(--ok-ink);font-weight:800}
+.axl{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:space-between;font-size:8.5px;color:var(--faint-ink);direction:ltr}
+.ygrid{position:absolute;inset-inline-start:0;top:0;bottom:24px;display:flex;flex-direction:column;justify-content:space-between;font-size:8.5px;color:var(--faint-ink);direction:ltr;pointer-events:none}
+
+/* ── BarList (tremor: عرض % + transition 1s) ── */
+.blrow{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;position:relative;cursor:pointer;transition:background var(--fast)}
+.blrow:hover{background:var(--well)}
+.blrow .em{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;background:var(--blue-soft);color:var(--zc-blue)}
+.blrow .track{position:relative;height:22px}
+.blrow .bar{position:absolute;inset-block:2px;inset-inline-start:0;border-radius:6px;background:var(--blue-soft);overflow:hidden;width:0;transition:width 1s var(--spring)}
+.blrow .bar i{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10.5px;font-weight:800;color:var(--zc-blue);white-space:nowrap}
+.blrow .nums{text-align:end;font-size:10px;color:var(--muted-ink);min-width:80px}
+.blrow .nums b{display:block;font-size:11.5px;color:var(--bg-ink);direction:ltr;unicode-bidi:embed}
+.in .blrow .bar{width:var(--w)}
+
+/* ── Tracker heatmap (tremor) ── */
+.heat{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;direction:ltr}
+.hrow{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
+.hcell{aspect-ratio:1;border-radius:4px;background:var(--well);cursor:pointer;transition:transform var(--fast) var(--spring)}
+.hcell:hover{transform:scale(1.18)}
+.hcell[data-l="1"]{background:rgba(42,74,240,.18)}[data-theme="dark"] .hcell[data-l="1"]{background:rgba(90,116,255,.22)}
+.hcell[data-l="2"]{background:rgba(42,74,240,.4)}
+.hcell[data-l="3"]{background:var(--zc-blue)}
+.hcell[data-l="4"]{background:var(--zc-blue-strong);box-shadow:0 0 6px rgba(42,74,240,.4)}
+
+/* ── القمع (dub: خطوات بألوان + مبلغ إضافي) ── */
+.fstep{margin-bottom:10px}
+.fstep .fh{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;margin-bottom:4px}
+.fstep .fh b{font-size:11.5px}
+.fstep .fh span{font-size:10px;color:var(--muted-ink)}
+.fstep .track{height:26px;border-radius:8px;background:var(--well);overflow:hidden}
+.fstep .fill{height:100%;width:0;border-radius:8px;display:flex;align-items:center;transition:width 1s var(--spring),background var(--fast)}
+.fstep .fill i{font-style:normal;color:#fff;font-size:10px;font-weight:800;padding-inline-start:10px;white-space:nowrap;direction:ltr;unicode-bidi:embed}
+.in .fstep .fill{width:var(--w)}
+.fconv{font-size:9px;color:var(--faint-ink);margin:-4px 0 10px;padding-inline-start:4px}
+
+/* ── CategoryBar (tremor) ── */
+.catbar{display:flex;height:14px;border-radius:var(--r-pill);overflow:hidden;gap:2px}
+.catbar div{height:100%;transition:flex-grow var(--slow) var(--spring),transform var(--fast)}
+.catbar div:hover{transform:scaleY(1.35)}
+.clegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:9.5px;color:var(--muted-ink)}
+.clegend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;margin-inline-end:5px}
+
+/* ── البث الحي (react-bits AnimatedList: stagger + spring) ── */
+.feed{display:grid;gap:7px;position:relative}
+.fitem{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line-ink);border-radius:var(--r-ctl);padding:9px 12px;font-size:11px;animation:fin 480ms var(--spring);position:relative}
+.fitem .fring{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+@keyframes fin{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.fitem.out{opacity:0;transform:translateY(6px);transition:all var(--medium) var(--ease-out-2)}
+.glow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line-ink)}
+.gd{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(23,163,74,.45)}70%{box-shadow:0 0 0 8px rgba(23,163,74,0)}100%{box-shadow:0 0 0 0 rgba(23,163,74,0)}}
+
+/* ── الأدراج ── */
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(380px,92vw);background:var(--glass-strong);backdrop-filter:blur(16px);border-inline-end:1px solid var(--line);box-shadow:var(--sh-3);z-index:90;transform:translateX(100%);transition:transform var(--slow) var(--ease-in);padding:18px;overflow-y:auto}
+[data-theme="dark"] .drawer{transform:translateX(100%)}
+.drawer.open{transform:none}
+.backdrop{position:fixed;inset:0;background:rgba(11,11,13,.45);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity var(--medium)}
+.backdrop.open{opacity:1;pointer-events:auto}
+.tl{display:grid;gap:0;margin-top:10px}
+.tlrow{display:flex;gap:11px;padding-bottom:14px;position:relative}
+.tlrow::before{content:'';position:absolute;inset-inline-start:5px;top:16px;bottom:0;width:2px;background:var(--line-ink)}
+.tlrow:last-child::before{display:none}
+.tlrow .td{width:12px;height:12px;border-radius:50%;background:var(--zc-blue);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line-ink);flex-shrink:0;margin-top:3px;z-index:1}
+.tlrow b{font-size:11px;display:block}
+.tlrow span{font-size:9.5px;color:var(--muted-ink)}
+.themewrap{position:fixed;top:12px;inset-inline-start:12px;z-index:70;display:flex;gap:2px;background:var(--glass-strong);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px;box-shadow:var(--sh-2)}
+.themewrap button{border:none;background:transparent;font-family:inherit;font-size:10px;font-weight:800;color:var(--muted-ink);border-radius:var(--r-pill);padding:5px 11px;cursor:pointer}
+.themewrap button.on{background:var(--surface);color:var(--zc-blue);box-shadow:var(--sh-1)}
+footer{font-size:10px;color:var(--muted-ink);text-align:center;line-height:2;margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="themewrap"><button class="on" onclick="setTheme('light',this)">فاتح</button><button onclick="setTheme('dark',this)">داكن</button></div>
+<div class="wrap">
+
+<div class="card">
+  <div class="eyebrow">PHASE 3 · KIT · SHOWCASE 40 — المعرفة البصرية المهنية</div>
+  <h1>رسوم بيانات ومؤشرات بمستوى الإنتاج</h1>
+  <p class="lead">تقنيات مستخرجة من كود حي: <span class="badge-src">tremorlabs/tremor-npm ★16.4k</span> <span class="badge-src">dubinc/dub ★25.2k</span> <span class="badge-src">DavidHDev/react-bits ★53.3k</span> <span class="badge-src">directus ★38.8k</span> — منحنى monotone رياضي حقيقي، أودومتر أرقام بخلايا متدحرجة، خريطة حرارة، قمع بمبالغ، بار-ليست بعروض متحركة، بث حي — كل شيء بهوية ZAYROVI. <b>جرّب: بدّل الفترة ← البيانات تتمورف، مرّر على الرسم ← crosshair، اضغط أي عميل ← الدرج.</b></p>
+</div>
+
+<!-- ═══ إطار التطبيق ═══ -->
+<div class="card">
+  <h2>إطار واحد حي: هيدر + قائمة جانبية + واجهة + أقسام <span class="badge-src">dub analytics anatomy</span></h2>
+  <div class="frame">
+    <div class="side" id="side">
+      <div class="sgrp">
+        <button class="ghead" onclick="toggleGrp(this)"><span class="chev">▾</span><span>التجارة</span></button>
+        <div class="gitems">
+          <div class="sitem on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h10"/></svg>لوحة التحليلات<span class="tip">لوحة التحليلات</span></div>
+          <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h10"/></svg>الطلبيات<span class="bd">128</span><span class="tip">الطلبيات — 128</span></div>
+          <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>الكتالوغ<span class="tip">الكتالوغ</span></div>
+        </div>
+      </div>
+      <div class="sgrp">
+        <button class="ghead" onclick="toggleGrp(this)"><span class="chev">▾</span><span>المال</span></button>
+        <div class="gitems">
+          <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>الخزينة<span class="bd">7</span><span class="tip">الخزينة — 7 معلقات</span></div>
+          <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 19V5m0 14h16M8 15l4-6 4 4 4-8"/></svg>المحاسبة<span class="tip">المحاسبة</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="btn" style="height:30px;padding:0 10px;font-size:10px" onclick="sideRail()">↔ الريل</button>
+        <span class="crumb">التجارة › <b>لوحة التحليلات</b></span>
+        <div class="gran" id="gran">
+          <button data-g="24h" onclick="setGran(this)">24س</button>
+          <button class="on" data-g="7d" onclick="setGran(this)">7ي</button>
+          <button data-g="30d" onclick="setGran(this)">30ي</button>
+        </div>
+      </div>
+      <div class="pagehead">
+        <h3>أداء المبيعات</h3>
+        <span class="chip ok">بيانات وهمية معلنة</span>
+        <div style="margin-inline-start:auto;display:flex;gap:8px">
+          <button class="btn" onclick="openDrawer()">تفاصيل عميل</button>
+          <button class="btn p">تصدير CSV</button>
+        </div>
+      </div>
+      <div class="filters">
+        <span class="fchip on"><span class="dot" style="background:var(--zc-blue)"></span>كل القنوات</span>
+        <span class="fchip" onclick="this.classList.toggle('on')">متجر تونس</span>
+        <span class="fchip" onclick="this.classList.toggle('on')">متجر صفاقس</span>
+        <span class="fchip" onclick="this.classList.toggle('on')">جملة</span>
+        <span class="fchip">📅 آخر 7 أيام</span>
+        <span class="chip nt" style="align-self:center;margin-inline-start:auto">عرض محفوظ: «الاجتهاد الأسبوعي» ★</span>
+      </div>
+      <div class="board">
+        <div class="krow">
+          <div class="kpi"><div class="lbl">إجمالي المبيعات</div><div class="val odo money" data-v="12430.50" data-dec="2">0</div>
+            <div class="sub"><span class="chip ok">▲ 12.4%</span><span style="font-size:9px;color:var(--muted-ink)">عن الفترة السابقة</span></div>
+            <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--zc-blue)" stop-opacity=".35"/><stop offset="1" stop-color="var(--zc-blue)" stop-opacity="0"/></linearGradient></defs><path d="M0,26 L12,22 25,24 37,16 50,18 62,11 75,13 87,7 100,9 L100,32 0,32Z" fill="url(#sg1)"/><polyline points="0,26 12,22 25,24 37,16 50,18 62,11 75,13 87,7 100,9" fill="none" stroke="var(--zc-blue)" stroke-width="1.5"/></svg></div>
+          <div class="kpi"><div class="lbl">طلبيات مفتوحة</div><div class="val odo" data-v="84">0</div>
+            <div class="sub"><span class="chip pr">▲ 6 جديدة</span><span class="chip wa">3 جزئية</span></div>
+            <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="0,20 12,23 25,17 37,21 50,15 62,18 75,12 87,14 100,10" fill="none" stroke="var(--zc-teal)" stroke-width="1.5"/></svg></div>
+          <div class="kpi"><div class="lbl">متوسط السلة</div><div class="val odo money" data-v="312.40" data-dec="2">0</div>
+            <div class="sub"><span class="chip bd">▼ 3.1%</span><span style="font-size:9px;color:var(--muted-ink)">مراقبة</span></div>
+            <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="0,10 12,14 25,12 37,18 50,16 62,21 75,19 87,24 100,26" fill="none" stroke="var(--bad)" stroke-width="1.5"/></svg></div>
+          <div class="kpi"><div class="lbl">عملاء نشطون</div><div class="val odo" data-v="1264">0</div>
+            <div class="sub"><span class="chip ok">▲ 48</span><span style="font-size:9px;color:var(--muted-ink)">هذا الأسبوع</span></div>
+            <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="0,28 12,25 25,23 37,19 50,21 62,14 75,12 87,9 100,7" fill="none" stroke="var(--ok)" stroke-width="1.5"/></svg></div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><b>سلوك المبيعات</b><span class="hint">منحنى monotone حقيقي + تدرج مساحة — مرّر مؤشرك</span>
+            <span class="hint" style="margin-inline-start:auto">Tooltip مثبّت افتراضياً <span class="src">dub demo mode</span></span></div>
+          <div class="chartbox" id="chartbox">
+            <div class="ygrid" id="ygrid"></div>
+            <svg id="chart" viewBox="0 0 800 240" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--zc-blue)" stop-opacity=".30"/>
+                  <stop offset=".7" stop-color="var(--zc-blue)" stop-opacity=".06"/>
+                  <stop offset="1" stop-color="var(--zc-blue)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g id="gridlines"></g>
+              <path id="areaP" fill="url(#areaGrad)"></path>
+              <path id="lineP" fill="none" stroke="var(--zc-blue)" stroke-width="2.25" stroke-linecap="round"></path>
+            </svg>
+            <div class="crosshair" id="xhair" style="left:0"></div>
+            <div class="cdot" id="cdot" style="left:0;top:0"></div>
+            <div class="ctip" id="ctip"><div class="tt" id="ctt">—</div><div class="tv money" id="ctv">0</div><div class="ts" id="cts">▲ +0%</div></div>
+            <div class="axl" id="axl"></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="panel">
+            <div class="ph"><b>القنوات — BarList</b><span class="hint">عرض % + transition 1s <span class="src">tremor BarList</span></span></div>
+            <div id="barlist" style="display:grid;gap:2px">
+              <div class="blrow" style="--w:86%"><span class="em">مت</span><div class="track"><div class="bar" style="background:var(--blue-soft)"><i>متجر تونس</i></div></div><div class="nums"><b>TND 10,690</b>74%</div></div>
+              <div class="blrow" style="--w:52%"><span class="em">صف</span><div class="track"><div class="bar" style="background:var(--teal-soft)"><i>متجر صفاقس</i></div></div><div class="nums"><b>TND 6,455</b>45%</div></div>
+              <div class="blrow" style="--w:34%"><span class="em">جم</span><div class="track"><div class="bar" style="background:var(--warn-soft)"><i>جملة</i></div></div><div class="nums"><b>TND 4,235</b>30%</div></div>
+              <div class="blrow" style="--w:18%"><span class="em">أون</span><div class="track"><div class="bar" style="background:var(--ok-soft)"><i>أونلاين</i></div></div><div class="nums"><b>TND 2,240</b>16%</div></div>
+            </div>
+            <div class="note" style="margin-top:12px">كل صف حيّة عند الظهور (تتدحرج من 0 إلى نسبتها بمنحنى spring) والتحويم يفتح مساحة معاينة.</div>
+          </div>
+          <div class="panel">
+            <div class="ph"><b>نشاط الطلبيات — Tracker</b><span class="hint">خريطة حرارة أسبوعية <span class="src">tremor Tracker</span></span></div>
+            <div class="heat" id="heat"></div>
+            <div class="clegend" style="margin-top:10px"><span style="color:var(--muted-ink)">أقل</span><span style="--c:rgba(42,74,240,.18)"></span><span style="--c:rgba(42,74,240,.4)"></span><span style="--c:var(--zc-blue)"></span><span style="--c:var(--zc-blue-strong)">أكثر — مرّر على أي خلية</span></div>
+            <div class="note" id="heattip">أسبوعان × 7 أيام — الكثافة من توكنز الهوية لا لوح ألوان خارجي.</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="panel">
+            <div class="ph"><b>قمع التحويل</b><span class="hint">خطوات بألوان + مبلغ لكل خطوة <span class="src">dub FunnelChart</span></span></div>
+            <div class="fstep" style="--w:100%"><div class="fh"><b>زيارات</b><span><b class="money">12,480</b> جلسة</span></div><div class="track"><div class="fill" style="background:var(--grad-blue)"><i>12,480</i></div></div></div>
+            <div class="fconv">↓ تحويل 41%</div>
+            <div class="fstep" style="--w:41%"><div class="fh"><b>سلات</b><span><b class="money">5,117</b></span></div><div class="track"><div class="fill" style="background:var(--zc-teal)"><i>5,117</i></div></div></div>
+            <div class="fconv">↓ تحويل 24%</div>
+            <div class="fstep" style="--w:24%"><div class="fh"><b>طلبيات مدفوعة</b><span><b class="money">1,240</b> · <b class="money">TND 12,430</b></span></div><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--ok),#0e7c3c)"><i>1,240</i></div></div></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><b>توزيع الحالات — CategoryBar</b><span class="hint">شريط مقسّم تفاعلي <span class="src">tremor CategoryBar</span></span></div>
+            <div class="catbar">
+              <div style="flex:58;background:var(--ok)" title="مسددة 58%"></div>
+              <div style="flex:22;background:var(--zc-blue)" title="بانتظار الدفع 22%"></div>
+              <div style="flex:12;background:var(--warn)" title="جزئية 12%"></div>
+              <div style="flex:8;background:var(--bad)" title="ملغاة 8%"></div>
+            </div>
+            <div class="clegend">
+              <span style="--c:var(--ok)">مسددة 58%</span><span style="--c:var(--zc-blue)">بانتظار الدفع 22%</span>
+              <span style="--c:var(--warn)">جزئية 12%</span><span style="--c:var(--bad)">ملغاة 8%</span>
+            </div>
+            <h3>حلقات التقدم <span class="src">tremor ProgressCircle</span></h3>
+            <div style="display:flex;gap:16px;align-items:center">
+              <svg width="62" height="62" viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="var(--well)" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="var(--zc-blue)" stroke-width="5" stroke-dasharray="78 22" stroke-dashoffset="25" stroke-linecap="round" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="var(--bg-ink)">78%</text></svg>
+              <svg width="62" height="62" viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="var(--well)" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="var(--ok)" stroke-width="5" stroke-dasharray="91 9" stroke-dashoffset="25" stroke-linecap="round" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="var(--bg-ink)">91%</text></svg>
+              <div style="font-size:10px;color:var(--muted-ink)">هدف الربع: <b style="color:var(--bg-ink)">78%</b> · جودة التسليم: <b style="color:var(--ok-ink)">91%</b> — الأرقام tabular دائماً</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><b>بث الأحداث الحي</b><span class="hint">دخول متتالٍ 50ms + spring <span class="src">react-bits AnimatedList</span></span>
+            <span style="margin-inline-start:auto"><span class="glow" id="liveglow"><span class="gd"></span><b id="livetext">البث متوقف</b></span>
+            <button class="btn" style="height:28px;font-size:10px;margin-inline-start:8px" onclick="toggleLive()" id="livebtn">شغّل البث</button></span></div>
+          <div class="feed" id="feed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ جدول المعرفة ═══ -->
+<div class="card">
+  <h2>سجل المعرفة — كل تقنية ومصدرها من الكود</h2>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">
+    <thead><tr style="color:var(--muted-ink);font-size:9.5px;letter-spacing:.06em"><th style="text-align:start;padding:7px 10px;border-bottom:1px solid var(--line-ink)">التقنية</th><th style="text-align:start;padding:7px 10px;border-bottom:1px solid var(--line-ink)">المصدر الحي</th><th style="text-align:start;padding:7px 10px;border-bottom:1px solid var(--line-ink)">القيمة هنا</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">منحنى monotone (Fritsch–Carlson)</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">tremor curveType</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">انسياب بلا كذب — القيم الحرجة تبقى صادقة</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">تدرج مساحة تحت الخط</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">tremor linearGradient</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">عمق بصري بلا تشويش</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">Tooltip مثبّت افتراضياً</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">dub defaultTooltipIndex</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">الرسم يحكي قبل أي تفاعل</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">مورف البيانات بين الفترات</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">twenty EASE_OUT [0.2,0,0,1]</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">تبديل 24س/7ي/30ي بانسياب لا قفز</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">BarList عروض 1s spring</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">tremor BarList.tsx</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">المقارنات تُقرأ بالحركة</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">أودومتر الأرقام</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">react-bits CountUp (CELL 1.2em · STAGGER 0.07)</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">الأرقام تعيش — تتدحرج لا تنبثق</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">قمع بمبالغ لكل خطوة</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">dub analytics-funnel-chart</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">تحويل + قيمة مالية في نظرة</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">خريطة حرارة Tracker</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">tremor vis-elements/Tracker</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">14 يوماً من النشاط في لمحة</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">بث متتالٍ 50ms + ring</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">react-bits AnimatedList</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">الأحداث تدخل كأنها حية</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">حركة ثلاثية المنحنيات</td><td class="src" style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">directus _variables.scss</td><td style="padding:8px 10px;border-bottom:1px solid var(--line-ink)">دخول يبطؤ / خروج يتسارع / عام</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">المراجع كاملة في مساحة العمل: <span class="src">.arena/refs/tremor/src/components</span> · <span class="src">.arena/refs/dub-extracts/*.tsx</span> · <span class="src">.arena/refs/twenty</span> · <span class="src">.arena/refs/directus/app/src/styles</span> — متاحة للفحص سطراً سطراً وقت بناء البلاطات.</div>
+</div>
+
+<footer>ZAYROVI · Phase 3 Kit · Showcase 40 — معرفة بصرية موثقة من كود production حي · بيانات وهمية معلنة · لا endpoint ولا كود تطبيق</footer>
+</div>
+
+<div class="backdrop" id="bd" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+    <div style="width:38px;height:38px;border-radius:50%;background:var(--grad-blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px">أط</div>
+    <div><b style="font-size:14px">أميرة الطرابلسي</b><br><span style="font-size:10px;color:var(--muted-ink)">عميلة منذ 2024 · صفاقس</span></div>
+    <button class="btn" style="height:28px;margin-inline-start:auto;font-size:10px" onclick="closeDrawer()">إغلاق ✕</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">
+    <div class="kpi" style="padding:11px"><div class="lbl">إجمالي الشراء</div><div class="val money" style="font-size:17px">TND 3,412.00</div></div>
+    <div class="kpi" style="padding:11px"><div class="lbl">الطلبيات</div><div class="val" style="font-size:17px">14</div></div>
+  </div>
+  <h3>الخط الزمني <span class="src">dub link-preview spirit</span></h3>
+  <div class="tl">
+    <div class="tlrow"><span class="td" style="background:var(--ok)"></span><div><b>طلبية #4820 سُددت — TND 860.50</b><span>اليوم 09:14 · بطاقة</span></div></div>
+    <div class="tlrow"><span class="td" style="background:var(--warn)"></span><div><b>دفع جزئي — TND 300.00</b><span>أمس 18:02 · محفظة</span></div></div>
+    <div class="tlrow"><span class="td"></span><div><b>طلبية #4819 أُنشئت</b><span>أمس 17:40 · جملة</span></div></div>
+    <div class="tlrow"><span class="td" style="background:var(--zc-teal)"></span><div><b>شُحنت عبر Aramex</b><span>بوليصة TN-88231</span></div></div>
+  </div>
+  <div class="note">الدرج ينزلق بحركة الدخول (تباطؤ) — الخلفية تعتيم ب200ms — Esc يغلق.</div>
+</div>
+
+<script>
+/* ── الثيم ── */
+function setTheme(m,btn){document.querySelectorAll('.themewrap button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');document.documentElement.dataset.theme=m}
+/* ── السايدبار ── */
+function toggleGrp(b){b.classList.toggle('closed');b.nextElementSibling.classList.toggle('closed')}
+function sideRail(){document.getElementById('side').classList.toggle('rail')}
+/* ── الأودومتر (react-bits CountUp) ── */
+var ODO={};
+function fmt(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function odo(el){
+  var v=parseFloat(el.dataset.v),d=parseInt(el.dataset.dec||0),s=fmt(v,d);
+  var old=ODO[el.__id||(el.__id=Math.random())]||'';
+  el.innerHTML='';var i=0;
+  for(var c of s){
+    if(/[0-9]/.test(c)){
+      var col=document.createElement('span');col.className='col';
+      for(var k=0;k<10;k++){var r=document.createElement('div');r.textContent=k;col.appendChild(r)}
+      col.style.transitionDelay=(i*70)+'ms';el.appendChild(col);
+      var from=old.length===s.length?(+old[i]||0):0,to=+c;
+      requestAnimationFrame(function(cc,ff,tt){return function(){cc.style.transform='translateY(-'+tt*1.2+'em)';if(ff!==tt)cc.style.transitionDelay=(i*70+120)+'ms'}}(col,from,to));
+      var wrap=document.createElement('span');wrap.style.cssText='display:inline-block;height:1.2em;overflow:hidden;width:.64em';wrap.appendChild(col);el.appendChild(wrap);
+    }else{var sp=document.createElement('span');sp.className='c';sp.textContent=c;el.appendChild(sp)}
+    i++;
+  }
+  ODO[el.__id]=s;
+}
+/* ── البيانات per granularity ── */
+var DATA={
+ '24h':{axl:['00:00','04:00','08:00','12:00','16:00','20:00','23:00'],v:[420,380,610,1240,1890,2410,1980,1640,2210,2650,2320,2870],
+   kpi:[['12430.50','2'],['26','0'],['412.30','2'],['318','0']]},
+ '7d':{axl:['السبت','','الاثنين','','الأربعاء','','الجمعة'],v:[1240,1680,1450,2210,1980,3120,2840,2620,3410,3880,3520,4310],
+   kpi:[['12430.50','2'],['84','0'],['312.40','2'],['1264','0']]},
+ '30d':{axl:['1','','7','','14','','21','','28','','30',''],v:[3820,4410,4180,5230,4920,6140,5820,6710,7280,6950,8140,8720],
+   kpi:[['124300.00','2'],['412','0'],['302.10','2'],['3918','0']]}
+};
+var curG='7d',N=12,curY=null,chartAnim=null;
+function nice(v){var p=Math.pow(10,Math.floor(Math.log10(v)));var m=v/p;var n=m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10;return n*p}
+function buildChart(){
+  var box=document.getElementById('chartbox'),W=800,H=240,padL=44,padR=10,padT=14,padB=24;
+  var d=DATA[curG],max=nice(Math.max.apply(0,d.v)*1.15);
+  var pts=d.v.map(function(v,i){return {x:padL+(W-padL-padR)*i/(N-1),y:padT+(H-padT-padB)*(1-v/max)}});
+  var grid=document.getElementById('gridlines');grid.innerHTML='';
+  for(var i=0;i<=3;i++){var y=padT+(H-padT-padB)*i/3;
+    var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',padL);ln.setAttribute('x2',W-padR);ln.setAttribute('y1',y);ln.setAttribute('y2',y);
+    ln.setAttribute('stroke','var(--line-ink)');ln.setAttribute('stroke-dasharray','3 5');grid.appendChild(ln);}
+  var yg=document.getElementById('ygrid');yg.style.left='0';yg.style.right='auto';yg.style.width=padL+'px';yg.innerHTML='';
+  for(var i=3;i>=0;i--){var s=document.createElement('span');s.textContent=fmt(max*(3-i)/3,0);yg.appendChild(s)}
+  document.getElementById('axl').innerHTML=d.axl.map(function(a){return '<span>'+a+'</span>'}).join('');
+  document.getElementById('axl').style.left=padL+'px';document.getElementById('axl').style.right='0';
+  if(curY){morphTo(pts)}else{curY=pts.map(function(p){return p.y});paint(pts)}
+  bindHover(pts,max,padL,W-padR,padT,H-padT-padB);
+}
+function monotone(pts){
+  var n=pts.length,dx=[],m=[],t=[];
+  for(var i=0;i<n-1;i++){dx.push(pts[i+1].x-pts[i].x);m.push((pts[i+1].y-pts[i].y)/dx[i])}
+  t.push(m[0]);for(var i=1;i<n-1;i++)t.push(m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2);t.push(m[n-2]);
+  for(var i=0;i<n-1;i++){if(m[i]===0){t[i]=0;t[i+1]=0}else{var a=t[i]/m[i],b=t[i+1]/m[i],s=a*a+b*b;if(s>9){var k=3/Math.sqrt(s);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}}}
+  var d='M'+pts[0].x+','+pts[0].y;
+  for(var i=0;i<n-1;i++){d+='C'+(pts[i].x+dx[i]/3)+','+(pts[i].y+t[i]*dx[i]/3)+' '+(pts[i+1].x-dx[i]/3)+','+(pts[i+1].y-t[i+1]*dx[i]/3)+' '+pts[i+1].x+','+pts[i+1].y}
+  return d;
+}
+function paint(pts,ys){
+  var line=document.getElementById('lineP'),area=document.getElementById('areaP');
+  line.setAttribute('d',monotone(pts));
+  var last=pts[pts.length-1];
+  area.setAttribute('d',monotone(pts)+'L'+last.x+','+216+'L'+pts[0].x+',216Z');
+  if(ys)curY=ys;
+}
+function morphTo(target){
+  var from=curY.slice();var t0=performance.now();
+  cancelAnimationFrame(chartAnim);
+  (function step(now){
+    var p=Math.min((now-t0)/450,1),e=1-Math.pow(1-p,3);
+    var ys=from.map(function(y,i){return y+(target[i].y-y)*e});
+    paint(target.map(function(tp,i){return {x:tp.x,y:ys[i]}}),ys);
+    if(p<1)chartAnim=requestAnimationFrame(step);
+  })(t0);
+}
+function setGran(btn){
+  document.querySelectorAll('#gran button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');curG=btn.dataset.g;
+  document.querySelectorAll('.odo').forEach(function(el,i){el.dataset.v=DATA[curG].kpi[i]?DATA[curG].kpi[i][0]:el.dataset.v;el.dataset.dec=DATA[curG].kpi[i]?DATA[curG].kpi[i][1]:el.dataset.dec;odo(el)});
+  buildChart();updateTip(N-2);
+}
+/* hover + tooltip مثبّت (dub) */
+var hoverPts=null,hoverMax=0,padLc=0,padRc=0,padTc=0,padBc=0,activeIdx=N-2;
+function bindHover(pts,max,pl,pr,pt,pb){
+  hoverPts=pts;hoverMax=max;padLc=pl;padRc=pr;padTc=pt;padBc=pb;
+  var box=document.getElementById('chartbox');
+  box.onpointermove=function(e){
+    var r=box.getBoundingClientRect();
+    var xr=(e.clientX-r.left)/r.width*800;
+    var best=0,bd=1e9;pts.forEach(function(p,i){var dd=Math.abs(p.x-xr);if(dd<bd){bd=dd;best=i}});
+    updateTip(best);
+  };
+  box.onpointerleave=function(){updateTip(N-2)};
+  updateTip(N-2);
+}
+function updateTip(i){
+  activeIdx=i;var d=DATA[curG],box=document.getElementById('chartbox');
+  var p=hoverPts[i],pw=box.getBoundingClientRect().width,sx=p.x/800*pw,sy=p.y/240*box.getBoundingClientRect().height;
+  var xh=document.getElementById('xhair');xh.style.left=sx+'px';
+  var cd=document.getElementById('cdot');cd.style.left=sx+'px';cd.style.top=sy+'px';
+  var tip=document.getElementById('ctip');
+  var lbl=curG==='24h'?('الساعة '+d.axl[Math.floor(i*d.axl.length/N)]||''):('اليوم '+Math.floor(i/2+1));
+  document.getElementById('ctt').textContent=lbl;
+  document.getElementById('ctv').textContent='TND '+fmt(d.v[i],0);
+  var prev=i>0?d.v[i-1]:d.v[i];var dl=Math.round((d.v[i]-prev)/prev*1000)/10;
+  document.getElementById('cts').textContent=(dl>=0?'▲ +':'▼ ')+dl+'%';
+  var left=sx>pw*0.62;
+  tip.style.transform='translateX('+(left?sx-150:sx+14)+'px)';
+}
+/* heatmap */
+(function(){
+  var h=document.getElementById('heat'),tip=document.getElementById('heattip');
+  var days=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  for(var r=0;r<7;r++){var row=document.createElement('div');row.className='hrow';
+    for(var c=0;c<14;c++){var cell=document.createElement('div');cell.className='hcell';
+      var v=Math.random();var l=v>.86?4:v>.62?3:v>.4?2:v>.2?1:0;
+      if(l)cell.dataset.l=l;
+      (function(l,day,c){cell.onmouseenter=function(){tip.textContent=l?('نشاط '+['خفيف','متوسط','جيد','مرتفع'][l-1])+' — '+day+' · أسبوع '+(c<7?'الأول':'الثاني'):'لا نشاط — '+day+' · أسبوع '+(c<7?'الأول':'الثاني')}})(l,days[r],c);
+      row.appendChild(cell)}
+    h.appendChild(row)}
+})();
+/* قمع + بارليست + كاتيغوري تدخل عند الظهور */
+var revealIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.__in){e.target.__in=1;e.target.classList.add('in');
+  if(e.target.classList.contains('panel'))e.target.querySelectorAll('.odo').forEach(odo);
+}})},{threshold:.25});
+document.querySelectorAll('.panel,.kpi,.blrow,.fstep').forEach(function(el){revealIO.observe(el)});
+document.querySelectorAll('.kpi .odo').forEach(function(el){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!el.__d){el.__d=1;odo(el)}})},{threshold:.4});io.observe(el)});
+/* البث الحي */
+var EV=[['طلبية جديدة #4822 — TND 640.00','var(--zc-blue)','متجر تونس'],['دفع استُلم — TND 1,200.00','var(--ok)','خزينة'],['سلة متروكة — TND 210.00','var(--warn)','أونلاين'],['شحنة خرجت — TN-88233','var(--zc-teal)','صفاقس'],['عميل جديد سجّل','var(--zc-teal)','جملة'],['طلبية ملغات — استرجاع','var(--bad)','متجر تونس']];
+var liveTimer=null,evI=0;
+function toggleLive(){
+  var btn=document.getElementById('livebtn'),txt=document.getElementById('livetext');
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;txt.textContent='البث متوقف';btn.textContent='شغّل البث';return}
+  txt.textContent='بث حي — وهمي معلن';btn.textContent='أوقف البث';
+  liveTimer=setInterval(function(){pushEvent()},1800);
+  pushEvent();
+}
+function pushEvent(){
+  var f=document.getElementById('feed');evI=(evI+1)%EV.length;
+  var e=EV[evI];
+  var row=document.createElement('div');row.className='fitem';
+  row.innerHTML='<span class="fring" style="background:'+e[1]+';box-shadow:0 0 0 3px color-mix(in srgb,'+e[1]+' 18%, transparent)"></span><div style="flex:1"><b>'+e[0]+'</b><br><span style="font-size:9px;color:var(--muted-ink)">'+e[2]+' · الآن</span></div><span class="chip nt">جديد</span>';
+  f.prepend(row);
+  var rows=f.children;var max=5;
+  for(var i=rows.length-1;i>=max;i--){rows[i].classList.add('out');(function(r){setTimeout(function(){r.remove()},220)})(rows[i])}
+}
+/* الدرج */
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('bd').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('bd').classList.remove('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
+/* init */
+document.querySelectorAll('.odo').forEach(function(el){el.__d=0});
+buildChart();
+setTimeout(function(){document.querySelectorAll('.kpi .odo').forEach(function(el){odo(el)})},300);
+</script>
+</body>
+</html>
