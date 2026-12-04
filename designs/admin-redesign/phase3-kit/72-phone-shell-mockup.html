@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشل الذكي على الهاتف — mockup للاعتماد</title>
+<style>
+:root{--zc-blue:#2a4af0;--zc-blue-strong:#1f38c2;--zc-teal:#4b8fa8;--zc-black:#0b0b0d;--zc-yellow:#f2e83c;
+--bg:#dfe6f4;--bg-ink:#121826;--surface:#fff;--raised:rgba(255,255,255,.72);--glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.85);
+--line:rgba(255,255,255,.8);--line-ink:rgba(18,24,38,.09);--muted:#7a8398;--faint:#a3abbd;--blue-soft:rgba(42,74,240,.10);--well:rgba(18,24,38,.045);
+--ok:#17a34a;--ok-soft:rgba(23,163,74,.12);--ok-ink:#0e7c3c;--warn:#b45309;--warn-soft:rgba(180,83,9,.11);--bad:#dc2626;--bad-soft:rgba(220,38,38,.10);
+--grad:linear-gradient(135deg,#2a4af0,#1f38c2);--ease:cubic-bezier(.4,0,.2,1);--ease-in:cubic-bezier(0,0,.2,1);--fast:125ms;--medium:200ms;--slow:300ms;
+--r-ctl:11px;--r-card:16px;--sh-2:0 8px 24px rgba(60,80,140,.10);--sh-3:0 24px 64px rgba(40,60,120,.16)}
+[data-theme="dark"]{--bg:#0d0f15;--bg-ink:#e8ebf4;--surface:#14171f;--raised:rgba(26,30,40,.75);--glass:rgba(20,23,31,.66);--glass-strong:rgba(20,23,31,.88);
+--line:rgba(255,255,255,.08);--line-ink:rgba(255,255,255,.09);--muted:#8b93a7;--faint:#5d6577;--zc-blue:#5a74ff;--blue-soft:rgba(90,116,255,.16);--well:rgba(255,255,255,.05);
+--ok:#2fbf63;--ok-soft:rgba(47,191,99,.14);--ok-ink:#6fda93;--warn:#e8930c;--warn-soft:rgba(232,147,12,.14);--bad:#f05252;--bad-soft:rgba(240,82,82,.13);
+--grad:linear-gradient(135deg,#5a74ff,#2a4af0);--sh-2:0 8px 24px rgba(0,0,0,.45);--sh-3:0 24px 64px rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--bg-ink);font-family:'Zayrovi Extracted Sans','Noto Sans Arabic',sans-serif;font-weight:500;line-height:1.8;padding:24px 16px 80px;transition:background var(--slow) var(--ease),color var(--slow) var(--ease)}
+.wrap{max-width:1080px;margin:0 auto}
+.note{font-size:10.5px;color:var(--muted);background:var(--well);border:1px dashed var(--line-ink);border-radius:10px;padding:9px 13px;line-height:1.9;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border-radius:999px;padding:2px 9px}
+.chip.ok{background:var(--ok-soft);color:var(--ok-ink)}.chip.pr{background:var(--blue-soft);color:var(--zc-blue)}.chip.nt{background:var(--well);color:var(--muted)}
+.money{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.explain{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-3);padding:14px 16px}
+.explain h3{font-size:13px;margin-bottom:8px}
+.explain p{font-size:10.5px;color:var(--muted);line-height:2}
+.explain b{color:var(--bg-ink)}
+.qa{border-inline-start:3px solid var(--zc-blue);padding:6px 10px;margin:8px 0;background:var(--well);border-radius:9px;font-size:10.5px}
+/* الهاتف */
+.phone{border:1px solid var(--line);border-radius:28px;background:var(--glass);box-shadow:var(--sh-3);padding:10px;max-width:340px;margin:0 auto}
+.pscreen{background:var(--bg);border:1px solid var(--line-ink);border-radius:20px;overflow:hidden;position:relative;min-height:560px;display:flex;flex-direction:column}
+.pnotch{width:86px;height:5px;border-radius:3px;background:var(--line-ink);margin:8px auto 0}
+.ptop{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--glass-strong);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-ink)}
+.pmono{width:26px;height:26px;border-radius:9px;background:var(--zc-black);color:var(--zc-yellow);display:grid;place-items:center;font-weight:800;font-size:12px}
+[data-theme="dark"] .pmono{background:var(--zc-yellow);color:var(--zc-black)}
+.ptop .pt{flex:1;min-width:0}
+.ptop b{font-size:12px;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop span{font-size:8.5px;color:var(--muted);display:block}
+.pbtn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line-ink);background:var(--raised);color:var(--bg-ink);position:relative;flex-shrink:0}
+.pbtn .bdg{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--bad);color:#fff;font-size:7.5px;font-weight:800;border-radius:999px;padding:1px 5px}
+.pav{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:9px;flex-shrink:0}
+.pbody{flex:1;padding:12px;overflow:hidden}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line-ink);border-radius:14px;padding:11px 13px}
+.kpi small{font-size:8.5px;font-weight:800;color:var(--muted);display:block}
+.kpi b{font-size:17px;display:block;line-height:1.5}
+.kpi .src{font-size:7px;color:var(--faint);direction:ltr;display:block}
+.card{background:var(--surface);border:1px solid var(--line-ink);border-radius:14px;padding:11px 13px;margin-top:8px}
+.card h4{font-size:11px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:10px;padding:6px 0;border-bottom:1px dashed var(--line-ink)}
+.row:last-child{border:0}
+.row .st{font-size:8px;font-weight:800;border-radius:999px;padding:1px 8px}
+.st.ok{background:var(--ok-soft);color:var(--ok-ink)}.st.wa{background:var(--warn-soft);color:var(--warn)}.st.pr{background:var(--blue-soft);color:var(--zc-blue)}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.state{border-radius:12px;padding:8px 10px;font-size:8.5px;font-weight:800;line-height:1.7}
+.state b{display:block;font-size:9.5px}
+.state.ok{background:var(--ok-soft);color:var(--ok-ink)}.state.em{background:var(--well);color:var(--muted)}
+.state.er{background:var(--bad-soft);color:var(--bad)}.state.ld{background:var(--blue-soft);color:var(--zc-blue)}
+/* الشريط السفلي — روح التطبيق الهاتفي */
+.pnav{display:flex;align-items:center;justify-content:space-around;padding:6px 8px 10px;background:var(--glass-strong);backdrop-filter:blur(14px);border-top:1px solid var(--line-ink)}
+.pnav button{border:none;background:transparent;font-family:inherit;display:grid;place-items:center;gap:2px;font-size:7.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:4px 10px;border-radius:10px}
+.pnav button.on{color:var(--zc-blue)}
+.pnav button.on::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--zc-blue);margin:1px auto 0}
+.pnav svg{display:block}
+/* درج الحساب السفلي (bottom sheet) */
+.sheet{position:absolute;inset-inline:0;bottom:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line-ink);box-shadow:var(--sh-3);padding:14px 16px 18px;display:none}
+.sheet.on{display:block;animation:sheetIn var(--medium) var(--ease-in)}
+@keyframes sheetIn{from{transform:translateY(30px);opacity:0}}
+.sheet .grab{width:44px;height:4px;border-radius:2px;background:var(--line-ink);margin:0 auto 10px}
+.sheet .sitem{display:flex;align-items:center;gap:9px;padding:9px 6px;font-size:11px;font-weight:700;color:var(--bg-ink);border-radius:10px;cursor:pointer}
+.sheet .sitem:hover{background:var(--well)}
+.sheet .who{display:flex;align-items:center;gap:9px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line-ink)}
+.sheet .who b{font-size:11.5px;display:block;line-height:1.3}
+.sheet .who span{font-size:8.5px;color:var(--muted)}
+.gov{background:var(--blue-soft);color:var(--zc-blue)!important;border:1px solid var(--blue-soft);border-radius:10px;margin-top:6px}
+footer{font-size:10px;color:var(--muted);text-align:center;margin-top:18px;line-height:2}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<div class="note"><b>الشل الذكي نفسه على الهاتف — mockup للاعتماد، لا كود تطبيق.</b>
+البرنامج واحد (الموقع = EXE = APK): هذا ليس تطبيقًا ثانيًا — هو <b>قواعد تجاوب</b> تُضاف للشل المعتمد حتى يلبس الهاتف:
+هيدر مضغوط من سطر واحد · التابات العلوية تخفى (الدرج يغطي ال63) · البطاقات تتكدس ·
+<b>شريط سفلي بروح التطبيقات</b> (المركز · الطلبيات · الدرج · الجرس · الحساب) · الحساب يفتح درجًا سفليًا.
+أبواب الحوكمة تُرسم لصاحبها فقط (نفس مبدأ الصلاحيات: الرابط «غرفة التحكم» يظهر لiscof840 فقط).
+جرّب: التنقل من الشريط السفلي · اضغط الحساب · فاتح/داكن.</div>
+
+<div class="duo">
+
+<div class="phone"><div class="pscreen">
+  <div class="pnotch"></div>
+  <div class="ptop">
+    <div class="pmono">Z</div>
+    <div class="pt"><b id="ptitle">مركز القيادة</b><span>ZAYROVI · workspace@</span></div>
+    <button class="pbtn" onclick="setTheme(document.documentElement.dataset.theme==='light'?'dark':'light',this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg></button>
+    <button class="pbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4ZM10 21h4M12 3V2"/></svg><span class="bdg">2</span></button>
+    <div class="pav" onclick="openSheet()">WS</div>
+  </div>
+
+  <div class="pbody">
+    <div class="sec on" data-name="dash">
+      <div class="kpis">
+        <div class="kpi"><small>طلبات اليوم</small><b>32</b><span class="src">GET /api/admin/dashboard</span></div>
+        <div class="kpi"><small>مبيعات الأسبوع</small><b class="money">TND 4,280</b><span class="src">GET /api/admin/dashboard</span></div>
+      </div>
+      <div class="states">
+        <div class="state ok"><b>✓ نجاح</b>بيانات حية</div>
+        <div class="state ld"><b>◌ تحميل</b>سكيليتون صادق</div>
+        <div class="state em"><b>∅ فارغة</b>لا شيء مخترع</div>
+        <div class="state er"><b>✕ خطأ</b>رقم HTTP والسبب</div>
+      </div>
+      <div class="card"><h4>آخر الطلبيات</h4>
+        <div class="row"><span>#4821</span><span class="st ok">مسددة</span><span class="money">320.00</span></div>
+        <div class="row"><span>#4820</span><span class="st wa">للتحقق</span><span class="money">145.50</span></div>
+        <div class="row"><span>#4819</span><span class="st pr">جزئي</span><span class="money">610.00</span></div>
+      </div>
+    </div>
+    <div class="sec" data-name="orders">
+      <div class="card"><h4>الطلبيات</h4>
+        <div class="row"><span>#4821 · أمينة ب.</span><span class="st ok">مسددة</span></div>
+        <div class="row"><span>#4820 · محمد ت.</span><span class="st wa">تنتظر الدفع</span></div>
+        <div class="row"><span>#4819 · ولاء م.</span><span class="st pr">دفع جزئي</span></div>
+        <div class="row"><span>#4818 · كريم ز.</span><span class="st pr">قيد الشحن</span></div>
+      </div>
+      <div class="note" style="margin-top:8px">الشاشة الحية نفسها — بطاقاتها تتكدس على عرض الهاتف (نفس البيانات ونفس الحرس).</div>
+    </div>
+    <div class="sec" data-name="more">
+      <div class="card"><h4>الدرج الكامل — 63 شاشة</h4>
+        <div class="row"><span>القيادة · التجارة · المالية</span><span class="st pr">مجموعات</span></div>
+        <div class="row"><span>الكتالوغ · المخزون · المشتريات</span><span class="st pr">مجموعات</span></div>
+        <div class="row"><span>اللوجستيك · العملاء · المحتوى</span><span class="st pr">مجموعات</span></div>
+        <div class="row"><span>البحث Ctrl K يعمل بلمسة</span><span class="st ok">لوحة الأوامر</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pnav">
+    <button class="on" data-nav="dash" onclick="go('dash')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>المركز</button>
+    <button data-nav="orders" onclick="go('orders')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 4h12l2 5-8 11L4 9l2-5Z"/></svg>الطلبيات</button>
+    <button data-nav="more" onclick="go('more')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>الكل</button>
+    <button onclick="toast2()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4Z"/></svg>الجرس</button>
+    <button onclick="openSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>حسابي</button>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <div class="who"><div class="pav">WS</div><div><b>workspace@zayrovi.com</b><span>حساب تشغيل · دور ADMIN · جلسة 2FA</span></div></div>
+    <div class="sitem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> أمان الحساب (2FA)</div>
+    <div class="sitem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M3 12h18M12 3c5 5 5 13 0 18"/></svg> العربية / Français</div>
+    <div class="sitem gov"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/></svg> غرفة التحكم — تظهر لصاحبها فقط</div>
+    <div class="sitem" style="color:var(--bad)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M10 3H3v18h7M16 7l5 5-5 5M8 12h13"/></svg> خروج</div>
+  </div>
+</div></div>
+
+<div class="explain">
+  <h3>الجواب على سؤالك في الEXE</h3>
+  <div class="qa"><b>الEXE = نفس موقع العمل حرفياً.</b> نفس القفل، نفس الشل، نفس البيانات الحية — الفرق الوحيد: هو ملف وندوز يفتح البرنامج بنافذته الخاصة وجسر آمن. <b>ما فيهش موقع ثاني</b> — لو غيّرنا شي في الموقع، الEXE الجديد ياخذه تلقائياً مع بنائه.</div>
+  <h3 style="margin-top:12px">تشخيص الAPK (لما مكيش متجاوب)</h3>
+  <div class="qa">الشل بُني <b>سطح مكتب أولاً</b> بقرار معتمد — وتجاوب الهاتف كان مؤجلًا «لدورة القطع». اليوم بدأناها: هذا النموذج يضيف <b>قواعد تجاوب</b> للشل نفسه (ماشي تطبيق ثاني) — فالهاتف ياخد شكل هاتفي حقيقي بنفس الكود.</div>
+  <h3 style="margin-top:12px">شنو يتغير في الكود (بعد اعتمادك)</h3>
+  <p>· هيدر الشل يضغط لسطر واحد على الشاشات الصغيرة<br>
+  · التابات العلوية تخفى تحت 700px (الدرج يغطي)<br>
+  · الشريط السفلي يظهر على الهاتف فقط (المركز/الطلبيات/الكل/الجرس/الحساب)<br>
+  · درج الحساب يولي درجًا سفليًا (bottom sheet)<br>
+  · البطاقات والجداول تتكدس — <b>صفر مساس بالبيانات أو الصلاحيات</b></p>
+  <div style="margin-top:10px"><span class="chip ok">نفس البرنامج</span> <span class="chip pr">نفس الصلاحيات</span> <span class="chip nt">بيانات العرض وهمية معلنة</span></div>
+</div>
+
+</div>
+
+<footer>ZAYROVI · mockup الشل الهاتفي — قواعد تجاوب للشل المعتمد · بلا endpoint ولا كود تطبيق<br>بعد اعتمادك: التنفيذ في نفس الشل (media queries + شريط سفلي) → تحققك من الإطار التجريبي على تلفونك</footer>
+</div>
+
+<script>
+function go(sec){
+  var secs=document.querySelectorAll('.pbody .sec');
+  for(var i=0;i<secs.length;i++) secs[i].classList.toggle('on',secs[i].dataset.name===sec);
+  var navs=document.querySelectorAll('.pnav button[data-nav]');
+  for(var j=0;j<navs.length;j++) navs[j].classList.toggle('on',navs[j].dataset.nav===sec);
+  var names={dash:'مركز القيادة',orders:'الطلبيات',more:'كل الشاشات'};
+  var t=document.getElementById('ptitle');if(t&&names[sec])t.textContent=names[sec];
+  closeSheet();
+}
+function openSheet(){document.getElementById('sheet').classList.add('on')}
+function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+function toast2(){/* الجرس في النموذج عرض فقط */}
+function setTheme(m){document.documentElement.dataset.theme=m}
+document.addEventListener('click',function(e){
+  var s=document.getElementById('sheet');
+  if(s.classList.contains('on')&&!s.contains(e.target)&&!e.target.closest('.pav')) closeSheet();
+});
+</script>
+</body></html>
