@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-mode="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>76 — نموذج حاضر من GitHub — للاعتماد</title>
+<style>
+/* ══ نموذج 76 «الحاضر» — الهيكل: davidgrzyb/tailwind-login-template (185 stars)
+   كل شيء في التدفق العادي — صفر position:absolute على العناصر الرئيسية =
+   التداخل مستحيل حتى مع الكيبورد المفتوح. بلا ساعة، بلا شعار متوهج، بلا سهم
+   داخل الحقل. الأجواء: شفقنا الكودي (طبقة خلفية pointer-events:none آمنة).
+   هويتنا: أزرق #2a4af0 + أصفر Z — عقودنا: فرنسي حصراً · بلا أبقني مسجلاً ·
+   الباب الواحد · 2FA TOTP · حقول 16px (منع الزوم) · تباين قوي في الوضع الفاتح. */
+:root{--blue:#2a4af0;--blue2:#5a74ff;--blue-h:#1f38c2;--yellow:#f2e83c;--black:#0b0b0d}
+[data-mode="dark"]{--bg:#0a0c12;--ink:#f2f4fb;--sub:#c3cadd;--mute:#9aa2b5;--field:rgba(255,255,255,.07);--fieldline:rgba(255,255,255,.16);--panel:rgba(17,21,30,.92);--line:rgba(255,255,255,.13);--bad:#ff6b6b;--bad-t:rgba(240,82,82,.14);--ok:#2fbf63;--ok-t:rgba(47,191,99,.15)}
+[data-mode="light"]{--bg:#dfe6f5;--ink:#0d1322;--sub:#3c4759;--mute:#5d687c;--field:#f2f5fb;--fieldline:#b9c2d6;--panel:#ffffff;--line:rgba(13,19,34,.16);--bad:#c53030;--bad-t:rgba(197,48,48,.10);--ok:#157a3d;--ok-t:rgba(21,122,61,.12)}
+*{margin:0;padding:0;box-sizing:border-box}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px;border-radius:6px}
+[data-mode="light"] :focus-visible{outline-color:var(--blue)}
+body{min-height:100vh;min-height:100dvh;font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:18px 14px 26px;overflow-x:hidden}
+.bgaurora{position:fixed;inset:-22%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.8}
+.bgaurora i{position:absolute;border-radius:50%}
+.bgaurora i:nth-child(1){width:90vmax;height:60vmax;left:-25%;top:-15%;background:radial-gradient(closest-side,rgba(42,74,240,.5),transparent)}
+.bgaurora i:nth-child(2){width:80vmax;height:55vmax;right:-30%;bottom:-20%;background:radial-gradient(closest-side,rgba(75,143,168,.4),transparent)}
+.bgaurora i:nth-child(3){width:55vmax;height:40vmax;right:-5%;top:0%;background:radial-gradient(closest-side,rgba(90,116,255,.26),transparent)}
+.bgaurora i:nth-child(4){width:40vmax;height:30vmax;left:0%;bottom:5%;background:radial-gradient(closest-side,rgba(242,232,60,.10),transparent)}
+[data-mode="light"] .bgaurora{opacity:.42}
+.wrap{position:relative;z-index:1;width:min(100%,432px);display:flex;flex-direction:column;min-height:100dvh}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:34px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--ok-t);color:var(--ok)}
+.chip.down{background:var(--bad-t);color:var(--bad)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tbtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:11px;font-weight:800}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 22px}
+.wordmark{text-align:center;margin-bottom:18px}
+.wordmark b{font-size:17px;letter-spacing:.14em}
+.wordmark span{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+[data-mode="light"] .card{box-shadow:0 24px 60px rgba(30,50,100,.16)}
+.card h1{font-size:22px;font-weight:800}
+.lead{font-size:12.5px;color:var(--mute);line-height:1.8;margin:6px 0 20px}
+.lbl{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.fgroup{margin-bottom:16px}
+.fgroup input{width:100%;height:50px;padding:0 44px 0 14px;border:1.5px solid var(--fieldline);border-radius:12px;background:var(--field);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fgroup input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,74,240,.18)}
+.fgroup.err input{border-color:var(--bad)}
+.eye{position:absolute;margin-top:-40px;margin-inline-start:calc(100% - 38px);padding:6px;color:var(--mute);display:grid;place-items:center}
+.go{width:100%;height:48px;border-radius:12px;color:#fff;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--blue2),var(--blue) 60%,var(--blue-h));box-shadow:0 12px 28px rgba(42,74,240,.38)}
+.go:hover{filter:brightness(1.06)}.go:active{transform:translateY(1px)}.go:disabled{opacity:.6}
+.errline{font-size:11.5px;color:var(--bad);background:var(--bad-t);border-radius:10px;padding:9px 12px;margin-top:12px;display:none}
+.errline.on{display:block}
+.forgot{font-size:11.5px;font-weight:700;color:var(--blue2);text-decoration:none}
+[data-mode="light"] .forgot{color:var(--blue)}
+.otp{display:none}.otp.on{display:block}
+.otp input{width:100%;height:54px;border:1.5px solid var(--fieldline);border-radius:12px;background:var(--field);font-size:20px;letter-spacing:.45em;text-align:center;font-variant-numeric:tabular-nums;outline:none;margin-bottom:14px}
+.loginonly.off{display:none}
+.build{font-size:10px;color:var(--mute);text-align:center;margin-top:14px}
+.foot{font-size:10.5px;color:var(--mute);text-align:center;line-height:1.9;margin-top:22px}
+.demo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.demo button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 11px;font-size:9.5px;font-weight:800}
+.veil{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;flex-direction:column;gap:8px;z-index:9}
+.veil.on{display:grid}.veil b{font-size:18px;color:var(--yellow)}.veil span{font-size:11px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="bgaurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="toprow">
+    <span class="chip" id="chip"><i class="dot"></i><span id="stxt">Tous les systèmes fonctionnent</span></span>
+    <button class="tbtn" onclick="setMode(document.documentElement.dataset.mode==='dark'?'light':'dark')">Clair / Sombre</button>
+  </div>
+  <div class="hero">
+    <div class="wordmark"><b>ZAYROVI</b><span>Plateforme de travail</span></div>
+    <div class="card">
+      <div id="sLogin" class="loginonly">
+        <h1>Connexion</h1>
+        <p class="lead">Accédez à votre espace de travail. Chaque tentative est journalisée.</p>
+        <label class="lbl" for="email">E-mail (optionnel)</label>
+        <div class="fgroup" id="egroup"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="Laissez vide — votre compte est résolu ici"></div>
+        <label class="lbl" for="pin">Mot de passe</label>
+        <div class="fgroup" id="pwrap" style="position:relative">
+          <input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryGo()">
+          <button class="eye" onclick="toggleEye()" aria-label="Afficher le mot de passe"><svg id="eyeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+        </div>
+        <button class="go" id="gobtn" onclick="tryGo()">Se connecter</button>
+        <div class="errline" id="errline"></div>
+        <div style="text-align:center;margin-top:14px"><a class="forgot" href="#">Mot de passe oublié ? Récupération via le shell</a></div>
+        <p class="build">build dev</p>
+      </div>
+      <div class="otp" id="sVerify">
+        <h1>Vérification en deux étapes</h1>
+        <p class="lead">Tapez le code à 6 chiffres de votre application d'authentification (TOTP).</p>
+        <input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" style="text-align:center">
+        <button class="go" onclick="success()">Confirmer</button>
+        <button class="tbtn" style="width:100%;margin-top:10px;height:44px" onclick="showLogin()">Retour</button>
+      </div>
+    </div>
+    <div class="demo">
+      <button onclick="err('Email ou mot de passe incorrect.')">Erreur</button>
+      <button onclick="err('Serveur injoignable — réessayez')">Coupure</button>
+      <button onclick="showVerify()">Écran 2FA</button>
+      <button onclick="success()">Succès</button>
+      <button onclick="toggleServer()">État systèmes</button>
+    </div>
+  </div>
+  <p class="foot">Connexion protégée : limitation des tentatives, second facteur pour les comptes d'administration, journal d'activité complet.</p>
+</div>
+<div class="veil" id="veil"><b>Bienvenue</b><span>Aperçu mockup — la vraie connexion ouvre le shell ratifié</span></div>
+<script>
+var up=true;
+function g(i){return document.getElementById(i)}
+function setMode(m){document.documentElement.dataset.mode=m}
+function toggleEye(){var p=g('pin');var s=p.type==='password';p.type=s?'text':'password';g('eyeIco').style.opacity=s?'.45':'1'}
+function showVerify(){g('sLogin').classList.add('off');g('sVerify').classList.add('on');g('otp').focus()}
+function showLogin(){g('sVerify').classList.remove('on');g('sLogin').classList.remove('off')}
+function err(m){g('pwrap').classList.add('err');var e=g('errline');e.textContent=m;e.classList.add('on')}
+function clearErr(){g('pwrap').classList.remove('err');g('errline').classList.remove('on')}
+function tryGo(){clearErr();var p=g('pin');if(!p.value){err("Tapez d'abord le mot de passe");return}var b=g('gobtn');b.disabled=true;setTimeout(function(){b.disabled=false;showVerify()},500)}
+function success(){clearErr();showLogin();g('veil').classList.add('on');setTimeout(function(){g('veil').classList.remove('on')},1700)}
+function toggleServer(){up=!up;var s=g('chip');s.classList.toggle('down',!up);g('stxt').textContent=up?'Tous les systèmes fonctionnent':'Systèmes indisponibles'}
+document.addEventListener('input',clearErr);
+</script>
+</body></html>
