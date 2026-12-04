@@ -8,20 +8,20 @@
 *{margin:0;padding:0;box-sizing:border-box}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:8px}
 [data-mode="light"] :focus-visible{outline-color:var(--blue)}
-body{min-height:100dvh;font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:16px;overflow:hidden;position:relative;
+body{min-height:100dvh;font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:84px 16px 118px;overflow-x:hidden;overflow-y:auto;position:relative;
 background:var(--bg)}
 /* الشفق — تدرجات كودية بلا صور */
 .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.85;animation:drift 26s ease-in-out infinite alternate}
 .aurora i{position:absolute;border-radius:50%}
-.aurora i:nth-child(1){width:46vw;height:34vh;left:-6%;top:-8%;background:radial-gradient(closest-side,rgba(42,74,240,.55),transparent)}
-.aurora i:nth-child(2){width:40vw;height:30vh;right:-4%;bottom:-6%;background:radial-gradient(closest-side,rgba(75,143,168,.45),transparent)}
-.aurora i:nth-child(3){width:26vw;height:20vh;right:18%;top:6%;background:radial-gradient(closest-side,rgba(90,116,255,.28),transparent)}
-.aurora i:nth-child(4){width:18vw;height:14vh;left:22%;bottom:12%;background:radial-gradient(closest-side,rgba(242,232,60,.10),transparent)}
+.aurora i:nth-child(1){width:90vmax;height:60vmax;left:-25%;top:-15%;background:radial-gradient(closest-side,rgba(42,74,240,.55),transparent)}
+.aurora i:nth-child(2){width:80vmax;height:55vmax;right:-30%;bottom:-20%;background:radial-gradient(closest-side,rgba(75,143,168,.45),transparent)}
+.aurora i:nth-child(3){width:55vmax;height:40vmax;right:-5%;top:0%;background:radial-gradient(closest-side,rgba(90,116,255,.30),transparent)}
+.aurora i:nth-child(4){width:40vmax;height:30vmax;left:0%;bottom:5%;background:radial-gradient(closest-side,rgba(242,232,60,.12),transparent)}
 [data-mode="light"] .aurora{opacity:.5}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(75% 60% at 50% 42%,transparent 55%,rgba(0,0,0,.35));border-radius:0}
 [data-mode="light"] .grain{background:none}
-.stage{position:relative;z-index:2;width:min(94vw,420px)}
+.stage{position:relative;z-index:2;width:min(94vw,420px);margin-bottom:24px}
 .brandline{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px}
 .mono{width:50px;height:50px;border-radius:14px;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:22px;box-shadow:0 0 0 1px rgba(242,232,60,.4),0 12px 36px rgba(242,232,60,.18)}
 [data-mode="dark"] .mono{background:var(--yellow);color:var(--black);box-shadow:0 0 0 1px rgba(242,232,60,.35),0 12px 36px rgba(242,232,60,.25)}
@@ -63,7 +63,7 @@ background:var(--bg)}
 .schip.down{background:var(--bad-t);color:var(--bad)}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(47,191,99,.16)}
 .tbtn{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-size:10px;font-weight:800;color:var(--ink)}
-.banner{position:fixed;top:52px;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 40px;background:var(--warn-t);color:var(--warn-ink);font-size:11.5px;border-radius:12px;z-index:3}
+.banner{position:static;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 38px;background:var(--warn-t);color:var(--warn-ink);font-size:11.5px;border-radius:12px;max-width:420px;margin:0 auto 14px}
 .banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;font-size:15px;color:inherit}
 .demo{position:fixed;bottom:12px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:3}
 .demo button{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(6px);color:var(--ink);border-radius:9px;padding:6px 11px;font-size:9.5px;font-weight:800}

@@ -1,27 +1,31 @@
 import { apiJson } from '../services/apiJson';
 import { BUILD_INFO } from './buildInfo';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import wallpaper from './workspaces-bloom.webp';
 import { ApiError, loginWorkspaces } from './api';
 import type { Permission } from './back-office/resource-ui';
 import './workspaces-lock.css';
 
 /**
- * /admin — ÉCRAN DE SESSION « Zayrovi Workspaces » (directive propriétaire 01/12 :
- * mêmefacture que l'écran Super Admin, autre nom et autre fond). Photo plein cadre,
- * horloge géante à la seconde, avatar, UNE saisie de mot de passe (verre dépoli),
- * flèche visible dès la première frappe, aide « ? », secousse à chaque échec,
- * voile « Bienvenue » puis la console s'ouvre. Boutons d'alimentation RÉELS :
- * Shut Down coupe la session (écran noir + rallumage), Restart la recharge.
- * Le secret n'est JAMAIS validé côté client : POST /api/admin/auth/login SANS email,
- * avec surface « workspaces » — le serveur résout le compte d'exploitation
- * (premier compte ADMIN actif, prérogatives d'administration retirées le 01/12).
- * Même throttle, mêmes erreurs génériques, second facteur (TOTP) sur la même saisie.
- * Aucune aide « mot de passe oublié », aucune inscription, aucun fournisseur externe.
+ * /admin — ÉCRAN DE SESSION « Aurore » (mockup 75 ratifié par le propriétaire
+ * 05/12 : « moafiq, applique »). L'atmosphère est dessinée EN CODE — aurore de
+ * gradients lents, vignette, carte de verre à bordure lumineuse, monogramme Z
+ * jaune/noir glow — AUCUNE photo chargée (l'ancienne œuvre « bloom » sort du
+ * bundle). Monde du travail unilingue français (décision propriétaire 05/12).
+ * Pas de case « session mémorisée » — tuée par le propriétaire. Porte unique (mockup 74
+ * ratifié) : le propriétaire (SUPER_ADMIN) et le compte d'exploitation (ADMIN)
+ * entrent par ce verrou — le serveur les résout (sans e-mail ou avec l'e-mail
+ * optionnel). Le secret n'est JAMAIS validé côté client : POST
+ * /api/admin/auth/login — même throttle, mêmes erreurs génériques, second
+ * facteur (TOTP) sur la même saisie. Puce systèmes RÉELLE (GET /api/ready déjà
+ * contractuelle), batterie/réseau RÉELS, secousse à chaque échec, voile
+ * « Bienvenue », boutons d'alimentation RÉELS (Shut Down coupe la session,
+ * Restart recharge). Aucune aide « mot de passe oublié », aucune inscription,
+ * aucun fournisseur externe.
  */
 
 type Phase = 'lock' | 'welcome' | 'off';
 type Mode = 'password' | 'otp';
+type Theme = 'dark' | 'light';
 
 // Ouvert depuis l'application Windows officielle : le système affiche déjà sa propre
 // barre d'états réelle — l'écran ne duplique pas la sienne. Reconnaissance par
@@ -46,9 +50,18 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
   const [now, setNow] = useState(() => new Date());
   const [online, setOnline] = useState(() => navigator.onLine);
   const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(null);
+  const [showSecret, setShowSecret] = useState(false);
+  const [theme, setTheme] = useState<Theme>(() => {
+    try { return localStorage.getItem('wl-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+  });
   const fieldRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingSecret = useRef('');
+
+  // Thème ratifié par le mockup 75 — sombre d'abord, choix persistant.
+  useEffect(() => {
+    try { localStorage.setItem('wl-theme', theme); } catch { /* stockage indisponible */ }
+  }, [theme]);
 
   // Horloge — mise à jour chaque seconde, comme l'écran de session macOS.
   useEffect(() => {
@@ -56,7 +69,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
     return () => window.clearInterval(timer);
   }, []);
 
-  // État système réel (état affiché au moment de l'ouverture de la console).
+  // État système réel — la puce d'en-tête affiche GET /api/ready au moment présent.
   useEffect(() => {
     let active = true;
     apiJson('/api/ready', undefined, 'GET')
@@ -105,6 +118,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
     pendingSecret.current = '';
     setValue('');
     setMode('password');
+    setShowSecret(false);
     setHint({ text: DEFAULT_HINT, error: false });
   };
 
@@ -134,6 +148,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
         if (mode === 'password') pendingSecret.current = value;
         setMode('otp');
         setValue('');
+        setShowSecret(false);
         setBusy(false);
         setHint({ text: OTP_HINT, error: false });
         inputRef.current?.focus();
@@ -163,27 +178,44 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
   const timeLabel = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   return (
-    <div className="wl-screen" style={{ backgroundImage: `url(${wallpaper})` }}>
+    <div className="wl-screen" data-theme={theme}>
+      {/* Aurore — dessinée en code, aucune image chargée */}
+      <div className="wl-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="wl-vignette" aria-hidden="true" />
+
       {phase !== 'off' && (
         <>
           {!EMBEDDED && (
-          <div className="wl-status" aria-hidden="true">
-            <span>Français – AZERTY</span>
-            {battery && (
-              <span title={`Batterie ${Math.round(battery.level * 100)} %`}>
-                <svg width="26" height="12" viewBox="0 0 26 12">
-                  <rect x=".75" y=".75" width="21" height="10.5" rx="3" strokeWidth="1.2" opacity=".6" />
-                  <rect x="2" y="2" width={Math.max(2, 12 * battery.level)} height="8" rx="1.8" fill="currentColor" stroke="none" />
-                  <rect x="23.2" y="4" width="1.8" height="4" rx=".9" fill="currentColor" stroke="none" opacity=".6" />
+          <div className="wl-topbar">
+            <span
+              className={`wl-chip${systemUp === false ? ' wl-chip--down' : ''}`}
+              role="status"
+              title={systemUp === false ? 'Service indisponible' : 'État des systèmes'}
+            >
+              <i className="wl-dot" aria-hidden="true" />
+              <span>{systemUp === null ? 'Vérification…' : systemUp ? 'Tous les systèmes fonctionnent' : 'Systèmes indisponibles'}</span>
+            </span>
+            <span className="wl-topbar-right">
+              {battery && (
+                <span title={`Batterie ${Math.round(battery.level * 100)} %`}>
+                  <svg width="26" height="12" viewBox="0 0 26 12">
+                    <rect x=".75" y=".75" width="21" height="10.5" rx="3" strokeWidth="1.2" opacity=".6" />
+                    <rect x="2" y="2" width={Math.max(2, 12 * battery.level)} height="8" rx="1.8" fill="currentColor" stroke="none" />
+                    <rect x="23.2" y="4" width="1.8" height="4" rx=".9" fill="currentColor" stroke="none" opacity=".6" />
+                  </svg>
+                </span>
+              )}
+              <span title={online ? 'En ligne' : 'Hors ligne'} className={online ? undefined : 'wl-offline'}>
+                <svg width="18" height="14" viewBox="0 0 18 14" strokeWidth="1.8" strokeLinecap="round">
+                  <path d="M1.5 5a11 11 0 0 1 15 0" />
+                  <path d="M4.5 8.2a6.7 6.7 0 0 1 9 0" />
+                  <circle cx="9" cy="11.5" r="1.2" fill="currentColor" stroke="none" />
                 </svg>
               </span>
-            )}
-            <span title={online ? 'En ligne' : 'Hors ligne'} className={online ? undefined : 'wl-offline'}>
-              <svg width="18" height="14" viewBox="0 0 18 14" strokeWidth="1.8" strokeLinecap="round">
-                <path d="M1.5 5a11 11 0 0 1 15 0" />
-                <path d="M4.5 8.2a6.7 6.7 0 0 1 9 0" />
-                <circle cx="9" cy="11.5" r="1.2" fill="currentColor" stroke="none" />
-              </svg>
+              <button type="button" className="wl-theme-btn" aria-label="Basculer le thème clair ou sombre"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+                Clair / Sombre
+              </button>
             </span>
           </div>
           )}
@@ -197,62 +229,81 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
 
       {phase === 'lock' && (
         <main className="wl-login">
-          <div className="wl-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
+          <div className="wl-brandline">
+            <div className="wl-mono" aria-hidden="true">Z</div>
+            <div className="wl-brandtext">
+              <b>ZAYROVI</b>
+              <span>Plateforme de travail</span>
+            </div>
           </div>
-          <div className="wl-name">ZAYROVI Workspace <span className="wl-name-sub">(Management)</span></div>
 
-          <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
-            {mode === 'password' ? (
-              <div className="wl-field wl-email-field">
+          <div className="wl-card">
+            <h1>Connexion</h1>
+            <p className="wl-lead">Accédez à votre espace de travail. Chaque tentative est journalisée.</p>
+
+            <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
+              {mode === 'password' ? (
+                <div className="wl-field wl-email-field">
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Email (optionnel)"
+                    aria-label="Email du compte (optionnel)"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={busy}
+                  />
+                </div>
+              ) : null}
+              <div className={`wl-field${value.length > 0 ? ' has-text' : ''}`} ref={fieldRef}>
                 <input
-                  type="email"
-                  autoComplete="email"
-                  placeholder="Email (optionnel)"
-                  aria-label="Email du compte (optionnel)"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  ref={inputRef}
+                  type={mode === 'otp' ? 'text' : showSecret ? 'text' : 'password'}
+                  inputMode={mode === 'otp' ? 'numeric' : undefined}
+                  autoComplete={mode === 'otp' ? 'one-time-code' : 'current-password'}
+                  placeholder={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                  aria-label={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                  value={value}
+                  onChange={(e) => setValue(e.target.value)}
+                  autoFocus
                   disabled={busy}
                 />
+                {mode === 'password' ? (
+                  <button className="wl-eye" type="button" aria-label="Afficher le mot de passe"
+                    onClick={() => setShowSecret((v) => !v)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" style={{ opacity: showSecret ? .45 : 1 }}>
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                      <circle cx="12" cy="12" r="2.6" />
+                    </svg>
+                  </button>
+                ) : null}
+                <button className="wl-go" type="submit" aria-label="Se connecter" disabled={busy}>
+                  <svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg>
+                </button>
               </div>
-            ) : null}
-            <div className={`wl-field${value.length > 0 ? ' has-text' : ''}`} ref={fieldRef}>
-              <input
-                ref={inputRef}
-                type={mode === 'otp' ? 'text' : 'password'}
-                inputMode={mode === 'otp' ? 'numeric' : undefined}
-                autoComplete={mode === 'otp' ? 'one-time-code' : 'current-password'}
-                placeholder={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
-                aria-label={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                autoFocus
-                disabled={busy}
-              />
-              <button className="wl-go" type="submit" aria-label="Se connecter" disabled={busy}>
-                <svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg>
-              </button>
-            </div>
-            <button className="wl-help" type="button" aria-label="Aide mot de passe"
-              onClick={() => setHint({ text: mode === 'otp' ? OTP_HINT : 'Le secret est vérifié côté serveur — aucune donnée n\u2019est stockée ici.', error: false })}>
-              ?
-            </button>
-          </form>
-          <p className={`wl-hint${hint.error ? ' wl-hint-error' : ''}`} role="status">{hint.text}</p>
-          <p className="wl-build">build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
+            </form>
+            <p className={`wl-hint${hint.error ? ' wl-hint-error' : ''}`} role="status">{hint.text}</p>
+            <p className="wl-build">build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
+          </div>
         </main>
       )}
 
       {phase === 'welcome' && (
         <main className="wl-login wl-session" aria-live="polite">
-          <div className="wl-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" /><path d="M3.5 22c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z" /></svg>
+          <div className="wl-brandline">
+            <div className="wl-mono" aria-hidden="true">Z</div>
+            <div className="wl-brandtext">
+              <b>ZAYROVI</b>
+              <span>Plateforme de travail</span>
+            </div>
           </div>
-          <div className="wl-name">Bienvenue</div>
-          <span className="wl-state">
-            <span className={`wl-state-dot${systemUp === false ? ' wl-state-dot--down' : ''}`} aria-hidden="true" />
-            {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
-          </span>
+          <div className="wl-card wl-card--session">
+            <h1>Bienvenue</h1>
+            <span className="wl-state">
+              <span className={`wl-state-dot${systemUp === false ? ' wl-state-dot--down' : ''}`} aria-hidden="true" />
+              {systemUp === null ? 'Vérification…' : systemUp ? 'Système opérationnel' : 'Service indisponible'}
+            </span>
+          </div>
         </main>
       )}
 
