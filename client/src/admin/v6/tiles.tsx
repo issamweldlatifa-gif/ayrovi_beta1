@@ -163,7 +163,16 @@ export const ZcSidebar: React.FC<{
         style={{
           position: 'fixed', insetInlineStart: 0, top: 0, bottom: 0, width: 302, background: '#fff',
           boxShadow: '22px 0 60px rgba(18,24,38,.16)', zIndex: 80, overflow: 'auto', padding: 14,
-          transform: open ? 'translateX(0)' : 'translateX(105%)', transition: 'transform .28s',
+          // علة 04/12 من الجذر (لقطة المالك «درج مزال عالق»): الإخفاء القديم translateX(105%)
+          // افترض هندسة RTL دائماً — بالفرنسية (LTR) الدرج المسكّر يطيح داخل الشاشة
+          // (from left:0 → يظهر 317→619px) والخلفية display:none فزر × لا يفعل شيئاً
+          // = «لوحة جانبية عالقة مفتوحة». الإخفاء الآن واعٍ للاتجاه، وvisibility تُخفي
+          // فعلياً حتى لو قُلب الاتجاه والدرج مسكّر (لا اجتياح ظاهر أثناء قلب اللغة).
+          transform: open ? 'translateX(0)' : (lang === 'ar' ? 'translateX(105%)' : 'translateX(-105%)'),
+          visibility: open ? 'visible' : 'hidden',
+          transition: open
+            ? 'transform .28s cubic-bezier(.4,0,.2,1), visibility 0s'
+            : 'transform .28s cubic-bezier(.4,0,.2,1), visibility 0s .28s',
         }}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
