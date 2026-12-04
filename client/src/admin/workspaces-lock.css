@@ -30,10 +30,10 @@
   color: var(--wl-ink);
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(90vmax 60vmax at -10% -12%, rgba(42, 74, 240, .42), transparent 62%),
-    radial-gradient(80vmax 55vmax at 108% 112%, rgba(75, 143, 168, .34), transparent 60%),
-    radial-gradient(55vmax 40vmax at 96% -4%, rgba(90, 116, 255, .24), transparent 58%),
-    var(--wl-bg);
+    radial-gradient(85vmax 55vmax at -8% -10%, rgba(90, 116, 255, .50), transparent 60%),
+    radial-gradient(75vmax 50vmax at 108% 112%, rgba(75, 143, 168, .42), transparent 58%),
+    radial-gradient(50vmax 36vmax at 94% -2%, rgba(242, 232, 60, .07), transparent 55%),
+    linear-gradient(155deg, #10163f 0%, #0e1440 42%, #131b56 78%, #0b1030 100%);
 }
 
 /* ───── Scène — tout en flux : centre vertical sur bureau, défilement sur téléphone ───── */
@@ -47,7 +47,7 @@
 
 /* ───── La carte — propre, simple, lisible ───── */
 .wl-card {
-  width: min(100%, 400px);
+  width: min(100%, 460px);
   background: var(--wl-panel);
   border: 1px solid var(--wl-line);
   border-radius: 16px;
@@ -128,10 +128,15 @@
 }
 .wl-power-on svg { display: block; fill: none; }
 
-/* ───── Téléphone — la même carte, plus près des bords ───── */
+/* ───── Téléphone — la même carte, plus près des bords (la référence du propriétaire) ───── */
 @media (max-width: 700px) {
   .wl-login { padding: 22px 14px; align-items: flex-start; padding-top: 9vh; }
   .wl-card { padding: 26px 20px 16px; }
+}
+/* ───── Grand écran — la carte garde sa présence, jamais perdue dans le vide ───── */
+@media (min-width: 701px) {
+  .wl-card { padding: 34px 30px 22px; }
+  .wl-card h1 { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wl-shake { animation: none; }
