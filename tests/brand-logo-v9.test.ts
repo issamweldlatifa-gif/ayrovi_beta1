@@ -188,7 +188,6 @@ describe("v9 « Za. » — shipped pixels", () => {
     ["client/public/media/logo-zayrovi-apple-touch.png", "logo"],
     ["client/public/media/og-zayrovi.png", "logo"],
     ["client/public/media/logo-zayrovi-email-dark.png", "logo"],
-    ["android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "logo"],
     ["assets/icon.png", "logo"],
     ["assets/splash.png", "logo"],
     ["client/public/media/logo-zayrovi.png", "mark"],
@@ -274,8 +273,8 @@ describe("v9 « Za. » — shipped pixels", () => {
     expect(plugin("expo-notifications")).toEqual({ icon: "./assets/images/notification-icon.png", color: INK });
     for (const file of [expo.icon, expo.web.favicon, splash.image, splash.dark.image, ...Object.values(expo.android.adaptiveIcon).filter((v) => String(v).startsWith("./")), plugin("expo-notifications").icon])
       expect(fs.existsSync(path.join("apps/mobile", String(file))), String(file)).toBe(true);
-    expect(read("android/app/src/main/res/values/ic_launcher_background.xml")).toContain(`>${INK}<`);
-    expect(read("package.json")).toContain("--iconBackgroundColor '#0A0A0A' --iconBackgroundColorDark '#0A0A0A' --splashBackgroundColor '#0A0A0A' --splashBackgroundColorDark '#0A0A0A'");
+    /* أيقونة وخلفية الغلاف Capacitor تقرّعتا مع الغلاف (توحيد المنصات 05/12) —
+       هوية الأيقونة الحية: app.json (expo) + أصول assets/. */
   });
 
   test("official avatars (site + app) = the social icon: black DISC (19/11, no white ring), mark + yellow dot closer (gap = dot diameter)", () => {

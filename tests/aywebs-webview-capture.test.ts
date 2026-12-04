@@ -677,25 +677,9 @@ describe('AYWEBs 2.1 — contrat HTTP : la boutique externe passe par le même g
   });
 });
 
-describe('AYWEBs 2.1 — la coque Android transporte la capture', () => {
-  const activity = () => readFileSync('android/app/src/main/java/app/zayrovi/mobile/AyWebsBrowseActivity.java', 'utf8');
-
-  it('récupère le lecteur DU SERVEUR, l’exécute dans la WebView et joint le résultat', () => {
-    const code = activity();
-    // Un seul point de vérité : le script est téléchargé, jamais embarqué dans l'APK.
-    expect(code).toContain('/api/v1/aywebs/capture/script.js');
-    expect(code).toContain('evaluateJavascript(script');
-    expect(code).toContain('body.put("capture", capture)');
-    expect(code).toContain('external_capture_allowed');
-  });
-
-  it('n’envoie jamais la page marchande : la capture remplace le HTML, pas le serveur', () => {
-    const code = activity();
-    expect(code).not.toMatch(/page_html/);              // le HTML client est refusé côté serveur
-    expect(code).toContain('capturePayload');           // décodage du retour JS
-    expect(code).toContain('withPageCapture');          // résolution ET ajout
-  });
-});
+/* « la coque Android transporte la capture» — القشرة تقرّعت (توحيد المنصات 05/12).
+   الوريث الحي: تطبيق الزبائن RN (captureFlow) والسكربت المخدوم من الخادم — اختبار
+   aywebs-native-reader-routing.test.ts يغطيهما. */
 
 describe('AYWEBs 2.1 — le script est servi par le serveur (pas de version d’application)', () => {
   it('GET /capture/script.js : JavaScript public, sans session ni secret', async () => {

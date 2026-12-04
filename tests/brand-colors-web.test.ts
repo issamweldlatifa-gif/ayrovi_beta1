@@ -1,6 +1,6 @@
 /**
- * ZAYROVI — palette officielle (2026-10-15) appliquée au SITE, au back-office, aux courriels
- * et à la coquille Android Capacitor.
+ * ZAYROVI — palette officielle (2026-10-15) appliquée au SITE, au back-office et aux courriels
+ * (la coquille Android Capacitor تقرّعت — توحيد المنصات 05/12).
  *
  *   noir #0A0A0A (≈ 35 %) · blanc #FFFFFF (≈ 50 %) · gris clair #F2F2F2 (≈ 5 %) · jaune
  *   « Za. » #F2AE00 (≈ 4 %), RÉSERVÉ au bouton d'achat depuis le 18/11 (maquette v2). Le bleu
@@ -183,14 +183,12 @@ describe('3. aucun orange retiré dans les sources produit', () => {
     'src/services/brandDocuments.ts',
     'src/admin/routes.ts',
     'src/public/routes.ts',
-    ...walk('android/app/src/main/res', /\.xml$/),
     'docs/editorial/ZAYROVI-editorial-system.html',
   ];
 
-  test('le balayage couvre bien le site, les pages statiques, le serveur et Android', () => {
+  test('le balayage couvre bien le site, les pages statiques et le serveur', () => {
     expect(sources.length).toBeGreaterThan(300);
     expect(sources).toContain('client/src/design/tokens.css');
-    expect(sources).toContain('android/app/src/main/res/values/colors.xml');
     expect([...EXCEPTIONS.keys()].every((rel) => fs.existsSync(path.resolve(ROOT, rel)))).toBe(true);
   });
 
@@ -301,14 +299,7 @@ describe('3. aucun orange retiré dans les sources produit', () => {
     expect(read('src/services/invoice.ts')).not.toMatch(/BRAND\.colors\.accent/);
   });
 
-  test('coquille Android : boutons d’action à l’encre, portés par une seule ressource', () => {
-    const colors = read('android/app/src/main/res/values/colors.xml');
-    expect(colors).toContain('<color name="aywebs_accent">#FF0A0A0A</color>');
-    const layouts = walk('android/app/src/main/res/layout', /^.*aywebs.*\.xml$/);
-    expect(layouts.length).toBeGreaterThanOrEqual(6);
-    const buttons = layouts.filter((rel) => read(rel).includes('android:background="@color/aywebs_accent"'));
-    expect(buttons).toHaveLength(6);
-  });
+  /* coquille Android Capacitor: ماتت مع الغلاف (توحيد المنصات 05/12 — حكم المالك «APK واحد»). */
 });
 
 describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage (seul le jaune du logo « Za. »)', () => {
@@ -337,17 +328,18 @@ describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage
     h = ((h * 60) + 360) % 360;
     return h >= 10 && h <= 50 && s >= 0.35 && l >= 0.06;
   };
+  /* توحيد المنصات (05/12): أيقونات وسبلات الغلاف android/ تقرّعت مع الغلاف —
+     البالغة تبقى على هويات الويب الحية (لوغوهات media + أيقونة وسبلت assets). */
   const files = [
     ...walk('client/public/media', /^logo-zayrovi.*\.png$/),
-    ...walk('android/app/src/main/res', /^(splash|ic_launcher.*)\.png$/),
     'assets/icon.png',
     'assets/splash.png',
   ];
 
-  test('le balayage couvre logos web, icônes Android et écrans de démarrage', () => {
+  test('le balayage couvre les logos web et les écrans de démarrage du site', () => {
     expect(files.filter((rel) => rel.startsWith('client/public/media/')).length).toBe(8);
-    expect(files.filter((rel) => rel.includes('/mipmap-')).length).toBeGreaterThanOrEqual(18);
-    expect(files.filter((rel) => rel.endsWith('/splash.png')).length).toBeGreaterThanOrEqual(13);
+    expect(files).toContain('assets/icon.png');
+    expect(files).toContain('assets/splash.png');
   });
 
   test.each(files)('%s', async (rel) => {

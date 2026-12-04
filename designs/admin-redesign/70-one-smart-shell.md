@@ -139,6 +139,10 @@
 | سطح المكتب EXE «Zayrovi Workspaces» | desktop/workspaces + workspaces-exe.yml | **يبقى** (اعتماد P1) |
 | الإطار التجريبي للمالك (يفتح /admin الحي) | apps/admin-android + admin-owner-testing-apk.yml | **يبقى** — نافذة التحقق اليومية |
 
-### قراران معلقان على المكررين (حكم المالك)
-1. **غلاف Capacitor للمتجر** (`android/` 95 ملفاً + android-apk.yml + mobile-release-aab.yml) — مكرر وظيفياً مع تطبيق RN الزبائن + الموقع المتجول على الهاتف. حُذف → Play يبقى عبر RN وحده.
-2. **كونسول Workspaces الناتيف RN** (`mobile/workspaces` 50 ملفاً + workspaces-mobile-apk.yml) — مكرر وظيفياً مع EXE + `/admin` في متصفح الهاتف. حُذف → العمل على الهاتف عبر `/admin`.
+### القراران المنفذان (حكم المالك الصريح «نجو تو للعمل — APK واحد وEXE واحد ومدخل واحد مقسمين بصلاحيات» — 05/12 مساء)
+1. ✓ **غلاف Capacitor للمتجر مات** (`android/` 95 ملفاً + `capacitor.config.ts` + android-apk.yml + سكربت android:assets + deps @capacitor/* الخمسة من package.json والlockfile) — Play يبقى عبر RN وحده (mobile-release-aab يبني من apps/mobile — متحقق).
+2. ✓ **كونسول Workspaces الناتيف RN مات** (`mobile/workspaces` 50 ملفاً + workspaces-mobile-apk.yml) — العمل على الهاتف = إطار `/admin` الحي (admin-owner-testing) المقسم بصلاحيات تلقائياً.
+- **الجسور في العميل بقيت بعقد أمين**: nativeShell/nativeOAuth بلا runtime كاباسيتور — كل دوالها كانت no-op على الويب أصلاً؛ السلوك حرفياً كما كان (تصديرات نفسها، المستوردون لم يُلمسوا: AccountPage · nativeOAuth · AyWebs).
+- **الاختبارات المرفقة أعيدت بأمانة**: android-shell حُذف · dependency-compatibility (بقيت عقد mailparser/qs) · aywebs-native-reader-routing أعيد للعقد الحي (RN + السكربت المخدوم) · webview-capture (describe القشرة حُذف) · brand-logo-v9 (mipmap/ic_launcher خرجوا) · brand-colors-web (بالغة الويب فقط) · zayrovi-rebrand (بدون android) · aywebs-ui-remarks (§5/§9/§10 أعيدت للعقد الويبي).
+- **الديون السابقة المكتشفة اليوم (موثقة، لا من شغل اليوم — بتواريخها)**: brand-colors «bouton-bascule» (ZSourcingConsole toggles من `f7c89fa`) · zayrovi-rebrand «الاسم القديم» (docs مرجعية من `8f637b1`/`fe6aa25`) · brand-logo-v9 ×2 (اللوغو خرج من AdminApp في `e0cd6c0` + هندسة الصورة الاجتماعية) = **4 ديون جديدة في القائمة** → المجموع الموثق: 5 design-tokens + 6 admin-console-upgrade + 1 two-factor + 4 = **16**. صفر فشل جديد من توحيد المنصات (184/188 في المجموعات المفحوصة).
+- **الواقع النهائي**: **APK واحد لكل عالم** (زبون: RN الرسمي · عمل: إطار /admin) · **EXE واحد** · **مدخل ويب واحد /admin مقسم بالصلاحيات** + المتجر.

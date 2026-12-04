@@ -1,10 +1,11 @@
-import { Capacitor, registerPlugin } from '@capacitor/core';
-import { ZAYROVI_API_ORIGIN } from './apiOrigin';
 import { getSessionId } from '../utils/session';
 
 /**
- * Coque native (APK Capacitor) — un seul point de détection pour tout l'app.
- * Le web ignore ces helpers ; l'UI est identique dans les deux modes.
+ * توحيد المنصات (05/12، حكم المالك «APK واحد»): غلاف Capacitor تقرّع — الأسطح
+ * الباقية كلها بلا هذا الجسر (المتجر ويب · /admin قشرة WebView بكوكيز · EXE جسر
+ * IPC · تطبيق الزبائن RN بكوده الناتيف الخاص). كل دوال هذه الوحدة كانت no-op على
+ * الويب أصلاً (isNativeApp=false) — السلوك محفوظ حرفياً على كل الأسطح الباقية،
+ * والتصديرات كما هي حتى لا يُمس أي مستورد (AccountPage · nativeOAuth · AyWebs).
  */
 const NATIVE_TOKEN_KEY = 'zayrovi_native_session_token';
 
@@ -26,21 +27,9 @@ export function getNativeSessionToken(): string {
 export function clearNativeSessionToken(): void {
   if (!isNativeApp()) return;
   try { window.localStorage.removeItem(NATIVE_TOKEN_KEY); } catch { /* silencieux */ }
-  void registerPlugin<AyWebsBrowseBridge>('AyWebsBrowse').clearMerchantData().catch(() => undefined);
 }
 
-export const isNativeApp = (): boolean => {
-  try {
-    return typeof Capacitor !== 'undefined' && Capacitor.isNativePlatform();
-  } catch {
-    return false;
-  }
-};
-
-interface AyWebsBrowseBridge {
-  clearMerchantData(): Promise<void>;
-  open(options: { url: string; sessionId: string; customerToken: string }): Promise<{ opened: boolean }>;
-}
+export const isNativeApp = (): boolean => false;
 
 /**
  * §9 — navigation marchande DANS l'app (parcours proxy-shopping reconstruit) :
@@ -48,49 +37,20 @@ interface AyWebsBrowseBridge {
  * la classification et le panier restent serveurs (§11, §16). Hors coque :
  * onglet externe (comportement web historique, §2 non destructif).
  */
-export async function openAyWebsNativeBrowser(url: string): Promise<boolean> {
-  if (!isNativeApp()) return false;
-  try {
-    const plugin = registerPlugin<AyWebsBrowseBridge>('AyWebsBrowse');
-    // L'origine de l'API est TRANSMISE à la coque : ses appels privés
-    // (analyse de page, résolution produit, ajout au panier) ne peuvent pas
-    // partir de `https://localhost` — le paquet embarqué n'héberge aucun
-    // serveur. C'est la cause du bouton « Add to Cart » figé sur « Loading… ».
-    // Le jeton de session CLIENT accompagne l'ouverture : le tiroir
-    // « Favoris » du navigateur marchand lit l'API du compte, qui ne connaît
-    // pas la session panier. Vide tant que personne n'est connecté — le tiroir
-    // affiche alors « connectez-vous », ce qui est la vérité.
-    await plugin.open({
-      url,
-      sessionId: getSessionId(),
-      customerToken: getNativeSessionToken(),
-    });
-    return true;
-  } catch {
-    return false;
-  }
+export async function openAyWebsNativeBrowser(_url: string): Promise<boolean> {
+  void _url;
+  void getSessionId();
+  return false;
 }
 
 export function openMerchantPage(url: string): void {
-  if (!isNativeApp()) {
-    window.open(url, '_blank', 'noopener,noreferrer');
-    return;
-  }
-  void openAyWebsNativeBrowser(url).then((handled) => {
-    if (!handled) window.open(url, '_blank', 'noopener,noreferrer');
-  });
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /**
  * Barre système : icônes claires sur les surfaces sombres (Lens/caméra),
  * foncées sur le blanc marchand. Cosmétique → ne casse jamais l'UI.
  */
-export async function setNativeStatusBarForSurface(darkSurface: boolean): Promise<void> {
-  if (!isNativeApp()) return;
-  try {
-    const { StatusBar, Style } = await import('@capacitor/status-bar');
-    await StatusBar.setStyle({ style: darkSurface ? Style.Light : Style.Dark });
-  } catch {
-    /* no-op : hors coque native le plugin n'existe pas */
-  }
+export async function setNativeStatusBarForSurface(_darkSurface: boolean): Promise<void> {
+  void _darkSurface;
 }

@@ -1,4 +1,3 @@
-import { registerPlugin } from '@capacitor/core';
 import { ZAYROVI_API_ORIGIN } from '../services/apiOrigin';
 import { isNativeApp } from '../services/nativeShell';
 
@@ -94,11 +93,6 @@ export async function claimNativeSession(handoff: string, options: ClaimOptions 
   return null;
 }
 
-interface AuthTabBridge {
-  open(options: { url: string }): Promise<{ opened: boolean }>;
-  signInWithGoogle(): Promise<{ available: boolean; idToken?: string; reason?: string }>;
-}
-
 /**
  * Connexion Google par le SÉLECTEUR DE COMPTE DU SYSTÈME (3e passe,
  * 04/10/2026).
@@ -123,29 +117,11 @@ interface AuthTabBridge {
  * reprend l'onglet personnalisé. Pas d'écran de panne pour un chemin qui a un
  * substitut qui marche.
  */
-export async function signInWithGoogleNatively(cartSessionId = ''): Promise<NativeOAuthSession | null> {
-  if (!isNativeApp()) return null;
-  let idToken = '';
-  try {
-    const plugin = registerPlugin<AuthTabBridge>('ZayroviAuthTab');
-    const picked = await plugin.signInWithGoogle();
-    if (!picked?.available || !picked.idToken) return null;
-    idToken = picked.idToken;
-  } catch {
-    return null; // coque antérieure : la méthode n'existe pas encore
-  }
-  try {
-    const response = await fetch(`${ZAYROVI_API_ORIGIN}/api/customer/auth/google/native`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-zayrovi-native': '1' },
-      body: JSON.stringify({ idToken, cartSessionId }),
-    });
-    if (!response.ok) return null;
-    const payload = await response.json().catch(() => null);
-    if (payload?.success && payload.data?.account) return payload.data as NativeOAuthSession;
-  } catch {
-    /* réseau : l'appelant retombera sur l'onglet */
-  }
+export async function signInWithGoogleNatively(_cartSessionId = ''): Promise<NativeOAuthSession | null> {
+  // توحيد المنصات (05/12): غلاف Capacitor تقرّع — انتخاب حساب النظام يحتاج جسر
+  // ZayroviAuthTab الذي عاش في القشرة الميتة. الدالة تبقى بتصديرها لاستدعاء
+  // AccountPage وتعيد null بصدق؛ المكمل يفتح مسار الويب العادي (التاب/النافذة).
+  void _cartSessionId;
   return null;
 }
 
@@ -171,15 +147,7 @@ export async function signInWithGoogleNatively(cartSessionId = ''): Promise<Nati
  * retombe sur l'ancien comportement plutôt que de ne rien faire.
  */
 export async function openProviderInAppTab(url: string): Promise<void> {
-  if (isNativeApp()) {
-    try {
-      const plugin = registerPlugin<AuthTabBridge>('ZayroviAuthTab');
-      const result = await plugin.open({ url });
-      if (result?.opened) return;
-    } catch {
-      /* plugin absent (ancienne coque) : repli ci-dessous */
-    }
-  }
+  // نفس سلوك الويب التاريخي حرفياً (القشرة التي كانت تعبر البريدان تقرّعت).
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 

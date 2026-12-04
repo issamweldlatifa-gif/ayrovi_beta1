@@ -107,10 +107,8 @@ describe('2. l’ancien nom a disparu du dépôt', () => {
     expect(offenders).toEqual([]);
   });
 
-  test('le nom affiché de l’application, du site et de la coquille Android est ZAYROVI', () => {
+  test('le nom affiché de l’application et du site est ZAYROVI', () => {
     expect(JSON.parse(read('apps/mobile/app.json')).expo.name).toBe('ZAYROVI');
-    expect(read('capacitor.config.ts')).toContain("appName: 'ZAYROVI',");
-    expect(read('android/app/src/main/res/values/strings.xml')).toContain('<string name="app_name">ZAYROVI</string>');
     expect(JSON.parse(read('client/public/manifest.webmanifest')).name).toMatch(/^ZAYROVI — /);
     expect(read('client/index.html')).toMatch(/<title>ZAYROVI — /);
     expect(read('shared/publicSeo.ts')).toContain("const HOME_TITLE_AR = 'زايروفي — ");
@@ -126,9 +124,7 @@ describe('3. identité technique ZAYROVI', () => {
     expect(app.scheme).toBe('zayrovi');
     const hosts = app.android.intentFilters[0].data.map((d: { host: string }) => d.host);
     expect(hosts).toEqual(expect.arrayContaining(['zayrovi.com', 'www.zayrovi.com']));
-    expect(read('capacitor.config.ts')).toContain("appId: 'app.zayrovi.mobile',");
     expect(read('client/index.html')).toContain('<link rel="canonical" href="https://zayrovi.com/" />');
-    expect(read('android/app/build.gradle')).toContain('applicationId "app.zayrovi.mobile"');
   });
 });
 

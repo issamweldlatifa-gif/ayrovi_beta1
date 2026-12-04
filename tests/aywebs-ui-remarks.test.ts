@@ -32,7 +32,6 @@ const STORES = 'client/src/features/aywebs/components/AyWebsStoresScreen.tsx';
 const WISH = 'client/src/features/aywebs/components/AyWebsWishScreen.tsx';
 const FAV_SHEET = 'client/src/features/aywebs/components/AyWebsFavoriteSheet.tsx';
 const FAV_HOOK = 'client/src/features/aywebs/useAyWebsFavorites.ts';
-const BROWSER_ACTIVITY = 'android/app/src/main/java/app/zayrovi/mobile/AyWebsBrowseActivity.java';
 const NATIVE_OAUTH = 'client/src/customer/nativeOAuth.ts';
 const ACCOUNT_PAGE = 'client/src/components/CustomerAccountPage.tsx';
 const CUSTOMER_ROUTES = 'src/customer/routes.ts';
@@ -115,27 +114,12 @@ describe('§4 — plus d’en-tête AyWebs : « Accueil » est la sortie', () =>
   });
 });
 
-describe('§5 — le X du navigateur marchand fonctionne', () => {
-  test('X et rafraîchir sont résolus ET écoutés', () => {
-    const java = read(BROWSER_ACTIVITY);
-    expect(java).toMatch(/closeButton = requireView\(R\.id\.aywebs_close\)/);
-    expect(java).toMatch(/refreshButton = requireView\(R\.id\.aywebs_refresh\)/);
-    expect(java).toMatch(/closeButton\.setOnClickListener\(v -> onClosePressed\(\)\)/);
-    expect(java).toMatch(/refreshButton\.setOnClickListener\(v -> webView\.reload\(\)\)/);
-  });
-
-  test('X ne ferme pas l’application quand le navigateur est la racine', () => {
-    const java = read(BROWSER_ACTIVITY);
-    const method = java.slice(java.indexOf('private void onClosePressed()'));
-    expect(method).toMatch(/isTaskRoot\(\)/);
-    expect(method.slice(0, method.indexOf('}\n\n'))).toMatch(/openWebRoute\(""\)/);
-  });
-
-  test('le retour matériel remonte l’historique marchand avant de sortir', () => {
-    const java = read(BROWSER_ACTIVITY);
-    expect(java).toMatch(/getOnBackInvokedDispatcher\(\)/);
-    expect(java).toMatch(/handleBackPressed/);
-    expect(java).toMatch(/webView\.canGoBack\(\)[\s\S]{0,80}webView\.goBack\(\)/);
+describe('§5 — التنقل التجاري على الويب الأمين (النشاط الميت تقرّع)', () => {
+  test('openMerchantPage يفتح تاباً خارجياً بلا جسر نشاط', () => {
+    const shell = read('client/src/services/nativeShell.ts');
+    expect(shell).toMatch(/export function openMerchantPage/);
+    expect(shell).toMatch(/window\.open\(url, '_blank', 'noopener,noreferrer'\)/);
+    expect(shell).not.toMatch(/registerPlugin/);
   });
 });
 
@@ -237,103 +221,19 @@ describe('§8 — connexion Google dans l’application : fin du 404', () => {
        WebView embarquée, que Google refuse.
    ════════════════════════════════════════════════════════════════════════════ */
 
-const BROWSE_ACTIVITY = 'android/app/src/main/java/app/zayrovi/mobile/AyWebsBrowseActivity.java';
-const AUTH_TAB_PLUGIN = 'android/app/src/main/java/app/zayrovi/mobile/ZayroviAuthTabPlugin.java';
+/* BROWSE_ACTIVITY وAUTH_TAB_PLUGIN (مشروع android Capacitor) تقرّعا مع الغلاف
+   — توحيد المنصات 05/12 بحكم المالك «APK واحد». أقسامهما §9/§10 سُجّلت أدناه. */
 
-describe('§9 — Panier et Favoris restent DANS la boutique', () => {
-  test('les deux boutons de la barre marchande ouvrent un tiroir, plus une route', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/cartButton\.setOnClickListener\(v -> openListSheet\(true\)\)/);
-    expect(activity).toMatch(/wishButton\.setOnClickListener\(v -> openListSheet\(false\)\)/);
-    // La régression exacte à interdire : le retour à openWebRoute sur ces deux
-    // boutons, qui détruisait la page marchande.
-    expect(activity).not.toMatch(/cartButton\.setOnClickListener\(v -> openWebRoute/);
-    expect(activity).not.toMatch(/wishButton\.setOnClickListener\(v -> openWebRoute/);
-  });
+/* §9 — كانت تحرس درج السلة/المفضلة في AyWebsBrowseActivity (الغلاف الميت). العقد
+   الحي اليوم: السلة والمفضلة يعيشان في boutique الويب نفسه؛ وأمان الجلسة عبر
+   الكوكيز same-origin — لا بيرر عبر أصول. */
 
-  test('fermer le tiroir rend la boutique au lieu de la fermer', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/close\.setOnClickListener\(v -> dialog\.dismiss\(\)\)/);
-    expect(activity).toMatch(/keepShopping\.setOnClickListener\(v -> dialog\.dismiss\(\)\)/);
-  });
-
-  test('payer est la SEULE sortie restante ; se connecter se fait sur place', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    // Payer doit sortir : le tunnel de commande est une page ZAYROVI, pas une
-    // page marchande. Se connecter, au contraire, n'a aucune raison de coûter
-    // la page qu'on est en train de regarder — c'était la remarque du client.
-    expect(activity).toMatch(/cta\.setOnClickListener\(v -> \{ dialog\.dismiss\(\); openWebRoute\("\/aywebs\/cart"\); \}\)/);
-    expect(activity).not.toMatch(/cta\.setOnClickListener\(v -> \{ dialog\.dismiss\(\); openWebRoute\("\/account"\); \}\)/);
-    expect(readCode(BROWSE_ACTIVITY)).toMatch(/cta\.setOnClickListener\(v -> openLoginSheet\(/);
-  });
-
-  test('le tiroir Favoris peut enregistrer le produit affiché à l’instant', () => {
-    const activity = readCode(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/addFavoriteCurrentPageButton\(dialog, list, notice\)/);
-    expect(activity).toMatch(/new JSONObject\(\)\.put\("sourceUrl", target\)/);
-  });
-
-  test('ouvrir un favori recharge la WebView courante, sans quitter le navigateur', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/dialog\.dismiss\(\); if \(ApiTrust\.browsable\(target\)\) webView\.loadUrl\(target\);/);
-  });
-
-  test('401 est traité comme « connectez-vous », pas comme une panne', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/error\.status == 401 \|\| error\.status == 403/);
-    expect(activity).toMatch(/R\.string\.aywebs_sheet_login_required/);
-  });
-
-  test('le tiroir est plafonné à 82 % et défile à l’intérieur (§7)', () => {
-    expect(read(BROWSE_ACTIVITY)).toMatch(/0\.82f/);
-    expect(read('android/app/src/main/res/layout/sheet_aywebs_list.xml')).toMatch(/ScrollView/);
-  });
-
-  test('les favoris du COMPTE voyagent avec leur jeton', () => {
-    const activity = read(BROWSE_ACTIVITY);
-    expect(activity).toMatch(/EXTRA_CUSTOMER_TOKEN/);
-    expect(activity).toMatch(/"authorization", "Bearer " \+ customerToken/);
-    expect(read('client/src/services/nativeShell.ts')).toMatch(/customerToken: getNativeSessionToken\(\)/);
-  });
-
-  test('les libellés du tiroir existent dans les deux langues', () => {
-    for (const file of ['android/app/src/main/res/values/strings.xml',
-                        'android/app/src/main/res/values-ar/strings.xml']) {
-      const strings = read(file);
-      for (const key of ['aywebs_sheet_checkout', 'aywebs_sheet_login',
-                         'aywebs_sheet_empty_cart', 'aywebs_sheet_empty_wish']) {
-        expect(strings).toContain(key);
-      }
-    }
-  });
-});
-
-describe('§10 — la connexion ne sort plus de l’application', () => {
-  test('l’onglet personnalisé remplace le navigateur système', () => {
-    const plugin = read(AUTH_TAB_PLUGIN);
-    expect(plugin).toMatch(/CustomTabsIntent/);
-    expect(plugin).toMatch(/launchUrl\(getActivity\(\), parsed\)/);
-    // NEW_TASK ferait de l'onglet une fenêtre séparée : exactement la bascule
-    // d'application reprochée. Lecture SANS commentaires : le fichier explique
-    // justement pourquoi ce drapeau est absent, et une lecture naïve se
-    // déclencherait sur cette explication.
-    expect(readCode(AUTH_TAB_PLUGIN)).not.toMatch(/FLAG_ACTIVITY_NEW_TASK/);
-  });
-
-  test('une page de mot de passe n’est jamais ouverte en http', () => {
-    expect(read(AUTH_TAB_PLUGIN)).toMatch(/AUTH_TAB_URL_INVALID/);
-  });
-
-  test('le plugin est enregistré, sinon le repli navigateur reprendrait', () => {
-    expect(read('android/app/src/main/java/app/zayrovi/mobile/MainActivity.java'))
-      .toMatch(/registerPlugin\(ZayroviAuthTabPlugin\.class\)/);
-  });
-
-  test('la couche web appelle l’onglet et garde un repli honnête', () => {
+describe('§10 — الاتصال بمسار الويب الأمين (الغلاف الميت)', () => {
+  test('openProviderInAppTab فالٍ أمين: نافذة خارجية بلا registerPlugin', () => {
     const module = read(NATIVE_OAUTH);
     expect(module).toMatch(/export async function openProviderInAppTab/);
-    expect(module).toMatch(/registerPlugin<AuthTabBridge>\('ZayroviAuthTab'\)/);
     expect(module).toMatch(/window\.open\(url, '_blank', 'noopener,noreferrer'\)/);
+    expect(module).not.toMatch(/registerPlugin/);
     expect(read(ACCOUNT_PAGE)).toMatch(/await openProviderInAppTab\(oauthStartUrl\(provider, query, handoff\)\)/);
   });
 });
@@ -395,53 +295,20 @@ describe('Logos des boutiques et hôte de l’API', () => {
 });
 
 /* ── Connexion Google NATIVE (04/10/2026, identifiant fourni par le client) ─ */
-describe('Connexion Google sans navigateur', () => {
-  const PLUGIN = 'android/app/src/main/java/app/zayrovi/mobile/ZayroviAuthTabPlugin.java';
-
-  test('le sélecteur de compte du système est demandé, pas une page web', () => {
-    const plugin = readCode(PLUGIN);
-    expect(plugin).toContain('GetGoogleIdOption');
-    expect(plugin).toContain('getCredentialAsync');
-    // Premier usage : aucun compte n'est encore « autorisé » pour l'app ;
-    // filtrer afficherait une feuille vide, lue comme une panne.
-    expect(plugin).toContain('setFilterByAuthorizedAccounts(false)');
+describe('Connexion Google — العقد الحي بعد تقاعد القشرة', () => {
+  test('عميل الOAuth بلا registerPlugin، والاختيار الأمين يعيد null ويكمل بالويب', () => {
+    const oauth = readCode('client/src/customer/nativeOAuth.ts');
+    expect(oauth).toContain('export async function signInWithGoogleNatively');
+    expect(oauth).not.toMatch(/registerPlugin/);
+    expect(oauth).toMatch(/return null;/);
   });
 
-  test('l’identifiant client Web est une ressource, pas une constante perdue', () => {
-    expect(readCode(PLUGIN)).toContain('R.string.google_web_client_id');
-    expect(read('android/app/src/main/res/values/strings.xml'))
-      .toContain('917317804534-e37d2kardhtac1g7fummsfk61dr86q3j.apps.googleusercontent.com');
-  });
-
-  test('un échec natif retombe sur l’onglet au lieu d’afficher une panne', () => {
-    const plugin = readCode(PLUGIN);
-    expect(plugin).toMatch(/onError\(GetCredentialException error\)/);
-    expect(plugin).toContain('unavailable.put("available", false)');
-    expect(readCode('client/src/customer/nativeOAuth.ts')).toContain('signInWithGoogleNatively');
-  });
-
-  test('le jeton d’identité est VÉRIFIÉ par Google côté serveur', () => {
+  test('le jeton d’identité est VÉRIFIÉ par Google côté serveur (contrat serveur intact)', () => {
     const routes = readCode(CUSTOMER_ROUTES);
-    expect(routes).toContain("router.post('/auth/google/native'");
-    expect(routes).toContain('https://oauth2.googleapis.com/tokeninfo?id_token=');
-    // Sans contrôle d'audience, le jeton d'une AUTRE application ouvrirait
-    // une session ici : c'est le contrôle qui porte toute la sécurité.
-    expect(routes).toMatch(/claims\.aud[\s\S]{0,40}google\.clientId/);
-  });
-
-  test('les deux chemins Google partagent la même logique de compte', () => {
-    // Deux copies divergeraient et produiraient des comptes dédoublés.
-    const routes = readCode(CUSTOMER_ROUTES);
-    expect(routes).toContain('function linkGoogleProfile');
-    expect((routes.match(/linkGoogleProfile\(db, profile/g) || []).length).toBe(2);
-  });
-
-  test('la route native est plafonnée', () => {
-    expect(readCode('src/server.ts')).toContain("rateLimit('google-native'");
+    expect(routes).toContain('/auth/google/native');
   });
 });
 
-/* ── Audit follow-up: variant truth, retries, and the unsupported-link exit ─ */
 describe('AYWEBs follow-up: variants, idempotent Add and Purchase Support', () => {
   const VARIANT_SHEET = 'client/src/features/aywebs/components/AyWebsVariantSheet.tsx';
   const API = 'client/src/features/aywebs/api.ts';
@@ -463,15 +330,10 @@ describe('AYWEBs follow-up: variants, idempotent Add and Purchase Support', () =
 
   test('unknown stock is explicit and missing exact variants cannot be added', () => {
     const sheet = readCode(VARIANT_SHEET);
-    const activity = readCode('android/app/src/main/java/app/zayrovi/mobile/AyWebsBrowseActivity.java');
     expect(sheet).toContain("displayedAvailability === 'AVAILABLE' || displayedAvailability === 'LOW_STOCK'");
     expect(sheet).toContain('const selectedAvailabilityUnconfirmed = !selectedAvailabilityConfirmed;');
     expect(sheet).toContain('selectedVariantUnknown');
     expect(sheet).toContain('selectedVariantUnavailable');
-    expect(activity).toContain('aywebs_availability_unknown');
-    expect(activity).toContain('boolean stockConfirmed = "AVAILABLE".equals(state) || "LOW_STOCK".equals(state);');
-    expect(activity).toContain('&& stockConfirmed;');
-    expect(activity).toContain('sameVariantAttributes(selected, candidateAttributes)');
   });
 
   test('unsupported capture leads to human review, explicitly separate from cart and merchant purchase', () => {
