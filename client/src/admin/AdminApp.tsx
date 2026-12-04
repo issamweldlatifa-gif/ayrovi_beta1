@@ -499,7 +499,10 @@ const MagazinePage: React.FC<{
  * viennent du backend via /orders, jamais d'une copie côté client).
  */
 const OrderKpis: React.FC<{ active: string; onSelect: (status: string) => void }> = ({ active, onSelect }) => {
-  const [kpis, setKpis] = useState<Array<{ status: string; label: string; count: number | null }>>([]);
+  /* P2 لمسة #1 (05/12): العدادات تتكلم لغة المكتب — سبب تشغيلي مسجل من لقطة الإنتاج
+     (عدادات فرنسية داخل شل عربي). أزواج [fr, ar] تُرسم بt() وقت العرض. */
+  const t = useOfficeText();
+  const [kpis, setKpis] = useState<Array<{ status: string; fr: string; ar: string; count: number | null }>>([]);
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -510,48 +513,50 @@ const OrderKpis: React.FC<{ active: string; onSelect: (status: string) => void }
       ]);
       if (!alive) return;
       setKpis([
-        { status: '', label: 'Toutes', count: total },
-        { status: 'AWAITING_DEPOSIT', label: 'Acompte en attente', count: awaitingDeposit },
-        { status: 'AWAITING_PAYMENT_VERIFICATION', label: 'À vérifier', count: verification },
-        { status: 'DELIVERED', label: 'Livrées', count: delivered },
-        { status: 'CANCELLED', label: 'Annulées', count: cancelled },
+        { status: '', fr: 'Toutes', ar: 'الكل', count: total },
+        { status: 'AWAITING_DEPOSIT', fr: 'Acompte en attente', ar: 'عربون منتظر', count: awaitingDeposit },
+        { status: 'AWAITING_PAYMENT_VERIFICATION', fr: 'À vérifier', ar: 'للتحقق', count: verification },
+        { status: 'DELIVERED', fr: 'Livrées', ar: 'مُسلّمة', count: delivered },
+        { status: 'CANCELLED', fr: 'Annulées', ar: 'ملغاة', count: cancelled },
       ]);
     })();
     return () => { alive = false; };
   }, []);
   if (!kpis.length) return null;
   return <div className="admin-order-kpis">
-    {kpis.map(({ status: value, label, count }) => (
+    {kpis.map(({ status: value, fr, ar, count }) => (
       <button key={value || 'all'} type="button" className={`admin-order-kpi ${active === value ? 'is-active' : ''}`} onClick={() => onSelect(value)}>
-        <span>{label}</span><strong>{count ?? '—'}</strong>
+        <span>{t(fr, ar)}</span><strong>{count ?? '—'}</strong>
       </button>
     ))}
   </div>;
 };
 
-const PIPELINE_STEPS: Array<{ status: string; label: string }> = [
-  { status: 'CREATED', label: 'Créée' },
-  { status: 'AWAITING_DEPOSIT', label: 'Acompte attendu' },
-  { status: 'AWAITING_PAYMENT_VERIFICATION', label: 'Vérification' },
-  { status: 'CONFIRMED', label: 'Confirmée' },
-  { status: 'PREPARING', label: 'Préparation' },
-  { status: 'SHIPPED', label: 'Expédiée' },
-  { status: 'IN_TRANSIT', label: 'En transit' },
-  { status: 'OUT_FOR_DELIVERY', label: 'En livraison' },
-  { status: 'DELIVERED', label: 'Livrée' },
+/* P2 لمسة #1: خط سير الطلب بلغة المكتب — أزواج [fr, ar] تُرسم وقت العرض. */
+const PIPELINE_STEPS: Array<{ status: string; fr: string; ar: string }> = [
+  { status: 'CREATED', fr: 'Créée', ar: 'منشأ' },
+  { status: 'AWAITING_DEPOSIT', fr: 'Acompte attendu', ar: 'انتظار العربون' },
+  { status: 'AWAITING_PAYMENT_VERIFICATION', fr: 'Vérification', ar: 'التحقق' },
+  { status: 'CONFIRMED', fr: 'Confirmée', ar: 'مؤكد' },
+  { status: 'PREPARING', fr: 'Préparation', ar: 'تحضير' },
+  { status: 'SHIPPED', fr: 'Expédiée', ar: 'مُشحن' },
+  { status: 'IN_TRANSIT', fr: 'En transit', ar: 'في الطريق' },
+  { status: 'OUT_FOR_DELIVERY', fr: 'En livraison', ar: 'في التوصيل' },
+  { status: 'DELIVERED', fr: 'Livrée', ar: 'مُسلّم' },
 ];
 
 /** Pipeline visuel de la commande (Model C) — étape courante + étapes passées. */
 const OrderPipeline: React.FC<{ status: string }> = ({ status }) => {
+  const t = useOfficeText();
   if (status === 'CANCELLED') {
-    return <div className="admin-pipeline admin-pipeline--cancelled"><AlertCircle size={16} /><span>Commande annulée — le pipeline normal ne s’applique plus.</span></div>;
+    return <div className="admin-pipeline admin-pipeline--cancelled"><AlertCircle size={16} /><span>{t('Commande annulée — le pipeline normal ne s’applique plus.', 'الطلب ملغى — خط السير العادي ما ينطبقش بعد الآن.')}</span></div>;
   }
   const currentIndex = PIPELINE_STEPS.findIndex((step) => step.status === status);
   if (currentIndex === -1) return null;
   return <ol className="admin-pipeline">
     {PIPELINE_STEPS.map((step, index) => (
       <li key={step.status} className={index < currentIndex ? 'is-done' : index === currentIndex ? 'is-current' : ''} title={step.status}>
-        <i /><span>{step.label}</span>
+        <i /><span>{t(step.fr, step.ar)}</span>
       </li>
     ))}
   </ol>;
@@ -616,17 +621,17 @@ const OrdersPage: React.FC<{ canWrite: boolean; canPay: boolean; initialStatus?:
       { value: 'orders', label: t('Commandes', 'الطلبات'), icon: 'table' }, { value: 'invoices', label: t('Factures émises', 'الفواتير الصادرة'), icon: 'pdf' },
     ]} />
     {ordersView === 'orders' && <OrderKpis active={status} onSelect={setStatus} />}
-    <section className="admin-list-card"><OfficeListToolbar label={t('Filtrer la liste', 'فلترة القائمة')} trailing={Boolean(search || status || paymentStatus || days) && <Button variant="ghost" onClick={() => { setSearch(''); setStatus(''); setPaymentStatus(''); setDays(''); }}>{t('Réinitialiser', 'صفّر الفلاتر')}</Button>}><Search value={search} onChange={setSearch} placeholder={t('Référence, facture, client ou téléphone…', 'ابحث بالمرجع أو الفاتورة أو الهاتف…')}/><Select value={status} onChange={(e)=>setStatus(e.target.value)} options={[{value:'',label:'Tous les statuts'},...options(['CREATED','AWAITING_DEPOSIT','AWAITING_PAYMENT_VERIFICATION','CONFIRMED','PREPARING','SHIPPED','IN_TRANSIT','OUT_FOR_DELIVERY','DELIVERED','CANCELLED'])]} /><Select value={paymentStatus} onChange={(e)=>setPaymentStatus(e.target.value)} options={[{value:'',label:'Tous les paiements'},...options(['PENDING','PENDING_VERIFICATION','PAID','PARTIALLY_PAID','FAILED','REJECTED','REFUNDED'])]} /><Select value={days} onChange={event => setDays(event.target.value)} options={[{value:'',label:t('Toutes les dates', 'كل التواريخ')}, ...['7','30','90'].map(value => ({ value, label: t(`${value} derniers jours`, `آخر ${value} يوم`) }))]} /></OfficeListToolbar>
+    <section className="admin-list-card"><OfficeListToolbar label={t('Filtrer la liste', 'فلترة القائمة')} trailing={Boolean(search || status || paymentStatus || days) && <Button variant="ghost" onClick={() => { setSearch(''); setStatus(''); setPaymentStatus(''); setDays(''); }}>{t('Réinitialiser', 'صفّر الفلاتر')}</Button>}><Search value={search} onChange={setSearch} placeholder={t('Référence, facture, client ou téléphone…', 'ابحث بالمرجع أو الفاتورة أو الهاتف…')}/><Select value={status} onChange={(e)=>setStatus(e.target.value)} options={[{value:'',label:t('Tous les statuts','كل الحالات')},...options(['CREATED','AWAITING_DEPOSIT','AWAITING_PAYMENT_VERIFICATION','CONFIRMED','PREPARING','SHIPPED','IN_TRANSIT','OUT_FOR_DELIVERY','DELIVERED','CANCELLED'])]} /><Select value={paymentStatus} onChange={(e)=>setPaymentStatus(e.target.value)} options={[{value:'',label:t('Tous les paiements','كل الدفعات')},...options(['PENDING','PENDING_VERIFICATION','PAID','PARTIALLY_PAID','FAILED','REJECTED','REFUNDED'])]} /><Select value={days} onChange={event => setDays(event.target.value)} options={[{value:'',label:t('Toutes les dates', 'كل التواريخ')}, ...['7','30','90'].map(value => ({ value, label: t(`${value} derniers jours`, `آخر ${value} يوم`) }))]} /></OfficeListToolbar>
       <DataTable rows={rows} loading={loading} onRowClick={open} emptyText={ordersView === 'invoices' ? t('Aucune facture émise pour ces filtres.', 'ما فماش فواتير صادرة بالفلاتر هاذم.') : undefined} rowActions={[
         { key: 'open', label: t('Voir la commande', 'شوف الطلب'), icon: <OfficeIcon name="view" />, hideLabel: true, onRun: open },
         ...(ordersView === 'invoices' ? [{ key: 'pdf', label: t('PDF de la facture', 'فاتورة PDF'), icon: <OfficeIcon name="pdf" />, hideLabel: true, show: (row: any) => Boolean(row.invoice_pdf_ready), onRun: (row: any) => window.open(`/api/admin/orders/${encodeURIComponent(row.id)}/invoice`, '_blank', 'noopener,noreferrer') }] : []),
       ]} columns={[
         ...(ordersView === 'invoices' ? [{ key: 'invoice_number', label: t('N° de facture', 'رقم الفاتورة') }, { key: 'invoice_issued_at', label: t('Émise le', 'تاريخ الإصدار'), render: (row: any) => formatDate(row.invoice_issued_at) }] : []),
-        {key:'order_number',label:'Commande',render:(row)=><div><strong>{row.order_number}</strong><small className="admin-block-small">{formatDate(row.created_at,true)}</small></div>},
-        {key:'customer_name',label:'Client',render:(row)=><div><strong>{row.customer_name}</strong><small className="admin-block-small">{row.customer_phone}</small></div>},
-        {key:'source',label:'Source'}, {key:'status',label:'Statut',render:(row)=><StatusBadge status={row.status}/>}, {key:'payment_status',label:'Paiement',render:(row)=><StatusBadge status={row.payment_status}/>},
-        {key:'deposit_status',label:'Acompte',render:(row)=><div><StatusBadge status={row.deposit_status||'NONE'}/><small className="admin-block-small">{row.deposit_amount_tnd?formatMoney(row.deposit_amount_tnd):''}</small></div>},
-        {key:'total_tnd',label:'Total',render:(row)=><strong>{formatMoney(row.total_tnd)}</strong>},
+        {key:'order_number',label:t('Commande','الطلب'),render:(row)=><div><strong>{row.order_number}</strong><small className="admin-block-small">{formatDate(row.created_at,true)}</small></div>},
+        {key:'customer_name',label:t('Client','العميل'),render:(row)=><div><strong>{row.customer_name}</strong><small className="admin-block-small">{row.customer_phone}</small></div>},
+        {key:'source',label:t('Source','المصدر')}, {key:'status',label:t('Statut','الحالة'),render:(row)=><StatusBadge status={row.status}/>}, {key:'payment_status',label:t('Paiement','الدفع'),render:(row)=><StatusBadge status={row.payment_status}/>},
+        {key:'deposit_status',label:t('Acompte','العربون'),render:(row)=><div><StatusBadge status={row.deposit_status||'NONE'}/><small className="admin-block-small">{row.deposit_amount_tnd?formatMoney(row.deposit_amount_tnd):''}</small></div>},
+        {key:'total_tnd',label:t('Total','الإجمالي'),render:(row)=><strong>{formatMoney(row.total_tnd)}</strong>},
       ]}/><Pagination {...pagination} onChange={load}/></section>
     <Modal open={Boolean(selected)} title={selected?.order_number || 'Commande'} onClose={()=>setSelected(null)} wide>{detailLoading ? <PageLoading/> : selected && <div className="admin-order-detail">
       <OrderPipeline status={selected.status} />
