@@ -79,3 +79,34 @@ describe('P2 لمسة #1 — حراسة المصدر: قائمة الطلبيا�
     expect(badge).toContain("lang === 'ar' ? ar : fr");
   });
 });
+
+describe('P2 لمسة #2 — تفصيل الطلب (Modal) يتكلم لغة المكتب', () => {
+  const app = readFileSync('client/src/admin/AdminApp.tsx', 'utf8');
+  const ordersBlock = app.slice(app.indexOf('const OrdersPage'), app.indexOf('const LensRequestsPage'));
+
+  it('لقطة CIF والعربون والفاتورة والاستردادات والشحن — العناوين مغلّفة', () => {
+    expect(ordersBlock).toContain("t('Snapshot CIF figé (millimes)','لقطة CIF المجمّدة (مليمات)')");
+    expect(ordersBlock).toContain("t('Acompte de confirmation','عربون التأكيد')");
+    expect(ordersBlock).toContain("t('Émettre la facture','أصدر الفاتورة')");
+    expect(ordersBlock).toContain("t('Remboursements','الاستردادات')");
+    expect(ordersBlock).toContain("t('Enregistrer la livraison','سجّل التوصيل')");
+    expect(ordersBlock).toContain("t('Articles','الأصناف')");
+    expect(ordersBlock).toContain("t('Historique','السجل')");
+  });
+
+  it('قرار العربون الصادق ثنائي: اعتمد التحويل / ارفض — والأزرار نفسها بنفس الشروط', () => {
+    expect(ordersBlock).toContain("{t('Valider le virement','اعتمد التحويل')}");
+    expect(ordersBlock).toContain("{t('Refuser','ارفض')}");
+    expect(ordersBlock).toContain("reviewDeposit('approve')");
+    expect(ordersBlock).toContain("reviewDeposit('reject')");
+  });
+
+  it('لا عنوان فرنسي صلب في حقول تفصيل الطلب', () => {
+    expect(ordersBlock).not.toContain('label="Montant de l’acompte"');
+    expect(ordersBlock).not.toContain('label="Note d’approbation');
+    expect(ordersBlock).not.toContain('label="Transporteur"');
+    expect(ordersBlock).not.toContain('label="Motif (obligatoire)"');
+    expect(ordersBlock).not.toContain(">Enregistrer le remboursement<");
+    expect(ordersBlock).not.toContain('>Émettre la facture<');
+  });
+});
