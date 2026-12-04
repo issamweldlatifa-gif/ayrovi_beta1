@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-pal="brand" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>73C — الدخول الموحّد — mockup للاعتماد</title>
+<style>
+/* لواحتان للتجربة بنقرة: brand=رموزنا المعتمدة (أزرق+أصفر-على-أسود) / petrol=المؤسسي البترولي المقترح خارجياً */
+:root{--blue:#2a4af0;--blue2:#5a74ff;--teal:#4b8fa8;--yellow:#f2e83c;--black:#0b0b0d}
+[data-pal="brand"][data-mode="light"]{--pri:#2a4af0;--pri-h:#1f38c2;--pri-t:rgba(42,74,240,.10);--lnk:#2a4af0;--acc:#4b8fa8;
+ --bg:#eef2f8;--panel:#ffffff;--ink:#121826;--sub:#4a5568;--mute:#7a8398;--line:#d9e0ec;--field:#fff;
+ --mono-bg:var(--black);--mono-ink:var(--yellow);--mono-ring:rgba(242,232,60,.35);--sh:0 18px 50px rgba(40,60,120,.16)}
+[data-pal="brand"][data-mode="dark"]{--pri:#5a74ff;--pri-h:#2a4af0;--pri-t:rgba(90,116,255,.16);--lnk:#8fa2ff;--acc:#5a99b5;
+ --bg:#0d0f15;--panel:#14171f;--ink:#e8ebf4;--sub:#b6bfd2;--mute:#8b93a7;--line:#26324a;--field:#0f1522;
+ --mono-bg:var(--yellow);--mono-ink:var(--black);--mono-ring:rgba(242,232,60,.30);--sh:0 18px 50px rgba(0,0,0,.5)}
+[data-pal="petrol"][data-mode="light"]{--pri:#0F5C6E;--pri-h:#0B4A59;--pri-t:#E6F1F3;--lnk:#0F5C6E;--acc:#0F5C6E;
+ --bg:#F4F6F8;--panel:#fff;--ink:#16202B;--sub:#46556A;--mute:#66758A;--line:#D8DEE6;--field:#fff;
+ --mono-bg:#0F5C6E;--mono-ink:#fff;--mono-ring:rgba(255,255,255,.30);--sh:0 12px 30px rgba(16,24,40,.10)}
+[data-pal="petrol"][data-mode="dark"]{--pri:#1A7F96;--pri-h:#166C80;--pri-t:#12303A;--lnk:#6CC3D6;--acc:#1A7F96;
+ --bg:#0D1218;--panel:#151C25;--ink:#E7ECF2;--sub:#B2BECC;--mute:#8593A5;--line:#263241;--field:#0F151C;
+ --mono-bg:#1A7F96;--mono-ink:#fff;--mono-ring:rgba(108,195,214,.30);--sh:0 12px 30px rgba(0,0,0,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:var(--lnk)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:8px}
+body{background:var(--bg);color:var(--ink);min-height:100dvh;transition:background .25s,color .25s}
+.banner{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 44px;background:rgba(180,83,9,.12);color:#9a6206;font-size:12.5px;text-align:center;position:relative}
+[data-mode="dark"] .banner{background:rgba(243,201,105,.10);color:#e5c063}
+.banner button{position:absolute;inset-inline-end:8px;top:50%;margin-top:-15px;width:30px;height:30px;font-size:16px;color:inherit}
+.split{min-height:calc(100dvh - 40px);display:grid;grid-template-columns:1.05fr 1fr}
+.brandpane{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:34px 38px;color:#eef1fa;
+ background:#0b0d14;
+ background-image:radial-gradient(520px 400px at 85% 8%,rgba(42,74,240,.40),transparent 62%),radial-gradient(460px 420px at 8% 92%,rgba(75,143,168,.30),transparent 62%),linear-gradient(160deg,#0b0d14,#0e1220 60%,#0b0d14)}
+[data-pal="petrol"] .brandpane{background-image:radial-gradient(520px 400px at 85% 8%,rgba(15,92,110,.55),transparent 62%),radial-gradient(460px 420px at 8% 92%,rgba(26,127,150,.30),transparent 62%),linear-gradient(160deg,#0b1118,#0F1A24 60%,#0b1118)}
+.brandpane::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+[data-pal="brand"] .brandpane::before{content:'';position:absolute;top:0;inset-inline:38px;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);opacity:.8}
+.blogo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.mono{width:44px;height:44px;border-radius:13px;background:var(--mono-bg);color:var(--mono-ink);display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 0 0 1px var(--mono-ring),0 10px 30px rgba(242,232,60,.14)}
+.blogo b{font-size:21px;letter-spacing:.02em;color:#fff}
+.blogo span{display:block;font-size:12px;color:#93a0b8;font-weight:400;margin-top:1px}
+.statement{position:relative;z-index:1;font-size:30px;font-weight:700;line-height:1.55;max-width:20ch;color:#fff}
+.statement small{display:block;font-size:13.5px;font-weight:400;color:#9aa6bd;margin-top:12px;line-height:1.9}
+.copyright{position:relative;z-index:1;font-size:11px;color:#7d8aa5}
+.formside{display:flex;flex-direction:column;padding:20px 22px}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-bottom:10px}
+.tools .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
+.tools .seg button{padding:5px 12px;font-size:10.5px;font-weight:700;color:var(--mute)}
+.tools .seg button.on{background:var(--pri);color:#fff}
+.tools .tbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:5px 11px;font-size:10.5px;font-weight:700;color:var(--ink)}
+.cardwrap{flex:1;display:grid;place-items:center}
+.card{width:min(100%,430px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px 20px;box-shadow:var(--sh)}
+.card h1{font-size:19px;margin-bottom:6px}
+.lead{font-size:12.5px;color:var(--mute);margin-bottom:18px}
+.avrow{display:flex;align-items:center;justify-content:space-between;background:var(--pri-t);border:1px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:16px}
+.avrow .who{display:flex;align-items:center;gap:9px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5px}
+.avrow b{font-size:12.5px;display:block}
+.avrow span{font-size:10px;color:var(--mute);display:block}
+.avrow .chg{font-size:10px;font-weight:800;color:var(--lnk)}
+.lbl{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:6px;display:block}
+.pwrap{position:relative;margin-bottom:12px}
+.pwrap input{width:100%;padding:13px 44px 13px 44px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:13.5px;outline:none;transition:border-color .2s}
+.pwrap input:focus{border-color:var(--pri)}
+.pwrap.err input{border-color:#c22a1e;background:rgba(180,35,24,.06)}
+[data-mode="dark"] .pwrap.err input{border-color:#FF8F86;background:rgba(255,143,134,.07)}
+.eye{position:absolute;top:50%;inset-inline-start:9px;transform:translateY(-50%);padding:7px;color:var(--mute);display:grid;place-items:center}
+.lockic{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);color:var(--mute);display:grid;place-items:center}
+.checkline{display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px}
+.chk{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--pri)}
+.pend{font-size:9px;font-weight:800;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:2px 8px}
+.forgot{font-size:11px;font-weight:700;color:var(--lnk);text-decoration:none}
+.go{width:100%;padding:13px;border-radius:13px;background:var(--pri);color:#fff;font-weight:800;font-size:13px;box-shadow:0 12px 28px rgba(42,74,240,.30);transition:background .2s}
+[data-pal="brand"] .go{box-shadow:0 12px 28px rgba(42,74,240,.35)}
+.go:hover{background:var(--pri-h)}
+.go:disabled{opacity:.6}
+.audit{display:flex;gap:8px;align-items:flex-start;font-size:10.5px;color:var(--mute);background:var(--pri-t);border-radius:11px;padding:8px 11px;margin-top:14px;line-height:1.8}
+.errline{font-size:11px;color:#c22a1e;background:rgba(180,35,24,.08);border:1px solid rgba(180,35,24,.25);border-radius:10px;padding:8px 11px;margin-top:12px;display:none;text-align:start}
+[data-mode="dark"] .errline{color:#FF8F86;background:rgba(255,143,134,.10);border-color:rgba(255,143,134,.25)}
+.errline.on{display:block}
+.otp input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:19px;letter-spacing:.55em;text-align:center;outline:none;font-variant-numeric:tabular-nums}
+.otp input:focus{border-color:var(--pri)}
+.otpnote{font-size:10.5px;color:var(--mute);margin-top:8px;text-align:center}
+.otp{display:none}.otp.on{display:block}
+.loginonly.off{display:none}
+.footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0 6px}
+.flinks{display:flex;gap:16px;font-size:11px;color:var(--mute)}
+.flinks a{color:var(--mute);text-decoration:none;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#12703F}
+[data-mode="dark"] .status{color:#5BD08B}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(18,112,63,.15)}
+.veil{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;flex-direction:column;gap:8px;z-index:9}
+.veil.on{display:grid}
+.veil b{font-size:18px;color:var(--pri)}
+.veil span{font-size:11px;color:var(--mute)}
+.demo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px}
+.demo button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 11px;font-size:9.5px;font-weight:800}
+@media(max-width:920px){.split{grid-template-columns:1fr;min-height:auto}.brandpane{padding:20px 20px 22px;gap:12px}.statement{font-size:19px}.statement small{font-size:11.5px}.copyright{display:none}.formside{padding:14px 14px 4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="banner" id="banner"><span id="btxt">صيانة مبرمجة اليوم على الساعة 22:00 — انقطاع نحو 15 دقيقة (عرض تجريبي)</span><button onclick="document.getElementById('banner').remove()" aria-label="إغلاق">×</button></div>
+<div class="split">
+  <section class="brandpane">
+    <div class="blogo"><div class="mono">Z</div><div><b>Zayrovi</b><span id="bsub">منصة العمل</span></div></div>
+    <div class="statement" id="bst">الطلبيات والفروق والإشعارات في مكان واحد.<small id="bstsub">ادخل بحسابك المهني للوصول إلى مساحة عملك.</small></div>
+    <div class="copyright">© Zayrovi 2026</div>
+  </section>
+  <section class="formside">
+    <div class="tools">
+      <span class="seg" id="palseg"><button id="palBrand" class="on" onclick="setPal('brand')">أزرق المعتمد</button><button id="palPetrol" onclick="setPal('petrol')">بترولي مؤسسي</button></span>
+      <button class="tbtn" onclick="setMode(document.documentElement.dataset.mode==='dark'?'light':'dark')">فاتح/داكن</button>
+      <span class="seg"><button id="langAr" class="on" onclick="setLang('ar')">عربي</button><button id="langFr" onclick="setLang('fr')">Français</button></span>
+    </div>
+    <div class="cardwrap"><div class="card">
+      <div id="sLogin">
+        <h1 id="ttl">تسجيل الدخول</h1>
+        <p class="lead" id="lead">ادخل بحسابك المهني للوصول إلى مساحة العمل.</p>
+        <div class="avrow"><div class="who"><div class="av">SA</div><div><b id="who">حساب المالك</b><span id="whosub">يُحل تلقائياً — بلا بريد</span></div></div><span class="chg" id="chg" style="visibility:hidden">تغيير</span></div>
+        <label class="lbl" for="pin" id="plbl">كلمة السر</label>
+        <div class="pwrap" id="pwrap">
+          <input id="pin" type="password" placeholder="" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryGo()">
+          <button class="eye" onclick="toggleEye()" aria-label="إظهار كلمة السر"><svg id="eyeIco" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+          <span class="lockic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </div>
+        <div class="checkline">
+          <label class="chk"><input type="checkbox" id="remember"><span id="remtxt">ابقني مسجلاً في هذا الجهاز</span></label>
+          <span class="pend" id="pendtag">عرض — يتطلب قرارك</span>
+        </div>
+        <button class="go" id="gobtn" onclick="tryGo()"><span id="gotxt">تسجيل الدخول</span></button>
+        <div style="text-align:center;margin-top:12px"><a class="forgot" href="#" id="forgot">نسيت كلمة السر؟</a></div>
+        <div class="errline" id="errline"></div>
+        <div class="audit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" style="flex:none;margin-top:3px"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/></svg><span id="audittxt">كل محاولة دخول تُسجَّل في سجل النشاط، وحسابات الإدارة تتطلب رمز تحقق.</span></div>
+      </div>
+      <div class="otp" id="sVerify">
+        <h1 id="vt">التحقق بخطوتين</h1>
+        <p class="lead" id="vlead">أدخل رمز التأكيد الستّي من تطبيق المصادقة (TOTP).</p>
+        <div class="otp"><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="text-align:center"></div>
+        <p class="otpnote" id="vnote">الرمز يتجدد كل 30 ثانية — عرض تجريبي.</p>
+        <button class="go" style="margin-top:12px" onclick="success()"><span id="vbtn">تأكيد</span></button>
+        <button class="tbtn" style="width:100%;margin-top:9px;padding:11px" onclick="showLogin()" id="vback">رجوع</button>
+      </div>
+    </div></div>
+    <div class="footer">
+      <div class="flinks"><a href="#" id="fsup">الدعم</a><a href="#" id="fpriv">الخصوصية</a><a href="#" id="fterms">الشروط</a></div>
+      <span class="status" id="statuschip"><i></i><span id="stxt">كل الأنظمة تعمل</span></span>
+    </div>
+  </section>
+</div>
+<div class="demo">
+  <button onclick="err('كلمة السر غير صحيحة — المحاولة 1 من 5')">خطأ</button>
+  <button onclick="err('السيرفر منقطع — سنحتاج إعادة المحاولة')">انقطاع</button>
+  <button onclick="showVerify()">شاشة 2FA</button>
+  <button onclick="success()">نجاح</button>
+  <button onclick="toggleBanner()">شريط الصيانة</button>
+  <button onclick="toggleServer()">حالة الأنظمة</button>
+</div>
+<div class="veil" id="veil"><b id="vt2">أهلاً بك</b><span id="vsub">عرض تجريبي — الدخول الحقيقي يفتح الشل المعتمد</span></div>
+<script>
+var AR={ttl:'تسجيل الدخول',lead:'ادخل بحسابك المهني للوصول إلى مساحة العمل.',who:'حساب المالك',whosub:'يُحل تلقائياً - بلا بريد',plbl:'كلمة السر',ph:'كلمة السر',go:'تسجيل الدخول',rem:'ابقني مسجلاً في هذا الجهاز',forgot:'نسيت كلمة السر؟',audit:'كل محاولة دخول تُسجَّل في سجل النشاط، وحسابات الإدارة تتطلب رمز تحقق.',empty:'اكتب كلمة السر أولاً',e1:'كلمة السر غير صحيحة - المحاولة 1 من 5',e2:'السيرفر منقطع - سنحتاج إعادة المحاولة',vt:'التحقق بخطوتين',vlead:'أدخل رمز التأكيد الستّي من تطبيق المصادقة (TOTP).',vnote:'الرمز يتجدد كل 30 ثانية - عرض تجريبي.',vbtn:'تأكيد',vback:'رجوع',stOK:'كل الأنظمة تعمل',stDN:'الأنظمة منقطعة',bsub:'منصة العمل',bst:'الطلبيات والفروق والإشعارات في مكان واحد.',bstsub:'ادخل بحسابك المهني للوصول إلى مساحة عملك.',vt2:'أهلاً بك',vsub:'عرض تجريبي - الدخول الحقيقي يفتح الشل المعتمد',banner:'صيانة مبرمجة اليوم على الساعة 22:00 - انقطاع نحو 15 دقيقة (عرض تجريبي)',sup:'الدعم',priv:'الخصوصية',terms:'الشروط'};
+var FR={ttl:'Connexion',lead:'Connectez-vous avec votre compte professionnel.',who:'Compte propriétaire',whosub:'résolu automatiquement - sans e-mail',plbl:'Mot de passe',ph:'Mot de passe',go:'Se connecter',rem:'Rester connecté sur cet appareil',forgot:'Mot de passe oublié ?',audit:'Chaque tentative est journalisée; les comptes admin exigent un code.',empty:"Tapez d'abord le mot de passe",e1:'Mot de passe incorrect - tentative 1 sur 5',e2:'Serveur injoignable - réessayez',vt:'Vérification en deux étapes',vlead:'Tapez le code à 6 chiffres de votre application TOTP.',vnote:'Le code se renouvelle toutes les 30 s - aperçu.',vbtn:'Confirmer',vback:'Retour',stOK:'Tous les systèmes fonctionnent',stDN:'Systèmes indisponibles',bsub:'Plateforme de travail',bst:'Commandes, écarts et notifications au même endroit.',bstsub:'Connectez-vous pour accéder à votre espace.',vt2:'Bienvenue',vsub:'Aperçu mockup - la vraie connexion ouvre le shell ratifié',banner:'Maintenance programmée aujourd\'hui à 22:00 - coupure ~15 min (aperçu)',sup:'Assistance',priv:'Confidentialité',terms:'Conditions'};
+var lang='ar',up=true;
+function T(){return lang==='ar'?AR:FR}
+function apply(){var t=T();g('ttl').textContent=t.ttl;g('lead').textContent=t.lead;g('who').textContent=t.who;g('whosub').textContent=t.whosub;g('plbl').textContent=t.plbl;g('pin').placeholder=t.ph;g('gotxt').textContent=t.go;g('remtxt').textContent=t.rem;g('forgot').textContent=t.forgot;g('audittxt').textContent=t.audit;g('vt').textContent=t.vt;g('vlead').textContent=t.vlead;g('vnote').textContent=t.vnote;g('vbtn').textContent=t.vbtn;g('vback').textContent=t.vback;g('stxt').textContent=up?t.stOK:t.stDN;g('bsub').textContent=t.bsub;g('bst').childNodes[0].textContent=t.bst;g('bstsub').textContent=t.bstsub;g('vt2').textContent=t.vt2;g('vsub').textContent=t.vsub;g('btxt').textContent=t.banner;g('fsup').textContent=t.sup;g('fpriv').textContent=t.priv;g('fterms').textContent=t.terms;g('langAr').classList.toggle('on',lang==='ar');g('langFr').classList.toggle('on',lang==='fr')}
+function g(id){return document.getElementById(id)}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';apply()}
+function setPal(p){document.documentElement.dataset.pal=p;g('palBrand').classList.toggle('on',p==='brand');g('palPetrol').classList.toggle('on',p==='petrol')}
+function setMode(m){document.documentElement.dataset.mode=m}
+function toggleEye(){var p=g('pin');var s=p.type==='password';p.type=s?'text':'password';g('eyeIco').style.opacity=s?'.45':'1'}
+function showVerify(){g('sLogin').classList.add('off');g('sVerify').classList.add('on');g('otp').focus()}
+function showLogin(){g('sVerify').classList.remove('on');g('sLogin').classList.remove('off')}
+function err(m){g('pwrap').classList.add('err');var e=g('errline');e.textContent=m;e.classList.add('on')}
+function clearErr(){g('pwrap').classList.remove('err');g('errline').classList.remove('on')}
+function tryGo(){clearErr();var p=g('pin');if(!p.value){err(T().empty);return}var b=g('gobtn');b.disabled=true;setTimeout(function(){b.disabled=false;showVerify()},500)}
+function success(){clearErr();g('veil').classList.add('on');setTimeout(function(){g('veil').classList.remove('on')},1700)}
+function toggleBanner(){var b=g('banner');if(b)b.style.display=(b.style.display==='none'?'flex':'none')}
+function toggleServer(){up=!up;g('stxt').textContent=up?T().stOK:T().stDN;g('statuschip').style.color=up?'':'#c22a1e'}
+document.addEventListener('input',clearErr);apply();
+</script>
+</body></html>
