@@ -13,7 +13,8 @@ import react from '@vitejs/plugin-react';
 
 const fromProjectRoot = (relativePath: string) => fileURLToPath(new URL(relativePath, import.meta.url));
 
-const surface = process.env.SURFACE === 'workspaces' ? 'workspaces' : 'superadmin';
+/* P0/P1 (05/12): سطح واحدة — workspaces تخدم نفس البرنامج الحي (AdminApp). */
+const surface = 'workspaces';
 
 export default defineConfig({
   plugins: [react()],

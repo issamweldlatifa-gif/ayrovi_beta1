@@ -79,7 +79,6 @@
     "experience:build": "node scripts/build-experience-design.mjs",
     "experience:check": "node scripts/build-experience-design.mjs --check",
     "prebuild:server": "npm run experience:check",
-    "build:surface:superadmin": "node scripts/build-surface.mjs superadmin",
     "build:surface:workspaces": "node scripts/build-surface.mjs workspaces"
   },
   "keywords": [
