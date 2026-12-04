@@ -11,10 +11,11 @@
  *     create/edit يعملان فعلاً (نفس عقد POST/PUT الحالي) · view يعرض لوحة تفاصيل ·
  *     approve/assign/delete/export تفتح الشاشة الحية الكاملة بصدق (منطقها يُعاد على
  *     البلاطات في دورة مجموعتها).
- *   · حالات صادقة: سكيليتون (عقد 420ms) · ∅ فارغ · ✕ HTTP · 🔒 صلاحية بالاسم.
+ *   · حالات صادقة: سكيليتون (عقد 420ms) · ∅ فارغ · ✕ HTTP · صلاحية مرفوضة بالاسم (حارس CI: صفر إيموجي).
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { adminApi } from '../api';
+import { ArrowDown, Check, Eye, Info, LayoutGrid, Pencil, Plus, RefreshCw, Trash2 } from '../../components/QatafoIcons';
 import type { ResourceDescriptor, BackOfficeColumnDef, BackOfficeFieldDef } from '../back-office/framework';
 import { ZcPageHeader, ZcFilters, ZcTable, ZcModal, ZcField, ZcInput, ZcDetails, ZcEmpty, ZcToast, type ZcRow, type ZcCallState } from './tiles';
 
@@ -164,11 +165,11 @@ export const ZcV6ResourceScreen: React.FC<{
   }));
 
   const rowActions = useMemo(() => {
-    const actions: { action: string; title: string; icon: string; onRun: (id: string) => void }[] = [];
-    if (descriptor.actions.includes('view')) actions.push({ action: 'view', title: 'view', icon: '👁', onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) setModal({ kind: 'view', row }); } });
-    if (descriptor.actions.includes('edit') && may('edit', true)) actions.push({ action: 'edit', title: 'edit', icon: '✎', onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) { setForm({ ...row }); setModal({ kind: 'edit', row }); } } });
+    const actions: { action: string; title: string; icon: React.ReactNode; onRun: (id: string) => void }[] = [];
+    if (descriptor.actions.includes('view')) actions.push({ action: 'view', title: 'view', icon: <Eye size={12} />, onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) setModal({ kind: 'view', row }); } });
+    if (descriptor.actions.includes('edit') && may('edit', true)) actions.push({ action: 'edit', title: 'edit', icon: <Pencil size={12} />, onRun: (id) => { const row = rows.find((r) => String(r.id) === id); if (row) { setForm({ ...row }); setModal({ kind: 'edit', row }); } } });
     for (const action of ['approve', 'assign', 'delete', 'export'] as const) {
-      if (descriptor.actions.includes(action)) actions.push({ action, title: action, icon: action === 'delete' ? '🗑' : action === 'export' ? '⇩' : '✓', onRun: () => toast(t('منطق هذا الإجراء يُعاد على البلاطات في دورة مجموعته — لا شيء يُحاكى هنا', 'logique de cette action reconstruite en tuiles à son tour — rien n’est simulé ici')) });
+      if (descriptor.actions.includes(action)) actions.push({ action, title: action, icon: action === 'delete' ? <Trash2 size={12} /> : action === 'export' ? <ArrowDown size={12} /> : <Check size={12} />, onRun: () => toast(t('منطق هذا الإجراء يُعاد على البلاطات في دورة مجموعته — لا شيء يُحاكى هنا', 'logique de cette action reconstruite en tuiles à son tour — rien n’est simulé ici')) });
     }
     return actions;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -185,7 +186,7 @@ export const ZcV6ResourceScreen: React.FC<{
           actions={null}
         />
         <div className="zc-card" style={{ padding: 16 }}>
-          <ZcEmpty icon="🧩" text={t('هذا السطح مخصص بمنطق خاص (ويزارد/استوديو/محرك) — بياناته وإجراءاته تُعاد ببلاطات v6 في دورة مجموعتها. لا شيء يُحاكى هنا.', 'Surface dédiée à logique propre — reconstruite en tuiles v6 à son tour. Rien n’est simulé ici.')} />
+          <ZcEmpty icon={<LayoutGrid size={18} />} text={t('هذا السطح مخصص بمنطق خاص (ويزارد/استوديو/محرك) — بياناته وإجراءاته تُعاد ببلاطات v6 في دورة مجموعتها. لا شيء يُحاكى هنا.', 'Surface dédiée à logique propre — reconstruite en tuiles v6 à son tour. Rien n’est simulé ici.')} />
         </div>
         <ZcToast message={toastMsg} />
       </div>
@@ -202,9 +203,9 @@ export const ZcV6ResourceScreen: React.FC<{
         actions={
           <>
             {descriptor.actions.includes('create') && may('create', true) ? (
-              <button className="zc-btn p sm" onClick={() => { setForm({}); setModal({ kind: 'create' }); }}>＋ {t('جديد', 'Nouveau')}</button>
+              <button className="zc-btn p sm" onClick={() => { setForm({}); setModal({ kind: 'create' }); }}><Plus size={12} /> {t('جديد', 'Nouveau')}</button>
             ) : null}
-            <button className="zc-btn g sm" onClick={() => void load(page)}>⟳</button>
+            <button className="zc-btn g sm" aria-label="refresh" onClick={() => void load(page)}><RefreshCw size={13} /></button>
           </>
         }
       />
@@ -237,7 +238,7 @@ export const ZcV6ResourceScreen: React.FC<{
       />
       {descriptor.canonicalOf ? (
         <div style={{ marginTop: 8, fontSize: 10, color: 'var(--zc-muted)' }}>
-          ℹ️ {t('سطح تاريخي — السيد الكانوني:', 'Surface historique — canonique :')} <code style={{ direction: 'ltr' }}>{descriptor.canonicalOf}</code>
+          <Info size={11} /> {t('سطح تاريخي — السيد الكانوني:', 'Surface historique — canonique :')} <code style={{ direction: 'ltr' }}>{descriptor.canonicalOf}</code>
         </div>
       ) : null}
 
@@ -245,7 +246,7 @@ export const ZcV6ResourceScreen: React.FC<{
       <ZcModal
         open={Boolean(modal)}
         onClose={() => setModal(null)}
-        title={modal?.kind === 'create' ? `＋ ${descriptor.label}` : modal?.kind === 'edit' ? `✎ ${descriptor.label}` : descriptor.label}
+        title={modal?.kind === 'create' ? `${descriptor.label} — ${t('جديد', 'Nouveau')}` : modal?.kind === 'edit' ? `${descriptor.label} — ${t('تعديل', 'Modification')}` : descriptor.label}
         width={modal?.kind === 'view' ? 'lg' : 'md'}
         body={
           modal?.kind === 'view' ? (

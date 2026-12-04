@@ -11,6 +11,7 @@
  * صفر route/endpoint جديد — نفس endpoints وصلاحيات الكونسول الحية.
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Info, Lock, LogOut, RefreshCw, Search } from '../../components/QatafoIcons';
 import { adminApi } from '../api';
 import type { BackOfficeRenderContext } from '../back-office/BackOfficeSession';
 import { useBackOfficeSession } from '../back-office/BackOfficeSession';
@@ -106,7 +107,7 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navigate: (s: string) => 
           <div style={{ fontSize: 11.5, color: 'var(--zc-muted)', marginTop: 3 }}>{t('كل رقم من الendpoints الحية — لا افتراض.', 'Chaque chiffre depuis les endpoints réels — sans supposition.')}</div>
         </div>
         <div style={{ marginInlineStart: 'auto', display: 'flex', gap: 7 }}>
-          <button className="zc-btn g sm" onClick={() => { setTick((x) => x + 1); }}>⟳</button>
+          <button className="zc-btn g sm" aria-label="refresh" onClick={() => { setTick((x) => x + 1); }}><RefreshCw size={13} /></button>
         </div>
       </div>
 
@@ -295,7 +296,7 @@ export const V6Workspace: React.FC<{
     else v6Body = (
       <div style={{ padding: '0 2px' }}>
         <ZcPageHeader eyebrow={active} title={activeItem?.label ?? active} description={activeItem?.description} source={active} actions={null} />
-        <div className="zc-card" style={{ padding: 16 }}><ZcEmpty icon="🧭" text={t('هذا القسم غير معروف للجلسة — رجعنا لمركز القيادة.', 'Section inconnue de la session — retour au centre de pilotage.')} /></div>
+        <div className="zc-card" style={{ padding: 16 }}><ZcEmpty icon={<Info size={18} />} text={t('هذا القسم غير معروف للجلسة — رجعنا لمركز القيادة.', 'Section inconnue de la session — retour au centre de pilotage.')} /></div>
       </div>
     );
   }
@@ -373,10 +374,10 @@ export const V6Workspace: React.FC<{
                 : t('لا توجد بطاقة موظف مربوطة بهذا الحساب', 'Aucune fiche employée rattachée à ce compte')}
             </div>
             <button className="zc-btn g sm" style={{ width: '100%', marginTop: 10, justifyContent: 'center' }} data-testid="bo-account-security" onClick={() => { setProfileOpen(false); setSecurityOpen(true); }}>
-              🛡 {t('أمان الحساب (2FA)', 'Sécurité du compte (2FA)')}
+              <Lock size={13} /> {t('أمان الحساب (2FA)', 'Sécurité du compte (2FA)')}
             </button>
             <button className="zc-btn sm" style={{ width: '100%', marginTop: 6, justifyContent: 'center', background: 'var(--zc-bad-soft)', color: 'var(--zc-bad)' }} onClick={onLogout}>
-              ⏻ {t('خروج', 'Se déconnecter')}
+              <LogOut size={13} /> {t('خروج', 'Se déconnecter')}
             </button>
           </div>
         </>
@@ -406,7 +407,7 @@ export const V6Workspace: React.FC<{
         <div onMouseDown={(e) => { if (e.target === e.currentTarget) setCmdOpen(false); }} style={{ position: 'fixed', inset: 0, background: 'rgba(18,24,38,.34)', backdropFilter: 'blur(3px)', display: 'grid', placeItems: 'center', zIndex: 95, padding: 20 }}>
           <div dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ width: 'min(640px,94vw)', background: '#fff', borderRadius: 18, boxShadow: '0 30px 80px rgba(18,24,38,.30)', overflow: 'hidden' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderBottom: '1px solid var(--zc-sep)' }}>
-              <span>⌘</span>
+              <Search size={14} />
               <input autoFocus value={cmdQuery} onChange={(e) => setCmdQuery(e.target.value)} placeholder={t('قلّب في الشاشات والأوامر…', 'Rechercher écrans…')} style={{ flex: 1, border: 0, outline: 0, fontSize: 13.5, background: 'none' }} />
               <kbd>Esc</kbd>
             </div>

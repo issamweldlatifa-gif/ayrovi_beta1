@@ -13,6 +13,8 @@
  *  · صفر منطق أعمال — الصلاحيات تقرأ من الأعلى (نفس الحرس الحالي).
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useEffect, useRef, useState } from 'react';
+// اعتماد العرض 10 (04/12): chrome وبلاطات v6 بأيقونات السبرايت الموحد — صفر إيموجي (حارس CI).
+import { ArrowDown, Bell, Check, Eye, LayoutGrid, Loader2, LogOut, Lock, Pencil, Plus, RefreshCw, Search, Trash2, X } from '../../components/QatafoIcons';
 
 /* ── التوكنز (الوحيدة) ── */
 export const ZC_TOKENS = {
@@ -91,11 +93,11 @@ export const ZcShell: React.FC<{
         <div style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>Master Workspace v6</div>
       </div>
       <button className="zc-btn g sm zc-hide-sm" onClick={onCommand} style={{ marginInlineStart: 'auto', minWidth: 200, justifyContent: 'space-between' }}>
-        🔍 <span>{lang === 'ar' ? 'قلّب في الشاشات والأوامر…' : 'Rechercher écrans, actions…'}</span><kbd>Ctrl K</kbd>
+        <Search size={14} /> <span>{lang === 'ar' ? 'قلّب في الشاشات والأوامر…' : 'Rechercher écrans, actions…'}</span><kbd>Ctrl K</kbd>
       </button>
       {(showNotifications || notifications) ? (
         <button onClick={onNotifications} title={lang === 'ar' ? 'الإشعارات' : 'Notifications'} style={{ position: 'relative', fontSize: 16 }}>
-          🔔{notifications ? <span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: 'var(--zc-white)', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span> : null}
+          <Bell size={16} />{notifications ? <span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: 'var(--zc-white)', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span> : null}
         </button>
       ) : null}
       {headerExtra}
@@ -171,7 +173,7 @@ export const ZcSidebar: React.FC<{
             <div style={{ fontWeight: 800, fontSize: 12 }}>{lang === 'ar' ? 'كل الشاشات' : 'Tous les écrans'}</div>
             <div style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>63 · G01–G08 + G-ZS</div>
           </div>
-          <button onClick={onClose} style={{ marginInlineStart: 'auto', color: 'var(--zc-muted)', fontSize: 16 }}>✕</button>
+          <button onClick={onClose} aria-label="close" style={{ marginInlineStart: 'auto', color: 'var(--zc-muted)', display: 'grid', placeItems: 'center' }}><X size={15} /></button>
         </div>
         {groups.map((group) => (
           <div key={group.key} style={{ marginBottom: 6 }}>
@@ -297,7 +299,7 @@ export const ZcTable: React.FC<{
   columns: { key: string; label: string; sortable?: boolean; align?: 'start' | 'end' }[];
   state: ZcCallState;
   rows: ZcRow[];
-  rowActions?: { action: string; title: string; icon: string; onRun: (id: string) => void }[];
+  rowActions?: { action: string; title: string; icon: React.ReactNode; onRun: (id: string) => void }[];
   emptyText: string;
   errorRetry?: () => void;
   retryLabel?: string;
@@ -418,7 +420,7 @@ export const ZcModal: React.FC<{
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderBottom: '1px solid var(--zc-sep)' }}>
         <h3 style={{ fontSize: 14, fontWeight: 800 }}>{title}</h3>
-        <button onClick={onClose} style={{ marginInlineStart: 'auto', color: 'var(--zc-muted)', fontSize: 15 }}>✕</button>
+        <button onClick={onClose} aria-label="close" style={{ marginInlineStart: 'auto', color: 'var(--zc-muted)', display: 'grid', placeItems: 'center' }}><X size={14} /></button>
       </div>
       <div style={{ padding: '16px 18px', overflow: 'auto' }}>{body}</div>
       {footer ? <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', padding: '12px 18px', borderTop: '1px solid var(--zc-sep)' }}>{footer}</div> : null}
@@ -443,7 +445,7 @@ export const ZcNotificationList: React.FC<{ items: { icon: string; text: string;
 export const ZcSkeleton: React.FC<{ h: number; w?: string; style?: React.CSSProperties }> = ({ h, w, style }) => (
   <div className="zc-skel" style={{ height: h, width: w, ...style }} />
 );
-export const ZcEmpty: React.FC<{ icon?: string; text: string }> = ({ icon = '∅', text }) => (
+export const ZcEmpty: React.FC<{ icon?: React.ReactNode; text: string }> = ({ icon = '∅', text }) => (
   <div style={{ padding: 30, textAlign: 'center', color: 'var(--zc-muted)', fontSize: 11.5 }}>
     <div style={{ fontSize: 22, marginBottom: 6, opacity: .6 }}>{icon}</div>
     {text}
@@ -462,7 +464,7 @@ export const ZcError: React.FC<{ http?: number; message: string; onRetry?: () =>
 /* ═══ B14 — Permission State ═══ */
 export const ZcPermissionGate: React.FC<{ permission: string; text?: string }> = ({ permission, text }) => (
   <div style={{ borderRadius: 12, background: 'rgba(18,24,38,.04)', border: '1px dashed rgba(18,24,38,.2)', padding: 16, textAlign: 'center', fontSize: 11.5, color: 'var(--zc-muted)' }}>
-    <div style={{ fontSize: 20, opacity: .5, marginBottom: 6 }}>🔒</div>
+    <div style={{ opacity: .5, marginBottom: 6 }}><Lock size={20} /></div>
     {text ?? 'هذا الإجراء يتطلب'} <b style={{ color: 'var(--zc-ink)' }}>{permission}</b> — صلاحيتك لا تشمله؛ الخيار مخفي لديك والحارس يمنعه في الخلف.
   </div>
 );
