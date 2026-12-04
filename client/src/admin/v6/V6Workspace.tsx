@@ -11,7 +11,7 @@
  * صفر route/endpoint جديد — نفس endpoints وصلاحيات الكونسول الحية.
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Info, Lock, LogOut, RefreshCw, Search } from '../../components/QatafoIcons';
+import { Info, Lock, LogOut, RefreshCw, Search, ShieldCheck } from '../../components/QatafoIcons';
 import { adminApi } from '../api';
 import type { BackOfficeRenderContext } from '../back-office/BackOfficeSession';
 import { useBackOfficeSession } from '../back-office/BackOfficeSession';
@@ -376,6 +376,11 @@ export const V6Workspace: React.FC<{
             <button className="zc-btn g sm" style={{ width: '100%', marginTop: 10, justifyContent: 'center' }} data-testid="bo-account-security" onClick={() => { setProfileOpen(false); setSecurityOpen(true); }}>
               <Lock size={13} /> {t('أمان الحساب (2FA)', 'Sécurité du compte (2FA)')}
             </button>
+            {String(identity.role || '').toUpperCase() === 'SUPER_ADMIN' ? (
+              <button className="zc-btn g sm" style={{ width: '100%', marginTop: 6, justifyContent: 'center', background: 'var(--zc-blue-soft)', color: 'var(--zc-blue)' }} data-testid="bo-superadmin-control" onClick={() => { setProfileOpen(false); ctx.navigate('superadmin'); }}>
+                <ShieldCheck size={13} /> {t('غرفة التحكم — حوكمة المنصة', 'Central Administration')}
+              </button>
+            ) : null}
             <button className="zc-btn sm" style={{ width: '100%', marginTop: 6, justifyContent: 'center', background: 'var(--zc-bad-soft)', color: 'var(--zc-bad)' }} onClick={onLogout}>
               <LogOut size={13} /> {t('خروج', 'Se déconnecter')}
             </button>
