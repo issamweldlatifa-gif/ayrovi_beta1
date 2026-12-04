@@ -390,13 +390,13 @@ describe('Consolidation — une seule implémentation par abstraction', () => {
     const handRolled = files.filter((file) => /<table\b/.test(readFileSync(file, 'utf8')));
     // + `v6/tiles.tsx` : بلاطة الجدول v6 (B07) هي طبقة المحرك الجديدة المعتمدة —
     //   جدولها هو التنفيذ الوحيد في المكتبة؛
-    // + `workspaces-surface-v5.tsx` : دين v5 مجمّد — يُحذف مع دورة إزالة الطبقات القديمة
-    //   (مسجل في designs/admin-redesign/phase3-adoption.md، غير قابل للزيادة).
+    // `workspaces-surface-v5.tsx` تقرّعت رسمياً في P1 (05/12): سطح العمل المضمنة تخدم
+    //   نفس البرنامج الحي (AdminApp → الشل v6) — الدين القديم حُذف في commit التقاعد.
     expect(handRolled.map((file) => file.replace('client/src/', '')).sort()).toEqual([
-      'admin/ArrivalIngestionPage.tsx', 'admin/v6/tiles.tsx', 'admin/workspaces-surface-v5.tsx', 'design/admin/DataTable.tsx',
+      'admin/ArrivalIngestionPage.tsx', 'admin/v6/tiles.tsx', 'design/admin/DataTable.tsx',
     ]);
     const outsideEngine = handRolled.filter((file) => !file.endsWith('design/admin/DataTable.tsx') && !file.endsWith('admin/v6/tiles.tsx') && !file.endsWith('ArrivalIngestionPage.tsx'));
-    expect(outsideEngine).toEqual(['client/src/admin/workspaces-surface-v5.tsx']);
+    expect(outsideEngine).toEqual([]);
     // aucune classe de table admin recopiée dans un écran
     const copied = files.filter((file) => /className="admin-table"/.test(readFileSync(file, 'utf8')) && !file.endsWith('design/admin/DataTable.tsx'));
     expect(copied).toEqual([]);
