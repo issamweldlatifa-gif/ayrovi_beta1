@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-mode="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>75 — Aurore — mockup للاعتماد</title>
+<style>
+:root{--blue:#2a4af0;--blue2:#5a74ff;--blue-h:#1f38c2;--teal:#4b8fa8;--yellow:#f2e83c;--black:#0b0b0d}
+[data-mode="dark"]{--bg:#0a0c12;--ink:#eef1fa;--sub:#b6bfd2;--mute:#8b93a7;--panel:rgba(20,24,34,.72);--line:rgba(255,255,255,.14);--field:rgba(10,13,20,.55);--ok:#2fbf63;--ok-t:rgba(47,191,99,.15);--bad:#f05252;--bad-t:rgba(240,82,82,.12);--warn-ink:#e5c063;--warn-t:rgba(243,201,105,.10)}
+[data-mode="light"]{--bg:#e9eefa;--ink:#121826;--sub:#4a5568;--mute:#7a8398;--panel:rgba(255,255,255,.82);--line:rgba(18,24,38,.12);--field:rgba(255,255,255,.9);--ok:#17a34a;--ok-t:rgba(23,163,74,.12);--bad:#dc2626;--bad-t:rgba(220,38,38,.08);--warn-ink:#8a6200;--warn-t:rgba(180,83,9,.10)}
+*{margin:0;padding:0;box-sizing:border-box}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:8px}
+[data-mode="light"] :focus-visible{outline-color:var(--blue)}
+body{min-height:100dvh;font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:16px;overflow:hidden;position:relative;
+background:var(--bg)}
+/* الشفق — تدرجات كودية بلا صور */
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.85;animation:drift 26s ease-in-out infinite alternate}
+.aurora i{position:absolute;border-radius:50%}
+.aurora i:nth-child(1){width:46vw;height:34vh;left:-6%;top:-8%;background:radial-gradient(closest-side,rgba(42,74,240,.55),transparent)}
+.aurora i:nth-child(2){width:40vw;height:30vh;right:-4%;bottom:-6%;background:radial-gradient(closest-side,rgba(75,143,168,.45),transparent)}
+.aurora i:nth-child(3){width:26vw;height:20vh;right:18%;top:6%;background:radial-gradient(closest-side,rgba(90,116,255,.28),transparent)}
+.aurora i:nth-child(4){width:18vw;height:14vh;left:22%;bottom:12%;background:radial-gradient(closest-side,rgba(242,232,60,.10),transparent)}
+[data-mode="light"] .aurora{opacity:.5}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(75% 60% at 50% 42%,transparent 55%,rgba(0,0,0,.35));border-radius:0}
+[data-mode="light"] .grain{background:none}
+.stage{position:relative;z-index:2;width:min(94vw,420px)}
+.brandline{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px}
+.mono{width:50px;height:50px;border-radius:14px;background:var(--black);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:22px;box-shadow:0 0 0 1px rgba(242,232,60,.4),0 12px 36px rgba(242,232,60,.18)}
+[data-mode="dark"] .mono{background:var(--yellow);color:var(--black);box-shadow:0 0 0 1px rgba(242,232,60,.35),0 12px 36px rgba(242,232,60,.25)}
+.brandline b{font-size:20px;letter-spacing:.02em}
+.brandline span{display:block;font-size:10.5px;color:var(--mute)}
+.card{position:relative;background:var(--panel);border-radius:22px;padding:26px 24px 18px;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+[data-mode="light"] .card{box-shadow:0 30px 80px rgba(40,60,120,.18)}
+.card::before{content:'';position:absolute;inset:0;border-radius:22px;padding:1.5px;background:linear-gradient(135deg,rgba(90,116,255,.55),rgba(255,255,255,.10) 40%,rgba(75,143,168,.35));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card h1{font-size:18px;margin-bottom:5px}
+.lead{font-size:12px;color:var(--mute);line-height:1.85;margin-bottom:16px}
+.avrow{display:flex;align-items:center;justify-content:space-between;background:rgba(42,74,240,.10);border:1px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:14px}
+[data-mode="dark"] .avrow{background:rgba(90,116,255,.12)}
+.avrow .who{display:flex;align-items:center;gap:9px;min-width:0}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5px;flex:none}
+.avrow b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avrow span{font-size:9.5px;color:var(--mute);display:block}
+.chg{font-size:10px;font-weight:800;color:var(--blue2);flex:none}
+[data-mode="light"] .chg{color:var(--blue)}
+.lbl{font-size:11px;font-weight:800;color:var(--sub);margin-bottom:6px;display:block}
+.fwrap{position:relative;margin-bottom:12px}
+.fwrap input{width:100%;padding:13px 42px 13px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fwrap input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(42,74,240,.18)}
+.fwrap.err input{border-color:var(--bad);box-shadow:0 0 0 3px rgba(240,82,82,.14)}
+.eye{position:absolute;top:50%;right:9px;transform:translateY(-50%);padding:7px;color:var(--mute);display:grid;place-items:center}
+.go{width:100%;padding:13px;border-radius:13px;color:#fff;font-weight:800;font-size:12.5px;background:linear-gradient(135deg,var(--blue2),var(--blue) 60%,var(--blue-h));box-shadow:0 14px 32px rgba(42,74,240,.40),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s,filter .2s}
+.go:hover{filter:brightness(1.06)}.go:active{transform:translateY(1px)}.go:disabled{opacity:.6}
+.errline{font-size:10.5px;color:var(--bad);background:var(--bad-t);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-top:12px;display:none;text-align:left}
+.errline.on{display:block}
+.forgot{font-size:10.5px;font-weight:700;color:var(--blue2);text-decoration:none;display:inline-block;margin-top:13px}
+[data-mode="light"] .forgot{color:var(--blue)}
+.otp{display:none}.otp.on{display:block}
+.otp input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);font-size:19px;letter-spacing:.5em;text-align:center;outline:none;font-variant-numeric:tabular-nums}
+.otp input:focus{border-color:var(--blue2)}
+.loginonly.off{display:none}
+.audit{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:var(--mute);background:var(--ok-t);border-radius:11px;padding:8px 11px;margin-top:14px;line-height:1.85}
+.audit svg{flex:none;margin-top:2px}
+.topbar{position:fixed;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.schip{font-size:10px;font-weight:800;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--ok-t);color:var(--ok)}
+.schip.down{background:var(--bad-t);color:var(--bad)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(47,191,99,.16)}
+.tbtn{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-size:10px;font-weight:800;color:var(--ink)}
+.banner{position:fixed;top:52px;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 40px;background:var(--warn-t);color:var(--warn-ink);font-size:11.5px;border-radius:12px;z-index:3}
+.banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;font-size:15px;color:inherit}
+.demo{position:fixed;bottom:12px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:3}
+.demo button{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(6px);color:var(--ink);border-radius:9px;padding:6px 11px;font-size:9.5px;font-weight:800}
+.veil{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;flex-direction:column;gap:8px;z-index:9}
+.veil.on{display:grid}.veil b{font-size:18px;color:var(--yellow)}.veil span{font-size:11px;color:var(--mute)}
+@media(max-width:430px){.card{padding:22px 18px 16px}.brandline b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="aurora"><i></i><i></i><i></i><i></i></div>
+<div class="grain"></div>
+<div class="topbar">
+  <span class="schip" id="schip"><i class="dot"></i><span id="stxt">Tous les systèmes fonctionnent</span></span>
+  <button class="tbtn" onclick="setMode(document.documentElement.dataset.mode==='dark'?'light':'dark')" id="themeBtn">Clair / Sombre</button>
+</div>
+<div class="banner" id="banner" style="display:none"><span>Maintenance programmée aujourd'hui à 22:00 — coupure d'environ 15 minutes.</span><button onclick="document.getElementById('banner').style.display='none'" aria-label="Fermer">×</button></div>
+
+<div class="stage">
+  <div class="brandline"><div class="mono">Z</div><div><b>ZAYROVI</b><span>Plateforme de travail</span></div></div>
+  <div class="card">
+    <div id="sLogin" class="loginonly">
+      <h1>Connexion</h1>
+      <p class="lead">Accédez à votre espace de travail. Chaque tentative est journalisée.</p>
+      <div class="avrow"><div class="who"><div class="av">SA</div><div><b>iscof840@gmail.com</b><span>Compte propriétaire — résolu automatiquement</span></div></div><span class="chg">Modifier</span></div>
+      <label class="lbl" for="email">E-mail (optionnel)</label>
+      <div class="fwrap" style="margin-bottom:10px"><input id="email" type="email" autocomplete="email" placeholder="Laissez vide — votre compte est résolu ici" style="padding-right:14px"></div>
+      <label class="lbl" for="pin">Mot de passe</label>
+      <div class="fwrap" id="pwrap">
+        <input id="pin" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryGo()">
+        <button class="eye" onclick="toggleEye()" aria-label="Afficher le mot de passe"><svg id="eyeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+      </div>
+      <button class="go" id="gobtn" onclick="tryGo()">Se connecter</button>
+      <div class="errline" id="errline"></div>
+      <div style="text-align:center"><a class="forgot" href="#">Mot de passe oublié ? Récupération via le shell</a></div>
+    </div>
+    <div class="otp" id="sVerify">
+      <h1>Vérification en deux étapes</h1>
+      <p class="lead">Tapez le code à 6 chiffres de votre application d'authentification (TOTP).</p>
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code">
+      <p style="font-size:9.5px;color:var(--mute);text-align:center;margin:8px 0 12px">Le code se renouvelle toutes les 30 secondes.</p>
+      <button class="go" onclick="success()">Confirmer</button>
+      <button class="tbtn" style="width:100%;margin-top:9px;padding:11px" onclick="showLogin()">Retour</button>
+    </div>
+    <div class="audit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/></svg><span>Connexion protégée : limitation des tentatives, second facteur obligatoire pour les comptes d'administration, journal d'activité complet.</span></div>
+  </div>
+</div>
+
+<div class="demo">
+  <button onclick="err('Mot de passe incorrect — tentative 1 sur 5')">Erreur</button>
+  <button onclick="err('Serveur injoignable — réessayez')">Coupure</button>
+  <button onclick="showVerify()">Écran 2FA</button>
+  <button onclick="success()">Succès</button>
+  <button onclick="var b=document.getElementById('banner');b.style.display=b.style.display==='none'?'flex':'none'">Maintenance</button>
+  <button onclick="toggleServer()">État systèmes</button>
+</div>
+<div class="veil" id="veil"><b>Bienvenue</b><span>Aperçu mockup — la vraie connexion ouvre le shell ratifié</span></div>
+
+<script>
+var up=true;
+function g(i){return document.getElementById(i)}
+function setMode(m){document.documentElement.dataset.mode=m}
+function toggleEye(){var p=g('pin');var s=p.type==='password';p.type=s?'text':'password';g('eyeIco').style.opacity=s?'.45':'1'}
+function showVerify(){g('sLogin').classList.add('off');g('sVerify').classList.add('on');g('otp').focus()}
+function showLogin(){g('sVerify').classList.remove('on');g('sLogin').classList.remove('off')}
+function err(m){g('pwrap').classList.add('err');var e=g('errline');e.textContent=m;e.classList.add('on')}
+function clearErr(){g('pwrap').classList.remove('err');g('errline').classList.remove('on')}
+function tryGo(){clearErr();var p=g('pin');if(!p.value){err("Tapez d'abord le mot de passe");return}var b=g('gobtn');b.disabled=true;setTimeout(function(){b.disabled=false;showVerify()},500)}
+function success(){clearErr();showLogin();g('veil').classList.add('on');setTimeout(function(){g('veil').classList.remove('on')},1700)}
+function toggleServer(){up=!up;var s=g('schip');s.classList.toggle('down',!up);g('stxt').textContent=up?'Tous les systèmes fonctionnent':'Systèmes indisponibles'}
+document.addEventListener('input',clearErr);
+</script>
+</body></html>
