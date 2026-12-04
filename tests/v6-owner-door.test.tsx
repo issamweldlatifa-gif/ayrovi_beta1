@@ -22,8 +22,8 @@ describe('v6 — الباب الواحد (نموذج 74)', () => {
   });
 
   it('مسارا الدخول الحيان باقيان: بلا بريد = حل تلقائي · ببريد = الحساب المحدد', () => {
-    // كلمة السر + بريد اختياري — يمرر البريد للسيرفر (المالك يدخل ببريده، الموظف يُحل تلقائياً)
-    expect(lock).toContain('await loginWorkspaces(value, undefined, email)');
+    // الحقل الواحد « E-mail ou ID » — يمرر لقرار الحل نفسه في السيرفر (فارغ = حل تلقائي، معبأ = الحساب المحدد)
+    expect(lock).toContain('await loginWorkspaces(value, undefined, identifier)');
     // خطوة العامل الثاني (TOTP) باقية كما هي
     expect(lock).toContain('await loginWorkspaces(pendingSecret.current, value)');
     expect(lock).toMatch(/TOTP_REQUIRED|TOTP_INVALID/);

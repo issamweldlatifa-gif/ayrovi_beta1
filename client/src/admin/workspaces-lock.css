@@ -1,168 +1,95 @@
-/* ═══════════ /admin — ÉCRAN DE SESSION « Aurore » (mockup 75 ratifié 05/12) ═══════════
-   L'atmosphère est dessinée EN CODE : aurore de gradients lents (blobs flous UNE
-   seule fois), vignette, carte de verre à bordure lumineuse, monogramme Z glow.
-   AUCUNE photo chargée. Monde du travail unilingue français. Sombre d'abord,
-   clair au choix (persistant). Police : var(--font-primary) uniquement (contrat
-   d'identité ZAYROVI). Préfixe wl-* pour ne jamais croiser mc-*. */
+/* ═══════════ /admin — ÉCRAN DE CONNEXION FINAL (décision propriétaire 05/12) ═══════════
+   UNE carte propre et simple, RIEN de plus — comme la capture « User Login »
+   fournie par le propriétaire. Mise en page 100% FLUX : aucun position:absolute
+   dans cette feuille — le clavier mobile ne peut rien recouvrir, le formulaire
+   défile. Le fond est le dégradé de l'écran LUI-MÊME (aucune couche, aucune
+   image). Droite/gauche = propriétés logiques (bureau + téléphone).
+   Police : var(--font-primary) uniquement (contrat d'identité ZAYROVI). */
 
 .wl-screen {
   --wl-bg: #0a0c12;
-  --wl-ink: #eef1fa;
-  --wl-sub: #b6bfd2;
-  --wl-mute: #8b93a7;
-  --wl-panel: rgba(20, 24, 34, .72);
-  --wl-field: rgba(10, 13, 20, .55);
-  --wl-line: rgba(255, 255, 255, .14);
+  --wl-ink: #f2f4fb;
+  --wl-sub: #c3cadd;
+  --wl-mute: #9aa2b5;
+  --wl-panel: rgba(17, 21, 30, .93);
+  --wl-line: rgba(255, 255, 255, .13);
+  --wl-field: rgba(255, 255, 255, .07);
+  --wl-fieldline: rgba(255, 255, 255, .17);
   --wl-blue: #2a4af0;
   --wl-blue2: #5a74ff;
   --wl-blue-h: #1f38c2;
   --wl-yellow: #f2e83c;
   --wl-black: #0b0b0d;
-  --wl-ok: #2fbf63;
-  --wl-bad: #f05252;
+  --wl-bad: #ff6b6b;
+  --wl-bad-t: rgba(240, 82, 82, .14);
 
-  position: relative;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--wl-bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-primary);
   color: var(--wl-ink);
   -webkit-font-smoothing: antialiased;
-}
-.wl-screen[data-theme='light'] {
-  --wl-bg: #e9eefa;
-  --wl-ink: #121826;
-  --wl-sub: #4a5568;
-  --wl-mute: #7a8398;
-  --wl-panel: rgba(255, 255, 255, .82);
-  --wl-field: rgba(255, 255, 255, .9);
-  --wl-line: rgba(18, 24, 38, .12);
-  --wl-blue: #2a4af0;
-  --wl-blue2: #2a4af0;
-  --wl-blue-h: #1f38c2;
+  background:
+    radial-gradient(90vmax 60vmax at -10% -12%, rgba(42, 74, 240, .42), transparent 62%),
+    radial-gradient(80vmax 55vmax at 108% 112%, rgba(75, 143, 168, .34), transparent 60%),
+    radial-gradient(55vmax 40vmax at 96% -4%, rgba(90, 116, 255, .24), transparent 58%),
+    var(--wl-bg);
 }
 
-/* ───── Aurore — quatre blobs flous UNE fois, dérive lente, respecte reduced-motion ───── */
-.wl-aurora {
-  position: absolute; inset: -22%; z-index: 0; pointer-events: none;
-  filter: blur(70px); opacity: .85;
-  animation: wl-drift 26s ease-in-out infinite alternate;
-}
-.wl-aurora i { position: absolute; border-radius: 50%; }
-.wl-aurora i:nth-child(1) { width: 90vmax; height: 60vmax; left: -25%; top: -15%; background: radial-gradient(closest-side, rgba(42, 74, 240, .55), transparent); }
-.wl-aurora i:nth-child(2) { width: 80vmax; height: 55vmax; right: -30%; bottom: -20%; background: radial-gradient(closest-side, rgba(75, 143, 168, .45), transparent); }
-.wl-aurora i:nth-child(3) { width: 55vmax; height: 40vmax; right: -5%; top: 0%; background: radial-gradient(closest-side, rgba(90, 116, 255, .30), transparent); }
-.wl-aurora i:nth-child(4) { width: 40vmax; height: 30vmax; left: 0%; bottom: 5%; background: radial-gradient(closest-side, rgba(242, 232, 60, .12), transparent); }
-.wl-screen[data-theme='light'] .wl-aurora { opacity: .5; }
-@keyframes wl-drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(2.5%, -2%, 0) scale(1.06); }
-}
-.wl-vignette {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(75% 60% at 50% 42%, transparent 55%, rgba(0, 0, 0, .35));
-}
-.wl-screen[data-theme='light'] .wl-vignette { background: none; }
-
-/* ───── Barre du haut — puce systèmes RÉELLE + batterie/réseau RÉELS + thème ───── */
-.wl-topbar {
-  position: absolute; top: 14px; left: 16px; right: 16px; z-index: 3;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-}
-.wl-topbar-right { display: flex; align-items: center; gap: 12px; }
-.wl-chip {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 11.5px; font-weight: 800;
-  padding: 6px 13px; border-radius: 999px;
-  background: rgba(47, 191, 99, .15); color: var(--wl-ok);
-}
-.wl-chip--down { background: rgba(240, 82, 82, .14); color: var(--wl-bad); }
-.wl-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(47, 191, 99, .16); }
-.wl-chip--down .wl-dot { box-shadow: 0 0 0 3px rgba(240, 82, 82, .14); }
-.wl-topbar svg { display: block; fill: none; stroke: currentColor; }
-.wl-offline { opacity: .35; }
-.wl-theme-btn {
-  border: 1px solid var(--wl-line); background: var(--wl-panel);
-  border-radius: 999px; padding: 6px 13px;
-  font-size: 11px; font-weight: 800; color: var(--wl-ink);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-
-/* ───── Horloge réelle — compacte, l'accent va à la carte ───── */
-.wl-clock { position: relative; z-index: 2; text-align: center; margin-top: 64px; }
-.wl-date { font-size: 13px; font-weight: 700; color: var(--wl-sub); letter-spacing: .02em; }
-.wl-time { font-size: 44px; font-weight: 200; letter-spacing: .01em; line-height: 1.15; font-variant-numeric: tabular-nums; }
-
-/* ───── Scène centrale ───── */
+/* ───── Scène — tout en flux : centre vertical sur bureau, défilement sur téléphone ───── */
 .wl-login {
-  position: relative; z-index: 2;
-  width: min(94vw, 430px); margin: 14px auto 0;
-  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
 }
-.wl-brandline { display: flex; align-items: center; gap: 12px; }
-.wl-mono {
-  width: 50px; height: 50px; border-radius: 14px;
+
+/* ───── La carte — propre, simple, lisible ───── */
+.wl-card {
+  width: min(100%, 400px);
+  background: var(--wl-panel);
+  border: 1px solid var(--wl-line);
+  border-radius: 16px;
+  padding: 30px 26px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.wl-card--center { text-align: center; }
+.wl-mark {
+  width: 44px; height: 44px; border-radius: 50%;
   background: var(--wl-black); color: var(--wl-yellow);
   display: grid; place-items: center;
-  font-weight: 800; font-size: 23px;
-  box-shadow: 0 0 0 1px rgba(242, 232, 60, .4), 0 12px 36px rgba(242, 232, 60, .18);
+  font-weight: 800; font-size: 18px;
+  margin: 0 auto 14px;
 }
-.wl-screen[data-theme='dark'] .wl-mono {
-  background: var(--wl-yellow); color: var(--wl-black);
-  box-shadow: 0 0 0 1px rgba(242, 232, 60, .35), 0 12px 36px rgba(242, 232, 60, .25);
-}
-.wl-brandtext b { display: block; font-size: 20px; letter-spacing: .02em; }
-.wl-brandtext span { display: block; font-size: 11px; color: var(--wl-mute); }
+.wl-card h1 { font-size: 21px; font-weight: 800; margin: 0 0 20px; text-align: center; }
 
-/* ───── Carte de verre à bordure lumineuse ───── */
-.wl-card {
-  position: relative; width: 100%;
-  background: var(--wl-panel);
-  border-radius: 22px; padding: 24px 22px 16px;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
-}
-.wl-screen[data-theme='light'] .wl-card { box-shadow: 0 30px 80px rgba(40, 60, 120, .18); }
-.wl-card::before {
-  content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px;
-  background: linear-gradient(135deg, rgba(90, 116, 255, .55), rgba(255, 255, 255, .10) 40%, rgba(75, 143, 168, .35));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  pointer-events: none;
-}
-.wl-card h1 { font-size: 18px; margin: 0 0 5px; }
-.wl-lead { font-size: 12px; color: var(--wl-mute); line-height: 1.85; margin: 0 0 16px; }
-
-/* ───── Saisie — email optionnel + secret/OTP sur la même ligne de contrat ───── */
+/* ───── Le formulaire — deux champs, un bouton, RIEN de plus ───── */
 .wl-form { display: flex; flex-direction: column; }
-.wl-field { position: relative; margin-bottom: 12px; }
-.wl-email-field { margin-bottom: 10px; }
-.wl-field input {
-  width: 100%; padding: 13px 46px 13px 14px;
-  border: 1.5px solid var(--wl-line); border-radius: 13px;
+.wl-lbl { font-size: 12px; font-weight: 800; color: var(--wl-sub); margin: 0 2px 7px; }
+.wl-form input {
+  width: 100%; height: 50px; padding: 0 14px;
+  border: 1.5px solid var(--wl-fieldline); border-radius: 12px;
   background: var(--wl-field); color: var(--wl-ink);
-  font-size: 13.5px; font-family: inherit; outline: none;
+  font-size: 16px; font-family: inherit; outline: none;
   transition: border-color .2s, box-shadow .2s;
 }
-.wl-email-field input { padding-right: 14px; }
-.wl-field input:focus { border-color: var(--wl-blue2); box-shadow: 0 0 0 3px rgba(42, 74, 240, .18); }
-.wl-field input:disabled { opacity: .6; }
-.wl-eye {
-  position: absolute; top: 50%; right: 46px; transform: translateY(-50%);
-  padding: 7px; color: var(--wl-mute); display: grid; place-items: center;
-}
+.wl-form input:focus { border-color: var(--wl-blue); box-shadow: 0 0 0 3px rgba(42, 74, 240, .18); }
+.wl-form input:disabled { opacity: .6; }
+.wl-field { margin-bottom: 20px; }
+.wl-lbl + input { margin-bottom: 20px; }
 .wl-go {
-  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
-  width: 36px; height: 36px; border-radius: 10px;
-  display: grid; place-items: center; color: #fff;
+  height: 48px; border-radius: 12px; border: 0; cursor: pointer;
+  color: #fff; font-weight: 800; font-size: 14px; font-family: inherit;
   background: linear-gradient(135deg, var(--wl-blue2), var(--wl-blue) 60%, var(--wl-blue-h));
-  box-shadow: 0 10px 24px rgba(42, 74, 240, .40), inset 0 1px 0 rgba(255, 255, 255, .22);
+  box-shadow: 0 12px 28px rgba(42, 74, 240, .38);
   transition: filter .2s;
 }
-.wl-go:hover { filter: brightness(1.08); }
+.wl-go:hover { filter: brightness(1.07); }
+.wl-go:active { transform: translateY(1px); }
 .wl-go:disabled { opacity: .6; }
 
-/* ───── Retour d'état — secousse conservée, message honnête ───── */
+/* ───── Retour d'état — secousse + message honnête, rien de décoratif ───── */
 .wl-shake { animation: wl-shake .45s cubic-bezier(.36, .07, .19, .97); }
 @keyframes wl-shake {
   10%, 90% { transform: translateX(-1px); }
@@ -170,51 +97,43 @@
   30%, 50%, 70% { transform: translateX(-4px); }
   40%, 60% { transform: translateX(4px); }
 }
-.wl-hint { font-size: 11px; color: var(--wl-mute); line-height: 1.8; margin: 10px 2px 0; }
+.wl-hint { font-size: 11.5px; color: var(--wl-mute); line-height: 1.8; margin: 14px 2px 0; }
 .wl-hint-error { color: var(--wl-bad); }
-.wl-build { font-size: 9.5px; color: var(--wl-mute); text-align: center; margin: 12px 0 0; opacity: .8; }
+.wl-build { font-size: 9.5px; color: var(--wl-mute); text-align: center; margin: 16px 0 0; opacity: .8; }
 
-/* ───── Bienvenue (état réel /api/ready) ───── */
-.wl-card--session { text-align: center; padding-bottom: 22px; }
-.wl-state { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--wl-sub); margin-top: 6px; }
-.wl-state-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wl-ok); box-shadow: 0 0 0 3px rgba(47, 191, 99, .16); }
-.wl-state-dot--down { background: var(--wl-bad); box-shadow: 0 0 0 3px rgba(240, 82, 82, .14); }
-
-/* ───── Alimentation RÉELLE — en bas, discrète ───── */
+/* ───── Alimentation — en flux au bas de l'écran, discrète ───── */
 .wl-power {
-  position: absolute; bottom: 16px; left: 0; right: 0; z-index: 3;
   display: flex; justify-content: center; gap: 18px;
+  padding: 14px 16px 22px;
 }
 .wl-power button {
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11.5px; font-weight: 700; color: var(--wl-sub);
-  background: none; border: 0; cursor: pointer;
+  font-size: 11.5px; font-weight: 700; color: var(--wl-mute);
+  background: none; border: 0; cursor: pointer; font-family: inherit;
 }
 .wl-power .circ {
-  width: 34px; height: 34px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, .10); border: 1px solid var(--wl-line);
+  background: rgba(255, 255, 255, .08); border: 1px solid var(--wl-line);
 }
 .wl-power svg { display: block; fill: none; }
-.wl-off { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; background: #000; }
+.wl-off {
+  flex: 1; display: grid; place-items: center; background: #000;
+}
 .wl-power-on {
-  width: 64px; height: 64px; border-radius: 50%;
+  width: 60px; height: 60px; border-radius: 50%;
   display: grid; place-items: center;
   background: rgba(255, 255, 255, .08); border: 1px solid var(--wl-line);
   color: #fff; cursor: pointer;
 }
 .wl-power-on svg { display: block; fill: none; }
 
-/* ───── Téléphone — l'écran est le même, respirant ───── */
+/* ───── Téléphone — la même carte, plus près des bords ───── */
 @media (max-width: 700px) {
-  .wl-topbar { flex-wrap: wrap; }
-  .wl-clock { margin-top: 76px; }
-  .wl-time { font-size: 36px; }
-  .wl-login { margin-top: 10px; }
-  .wl-card { padding: 20px 16px 14px; }
-  .wl-power { gap: 10px; }
+  .wl-login { padding: 22px 14px; align-items: flex-start; padding-top: 9vh; }
+  .wl-card { padding: 26px 20px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wl-aurora { animation: none; }
   .wl-shake { animation: none; }
+  .wl-go { transition: none; }
 }
