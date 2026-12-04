@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0 — الشل الذكي وأنت Super Admin · mockup للاعتماد</title>
+<style>
+:root{--zc-blue:#2a4af0;--zc-blue-strong:#1f38c2;--zc-teal:#4b8fa8;--zc-black:#0b0b0d;--zc-yellow:#f2e83c;--zc-yellow-ink:#4a4400;
+--bg:#dfe6f4;--bg-ink:#121826;--surface:#fff;--raised:rgba(255,255,255,.72);--glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.85);
+--line:rgba(255,255,255,.8);--line-ink:rgba(18,24,38,.09);--muted:#7a8398;--faint:#a3abbd;--blue-soft:rgba(42,74,240,.10);--well:rgba(18,24,38,.045);
+--ok:#17a34a;--ok-soft:rgba(23,163,74,.12);--ok-ink:#0e7c3c;--warn:#b45309;--warn-soft:rgba(180,83,9,.11);--bad:#dc2626;--bad-soft:rgba(220,38,38,.10);
+--grad:linear-gradient(135deg,#2a4af0,#1f38c2);--ease:cubic-bezier(.4,0,.2,1);--ease-in:cubic-bezier(0,0,.2,1);--fast:125ms;--medium:200ms;--slow:300ms;
+--r-ctl:11px;--r-card:16px;--sh-2:0 8px 24px rgba(60,80,140,.10);--sh-3:0 24px 64px rgba(40,60,120,.16)}
+[data-theme="dark"]{--bg:#0d0f15;--bg-ink:#e8ebf4;--surface:#14171f;--raised:rgba(26,30,40,.75);--glass:rgba(20,23,31,.66);--glass-strong:rgba(20,23,31,.88);
+--line:rgba(255,255,255,.08);--line-ink:rgba(255,255,255,.09);--muted:#8b93a7;--faint:#5d6577;--zc-blue:#5a74ff;--blue-soft:rgba(90,116,255,.16);--well:rgba(255,255,255,.05);
+--ok:#2fbf63;--ok-soft:rgba(47,191,99,.14);--ok-ink:#6fda93;--warn:#e8930c;--warn-soft:rgba(232,147,12,.14);--bad:#f05252;--bad-soft:rgba(240,82,82,.13);
+--grad:linear-gradient(135deg,#5a74ff,#2a4af0);--sh-2:0 8px 24px rgba(0,0,0,.45);--sh-3:0 24px 64px rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--bg-ink);font-family:'Zayrovi Extracted Sans','Noto Sans Arabic',sans-serif;font-weight:500;direction:rtl;line-height:1.85;padding:24px 16px 80px;transition:background var(--slow) var(--ease),color var(--slow) var(--ease)}
+.wrap{max-width:1200px;margin:0 auto}
+.note{font-size:10.5px;color:var(--muted);background:var(--well);border:1px dashed var(--line-ink);border-radius:10px;padding:9px 13px;line-height:1.9;margin-bottom:14px}
+.kbd{font-size:9px;border:1px solid var(--line-ink);border-radius:6px;padding:1px 7px;background:var(--surface);color:var(--muted);direction:ltr;unicode-bidi:embed;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border-radius:999px;padding:2px 9px}
+.chip.ok{background:var(--ok-soft);color:var(--ok-ink)}.chip.pr{background:var(--blue-soft);color:var(--zc-blue)}
+.chip.wa{background:var(--warn-soft);color:var(--warn)}.chip.bd{background:var(--bad-soft);color:var(--bad)}.chip.nt{background:var(--well);color:var(--muted)}
+.money{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;font-weight:700}
+/* الإطار */
+.frame{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-3);background:var(--glass);display:grid;grid-template-columns:250px 1fr;min-height:600px}
+.side{background:var(--glass-strong);border-inline-end:1px solid var(--line-ink);padding:12px;overflow:hidden}
+.mono{width:36px;height:36px;border-radius:12px;background:var(--zc-black);color:var(--zc-yellow);display:grid;place-items:center;font-weight:800;font-size:17px}
+[data-theme="dark"] .mono{background:var(--zc-yellow);color:var(--zc-black)}
+.sbrand{display:flex;align-items:center;gap:9px;padding:4px 6px 14px}
+.sbrand b{font-size:13px;display:block;line-height:1.3}
+.sbrand span{font-size:9px;color:var(--muted);display:block}
+.ghead{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--faint);margin:12px 6px 5px}
+.sitem{display:flex;align-items:center;gap:9px;height:37px;padding:0 11px;border-radius:var(--r-ctl);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.sitem:hover{background:var(--well);color:var(--bg-ink)}
+.sitem.on{background:var(--blue-soft);color:var(--zc-blue)}
+.sitem.on::before{content:'';position:absolute;inset-inline-start:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--zc-blue)}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:11px;padding:10px 16px;border-bottom:1px solid var(--line-ink);background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.4)}
+.spill{display:flex;align-items:center;gap:9px;border:1px solid var(--line-ink);background:var(--raised);border-radius:var(--r-ctl);padding:7px 13px;font-size:11.5px;font-weight:700;color:var(--muted);min-width:190px;justify-content:space-between}
+.hbtn{width:34px;height:34px;border-radius:var(--r-ctl);display:grid;place-items:center;border:1px solid var(--line-ink);background:var(--raised);color:var(--bg-ink);cursor:pointer;position:relative;transition:color var(--fast),border-color var(--fast)}
+.hbtn:hover{color:var(--zc-blue);border-color:var(--zc-blue)}
+.hbtn .bdg{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--bad);color:#fff;font-size:8px;font-weight:800;border-radius:999px;padding:1px 5px}
+.hspace{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+.themesw{display:flex;gap:2px;background:var(--well);border:1px solid var(--line-ink);border-radius:999px;padding:3px}
+.themesw button{border:none;background:transparent;font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.themesw button.on{background:var(--surface);color:var(--zc-blue);box-shadow:var(--sh-2)}
+.acct{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 4px;border:1px solid var(--line-ink);background:var(--raised);border-radius:999px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5px}
+.acct b{font-size:11px;display:block;line-height:1.25}
+.acct span{font-size:8.5px;color:var(--muted);display:block;line-height:1.2}
+.envp{font-size:9px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--warn-soft);color:var(--warn)}
+.board{padding:16px 18px;display:grid;gap:14px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.panel{background:var(--surface);border:1px solid var(--line-ink);border-radius:var(--r-card);padding:15px 16px;transition:opacity var(--medium) var(--ease-in),transform var(--medium) var(--ease-in)}
+.sec{display:none}.sec.on{display:block;animation:secIn var(--medium) var(--ease-in)}
+@keyframes secIn{from{opacity:0;transform:translateY(6px)}}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line-ink)}
+td{padding:0 10px;height:42px;border-bottom:1px solid var(--line-ink)}
+tr:last-child td{border:0}
+tbody tr{transition:background var(--fast)}
+tbody tr:hover{background:var(--well)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:var(--r-ctl);font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;border:1px solid var(--line-ink);background:var(--raised);color:var(--bg-ink);transition:all var(--fast) var(--ease)}
+.btn:hover{border-color:var(--zc-blue);color:var(--zc-blue)}
+.btn.p{background:var(--grad);color:#fff;border-color:transparent}
+.btn.d{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.tl{display:grid}
+.tlrow{display:flex;gap:11px;padding-bottom:13px;position:relative}
+.tlrow::before{content:'';position:absolute;inset-inline-start:5px;top:16px;bottom:0;width:2px;background:var(--line-ink)}
+.tlrow:last-child::before{display:none}
+.tlrow .td{width:12px;height:12px;border-radius:50%;background:var(--zc-blue);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line-ink);flex-shrink:0;margin-top:3px;z-index:1}
+.tlrow b{font-size:11px;display:block}
+.tlrow span{font-size:9.5px;color:var(--muted)}
+.syscard{display:flex;align-items:center;gap:11px;background:var(--well);border:1px solid var(--line-ink);border-radius:12px;padding:11px 13px}
+.syscard b{font-size:12px;display:block}
+.syscard span{font-size:9.5px;color:var(--muted)}
+footer{font-size:10px;color:var(--muted);text-align:center;margin-top:18px;line-height:2}
+</style></head><body><div class="wrap">
+
+<div class="note"><b>P0 — pilot «البناية الواحدة الذكية» · mockup للاعتماد، لا كود تطبيق.</b>
+أنت (iscof840@gmail.com · super_admin) داخل شل الأدمن نفسه — الأقسام ظاهرة لك <b>لأن صلاحيتك رسمتها</b> (هذا هو الذكاء).
+أقسام انعكاس أمين للملفات الحية: AccountsSection · SessionsSection · SecuritySection · ActivitySection · EcosystemSections · IdentityGovSections — بنفس بياناتها الشكلية (بيانات العرض وهمية معلنة، والAPI الحي لا يُمس).
+ملاحظة صدق: القسم القديم واجهته فرنسية — هنا بالعربية ضمن ثنائية الشل (AR/FR) مثل باقي البرنامج.
+جرّب: التنقل بين الأقسام · مبدّل فاتح/داكن · التحويم على الجداول.</div>
+
+<div class="frame">
+  <div class="side">
+    <div class="sbrand"><div class="mono">Z</div><div><b>ZAYROVI Console</b><span>الشل الذكي · v7-pilot</span></div></div>
+    <div class="ghead">المنصة — يظهر لك لأنك super admin</div><div class="sitem on" data-sec="accounts" onclick="go('accounts')">الحسابات والأدوار</div><div class="sitem" data-sec="sessions" onclick="go('sessions')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1 6M3 4v7h7M12 7v5l4 3"/></svg>الجلسات الحية</div><div class="sitem" data-sec="security" onclick="go('security')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Zm-4 9 3 3 5-6"/></svg>الأمن والاختبار الذاتي</div><div class="ghead">الرقابة والحوكمة</div><div class="sitem" data-sec="audit" onclick="go('audit')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 11h8M8 16h5"/><rect x="8" y="3" width="8" height="4"/></svg>سجل التدقيق</div><div class="sitem" data-sec="ecosystem" onclick="go('ecosystem')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>الأنظمة المستقلة</div><div class="sitem" data-sec="gov" onclick="go('gov')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>هيكلة الهوية والحوكمة</div>
+    <div class="ghead">حسابك</div>
+    <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> أمان الحساب (2FA)</div>
+    <div class="sitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M10 3H3v18h7M8 12h13M16 7l5 5-5 5"/></svg> خروج</div>
+  </div>
+  <div class="main">
+    <div class="top">
+      <span class="crumb" style="font-size:11px;color:var(--muted)">المنصة › <b style="color:var(--bg-ink)">الحسابات والأدوار</b></span>
+      <div class="hspace">
+        <span class="envp">بيئة تجريبية</span>
+        <div class="themesw"><button class="on" onclick="setTheme('light',this)">فاتح</button><button onclick="setTheme('dark',this)">داكن</button></div>
+        <button class="hbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4ZM10 21h4M12 3V2"/></svg><span class="bdg">2</span></button>
+        <div class="acct"><div class="av">IS</div><div><b>iscof840</b><span>super_admin</span></div><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></div>
+      </div>
+    </div>
+    <div class="board">
+
+      <div class="sec on" data-name="accounts">
+        <div class="ph"><h2>الحسابات والأدوار</h2><span class="chip nt">4 حسابات</span><button class="btn p" style="margin-inline-start:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> حساب جديد</button></div>
+        <div class="panel" style="margin-top:10px"><table>
+          <thead><tr><th>البريد</th><th>الدور</th><th>الحالة</th><th>2FA</th><th></th></tr></thead>
+          <tbody><tr><td class="money">admin@zayrovi.com</td><td><span class="chip nt">admin</span></td><td><span class="chip ok">نشط</span></td><td>2FA ✓</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px"> إدارة</button></td></tr><tr><td class="money">workspace@zayrovi.com</td><td><span class="chip nt">workspace</span></td><td><span class="chip ok">نشط</span></td><td>—</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px"> إدارة</button></td></tr><tr><td class="money">iscof840@gmail.com</td><td><span class="chip pr">super_admin</span></td><td><span class="chip ok">نشط</span></td><td>2FA ✓</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px"> إدارة</button></td></tr><tr><td class="money">z.sourcing@zayrovi.com</td><td><span class="chip nt">workspace</span></td><td><span class="chip bd">موقوف</span></td><td>—</td><td style="text-align:end"><button class="btn" style="height:26px;font-size:9.5px"> إدارة</button></td></tr></tbody></table></div>
+      </div>
+
+      <div class="sec" data-name="sessions">
+        <div class="ph"><h2>الجلسات الحية</h2><span class="chip ok">3 جارية</span><button class="btn" style="margin-inline-start:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 4M20 3v7h-7"/></svg> تحديث</button></div>
+        <div class="panel" style="margin-top:10px"><table>
+          <thead><tr><th>الحساب</th><th>الجهاز</th><th>الموقع</th><th>النشاط</th><th>الحالة</th><th></th></tr></thead>
+          <tbody><tr><td class="money">iscof840@gmail.com</td><td>Windows · Chrome</td><td>تونس</td><td>الآن</td><td><span class="chip ok">جارية</span></td><td style="text-align:end"><button class="btn d" style="height:26px;font-size:9.5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg> إبطال</button></td></tr><tr><td class="money">admin@zayrovi.com</td><td>Android · APK</td><td>تونس</td><td>قبل 12د</td><td><span class="chip ok">جارية</span></td><td style="text-align:end"><button class="btn d" style="height:26px;font-size:9.5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg> إبطال</button></td></tr><tr><td class="money">workspace@zayrovi.com</td><td>Android · APK</td><td>صفاقس</td><td>قبل 3س</td><td><span class="chip ok">جارية</span></td><td style="text-align:end"><button class="btn d" style="height:26px;font-size:9.5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg> إبطال</button></td></tr></tbody></table></div>
+        <div class="note" style="margin-top:10px">الإبطال الحي يستدعي <span class="kbd">DELETE /auth/sessions/:id</span> كما هو — لا شيء يتغير في الخلفية.</div>
+      </div>
+
+      <div class="sec" data-name="security">
+        <div class="ph"><h2>الأمن والاختبار الذاتي</h2><span class="chip ok">كل الفحوص خضرا</span></div>
+        <div class="panel" style="margin-top:10px"><table>
+          <thead><tr><th>الفحص</th><th>النتيجة</th><th>آخر تشغيل</th></tr></thead>
+          <tbody>
+            <tr><td>2FA إجباري للأدوار الحساسة</td><td><span class="chip ok">ناجح</span></td><td>قبل 6د</td></tr>
+            <tr><td>CSRF على adminApi وconsoleApi</td><td><span class="chip ok">ناجح</span></td><td>قبل 6د</td></tr>
+            <tr><td>عزل مسارات /api/superadmin</td><td><span class="chip ok">ناجح</span></td><td>قبل 6د</td></tr>
+            <tr><td>فحص جلسات منتهية معلقة</td><td><span class="chip wa">2 معلقة</span></td><td>قبل 6د</td></tr>
+          </tbody></table></div>
+      </div>
+
+      <div class="sec" data-name="audit">
+        <div class="ph"><h2>سجل التدقيق</h2><span class="chip pr">فلتر الوحدة</span><select style="margin-inline-start:auto;font-family:inherit;font-size:10.5px;border:1px solid var(--line-ink);border-radius:9px;padding:6px 10px;background:var(--raised);color:var(--bg-ink)"><option>كل الوحدات</option><option>accounts</option><option>orders</option><option>sessions</option><option>payments</option></select></div>
+        <div class="panel" style="margin-top:10px"><div class="tl"><div class="tlrow"><span class="td"></span><div><b>إنشاء حساب — z.sourcing@zayrovi.com</b><span>accounts · بواسطة iscof840 · قبل 4د</span></div></div><div class="tlrow"><span class="td"></span><div><b>تحديث حالة — #4821 → مسددة</b><span>orders · بواسطة admin · قبل 22د</span></div></div><div class="tlrow"><span class="td"></span><div><b>إبطال جلسة — S-88231</b><span>sessions · بواسطة iscof840 · قبل 1س</span></div></div><div class="tlrow"><span class="td"></span><div><b>دفع جزئي — TND 300.00 — #4819</b><span>payments · بواسطة النظام · أمس 18:02</span></div></div></div></div>
+      </div>
+
+      <div class="sec" data-name="ecosystem">
+        <div class="ph"><h2>الأنظمة المستقلة</h2><span class="chip ok">2 حية</span> <span class="chip pr">2 مدمجة</span> <span class="chip nt">2 مخططة</span></div>
+        <div style="display:grid;gap:8px;margin-top:10px"><div class="syscard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><div style="flex:1"><b>ZAYROVI Store</b><span>المتجر للزبائن — حي</span></div><span class="chip ok">verified</span></div><div class="syscard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><div style="flex:1"><b>Workspaces Console</b><span>أدوات الصالة — مدمج</span></div><span class="chip pr">implemented</span></div><div class="syscard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><div style="flex:1"><b>Z-Sourcing</b><span>التوريد — حي</span></div><span class="chip pr">implemented</span></div><div class="syscard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><div style="flex:1"><b>Lens Lab</b><span>التصوير — مخطط</span></div><span class="chip nt">planned</span></div><div class="syscard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><div style="flex:1"><b>Magazine Agent</b><span>المحتوى — مخطط</span></div><span class="chip nt">planned</span></div></div>
+      </div>
+
+      <div class="sec" data-name="gov">
+        <div class="ph"><h2>هيكلة الهوية والحوكمة</h2><span class="chip nt">شجرة الأدوار</span></div>
+        <div class="panel" style="margin-top:10px"><div class="tl">
+          <div class="tlrow"><span class="td"></span><div><b>super_admin — مالك المنصة</b><span>كل الصلاحيات + إدارة الحسابات والأنظمة</span></div></div>
+          <div class="tlrow"><span class="td" style="background:var(--zc-teal)"></span><div><b>admin — مدير التجارة</b><span>63+ شاشة تشغيلية حسب الصلاحيات ال17</span></div></div>
+          <div class="tlrow"><span class="td" style="background:var(--zc-teal)"></span><div><b>workspace — عامل الصالة</b><span>أدوات التنفيذ فقط · APK</span></div></div>
+          <div class="tlrow"><span class="td" style="background:var(--faint)"></span><div><b>customer — زبون</b><span>المتجر العام · بلا أدوار داخلية</span></div></div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>ZAYROVI · P0 pilot mockup — الشل الذكي بدور super_admin · بيانات وهمية معلنة · لا endpoint ولا كود تطبيق<br>بعد اعتمادك (زيد/نقص): تنفيذ الأقسام في الشل الحي بنفس الAPI → تحققك من moo8 → حذف SuperAdminApp في commit منفصل</footer>
+</div>
+
+<script>
+function go(sec){
+  document.querySelectorAll('.sitem[data-sec]').forEach(function(s){s.classList.toggle('on',s.dataset.sec===sec)});
+  document.querySelectorAll('.sec').forEach(function(x){x.classList.toggle('on',x.dataset.name===sec)});
+  var names={accounts:'الحسابات والأدوار',sessions:'الجلسات الحية',security:'الأمن والاختبار الذاتي',audit:'سجل التدقيق',ecosystem:'الأنظمة المستقلة',gov:'هيكلة الهوية والحوكمة'};
+  var c=document.querySelector('.crumb b');if(c&&names[sec])c.textContent=names[sec];
+}
+function setTheme(m,btn){
+  document.querySelectorAll('.themesw button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');document.documentElement.dataset.theme=m;
+}
+</script>
+</body></html>
