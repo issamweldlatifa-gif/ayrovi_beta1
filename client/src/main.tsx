@@ -22,7 +22,6 @@ const isSuperAdminPath = window.location.pathname === '/superadmin' || window.lo
 const isConsolePath = window.location.pathname === '/console' || window.location.pathname.startsWith('/console/');
 const PublicApp = lazy(() => import('./App').then((module) => ({ default: module.App })));
 const AdminApp = lazy(() => import('./admin/AdminApp').then((module) => ({ default: module.AdminApp })));
-const ConsoleApp = lazy(() => import('./console/ConsoleApp').then(module => ({ default: module.ConsoleApp })));
 
 /* P0 — الهدم الرسمي (05/12، أمر المالك «سكر p0»): برنامج /superadmin القديم مات —
    غرفة التحكم تُستضاف داخل الشل الذكي الموحد على /admin (فرع superadmin المشروط
@@ -31,6 +30,12 @@ const ConsoleApp = lazy(() => import('./console/ConsoleApp').then(module => ({ d
    نفس عقد isKnownPagePath('/superadmin') في publicSeo يبقى صادقاً. */
 if (isSuperAdminPath) {
   window.location.replace('/admin?section=superadmin');
+}
+/* P0 — حرق /console الرسمي (05/12، أمر المالك «احرقو»): كونسول الحوكمة الفرنسي
+   المزدوج مات — حوكمتها داخل الشل الموحد (غرفة التحكم + control + erp-*). الباب
+   محروس: أي رابط قديم يحوّل إلى الشل نفسه الذي يقرر ماذا يرسم دورك. */
+if (isConsolePath) {
+  window.location.replace('/admin');
 }
 
 /**
@@ -56,7 +61,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <NavigationHistoryProvider>
         <RouteMeta />
         <Suspense fallback={loading}>
-          {isAdminPath ? <AdminApp /> : isSuperAdminPath ? loading : isConsolePath ? <ConsoleApp /> : <CustomerIdentity>{isRecoveryPath ? <PasswordRecovery reset /> : <PublicApp />}</CustomerIdentity>}
+          {isAdminPath ? <AdminApp /> : isSuperAdminPath || isConsolePath ? loading : <CustomerIdentity>{isRecoveryPath ? <PasswordRecovery reset /> : <PublicApp />}</CustomerIdentity>}
         </Suspense>
       </NavigationHistoryProvider>
     </LocaleProvider>
