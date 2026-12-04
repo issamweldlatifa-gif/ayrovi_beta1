@@ -123,8 +123,9 @@ describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
     expect(markup).toContain('Master Workspace v6');
     // الشجرة الجانبية ترسم مجموعات السجل بلغة الشل الافتراضية (البنود تُفتح بالتفاعل) :
     expect(markup).toContain('Vue générale');
-    expect(markup).toContain('الكتالوغ');
-    expect(markup).toContain('>FR<');
+    // عالم العمل بلسان واحد (قرار المالك 05/12): الملاحة تُعرض بالفرنسية
+    expect(markup).toContain('Catalogue');
+    expect(markup).not.toContain('الكتالوغ');
     // plus aucun bouton de l'ancien toggle (l'ancien shell est supprimé)
     expect(markup).not.toContain('v6 \u25b8');
   });
@@ -158,7 +159,7 @@ describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
       const markup = renderV6();
       // المجموعة المسموحة موجودة؛ مجموعات البنود الممنوعة لا تصل أصلاً للشل :
       expect(markup).toContain('Vue générale');
-      expect(markup).not.toContain('الكتالوغ');
+      expect(markup).not.toContain('Catalogue');
     } finally { store = previous; }
   });
 
@@ -167,17 +168,17 @@ describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
     store = { ...previous, navigation: null, context: null, error: 'Framework indisponible', loading: false, descriptorFor: () => undefined };
     try {
       const markup = renderV6();
-      expect(markup).toContain('الملاحة غير متاحة');
-      expect(markup).toContain('إعادة المحاولة');
-      // مركز القيادة v6 يبقى شاشة البداية (لا شاشة فارغة تُفرض على المشغّل) :
-      expect(markup).toContain('مركز القيادة');
+      expect(markup).toContain('Navigation indisponible');
+      expect(markup).toContain('Réessayer');
+      // مركز القيادة v6 يبقى شاشة البداية (عالم فرنسي موحد):
+      expect(markup).toContain('Centre de pilotage');
     } finally { store = previous; }
   });
 
   it('section inconnue : panneau honnête, jamais un écran inventé', () => {
     const cap: { ctx?: any; calls?: number } = {};
     const markup = withLocation('?section=ghost', () => renderV6(cap));
-    expect(markup).toContain('غير معروف');
+    expect(markup).toContain('Section inconnue de la session');
     expect(markup).not.toContain('page rendue');
   });
 
@@ -190,7 +191,7 @@ describe('V6Workspace — le shell unique (BackOfficeSession)', () => {
         <V6Workspace renderSection={() => <div>page rendue</div>} />
       </BackOfficeSession>,
     );
-    expect(markup).toContain('الإشعارات');
+    expect(markup).toContain('Notifications');
   });
 
   it('les écrans réels embarqués sont hébergés hors du reset v6, dans les conteneurs CSS d’origine', () => {
@@ -440,10 +441,19 @@ describe('DataTable — capacités ajoutées pour absorber les écrans', () => {
 });
 
 describe('E8/E9 — thème sombre & direction RTL', () => {
-  it('le shell v6 expose la bascule de langue (AR/FR) et se déclare workspace maître', () => {
+  it('le monde du travail est unilingue français (décision propriétaire 05/12) — pas de bascule AR/FR', () => {
     const markup = renderV6();
     expect(markup).toContain('Master Workspace v6');
-    expect(markup).toContain('>FR<');
+    // عالم العمل فرنسي حصراً — مبدّل اللغة خرج من الهيدر نهائياً
+    expect(markup).not.toContain('>FR<');
+    expect(markup).not.toContain('>AR<');
+    const tiles = readFileSync('client/src/admin/v6/tiles.tsx', 'utf8');
+    expect(tiles).not.toContain("onClick={onLang}");
+    const session = readFileSync('client/src/admin/back-office/BackOfficeSession.tsx', 'utf8');
+    // الجلسة تولد فرنسية
+    expect(session).toContain("useState<'ar' | 'fr'>('fr')");
+    // المتجر عالم آخر — بلا مساس (OfficeLocale مستقل)
+    expect(readFileSync('client/src/admin/back-office/OfficeLocale.ts', 'utf8')).toBeTruthy();
   });
 
   it('tokens.css porte un bloc sombre scopé ≥ 15 rôles et la feuille reste sans littéral actif', () => {

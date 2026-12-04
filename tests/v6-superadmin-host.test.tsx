@@ -48,13 +48,14 @@ describe('P0 — استضافة غرفة التحكم في الشل الذكي (
   });
 });
 
-describe('إصلاح لقطة الإنتاج — تبديل اللغة يقفل اللوحات المفتوحة', () => {
-  it('معالج onLang يقفل الدرج ولوحة الأوامر والحساب والجرس قبل قلب اللغة', () => {
+describe('عالم العمل بلسان واحد — قرار المالك 05/12 (حذف العربية من عالم العمل)', () => {
+  it('معالج تبديل اللغة انسحب كلياً — بلا onLang في الشل وبلا زر في البلاطة', () => {
     const v6 = readFileSync('client/src/admin/v6/V6Workspace.tsx', 'utf8');
-    const handler = v6.slice(v6.indexOf('onLang={() => {'), v6.indexOf('onLang={() => {') + 500);
-    for (const close of ['setSidebarOpen(false)', 'setCmdOpen(false)', 'setProfileOpen(false)', 'setNotifOpen(false)']) {
-      expect(handler).toContain(close);
-    }
-    expect(handler).toContain("setLang(lang === 'ar' ? 'fr' : 'ar')");
+    expect(v6).not.toContain('onLang=');
+    const tiles = readFileSync('client/src/admin/v6/tiles.tsx', 'utf8');
+    expect(tiles).not.toContain("onClick={onLang}");
+    // الجلسة تولد فرنسية — والمتجر عالم آخر بلا مساس
+    const session = readFileSync('client/src/admin/back-office/BackOfficeSession.tsx', 'utf8');
+    expect(session).toContain("useState<'ar' | 'fr'>('fr')");
   });
 });

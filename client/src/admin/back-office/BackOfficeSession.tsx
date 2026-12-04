@@ -68,8 +68,11 @@ export const BackOfficeSession: React.FC<{
   // `?focus=` ; les anciens liens « Nouvelle commande » portent `?order=`.
   const [focusedRecord, setFocusedRecord] = useState(initialParams.get('focus') || initialParams.get('order') || '');
   const [pendingMagazineDraft, setPendingMagazineDraft] = useState('');
-  // اللغة: العددية المعتمدة في القالب الأم v6 (عربي أولاً) — تقود أيضاً لغة الشاشات المدمجة.
-  const [lang, setLang] = useState<'ar' | 'fr'>('ar');
+  // اللغة: عالم العمل بلسان واحد — قرار المالك 05/12 «حذف العربية نهائياً من عالم العمل
+  // (أصعب فهم للمصطلحات التقنية)» بنطاقه المعتمد: الشل/الدخول/EXE فرنسية حصراً،
+  // والمتجر وتطبيق الزبائن يبقيان عربيين. العربية تبقى بيانات عرض [fr,ar] غير
+  // قابلة للوصول في الشاشات — بلا حذف جراحي لمئات السلاسل (مخاطرة بلا فائدة وظيفية).
+  const [lang, setLang] = useState<'ar' | 'fr'>('fr');
 
   const can = useCallback((permission: string) => identity.permissions.includes(permission as never), [identity.permissions]);
   const navigate = useCallback((id: string, request?: string, focus?: string) => {

@@ -84,7 +84,8 @@ export type ZcCallState =
 /* ═══ B01 — Shell (شريط علوي زجاجي) ═══ */
 export const ZcShell: React.FC<{
   lang: 'ar' | 'fr';
-  onLang: () => void;
+  /** deprecated — عالم العمل بلسان واحد (قرار المالك 05/12): بلا مبدّل لغة. */
+  onLang?: () => void;
   onOpenAll: () => void;
   onCommand: () => void;
   notifications?: number;
@@ -117,7 +118,6 @@ export const ZcShell: React.FC<{
         </button>
       ) : null}
       <span className="zc-phone-hide" style={{ display: 'contents' }}>{headerExtra}</span>
-      <button onClick={onLang} style={{ background: 'var(--zc-black)', color: 'var(--zc-yellow)', borderRadius: 9, padding: '6px 10px', fontSize: 10.5, fontWeight: 800, flexShrink: 0 }}>{lang === 'ar' ? 'FR' : 'AR'}</button>
       <div className="zc-acct" onClick={onUser} role={onUser ? 'button' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: onUser ? 'pointer' : 'default', flexShrink: 0 }}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--zc-blue)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 11 }}>{(user.name || '??').slice(0, 2).toUpperCase()}</div>
         <div>

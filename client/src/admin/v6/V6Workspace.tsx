@@ -316,13 +316,6 @@ export const V6Workspace: React.FC<{
           <div style={{ maxWidth: 1480, margin: '0 auto', padding: '12px 18px 40px' }}>
             <ZcShell
               lang={lang}
-              onLang={() => {
-                // قلب الاتجاه يقلب مواضع كل اللوحات — أي تبديل لغة يقفل اللوحات المفتوحة
-                // (نظافة استخدام). علة «الدرج العالق بالفرنسية» نفسها كانت في هندسة الإخفاء
-                // داخل ZcSidebar (translateX واحد افترض RTL) — أُصلحت هناك من الجذر 04/12.
-                setSidebarOpen(false); setCmdOpen(false); setProfileOpen(false); setNotifOpen(false);
-                setLang(lang === 'ar' ? 'fr' : 'ar');
-              }}
               onOpenAll={() => setSidebarOpen(true)}
               onCommand={() => setCmdOpen(true)}
               showNotifications={bellAllowed}
