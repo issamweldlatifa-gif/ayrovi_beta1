@@ -19,7 +19,7 @@ import { AccountSecurity } from '../back-office/AccountSecurity';
 import { labels, formatDate } from '../back-office/resource-ui';
 import { notificationTarget } from '../back-office/notificationTarget';
 import type { BackOfficeNavItem, ResourceDescriptor } from '../back-office/framework';
-import { ZC_CSS, ZcShell, ZcTopNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, type ZcCallState, type ZcRow } from './tiles';
+import { ZC_CSS, ZcShell, ZcTopNav, ZcPhoneNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, type ZcCallState, type ZcRow } from './tiles';
 import { ZcV6ResourceScreen } from './ZcV6ResourceScreen';
 
 type Row = Record<string, unknown>;
@@ -344,6 +344,18 @@ export const V6Workspace: React.FC<{
               />
               {v6Body}
             </ZcShell>
+
+            {/* الشريط السفلي الهاتفي (نموذج 72 المعتمد) — يظهر فقط ≤700px؛ نفس فعاليات الشل */}
+            <ZcPhoneNav
+              lang={lang}
+              onHome={() => ctx.navigate('dashboard')}
+              onOrders={() => { ctx.navigate('orders'); toast('→ الطلبيات'); }}
+              onAll={() => setSidebarOpen(true)}
+              onNotifications={() => { setNotifOpen((v) => !v); loadNotifs(); }}
+              showNotifications={bellAllowed}
+              notifications={notifCount}
+              onUser={() => setProfileOpen((v) => !v)}
+            />
           </div>
 
           {/* لوحات الشل v6 الثابتة (داخل النطاق) — الشاشات المدمجة تُضاف بعد إغلاق النطاق */}

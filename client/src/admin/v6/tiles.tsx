@@ -14,7 +14,7 @@
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useEffect, useRef, useState } from 'react';
 // اعتماد العرض 10 (04/12): chrome وبلاطات v6 بأيقونات السبرايت الموحد — صفر إيموجي (حارس CI).
-import { ArrowDown, Bell, Check, Eye, LayoutGrid, Loader2, LogOut, Lock, Pencil, Plus, RefreshCw, Search, Trash2, X } from '../../components/QatafoIcons';
+import { ArrowDown, Bell, Check, Eye, LayoutGrid, Loader2, LogOut, Lock, MoreVertical, Package, Pencil, Plus, RefreshCw, Search, Trash2, User, X } from '../../components/QatafoIcons';
 
 /* ── التوكنز (الوحيدة) ── */
 export const ZC_TOKENS = {
@@ -59,6 +59,19 @@ color:var(--zc-ink);font-weight:500;}
 @keyframes zcSk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.zc-root *{animation:none!important;transition:none!important}}
 @media (max-width:900px){.zc-hide-sm{display:none!important}}
+/* ═══ التجاوب الهاتفي — الشل نفسه يلبس الهاتف (نموذج 72 المعتمد 05/12) ═══
+   صفر مساس بالبيانات أو الصلاحيات — قواعد عرض فقط على نفس الكود لكل الأسطح. */
+@media (max-width:700px){
+  .zc-root{padding-inline:0}
+  .zc-phone-hide{display:none!important}
+  .zc-acct > div:last-child{display:none}
+  .zc-acct{padding:2px}
+  .zc-phone-wrap{flex-wrap:wrap;gap:8px}
+  .zc-phone-gap{gap:7px}
+  .zc-phone-bar{display:flex!important}
+  .zc-topnav{display:none!important}
+}
+@media (min-width:701px){.zc-phone-bar{display:none!important}}
 `;
 
 /* ── أنواع الحالة الصادقة الموحدة (تغلف كل بلاطة بيانات) ── */
@@ -86,23 +99,26 @@ export const ZcShell: React.FC<{
   children: React.ReactNode;
 }> = ({ lang, onLang, onOpenAll, onCommand, notifications, showNotifications, onNotifications, user, headerExtra, onUser, children }) => (
   <>
-    <header className="zc-card" style={{ position: 'sticky', top: 8, zIndex: 40, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px' }}>
-      <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--zc-black)', color: 'var(--zc-yellow)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 18 }}>Z</button>
-      <div>
-        <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-.02em' }}>ZAYROVI Console</div>
-        <div style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>Master Workspace v6</div>
+    <header className="zc-card zc-phone-wrap" style={{ position: 'sticky', top: 8, zIndex: 40, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px' }}>
+      <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--zc-black)', color: 'var(--zc-yellow)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 18, flexShrink: 0 }}>Z</button>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>ZAYROVI Console</div>
+        <div className="zc-phone-hide" style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>Master Workspace v6</div>
       </div>
       <button className="zc-btn g sm zc-hide-sm" onClick={onCommand} style={{ marginInlineStart: 'auto', minWidth: 200, justifyContent: 'space-between' }}>
         <Search size={14} /> <span>{lang === 'ar' ? 'قلّب في الشاشات والأوامر…' : 'Rechercher écrans, actions…'}</span><kbd>Ctrl K</kbd>
       </button>
+      <button className="zc-hide-sm" onClick={onCommand} title={lang === 'ar' ? 'البحث' : 'Recherche'} aria-label={lang === 'ar' ? 'البحث' : 'Recherche'} style={{ marginInlineStart: 'auto' }}>
+        <Search size={16} />
+      </button>
       {(showNotifications || notifications) ? (
-        <button onClick={onNotifications} title={lang === 'ar' ? 'الإشعارات' : 'Notifications'} style={{ position: 'relative', fontSize: 16 }}>
+        <button onClick={onNotifications} title={lang === 'ar' ? 'الإشعارات' : 'Notifications'} style={{ position: 'relative', fontSize: 16, flexShrink: 0 }}>
           <Bell size={16} />{notifications ? <span style={{ position: 'absolute', top: -3, insetInlineEnd: -3, background: 'var(--zc-bad)', color: 'var(--zc-white)', fontSize: 8, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span> : null}
         </button>
       ) : null}
-      {headerExtra}
-      <button onClick={onLang} style={{ background: 'var(--zc-black)', color: 'var(--zc-yellow)', borderRadius: 9, padding: '6px 10px', fontSize: 10.5, fontWeight: 800 }}>{lang === 'ar' ? 'FR' : 'AR'}</button>
-      <div className="zc-acct" onClick={onUser} role={onUser ? 'button' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: onUser ? 'pointer' : 'default' }}>
+      <span className="zc-phone-hide" style={{ display: 'contents' }}>{headerExtra}</span>
+      <button onClick={onLang} style={{ background: 'var(--zc-black)', color: 'var(--zc-yellow)', borderRadius: 9, padding: '6px 10px', fontSize: 10.5, fontWeight: 800, flexShrink: 0 }}>{lang === 'ar' ? 'FR' : 'AR'}</button>
+      <div className="zc-acct" onClick={onUser} role={onUser ? 'button' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: onUser ? 'pointer' : 'default', flexShrink: 0 }}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--zc-blue)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 11 }}>{(user.name || '??').slice(0, 2).toUpperCase()}</div>
         <div>
           <div style={{ fontWeight: 800, fontSize: 11.5 }}>{user.name}</div>
@@ -140,6 +156,46 @@ export const ZcTopNav: React.FC<{
     ))}
     <button onClick={onAll} style={{ border: '1px dashed var(--zc-sep)', borderRadius: 11, padding: '6px 12px', fontSize: 11.5, fontWeight: 700, color: 'var(--zc-muted)' }}>
       {lang === 'ar' ? 'الكل' : 'Tout'} {allCount}
+    </button>
+  </nav>
+);
+
+/* ═══ الشريط السفلي الهاتفي (نموذج 72 المعتمد) — يظهر فقط ≤700px. نفس
+   الفعاليات الحية للشل (بلا حالة جديدة): المركز · الطلبيات · الكل(الدرج) ·
+   الجرس · الحساب — كل مستهلك يمرر فعاليته الحية. ═══ */
+export const ZcPhoneNav: React.FC<{
+  lang: 'ar' | 'fr';
+  onHome: () => void;
+  onOrders: () => void;
+  onAll: () => void;
+  onNotifications?: () => void;
+  showNotifications: boolean;
+  notifications?: number;
+  onUser?: () => void;
+}> = ({ lang, onHome, onOrders, onAll, onNotifications, showNotifications, notifications, onUser }) => (
+  <nav className="zc-phone-bar" style={{
+    position: 'fixed', bottom: 0, insetInline: 0, zIndex: 45,
+    display: 'none', alignItems: 'center', justifyContent: 'space-around',
+    padding: '6px 8px calc(10px + env(safe-area-inset-bottom, 0px))',
+    background: 'var(--zc-surface, rgba(255,255,255,.85))', backdropFilter: 'blur(14px) saturate(1.4)',
+    borderTop: '1px solid var(--zc-sep)',
+  }}>
+    <button onClick={onHome} style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', display: 'grid', placeItems: 'center', gap: 2, fontSize: 7.5, fontWeight: 800, color: 'var(--zc-muted)', padding: '4px 10px', borderRadius: 10 }}>
+      <LayoutGrid size={16} />{lang === 'ar' ? 'المركز' : 'Centre'}
+    </button>
+    <button onClick={onOrders} style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', display: 'grid', placeItems: 'center', gap: 2, fontSize: 7.5, fontWeight: 800, color: 'var(--zc-muted)', padding: '4px 10px', borderRadius: 10 }}>
+      <Package size={16} />{lang === 'ar' ? 'الطلبيات' : 'Commandes'}
+    </button>
+    <button onClick={onAll} style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', display: 'grid', placeItems: 'center', gap: 2, fontSize: 7.5, fontWeight: 800, color: 'var(--zc-muted)', padding: '4px 10px', borderRadius: 10 }}>
+      <MoreVertical size={16} />{lang === 'ar' ? 'الكل' : 'Tout'}
+    </button>
+    {showNotifications ? (
+      <button onClick={onNotifications} style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', display: 'grid', placeItems: 'center', gap: 2, fontSize: 7.5, fontWeight: 800, color: 'var(--zc-muted)', padding: '4px 10px', borderRadius: 10, position: 'relative' }}>
+        <Bell size={16} />{notifications ? <span style={{ position: 'absolute', top: 0, insetInlineEnd: 6, background: 'var(--zc-bad)', color: 'var(--zc-white)', fontSize: 7.5, fontWeight: 800, borderRadius: 8, padding: '1px 5px' }}>{notifications}</span> : null}{lang === 'ar' ? 'الجرس' : 'Alertes'}
+      </button>
+    ) : null}
+    <button onClick={onUser} style={{ border: 'none', background: 'transparent', fontFamily: 'inherit', display: 'grid', placeItems: 'center', gap: 2, fontSize: 7.5, fontWeight: 800, color: 'var(--zc-muted)', padding: '4px 10px', borderRadius: 10 }}>
+      <User size={16} />{lang === 'ar' ? 'حسابي' : 'Compte'}
     </button>
   </nav>
 );
