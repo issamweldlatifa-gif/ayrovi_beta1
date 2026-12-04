@@ -115,9 +115,15 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
       const user = mode === 'password'
         ? await loginWorkspaces(value, undefined, email)
         : await loginWorkspaces(pendingSecret.current, value);
-      // Contrat de surface : ce verrou ouvre le compte d'exploitation — un compte
-      // propriétaire ne passe PAS par ici (il a son écran Super Admin dédié).
-      if (String(user?.role ?? '') !== 'ADMIN') {
+      // Porte unique (mockup 74 ratifié par le propriétaire 05/12) : le même verrou
+      // ouvre les DEUX mondes — le propriétaire (SUPER_ADMIN : son e-mail + mot de
+      // passe + second facteur ; le serveur le résout aussi sans e-mail) et le
+      // compte d'exploitation (ADMIN, résolu sans e-mail). Après la porte, le shell
+      // dessine selon le rôle avec les permissions ratifiées — la salle de contrôle
+      // ne s'affiche que pour son titulaire (v6-superadmin-host). Serveur intact :
+      // même POST, même throttle, mêmes erreurs génériques.
+      const role = String(user?.role ?? '');
+      if (role !== 'ADMIN' && role !== 'SUPER_ADMIN') {
         return fail('Connexion refusée.');
       }
       pendingSecret.current = '';
