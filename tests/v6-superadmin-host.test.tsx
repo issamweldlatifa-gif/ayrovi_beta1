@@ -47,3 +47,14 @@ describe('P0 — استضافة غرفة التحكم في الشل الذكي (
     expect(v6).toContain("ctx.navigate('superadmin')");
   });
 });
+
+describe('إصلاح لقطة الإنتاج — تبديل اللغة يقفل اللوحات المفتوحة', () => {
+  it('معالج onLang يقفل الدرج ولوحة الأوامر والحساب والجرس قبل قلب اللغة', () => {
+    const v6 = readFileSync('client/src/admin/v6/V6Workspace.tsx', 'utf8');
+    const handler = v6.slice(v6.indexOf('onLang={() => {'), v6.indexOf('onLang={() => {') + 500);
+    for (const close of ['setSidebarOpen(false)', 'setCmdOpen(false)', 'setProfileOpen(false)', 'setNotifOpen(false)']) {
+      expect(handler).toContain(close);
+    }
+    expect(handler).toContain("setLang(lang === 'ar' ? 'fr' : 'ar')");
+  });
+});

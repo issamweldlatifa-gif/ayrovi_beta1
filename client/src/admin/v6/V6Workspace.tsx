@@ -316,7 +316,12 @@ export const V6Workspace: React.FC<{
           <div style={{ maxWidth: 1480, margin: '0 auto', padding: '12px 18px 40px' }}>
             <ZcShell
               lang={lang}
-              onLang={() => setLang(lang === 'ar' ? 'fr' : 'ar')}
+              onLang={() => {
+                // إصلاح لقطة الإنتاج 04/12: قلب الاتجاه يقلب مواضع اللوحات الثابتة — أي تبديل
+                // لغة يقفل كل اللوحات المفتوحة (الدرج · لوحة الأوامر · الحساب · الجرس) لا يتركها تلتصق.
+                setSidebarOpen(false); setCmdOpen(false); setProfileOpen(false); setNotifOpen(false);
+                setLang(lang === 'ar' ? 'fr' : 'ar');
+              }}
               onOpenAll={() => setSidebarOpen(true)}
               onCommand={() => setCmdOpen(true)}
               showNotifications={bellAllowed}
