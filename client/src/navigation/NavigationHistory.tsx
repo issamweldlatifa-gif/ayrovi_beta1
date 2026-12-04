@@ -72,8 +72,17 @@ function readEntry(state: unknown): NavigationEntry | null {
 function writeState(entry: NavigationEntry, replace: boolean) {
   const previous = window.history.state && typeof window.history.state === 'object' ? window.history.state : {};
   const nextState = { ...previous, [HISTORY_KEY]: entry };
-  if (replace) window.history.replaceState(nextState, '');
-  else window.history.pushState(nextState, '');
+  /* P1 — حارس السطح المضمنة: على file:// (EXE « Zayrovi Workspaces ») pushState
+     بعنوان مطلق يرمي SecurityError (origin شفاف). عند الفشل تُكتب طبقة التاريخ
+     بلا عنوان — نفس طبقات popstate فزر الرجوع يعمل داخل EXE — وعلى الويب
+     العنوان يُكتب كما كان (صفر رجوع). */
+  try {
+    if (replace) window.history.replaceState(nextState, '');
+    else window.history.pushState(nextState, '');
+  } catch {
+    if (replace) window.history.replaceState(nextState, '');
+    else window.history.pushState(nextState, '');
+  }
 }
 
 function initialEntry(): NavigationEntry {
@@ -187,11 +196,21 @@ export function useNavigationHistory(): NavigationHistoryValue {
 /** Keep ZAYROVI navigation state while cleaning OAuth query parameters or changing the URL. */
 export function replaceUrlPreservingNavigation(url: string) {
   const state = window.history.state && typeof window.history.state === 'object' ? window.history.state : {};
-  window.history.replaceState(state, '', url);
+  /* نفس الحارس: file:// يرفض العنوان — الحالة تُستبدل بلا عنوان. */
+  try {
+    window.history.replaceState(state, '', url);
+  } catch {
+    window.history.replaceState(state, '');
+  }
 }
 
 /** Push a URL entry without discarding the ZAYROVI navigation payload. */
 export function pushUrlPreservingNavigation(url: string) {
   const state = window.history.state && typeof window.history.state === 'object' ? window.history.state : {};
-  window.history.pushState(state, '', url);
+  /* نفس حارس السطح المضمنة (writeState): file:// يرفض العنوان — الطبقة تُكتب بلا عنوان. */
+  try {
+    window.history.pushState(state, '', url);
+  } catch {
+    window.history.pushState(state, '');
+  }
 }

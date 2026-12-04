@@ -28,6 +28,38 @@ export async function adminApi<T = any>(endpoint: string, options: RequestInit =
   if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   const csrf = sessionStorage.getItem(CSRF_KEY);
   if (csrf && !['GET','HEAD'].includes(String(options.method || 'GET').toUpperCase())) headers.set('x-csrf-token', csrf);
+  const method = String(options.method || 'GET').toUpperCase();
+
+  /* P1 — البناية الواحدة الذكية (تنفيذ 05/12): النقل الموحد. في السطح المضمنة (EXE
+     « Zayrovi Workspaces ») الطلب يمر عبر جسر IPC (__zayroviApiFetch — نفس عقد
+     services/apiJson الذي يستهلكه loginWorkspaces منذ اليوم الأول): نفس المسار
+     النسبي، نفس العناوين (x-csrf-token يعبر الجسر كما على الويب)، نفس الجلسة.
+     على الويب الجسر غائب → fetch الأصلي حرفياً كما كان (صفر رجوع). الرفع
+     FormData يبقى على fetch الخام (الجسر ينقل JSON فقط — حدث موثق لحين
+     تأسيس الرفع الناتيف). */
+  const bridge = (globalThis as unknown as { __zayroviApiFetch?: (input: { url: string; method: string; body?: unknown; headers?: Record<string, string> }) => Promise<{ status: number; payload: any }> }).__zayroviApiFetch;
+  if (bridge && !(options.body instanceof FormData)) {
+    const rawBody = options.body === undefined ? undefined : typeof options.body === 'string' ? (() => { try { return JSON.parse(options.body as string); } catch { return options.body; } })() : options.body;
+    const { status, payload } = await bridge({
+      url: `/api/admin${endpoint}`,
+      method,
+      body: rawBody,
+      headers: Object.fromEntries(headers.entries()),
+    });
+    if (!status || status >= 400) {
+      if (status === 401 && endpoint !== '/auth/login') {
+        setCsrfToken(null);
+        window.dispatchEvent(new Event(ADMIN_SESSION_EXPIRED_EVENT));
+      }
+      throw new ApiError(
+        payload?.error || `Erreur HTTP ${status}`,
+        status,
+        payload && typeof payload === 'object' ? payload : undefined,
+      );
+    }
+    return payload as T;
+  }
+
   const response = await fetch(`/api/admin${endpoint}`, { ...options, headers, credentials: 'same-origin' });
   const contentType = response.headers.get('content-type') || '';
   const payload = contentType.includes('application/json') ? await response.json() : await response.text();
