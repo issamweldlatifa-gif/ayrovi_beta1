@@ -1558,6 +1558,7 @@ export const ar = {
   'zs.error.queryTooLong': 'كلمة البحث أطول من الموثّق (50 حرفاً) — استعمل كلمة أقصر أو بحث الصورة.',
   'zs.error.imageFormat': 'الصيغ المقبولة: PNG/JPG/JPEG.',
   'zs.error.generic': 'خطأ Z Sourcing ({code}) — أعد المحاولة.',
+  'zs.error.upstream': 'خطأ Z Sourcing ({code}) — Nexscope {providerCode}: {message}. أعد المحاولة.',
   'zs.card.addToCart': 'سلة التوريد',
   'zs.card.added': 'أُضيف إلى سلة التوريد ✓',
   'zs.card.moq': 'MOQ',

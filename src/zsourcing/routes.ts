@@ -26,6 +26,10 @@ function failure(res: Response, error: unknown): Response {
   const err = error instanceof ZSourcingError
     ? error
     : new ZSourcingError('ZS_UNKNOWN', 'خطأ غير متوقّع في Z Sourcing.', 502);
+  /* الرؤية التشغيلية (بلاغ المالك 05/12: «عطل في Z Sourcing مع أن api key يعمل»):
+   * سبب المنبع الحقيقي (providerCode) كان يُعاد للعميل لكنه ضائع — الآن يُسجَّل
+   * هنا حرفياً (بلا أي سرّ: الكود والحالة وحدهما) فيظهر في سجلات Render فوراً. */
+  console.error(`[ZS] failure code=${err.code} provider=${err.providerCode ?? '-'} status=${err.status}`);
   const payload: Record<string, unknown> = { success: false, code: err.code, error: err.message };
   if (err.providerCode) payload.providerCode = err.providerCode;
   if (err.retryAfterMs !== null) payload.retryAfterMs = err.retryAfterMs;
@@ -117,18 +121,10 @@ export function createZSourcingRouter(db: QatafoDatabase): Router {
     try {
       let imageBase64: string | null = null;
       if (file?.buffer?.length) {
-        const normalized = await normalizeUploadedImage(file.buffer, file.mimetype);
-        /*
-         * الموثّق رسمياً: PNG/JPG/JPEG فقط — WEBP/GIF غير مدعومين. الرفض محلي
-         * ومجاني قبل أي نداء (نفس عقيدة S BASE: الرفض قبل الكلفة).
-         */
-        if (!/^image\/(png|jpe?g)$/i.test(normalized.mimeType)) {
-          return res.status(400).json({
-            success: false,
-            code: 'ZS_IMAGE_FORMAT_UNSUPPORTED',
-            error: 'Nexscope يقبل PNG/JPG/JPEG فقط — أعد التقاط الصورة أو حوّل صيغتها.',
-          });
-        }
+        /* options.jpeg: التسوية تُخرج JPEG حصراً (الموثّق رسمياً: PNG/JPG/JPEG) —
+         * صور WEBP/HEIC من الهاتف تصبح صالحة للمزوّد، وbase64 يبقى صغيراً (مئات
+         * الكيلوبايتات) بدل 5MB من PNG — يزيل فشل المنبع المحتمل بالحجم/الصيغة. */
+        const normalized = await normalizeUploadedImage(file.buffer, file.mimetype, { jpeg: true });
         imageBase64 = normalized.buffer.toString('base64');
       }
       const result = await provider.searchByImage({

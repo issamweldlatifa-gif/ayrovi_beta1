@@ -30,6 +30,7 @@ export interface NormalizedImage {
 export async function normalizeUploadedImage(
   input: Buffer,
   declaredMimeType?: string,
+  options: { jpeg?: boolean } = {},
 ): Promise<NormalizedImage> {
   if (!Buffer.isBuffer(input) || input.length === 0) throw new InvalidImageError();
   if (declaredMimeType && !SUPPORTED_MIME_TYPES.has(declaredMimeType.toLowerCase())) {
@@ -64,19 +65,26 @@ export async function normalizeUploadedImage(
         fit: 'inside',
         withoutEnlargement: true,
       });
-    const output = format === 'png'
-      ? pipeline.png({ compressionLevel: 9 }).toBuffer({ resolveWithObject: true })
-      : format === 'webp'
-        ? pipeline.webp({ quality: 85, smartSubsample: true }).toBuffer({ resolveWithObject: true })
-        : pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 85, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+    /* options.jpeg (Z Sourcing): Nexscope accepts PNG/JPG/JPEG only — ALWAYS re-encode to
+     * JPEG (white flatten): WEBP/HEIC uploads become provider-valid, and the base64 payload
+     * stays small (a few hundred KB) instead of up to 5 MB of PNG. Default unchanged. */
+    const output = options.jpeg === true
+      ? pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 85, mozjpeg: true }).toBuffer({ resolveWithObject: true })
+      : format === 'png'
+        ? pipeline.png({ compressionLevel: 9 }).toBuffer({ resolveWithObject: true })
+        : format === 'webp'
+          ? pipeline.webp({ quality: 85, smartSubsample: true }).toBuffer({ resolveWithObject: true })
+          : pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 85, mozjpeg: true }).toBuffer({ resolveWithObject: true });
     const { data, info } = await output;
 
     if (!data.length || !info.width || !info.height || data.length > 5 * 1024 * 1024) {
       throw new InvalidImageError('Image normalisée trop volumineuse — réduisez sa résolution.');
     }
-    const mimeType: NormalizedImage['mimeType'] = format === 'png'
-      ? 'image/png'
-      : format === 'webp' ? 'image/webp' : 'image/jpeg';
+    const mimeType: NormalizedImage['mimeType'] = options.jpeg === true
+      ? 'image/jpeg'
+      : format === 'png'
+        ? 'image/png'
+        : format === 'webp' ? 'image/webp' : 'image/jpeg';
     return {
       buffer: data,
       mimeType,

@@ -205,6 +205,10 @@ describe('apiGet', () => {
 describe('failureFrom', () => {
   it('garde le message du serveur quand il existe', () => {
     const error = failureFrom(503, { success: false, code: 'MAINTENANCE', error: 'Service en maintenance.' }, 1_000);
+    // بلاغ المالك 05/12: كود المنبع (providerCode) يصل عبر الغلاف — الشاشة ترى السبب الحقيقي
+    const upstream = failureFrom(502, { success: false, code: 'ZS_NEXSCOPE_UPSTREAM_CODE', error: 'upstream busy', providerCode: '500' });
+    expect(upstream.providerCode).toBe('500');
+    expect(upstream.code).toBe('ZS_NEXSCOPE_UPSTREAM_CODE');
     expect(error.message).toBe('Service en maintenance.');
     expect(error.code).toBe('MAINTENANCE');
     expect(error.retryAfterMs).toBe(1_000);

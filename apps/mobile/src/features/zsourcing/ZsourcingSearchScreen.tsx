@@ -569,7 +569,9 @@ export function ZsourcingSearchScreen() {
       case 'rateLimit': return zsT('zs.error.rateLimit');
       case 'queryTooLong': return zsT('zs.error.queryTooLong');
       case 'imageFormat': return zsT('zs.error.imageFormat');
-      case 'generic': return zsT('zs.error.generic', { code: value.code });
+      case 'generic': return value.providerCode
+        ? zsT('zs.error.upstream', { code: value.code, providerCode: value.providerCode, message: value.message ?? '' })
+        : zsT('zs.error.generic', { code: value.code });
     }
   };
 

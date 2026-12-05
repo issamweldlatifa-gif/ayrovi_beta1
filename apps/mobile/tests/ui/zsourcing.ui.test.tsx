@@ -185,6 +185,11 @@ describe('Z Sourcing — المنطق النقي', () => {
     expect(mapZsourcingFailure({ code: 'ZS_QUERY_TOO_LONG' })).toEqual({ kind: 'queryTooLong' });
     expect(mapZsourcingFailure({ code: 'ZS_NEXSCOPE_RATE_LIMIT' })).toEqual({ kind: 'rateLimit' });
     expect(mapZsourcingFailure({ code: 'ZS_WEIRD' })).toEqual({ kind: 'generic', code: 'ZS_WEIRD' });
+    // بلاغ المالك 05/12: سبب المنبع الحقيقي يصل الشاشة (providerCode + رسالة Nexscope)
+    expect(mapZsourcingFailure({ code: 'ZS_NEXSCOPE_UPSTREAM_CODE', providerCode: '500', message: 'upstream busy' }))
+      .toEqual({ kind: 'generic', code: 'ZS_NEXSCOPE_UPSTREAM_CODE', providerCode: '500', message: 'upstream busy' });
+    expect(mapZsourcingFailure({ code: 'ZS_NEXSCOPE_UPSTREAM_CODE' }))
+      .toEqual({ kind: 'generic', code: 'ZS_NEXSCOPE_UPSTREAM_CODE', providerCode: undefined, message: undefined });
   });
 });
 

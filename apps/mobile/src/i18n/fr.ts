@@ -1559,6 +1559,7 @@ export const fr = {
   'zs.error.queryTooLong': 'Requête trop longue (maximum 50 caractères) — essayez un mot plus court ou la recherche par image.',
   'zs.error.imageFormat': 'Formats acceptés : PNG/JPG/JPEG.',
   'zs.error.generic': 'Erreur Z Sourcing ({code}) — réessayez.',
+  'zs.error.upstream': 'Erreur Z Sourcing ({code}) — Nexscope {providerCode} : {message}. Réessayez.',
   'zs.card.addToCart': 'Panier sourcing',
   'zs.card.added': 'Ajouté au panier sourcing ✓',
   'zs.card.moq': 'MOQ',

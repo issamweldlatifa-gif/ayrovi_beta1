@@ -128,7 +128,10 @@ export function ZsourcingItemScreen() {
   if (query.isLoading) return <AppScreen scroll><LoadingBlock /></AppScreen>;
   if (query.isError || !view) {
     const failure = mapZsourcingFailure(query.error);
-    const message = failure.kind === 'generic' ? zsT('zs.error.generic', { code: failure.code })
+    const message = failure.kind === 'generic'
+      ? (failure.providerCode
+        ? zsT('zs.error.upstream', { code: failure.code, providerCode: failure.providerCode, message: failure.message ?? '' })
+        : zsT('zs.error.generic', { code: failure.code }))
       : failure.kind === 'rateLimit' ? zsT('zs.error.rateLimit')
       : failure.kind === 'notConfigured' ? zsT('zs.error.notConfigured')
       : zsT('zs.error.generic', { code: 'ZS_ITEM' });

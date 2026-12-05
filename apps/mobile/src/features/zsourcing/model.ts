@@ -125,16 +125,18 @@ export type ZsourcingFailure =
   | { kind: 'rateLimit' }
   | { kind: 'queryTooLong' }
   | { kind: 'imageFormat' }
-  | { kind: 'generic'; code: string };
+  | { kind: 'generic'; code: string; providerCode?: string; message?: string };
 
 export function mapZsourcingFailure(error: unknown): ZsourcingFailure {
   const record = typeof error === 'object' && error !== null ? error as Record<string, unknown> : {};
   const code = typeof record.code === 'string' ? record.code : '';
+  const providerCode = typeof record.providerCode === 'string' && record.providerCode ? record.providerCode : undefined;
+  const message = typeof record.message === 'string' && record.message.trim() && record.message !== code ? record.message.trim() : undefined;
   if (code === 'ZS_NEXSCOPE_NOT_CONFIGURED') return { kind: 'notConfigured' };
   if (code === 'ZS_NEXSCOPE_RATE_LIMIT') return { kind: 'rateLimit' };
   if (code === 'ZS_QUERY_TOO_LONG') return { kind: 'queryTooLong' };
   if (code === 'ZS_IMAGE_FORMAT_UNSUPPORTED') return { kind: 'imageFormat' };
-  return { kind: 'generic', code: code || 'ZS_UNKNOWN' };
+  return { kind: 'generic', code: code || 'ZS_UNKNOWN', providerCode, message };
 }
 
 /** SKU المختار من مجموعات الخيارات — تحديث الصورة/السعر عندما توفر البيانات ذلك (الأمر §6). */

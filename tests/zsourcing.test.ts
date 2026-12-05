@@ -428,3 +428,74 @@ describe('Z Sourcing — طبقة أدوات MCP لCLEAN', () => {
     expect(res.body.error.code).toBe(-32600);
   });
 });
+
+/* ─── بلاغ المالك 05/12 (ZS_NEXSCOPE_UPSTREAM_CODE رغم أن المفتاح يعمل):
+   رؤية سبب المنبع (providerCode في الرد والسجل) + صورة JPEG دائماً للمزوّد ─── */
+import sharp from 'sharp';
+import { normalizeUploadedImage } from '../src/services/imageValidation';
+import { QatafoDatabase as QatafoDb } from '../src/db/database';
+import { createZSourcingRouter } from '../src/zsourcing/routes';
+
+describe('Z Sourcing — رؤية سبب المنبع وصورة JPEG دائماً (بلاغ المالك 05/12)', () => {
+  test('WEBP من الهاتف يُقبل الآن: يُحوَّل JPEG قبل النداء (الموثّق PNG/JPG/JPEG) بدل رفض محلي', async () => {
+    const webp = await sharp({ create: { width: 300, height: 200, channels: 3, background: '#FBB80F' } }).webp().toBuffer();
+    const normalized = await normalizeUploadedImage(webp, 'image/webp', { jpeg: true });
+    expect(normalized.mimeType).toBe('image/jpeg');
+    expect(normalized.originalFormat).toBe('webp');
+    expect(normalized.buffer[0]).toBe(0xFF); // JPEG magic
+    expect(normalized.buffer[1]).toBe(0xD8);
+    // الافتراضي بلا خيارات لم يتغيّر (المستهلكون الآخرون محفوظون)
+    const untouched = await normalizeUploadedImage(webp, 'image/webp');
+    expect(untouched.mimeType).toBe('image/webp');
+  });
+
+  test('مسار الصورة: webp يصل المزوّد imageBase64 JPEG واحد صغير — لا رفض ZS_IMAGE_FORMAT', async () => {
+    const KEY = 'test-key-owner-report';
+    process.env.NEXSCOPE_API_KEY = KEY;
+    const db = new QatafoDb(':memory:');
+    const app = express();
+    app.use('/api/zsourcing', createZSourcingRouter(db));
+    const calls = stubFetch(() => envelopeOk({ products: [{ asin: '802567162833', price: 3.4, quantityBegin: 10 }] }));
+    const webp = await sharp({ create: { width: 320, height: 240, channels: 3, background: '#0A0A0A' } }).webp().toBuffer();
+    try {
+      const res = await request(app).post('/api/zsourcing/image')
+        .attach('image', webp, { filename: 'photo.webp', contentType: 'image/webp' })
+        .field('page', '1');
+      expect(res.status).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.products).toHaveLength(1);
+      const body = JSON.parse(String(calls[0]?.init?.body));
+      expect(Object.keys(body).sort()).toEqual(['imageBase64', 'page', 'pageSize']); // بالتناوب: base64 حصراً
+      const decoded = Buffer.from(body.imageBase64, 'base64');
+      expect(decoded[0]).toBe(0xFF); // JPEG وصل المزوّد فعلاً
+      expect(decoded[1]).toBe(0xD8);
+      expect(body.imageBase64.length).toBeLessThan(1_400_000); // مئات الكيلوبايتات — لا 5MB+
+    } finally {
+      delete process.env.NEXSCOPE_API_KEY;
+      db.close?.();
+    }
+  });
+
+  test('الخطأ الصادق يحمل سبب المنبع في الرد (providerCode + رسالة Nexscope) ويُسجَّل في سجل الخادم', async () => {
+    const KEY = 'test-key-owner-report';
+    process.env.NEXSCOPE_API_KEY = KEY;
+    const db = new QatafoDb(':memory:');
+    const app = express();
+    app.use(express.json());
+    app.use('/api/zsourcing', createZSourcingRouter(db));
+    stubFetch(() => new Response(JSON.stringify({ code: 500, msg: 'upstream busy' }), { status: 200 }));
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const res = await request(app).post('/api/zsourcing/search').send({ query: 'sacs à main' });
+      expect(res.status).toBe(502);
+      expect(res.body.code).toBe('ZS_NEXSCOPE_UPSTREAM_CODE');
+      expect(res.body.providerCode).toBe('500');
+      expect(res.body.error).toBe('upstream busy'); // رسالة المزوّد تصل كما هي
+      expect(errSpy.mock.calls.some((call) => String(call[0]).includes('[ZS] failure') && String(call[0]).includes('provider=500'))).toBe(true);
+    } finally {
+      errSpy.mockRestore();
+      delete process.env.NEXSCOPE_API_KEY;
+      db.close?.();
+    }
+  });
+});

@@ -61,9 +61,10 @@ export function parseRetryAfter(value: string | null, now = Date.now()): number 
 export function failureFrom(status: number, payload: unknown, retryAfterMs = 0): ApiError {
   const code = isRecord(payload) && typeof payload.code === 'string' ? payload.code : '';
   const text = isRecord(payload) && typeof payload.error === 'string' ? payload.error.trim() : '';
+  const providerCode = isRecord(payload) && typeof payload.providerCode === 'string' ? payload.providerCode : '';
   // Le CODE est conservé même quand le serveur n'a pas joint de texte : c'est
   // lui qui permet à l'écran de dire la vérité (503 RESET_UNAVAILABLE n'est pas
   // « erreur serveur », c'est « l'envoi d'e-mails n'est pas configuré »).
-  if (text) return new ApiError('http', text, { status, code, retryAfterMs });
-  return new ApiError('http', `HTTP ${status}`, { status, code, retryAfterMs });
+  if (text) return new ApiError('http', text, { status, code, retryAfterMs, providerCode });
+  return new ApiError('http', `HTTP ${status}`, { status, code, retryAfterMs, providerCode });
 }

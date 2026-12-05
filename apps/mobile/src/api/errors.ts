@@ -31,9 +31,11 @@ export class ApiError extends Error {
   readonly retryAfterMs: number;
   /** Champs non lus renvoyés par le serveur (ex. `price`, `currency`), pour dire lequel manque. */
   readonly missingFields: string[];
+  /** Code métier du FOURNISSEUR amont (ex. Nexscope) — la vraie raison, pour l'écran. */
+  readonly providerCode: string;
 
   constructor(kind: ApiErrorKind, message: string, options: {
-    status?: number; code?: string; retryAfterMs?: number; cause?: unknown; missingFields?: string[];
+    status?: number; code?: string; retryAfterMs?: number; cause?: unknown; missingFields?: string[]; providerCode?: string;
   } = {}) {
     super(message);
     this.name = 'ApiError';
@@ -42,6 +44,7 @@ export class ApiError extends Error {
     this.code = options.code ?? '';
     this.retryAfterMs = options.retryAfterMs ?? 0;
     this.missingFields = options.missingFields ?? [];
+    this.providerCode = options.providerCode ?? '';
     if (options.cause !== undefined) this.cause = options.cause;
   }
 
