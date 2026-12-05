@@ -2,21 +2,27 @@ import { BUILD_INFO } from './buildInfo';
 import React, { useCallback, useRef, useState } from 'react';
 import { ApiError, loginWorkspaces } from './api';
 import type { Permission } from './back-office/resource-ui';
+import brandMark from './zayrovi-a-mark.png';
 import './workspaces-lock.css';
 
 /**
- * /admin — ÉCRAN DE CONNEXION FINAL — décision du propriétaire (05/12, capture
- * « User Login » à l'appui) : UNE carte propre et simple, RIEN de plus.
- * Un champ « E-mail ou ID » + « Mot de passe » — le champ unique transmet à la
- * résolution serveur existante (POST /api/admin/auth/login — même throttle,
- * mêmes erreurs génériques, second facteur TOTP). Serveur INTACT. Porte unique
- * (mockup 74 ratifié) : champ vide = résolution automatique du compte, champ
- * rempli = compte exact. COUPÉ À LA RACINE (verdict propriétaire sur Aurore) :
- * aucune icône, aucune horloge, aucune puce systèmes, aucune batterie/réseau,
- * aucun « mot de passe oublié », aucune case de session mémorisée, aucun
- * sélecteur de thème, aucun bouton dans le champ. La mise en page est 100% FLUX
- * (aucun position:absolute dans la feuille) : le clavier mobile ne peut RIEN
- * recouvrir — le formulaire défile naturellement. Responsive bureau + téléphone.
+ * /admin — SYSTÈME DE CONNEXION RATIFIÉ (modèle final du propriétaire, 05/12 :
+ * « ceci est le modèle à appliquer comme système de connexion, littéralement » —
+ * zayrovi-login.html + zayrovi-login-desktop.html + zayrovi-login-mobile.html,
+ * application LITTÉRALE). Le modèle du propriétaire, au pixel : fond dégradé clair
+ * fixé, logo « a. » bleu (le NOUVEAU repère de marque — sa direction finale),
+ * champs pilules 999px « Numéro mobile ou e-mail » / « Mot de passe », œil
+ * afficher/masquer (les deux tracés SVG du modèle), bouton pilule bleu #0064E0
+ * « Se connecter », pied « © 2026 Zayrovi ». Le bleu du modèle (#0064E0) remplace
+ * ici l'ancien bleu — décision d'identité du propriétaire pour CET écran. VRAIE
+ * logique conservée intacte : POST /api/admin/auth/login via loginWorkspaces
+ * (même throttle, mêmes erreurs génériques), second facteur TOTP sur le même
+ * champ, porte unique ratifiée (mockup 74 : SUPER_ADMIN + ADMIN), phase
+ * Bienvenue, boutons d'alimentation RÉELS (Shut Down / Restart) en flux sous la
+ * carte, build id affiché (le propriétaire vérifie ses déploiements par cette
+ * ligne). Le champ unique transmet à la résolution serveur existante — vide =
+ * résolution automatique, rempli = compte exact ; un « numéro mobile » réel
+ * exigerait une décision serveur (ligne rouge auth) — NON fait.
  */
 
 type Phase = 'lock' | 'welcome' | 'off';
@@ -33,11 +39,12 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
   const [value, setValue] = useState('');
   const [hint, setHint] = useState({ text: '', error: false });
   const [busy, setBusy] = useState(false);
+  const [showSecret, setShowSecret] = useState(false);
   const fieldRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingSecret = useRef('');
 
-  // Secousse à chaque échec : on retire la classe, on force un reflow, on la remet.
+  // Secousse à chaque échec (retour d'échec réel — le modèle est visuel, ceci est fonctionnel).
   const shakeField = () => {
     const el = fieldRef.current;
     if (!el) return;
@@ -59,6 +66,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
     setIdentifier('');
     setValue('');
     setMode('password');
+    setShowSecret(false);
     setHint({ text: '', error: false });
   };
 
@@ -71,9 +79,8 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
         : await loginWorkspaces(pendingSecret.current, value);
       // Porte unique (mockup 74 ratifié par le propriétaire 05/12) : le même verrou
       // ouvre les DEUX mondes — le propriétaire (SUPER_ADMIN) et le compte
-      // d'exploitation (ADMIN). Après la porte, le shell dessine selon le rôle
-      // avec les permissions ratifiées. Serveur intact : même POST, même
-      // throttle, mêmes erreurs génériques.
+      // d'exploitation (ADMIN). Après la porte, le shell dessine selon le rôle.
+      // Serveur intact : même POST, même throttle, mêmes erreurs génériques.
       const role = String(user?.role ?? '');
       if (role !== 'ADMIN' && role !== 'SUPER_ADMIN') {
         return fail('Connexion refusée.');
@@ -86,6 +93,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
         if (mode === 'password') pendingSecret.current = value;
         setMode('otp');
         setValue('');
+        setShowSecret(false);
         setBusy(false);
         setHint({ text: OTP_HINT, error: false });
         inputRef.current?.focus();
@@ -111,56 +119,70 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
   return (
     <div className="wl-screen">
       {phase === 'lock' && (
-        <main className="wl-login">
-          <div className="wl-card">
-            <div className="wl-mark" aria-hidden="true">Z</div>
-            <h1>Connexion</h1>
+        <main className="wl-main">
+          <div className="wl-brand">
+            <img alt="Zayrovi" src={brandMark} />
+          </div>
 
-            <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="off">
-              <label className="wl-lbl" htmlFor="wl-id">E-mail ou ID</label>
+          <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="on">
+            <input
+              className="wl-field"
+              type="text"
+              inputMode="email"
+              name="identifiant"
+              placeholder="Numéro mobile ou e-mail"
+              autoComplete="username"
+              aria-label="Numéro mobile ou e-mail"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              disabled={busy}
+            />
+            <div className="wl-pw">
               <input
-                id="wl-id"
-                type="text"
-                inputMode="email"
-                autoComplete="username"
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
+                className="wl-field"
+                id="wl-secret"
+                ref={inputRef}
+                type={mode === 'otp' ? 'text' : showSecret ? 'text' : 'password'}
+                inputMode={mode === 'otp' ? 'numeric' : undefined}
+                name="mot_de_passe"
+                placeholder={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                autoComplete={mode === 'otp' ? 'one-time-code' : 'current-password'}
+                aria-label={mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                autoFocus
                 disabled={busy}
               />
+              {mode === 'password' ? (
+                <button
+                  className="wl-eye"
+                  type="button"
+                  aria-label={showSecret ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  aria-pressed={showSecret}
+                  onClick={() => setShowSecret((v) => !v)}
+                >
+                  <svg className="on" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                  <svg className="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                </button>
+              ) : null}
+            </div>
+            <button className="wl-submit" type="submit" disabled={busy}>
+              {mode === 'otp' ? 'Confirmer' : 'Se connecter'}
+            </button>
+          </form>
 
-              <label className="wl-lbl" htmlFor="wl-secret">{mode === 'otp' ? 'Code de vérification' : 'Mot de passe'}</label>
-              <div className="wl-field" ref={fieldRef}>
-                <input
-                  id="wl-secret"
-                  ref={inputRef}
-                  type={mode === 'otp' ? 'text' : 'password'}
-                  inputMode={mode === 'otp' ? 'numeric' : undefined}
-                  autoComplete={mode === 'otp' ? 'one-time-code' : 'current-password'}
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  autoFocus
-                  disabled={busy}
-                />
-              </div>
-
-              <button className="wl-go" type="submit" disabled={busy}>
-                {mode === 'otp' ? 'Confirmer' : 'Se connecter'}
-              </button>
-            </form>
-
-            {hint.text ? (
-              <p className={`wl-hint${hint.error ? ' wl-hint-error' : ''}`} role="status">{hint.text}</p>
-            ) : null}
-            <p className="wl-build">build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
-          </div>
+          {hint.text ? (
+            <p className={`wl-hint${hint.error ? ' wl-hint-error' : ''}`} role="status">{hint.text}</p>
+          ) : null}
         </main>
       )}
 
       {phase === 'welcome' && (
-        <main className="wl-login" aria-live="polite">
-          <div className="wl-card wl-card--center">
-            <h1>Bienvenue</h1>
+        <main className="wl-main" aria-live="polite">
+          <div className="wl-brand">
+            <img alt="Zayrovi" src={brandMark} />
           </div>
+          <p className="wl-welcome">Bienvenue</p>
         </main>
       )}
 
@@ -187,6 +209,10 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
             Restart
           </button>
         </div>
+      )}
+
+      {phase !== 'off' && (
+        <p className="wl-foot">© 2026 Zayrovi · build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
       )}
     </div>
   );

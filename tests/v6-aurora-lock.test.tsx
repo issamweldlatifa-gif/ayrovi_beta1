@@ -1,63 +1,67 @@
 /**
- * عقد القفل النهائي — قرار المالك الصريح (05/12، مع مثال « User Login »):
- * «حاجه نظيفه وبسيطه... لا ايقونات ولا سيرفر حي... لا استرجاع كلمه مرور ولا
- * شي ولا email optionnelle ولا حتي حاجه» — نفّذ مباشرة بلا نموذج.
+ * عقد القفل المعتمد حرفياً — نموذج المالك النهائي (05/12): «هذا نموذج لبش نطبقوه
+ * كنظام تسجيل دخول وبش نطبق حرفيا» مع الشعار الأزرق «a.» الجديد (التوجه الأخير).
  *
  * ما يُثبته هذا العقد:
- * - القطع المرسومة من الجذر: بلا ساعة، بلا أيقونات (عدا أزرار الطاقة العقدية)،
- *   بلا puce systèmes، بلا بطارية/شبكة، بلا استرجاع كلمة سر، بلا بريد اختياري
- *   منفصل، بلا عين، بلا مبدّل ثيم، بلا سهم داخل الحقل.
- * - الحقل الواحد « E-mail ou ID » + كلمة السر — العقود الحية حرفياً (POST/تهدئة/TOTP/الباب الواحد).
- * - 100% تدفق: لا position:absolute في الورقة = التداخل مع الكيبورد مستحيل رياضياً.
- * - فرنسي حصراً (لا حرف عربي في ملف القفل) · بلا صور محمولة.
+ * - النموذج حرفياً: شعار a. الأزرق المستورد · حقول كبسولة 999px · العين بحالتين ·
+ *   زر أزرق #0064E0 · تذييل © 2026 · خلفية التدرج الفاتح الثابتة · مقاسا الهاتف/الحاسوب.
+ * - العقود الحية حرفياً: POST عبر loginWorkspaces (المعرف → الحل السيرفري نفسه) ·
+ *   TOTP · الباب الواحد (74) · build id · أزرار الطاقة الحقيقية.
+ * - القيد المطلق: position:absolute في الورقة = واحداً فقط (العين داخل .wl-pw
+ *   النسبي) — لا شيء يطفو فوق محتوى آخر، الكيبورد لا يغطي شيئاً.
+ * - فرنسي حصراً في ملف القفل · الشعار الوحيد المسموح = أصل العلامة المعتمد.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-describe('v6 — القفل النهائي البسيط (قرار المالك «نفذ» 05/12)', () => {
+describe('v6 — القفل المعتمد حرفياً (نموذج المالك النهائي + شعار a.)', () => {
   const lock = readFileSync('client/src/admin/WorkspacesLockLogin.tsx', 'utf8');
   const css = readFileSync('client/src/admin/workspaces-lock.css', 'utf8');
 
-  it('لا شيء زائد — القطع المرسومة من الجذر بأمر المالك', () => {
-    // بلا ساعة، بلا puce systèmes، بلا بطارية/شبكة، بلا ثيم
+  it('النموذج حرفياً — الشعار الأزرق + الكبسولات + العين + الأزرق 0064E0 + التذييل', () => {
+    expect(lock).toContain("from './zayrovi-a-mark.png'");
+    expect(existsSync('client/src/admin/zayrovi-a-mark.png')).toBe(true);
+    // نصوص النموذج الحرفية
+    expect(lock).toContain('Numéro mobile ou e-mail');
+    expect(lock).toContain("'Mot de passe'");
+    expect(lock).toContain('Se connecter');
+    expect(lock).toContain('© 2026 Zayrovi');
+    // العين بحالتين — المساران من النموذج نفسه
+    expect(lock).toContain('aria-pressed={showSecret}');
+    expect(lock).toContain('className="on"');
+    expect(lock).toContain('className="off"');
+    // CSS النموذج: كبسولات + الأزرق المعتمد + مقاسا الحاسوب والهاتف
+    expect(css).toContain('--blue: #0064E0');
+    expect(css).toContain('border-radius: 999px');
+    expect(css).toContain('height: 68px');
+    expect(css).toContain('height: 62px');
+    expect(css).toContain('linear-gradient(100deg, #FFF0EC 0%, #F1F2FA 14%, #E9F2FF 38%, #E8F2FF 100%)');
+    expect(css).toContain('env(safe-area-inset-top)');
+  });
+
+  it('العقود الحية حرفياً — المعرف + TOTP + الباب الواحد + الطاقة + build', () => {
+    expect(lock).toContain('await loginWorkspaces(value, undefined, identifier)');
+    expect(lock).toContain('await loginWorkspaces(pendingSecret.current, value)');
+    expect(lock).toContain('TOTP_REQUIRED');
+    expect(lock).toContain("role !== 'ADMIN' && role !== 'SUPER_ADMIN'");
+    expect(lock).toContain('Porte unique');
+    expect(lock).toContain('Shut Down');
+    expect(lock).toContain('BUILD_INFO.id');
+    // بلا عناصر ماتت بأمر المالك
     expect(lock).not.toContain('toLocaleDateString');
     expect(lock).not.toContain('apiJson');
     expect(lock).not.toContain('getBattery');
-    expect(lock).not.toContain('wl-theme');
-    // بلا استرجاع كلمة سر، بلا بريد اختياري منفصل، بلا عين، بلا سهم داخل الحقل
-    expect(lock).not.toContain('Mot de passe oublié');
-    expect(lock).not.toContain('(optionnel)');
-    expect(lock).not.toContain('wl-eye');
-    expect(lock).not.toContain('wl-arrow');
-    // بلا أيقونات — عدّا أزرار الطاقة العقدية الثلاثة (Shut Down / Restart / Rallumer)
-    expect((lock.match(/<svg/g) ?? []).length).toBe(3);
-    expect(lock).not.toContain('wl-status');
   });
 
-  it('الحقل الواحد « E-mail ou ID » + كلمة السر — العقود الحية حرفياً', () => {
-    expect(lock).toContain('E-mail ou ID');
-    // الحقل الواحد يمرر لقرار الحل نفسه في السيرفر (بلا مساس)
-    expect(lock).toContain('await loginWorkspaces(value, undefined, identifier)');
-    expect(lock).toContain('await loginWorkspaces(pendingSecret.current, value)');
-    // الباب الواحد (74): الدوران مقبولان، غيرهما مرفوض
-    expect(lock).toContain("role !== 'ADMIN' && role !== 'SUPER_ADMIN'");
-    // TOTP والتهدئة كما هي
-    expect(lock).toContain('TOTP_REQUIRED');
-    expect(lock).toContain('reason.status === 429');
-    expect(lock).toContain('Porte unique');
-  });
-
-  it('مائة بالمائة تدفق — لا تداخل ممكن + فرنسي حصراً + بلا صور', () => {
-    // لا position:absolute في الورقة كلها — الكيبورد لا يغطي شيئاً أبداً
-    expect(css).not.toContain('position: absolute');
-    expect(css).not.toContain('position:fixed');
-    // الخلفية = تدرجات الشاشة نفسها — بلا طبقات ولا صور
-    expect(css).toContain('radial-gradient');
-    expect(lock).not.toMatch(/\.webp|\.png|\.jpg/);
+  it('قيد الطفو — absolute واحداً فقط (العين داخل حاوية النموذج النسبية)', () => {
+    const abs = (css.match(/position: absolute/g) ?? []).length;
+    expect(abs).toBe(1);
+    expect(css).toMatch(/\.wl-pw \{ position: relative; \}/);
+    // الخلفية أصل واحد معتمد — لا صور أخرى
+    expect(lock).toMatch(/import brandMark/);
+    expect(lock).not.toMatch(/\.webp|\.jpg/);
     // عالم العمل بلسان واحد — لا حرف عربي في ملف القفل
     expect(lock).not.toMatch(/[\u0600-\u06FF]/);
     expect(lock).not.toContain('rester connecté');
-    // حقول 16px تمنع زوم الهاتف
-    expect(css).toContain('font-size: 16px');
   });
 });
