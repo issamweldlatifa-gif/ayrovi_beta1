@@ -1,7 +1,7 @@
 # Tailles d'APK — mesurées
 
-Dernière mesure : 2026-11-29 15:10 UTC
-Commit mesuré : `ca43d24aaf1f329e09ef7bffeee602499668658b`
+Dernière mesure : 2026-12-05 04:13 UTC
+Commit mesuré : `6dae3a5e0803d7422ccf3a656ae217a7b94c007c`
 
 Écrit automatiquement par `Mobile — APK Android (démo)`.
 Ne pas éditer à la main : réécrit à chaque build.
@@ -23,6 +23,6 @@ Ne pas éditer à la main : réécrit à chaque build.
 | lib/armeabi-v7a | 25.0 Mo |
 | classes.dex | 23.0 Mo |
 | assets/ | 9.5 Mo |
-| res/ | 9.2 Mo |
+| res/ | 9.3 Mo |
 | autre | 2.4 Mo |
 | META-INF/ | 0.1 Mo |
