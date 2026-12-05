@@ -1,4 +1,3 @@
-import { BUILD_INFO } from './buildInfo';
 import React, { useCallback, useRef, useState } from 'react';
 import { ApiError, loginWorkspaces } from './api';
 import type { Permission } from './back-office/resource-ui';
@@ -21,8 +20,8 @@ import './workspaces-lock.css';
  * la variante ; la carte devient transparente sur téléphone. VRAIE logique
  * intacte : POST /api/admin/auth/login via loginWorkspaces (même throttle,
  * mêmes erreurs), TOTP sur le même champ, porte unique ratifiée (74 :
- * SUPER_ADMIN + ADMIN), Bienvenue, alimentation RÉELLE en flux, build id au
- * pied (le propriétaire vérifie ses déploiements par cette ligne). Le champ
+ * SUPER_ADMIN + ADMIN), Bienvenue, alimentation RÉELLE en flux. Le pied ne
+ * montre AUCUN build (tué par le propriétaire). Le champ
  * unique transmet à la résolution serveur existante — vide = résolution
  * automatique, rempli = compte exact ; un « numéro mobile » réel exigerait une
  * décision serveur (ligne rouge auth) — NON fait. Police : var(--font-primary)
@@ -141,9 +140,9 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
                     type="text"
                     inputMode="email"
                     name="identifiant"
-                    placeholder="Numéro mobile ou e-mail"
+                    placeholder="ID / email"
                     autoComplete="username"
-                    aria-label="Numéro mobile ou e-mail"
+                    aria-label="ID / email"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     disabled={busy}
@@ -216,7 +215,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
               Restart
             </button>
           </div>
-          <p className="wl-foot">© 2026 Zayrovi · build {BUILD_INFO.id}{BUILD_INFO.at ? ` · ${BUILD_INFO.at}` : ''}</p>
+          <p className="wl-foot">© 2026 Zayrovi</p>
         </div>
       )}
     </div>

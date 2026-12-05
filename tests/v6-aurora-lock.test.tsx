@@ -50,10 +50,14 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
   });
 
   it('نصوص النموذج حرفياً + الأزرق المعتمد + التذييل + العين بحالتين', () => {
-    expect(lock).toContain('Numéro mobile ou e-mail');
+    // الحقل بأمر المالك: ID / email (قرار 05/12 فجر — بعد الاعتماد)
+    expect(lock).toContain('ID / email');
+    expect(lock).not.toContain('Numéro mobile');
     expect(lock).toContain("'Mot de passe'");
     expect(lock).toContain('Se connecter');
-    expect(lock).toContain('© 2026 Zayrovi');
+    // سطر build ميت — «نحيها متورهاش»: لا BUILD_INFO في القفل إطلاقاً
+    expect(lock).not.toContain('BUILD_INFO');
+    expect(lock).not.toContain('build ');
     expect(lock).toContain('aria-pressed={showSecret}');
     expect(lock).toContain('className="on"');
     expect(lock).toContain('className="off"');
@@ -69,7 +73,6 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
     expect(lock).toContain("role !== 'ADMIN' && role !== 'SUPER_ADMIN'");
     expect(lock).toContain('Porte unique');
     expect(lock).toContain('Shut Down');
-    expect(lock).toContain('BUILD_INFO.id');
     // بلا عناصر ماتت بأمر المالك
     expect(lock).not.toContain('toLocaleDateString');
     expect(lock).not.toContain('apiJson');
