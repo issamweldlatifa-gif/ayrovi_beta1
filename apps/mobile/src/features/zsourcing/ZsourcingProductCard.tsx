@@ -1,8 +1,9 @@
 /**
- * Z Sourcing — بطاقة نتائج v3 (هوية v3 المعتمدة من المالك 29/11): صورة بنسبة
- * حرة (إيقاع Masonry) + شارة «Usine vérifiée» من sellerIdentities الموثّقة +
- * سعر بختم v3 الأحمر + تقريب ≈TND بسعر الصرف من الخادم + MOQ + مبيعات مختصرة
- * + سطر المورّد. كل حقل من الحقول المستخرَجة حصراً — الغائب يُعلَن غائباً.
+ * Z Sourcing — بطاقة نتائج v4 (أمر المالك 05/12): صورة مربّعة 1:1 بشبكة موحّدة،
+ * عنوان نظيف قصير (سطران بحد أقصى)، السعر النهائي بالدينار بارز (محوّلنا على fx
+ * المرجعي — الحريف لا يرى اليوان)، MOQ، وشارة تطابق خفيفة إن وفرها المزوّد.
+ * اسم المصنع لا يُعرض للحريف (أمر 05/12: إخفاء تفاصيل المورّد عن الحريف).
+ * كل حقل من الحقول المستخرَجة حصراً — الغائب يُعلَن غائباً.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -14,18 +15,16 @@ import { RADIUS, veil } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText } from '@/design/ui';
 
-import { buildCardVM, formatCny, salesShort, tndApproxLabel, zsLayoutRatio } from './model';
+import { buildCardVM, matchBadgeFromRaw, salesShort, tndPriceLabel } from './model';
 import { ZS_METRICS, zsPalette } from './zsTheme';
 import { zsT } from './zsT';
 
-export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerCny = null, ratio }: {
+export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerCny = null }: {
   item: ZsourcingItem;
   onOpenDetails: (offerId: string) => void;
   onAddToCart: (item: ZsourcingItem) => void;
-  /** سعر الصرف المرجعي المرفق من الخادم — غائب ⇒ سطر ≈TND يُخفى بصدق. */
+  /** سعر الصرف المرجعي المرفق من الخادم — غائب ⇒ سطر السعر يُعلَن غائباً بصدق. */
   tndPerCny?: number | null;
-  /** نسبة الصورة من Masonry (zsLayoutRatio) — تُحسب هنا إن لم تُمرَّر. */
-  ratio?: number;
 }) {
   const theme = useTheme();
   const vm = buildCardVM(item);
@@ -36,9 +35,9 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
   const palette = zsPalette(theme.mode === 'dark');
 
   const image = vm.gallery[0] ?? null;
-  const aspect = ratio ?? zsLayoutRatio(vm.offerId);
-  const tnd = tndApproxLabel(vm.priceCny, tndPerCny);
+  const tnd = tndPriceLabel(vm.priceCny, tndPerCny);
   const soldShort = salesShort(vm.soldCountLabel === null ? null : Number(vm.soldCountLabel));
+  const match = matchBadgeFromRaw(item.raw);
   const sellerIdentities = typeof item.raw?.sellerIdentities === 'string' && item.raw.sellerIdentities.trim()
     ? item.raw.sellerIdentities.trim()
     : (Array.isArray(item.raw?.sellerIdentities) && item.raw.sellerIdentities.length ? String(item.raw.sellerIdentities[0]) : null);
@@ -47,7 +46,7 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
   return (
     <View testID={`zs-card-${vm.offerId}`} style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.line }]}>
       <Pressable testID={`zs-details-${vm.offerId}`} accessibilityRole="button" onPress={() => onOpenDetails(vm.offerId)}>
-        <View style={[styles.imageWrap, { backgroundColor: palette.skA }, aspect ? { aspectRatio: aspect } : null]}>
+        <View style={[styles.imageWrap, { backgroundColor: palette.skA }]}>
           {image ? (
             <AppImage uri={image} style={styles.image} recyclingKey={`zs-card-${vm.offerId}`} decorative />
           ) : (
@@ -67,16 +66,22 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
               <AppText variant="caption" style={{ color: palette.surface }}>{zsT('zs.card.verified')}</AppText>
             </View>
           ) : null}
+          {match ? (
+            <View testID={`zs-match-${vm.offerId}`} style={[styles.badge, { top: 32, backgroundColor: match.exact ? palette.seal : palette.surface }]}>
+              <AppText variant="caption" style={{ color: match.exact ? palette.surface : palette.ink }}>
+                {match.exact ? zsT('zs.card.matchExact') : zsT('zs.card.matchSimilar', { value: Math.round(match.value * 100) })}
+              </AppText>
+            </View>
+          ) : null}
         </View>
         <View style={styles.body}>
           <AppText variant="caption" numberOfLines={2} style={[styles.title, { color: palette.ink }]}>{vm.title}</AppText>
-          {vm.priceCny !== null ? (
-            <View style={styles.priceRow}>
-              <AppText variant="h3" style={[styles.priceUnit, { color: palette.seal }]}>{`¥${formatCny(vm.priceCny)}`}</AppText>
-              {tnd ? <AppText variant="caption" style={{ color: palette.muted }}>{tnd}</AppText> : null}
-            </View>
+          {tnd ? (
+            <AppText variant="h3" style={[styles.priceUnit, { color: palette.seal }]}>{tnd}</AppText>
           ) : (
-            <AppText variant="bodyStrong" style={{ color: palette.ink }}>{vm.priceLabel ?? zsT('zs.card.priceUnavailable')}</AppText>
+            <AppText variant="bodyStrong" style={{ color: palette.ink }}>
+              {vm.priceCny !== null ? zsT('zs.card.fxUnavailable') : vm.priceLabel ?? zsT('zs.card.priceUnavailable')}
+            </AppText>
           )}
           <View style={styles.metaRow}>
             <AppText variant="caption" style={{ color: palette.muted }}>
@@ -93,14 +98,6 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
               </AppText>
             ) : null}
           </View>
-          {vm.supplier ? (
-            <View style={styles.supplierRow}>
-              <View style={[styles.avatar, { backgroundColor: palette.indigo }]}>
-                <AppText variant="caption" style={{ color: palette.surface }}>{vm.supplier.slice(0, 1)}</AppText>
-              </View>
-              <AppText variant="caption" numberOfLines={1} style={[styles.supplierName, { color: palette.ink }]}>{vm.supplier}</AppText>
-            </View>
-          ) : null}
         </View>
       </Pressable>
       <Pressable
@@ -110,7 +107,7 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
         onPress={() => { setAdded(true); if (addedTimer.current) clearTimeout(addedTimer.current); addedTimer.current = setTimeout(() => setAdded(false), 2500); onAddToCart(item); }}
         style={[styles.addBtn, { backgroundColor: added ? palette.jade : palette.ink }]}
       >
-        <Ionicons name={added ? 'checkmark' : 'add-outline'} size={theme.iconSize.md} color={added ? palette.surface : palette.surface} />
+        <Ionicons name={added ? 'checkmark' : 'add-outline'} size={theme.iconSize.md} color={palette.surface} />
       </Pressable>
     </View>
   );
@@ -118,18 +115,14 @@ export function ZsourcingProductCard({ item, onOpenDetails, onAddToCart, tndPerC
 
 const styles = StyleSheet.create({
   card: { borderRadius: ZS_METRICS.cardRadius, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  imageWrap: { width: '100%' },
+  imageWrap: { width: '100%', aspectRatio: 1 },
   image: { width: '100%', height: '100%' },
   imagePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12 },
   countBadge: { position: 'absolute', bottom: 6, right: 6, borderRadius: RADIUS.full, paddingHorizontal: 6, paddingVertical: 2 },
   badge: { position: 'absolute', top: 7, left: 7, flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: RADIUS.sm, paddingHorizontal: 6, paddingVertical: 2 },
   body: { padding: 8, gap: ZS_METRICS.bodyGap },
   title: { minHeight: 30 },
-  priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' },
   priceUnit: {},
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
-  supplierRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
-  avatar: { width: 24, height: 24, borderRadius: RADIUS.sm, alignItems: 'center', justifyContent: 'center' },
-  supplierName: { flex: 1 },
   addBtn: { position: 'absolute', bottom: 8, right: 8, width: 32, height: 32, borderRadius: RADIUS.sm, alignItems: 'center', justifyContent: 'center' },
 });

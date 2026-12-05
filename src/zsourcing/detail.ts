@@ -11,7 +11,7 @@
 import type { ZSourcingProduct } from './types';
 
 export interface ZsourcingTier { min: number; max: number | null; price: number | null }
-export interface ZsourcingVariantOption { label: string; image: string | null; price: number | null }
+export interface ZsourcingVariantOption { label: string; image: string | null; price: number | null; stock: number | null; skuId: string | null }
 export interface ZsourcingVariantGroup { name: string; options: ZsourcingVariantOption[] }
 export interface ZsourcingSupplierView { name: string | null; location: string | null; rating: string | null }
 export interface ZsourcingSpecAttr { name: string; value: string }
@@ -23,10 +23,14 @@ export interface ZsourcingDetailView {
   /** وصف نصّي نظيف — وسوم HTML تُقلَع وصور الوصف تنضم للمعرض (شكوى المالك 28/11). */
   description: string | null;
   gallery: string[];
+  /** صور الوصف الطويلة من المصنع — تبويب مستقل (أمر المالك 05/12)؛ المعرض يبقى مدموجاً للهيرو. */
+  descriptionImages: string[];
   /** جدول المواصفات من حقول المزوّد (productAttributes المرصودة) — الغائب غائب. */
   attributes: ZsourcingSpecAttr[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
+  /** تقدير الشحن من shippingRaw — مفاتيح مرشّحة حصراً؛ الغائب null (لا اختراع). */
+  shippingEstimate: { cost: number | null; text: string | null };
   supplier: ZsourcingSupplierView;
   soldOut: boolean | null;
   tradeScore: string | null;
@@ -117,7 +121,12 @@ function parseSkuList(value: unknown): { variants: ZsourcingVariantGroup[]; pric
       if (!variants.has(name)) variants.set(name, new Map());
       const bucket = variants.get(name)!;
       if (!bucket.has(label)) {
-        bucket.set(label, { label, image: image && HTTP_RE.test(image) ? image : null, price });
+        // المخزون المتاح للخيار (الأمر 05/12: «إظهار المخزون المتاح») — مفاتيح المزوّد
+        // المرشّحة حصراً؛ الغائب غائب (null) ولا يُخترع رقم.
+        const stock = firstNum(sku.quantity, sku.stock, sku.inventory, sku.skuQuantity);
+        // SKU ID من مفاتيح المزوّد المرشّحة حصراً — يصل مع الطلب إلى الفريق.
+        const skuId = firstStr(sku.skuId, sku.skuID, sku.sku_id);
+        bucket.set(label, { label, image: image && HTTP_RE.test(image) ? image : null, price, stock, skuId });
       }
     }
   }
@@ -187,6 +196,7 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
   const product = asRecord(detail.product) ?? detail;
   const gallery = collectImages(product.productImage);
   const sku = parseSkuList(product.skuList);
+  const shippingRaw = asRecord(product.shippingInfo) ?? null;
   const saleInfo = asRecord(product.saleInfo);
   // الوصف الخام للمزوّد HTML غالباً — صوره للمعرض والنصّ نظيف مقصوص (شكوى المالك).
   const rawDescription = firstStr(product.description) ?? '';
@@ -216,6 +226,7 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
     gallery: sku.images
       .reduce((all, image) => (all.includes(image) ? all : [...all, image]), [...gallery, ...descriptionImages]),
     attributes: extractSpecAttributes(product),
+    descriptionImages,
     tiers,
     variants: sku.variants,
     supplier: {
@@ -223,6 +234,13 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
       location: firstStr(product.companyAddress, product.address),
       rating: firstStr(product.tradeScore),
     },
+    shippingEstimate: (() => {
+      const keys = ['freight', 'freightAmount', 'shippingCost', 'shippingFee', 'expressFee', 'logisticsAmount'];
+      let cost: number | null = null;
+      for (const key of keys) { cost = firstNum(shippingRaw?.[key]); if (cost !== null) break; }
+      const text = firstStr(shippingRaw?.company, shippingRaw?.logisticsCompany, shippingRaw?.description, shippingRaw?.mode);
+      return { cost, text };
+    })(),
     soldOut: typeof product.soldOut === 'boolean' ? product.soldOut : null,
     tradeScore: firstStr(product.tradeScore),
     cargoNumber: firstStr(product.productCargoNumber),
@@ -230,7 +248,7 @@ export function normalizeZsourcingDetail(detail: Record<string, unknown>, offerI
     productUrl: firstStr(product.productUrl) ?? `https://detail.1688.com/offer/${offerId}.html`,
     startingPrice,
     saleInfoRaw: saleInfo,
-    shippingRaw: asRecord(product.shippingInfo) ?? null,
+    shippingRaw,
   };
 }
 
@@ -240,9 +258,12 @@ export interface ZSourcingDetailViewShape {
   titleTranslation: string | null;
   description: string | null;
   gallery: string[];
+  descriptionImages: string[];
   attributes: ZsourcingSpecAttr[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
+  /** تقدير الشحن من shippingRaw — مفاتيح مرشّحة حصراً؛ الغائب null (لا اختراع). */
+  shippingEstimate: { cost: number | null; text: string | null };
   supplier: ZsourcingSupplierView;
   soldOut: boolean | null;
   tradeScore: string | null;

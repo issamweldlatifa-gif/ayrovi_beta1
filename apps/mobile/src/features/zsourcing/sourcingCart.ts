@@ -26,6 +26,9 @@ export interface ZsourcingCartLine {
   moq: number | null;
   unitPriceCny: number | null;
   lineTotalCny: number | null;
+  /** SKU ID وصورة المتغير — للشراء اليدوي دون خطأ (أمر المالك 05/12). */
+  skuId: string | null;
+  variantImage: string | null;
   currency: 'CNY';
   addedAt: number;
   /** إعادة التحقق قبل الطلب (الأمر §7) — الخادم يقرّر، الجهاز يعرض. */
@@ -36,11 +39,13 @@ export interface ZsourcingCartLine {
 
 export interface ZsourcingRequest {
   requestId: string;
-  status: 'DRAFT' | 'PENDING_REVIEW';
+  status: 'DRAFT' | 'PENDING_REVIEW' | 'SUBMITTED';
   lines: ZsourcingCartLine[];
   note: string;
   createdAt: number;
   updatedAt: number;
+  /** لحظة وصول الطلب للفريق (تكامل CRM — أمر المالك 05/12)؛ غائب ⇒ null. */
+  submittedAt: number | null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -71,6 +76,8 @@ function sanitizeLine(value: unknown): ZsourcingCartLine | null {
     moq: numOr('moq', null),
     unitPriceCny: numOr('unitPriceCny', null),
     lineTotalCny: numOr('lineTotalCny', null),
+    skuId: str('skuId'),
+    variantImage: str('variantImage'),
     currency: 'CNY',
     addedAt: typeof record.addedAt === 'number' ? record.addedAt : 0,
     verification: record.verification === 'FRESH' || record.verification === 'STALE' || record.verification === 'UNAVAILABLE'
@@ -115,6 +122,8 @@ export interface ZsourcingAddLine {
   quantity: number;
   moq: number | null;
   unitPriceCny: number | null;
+  skuId?: string | null;
+  variantImage?: string | null;
 }
 
 export async function addZsourcingLine(input: ZsourcingAddLine): Promise<ZsourcingCartLine[]> {
@@ -153,6 +162,8 @@ export async function addZsourcingLine(input: ZsourcingAddLine): Promise<Zsourci
     verification: 'PENDING',
     verificationNote: '',
     lastVerifiedAt: null,
+    skuId: input.skuId ?? null,
+    variantImage: input.variantImage ?? null,
   };
   const next = [...lines, line];
   await writeJson(ZSOURCING_CART_KEY, next);
@@ -206,11 +217,12 @@ export async function readZsourcingRequests(): Promise<ZsourcingRequest[]> {
     const lines = Array.isArray(record.lines) ? record.lines.map(sanitizeLine).filter((line): line is ZsourcingCartLine => line !== null) : [];
     return {
       requestId,
-      status: record.status === 'PENDING_REVIEW' ? 'PENDING_REVIEW' : 'DRAFT',
+      status: record.status === 'PENDING_REVIEW' ? 'PENDING_REVIEW' : record.status === 'SUBMITTED' ? 'SUBMITTED' : 'DRAFT',
       lines,
       note: typeof record.note === 'string' ? record.note : '',
       createdAt: typeof record.createdAt === 'number' ? record.createdAt : 0,
       updatedAt: typeof record.updatedAt === 'number' ? record.updatedAt : 0,
+      submittedAt: typeof record.submittedAt === 'number' ? record.submittedAt : null,
     };
   }).filter((request): request is ZsourcingRequest => request !== null);
 }
@@ -226,11 +238,22 @@ export async function createZsourcingRequest(note = ''): Promise<{ requests: Zso
     note,
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    submittedAt: null,
   };
   const requests = [...await readZsourcingRequests(), request];
   await writeJson(ZSOURCING_REQUESTS_KEY, requests);
   await clearZsourcingCart();
   return { requests, request };
+}
+
+/** وصل الطلب للفريق (CRM) — الحالة SUBMITTED مع ختم الزمن؛ محلياً فقط لا خداع. */
+export async function markZsourcingRequestSubmitted(requestId: string): Promise<ZsourcingRequest[]> {
+  const requests = await readZsourcingRequests();
+  const next = requests.map((request) => request.requestId === requestId
+    ? { ...request, status: 'SUBMITTED' as const, submittedAt: Date.now(), updatedAt: Date.now() }
+    : request);
+  await writeJson(ZSOURCING_REQUESTS_KEY, next);
+  return next;
 }
 
 export async function markZsourcingRequestPendingReview(requestId: string): Promise<ZsourcingRequest[]> {

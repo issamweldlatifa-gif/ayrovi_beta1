@@ -12,6 +12,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from '../src/zsourcing/nexscope';
+import { createSourcingOrder, listSourcingOrders } from '../src/zsourcing/orders';
+import { resolveCustomer } from '../src/customer/auth';
+
+/* جلسة الحريف تُحاكى — مسار الطلب نفسه يُختبر حقيقياً فوق express (لا شبكة). */
+vi.mock('../src/customer/auth', () => ({ resolveCustomer: vi.fn(() => null) }));
 import { zsourcingFx } from '../src/zsourcing/fx';
 import type { QatafoDatabase } from '../src/db/database';
 
@@ -497,5 +502,108 @@ describe('Z Sourcing — رؤية سبب المنبع وصورة JPEG دائما
       delete process.env.NEXSCOPE_API_KEY;
       db.close?.();
     }
+  });
+});
+
+describe('Z Sourcing — طلبات الحريف إلى الفريق (تكامل السلة والـ CRM — أمر المالك 05/12)', () => {
+  const mockedResolve = vi.mocked(resolveCustomer);
+  const identity = {
+    id: 'cust-1', displayName: 'Hédi Ben Salah', email: 'hedi@example.tn', phone: null, avatarUrl: '',
+    emailVerified: true, phoneVerified: true, status: 'ACTIVE' as const, locale: 'ar', marketingOptIn: false,
+    sessionId: 'sess-test', expiresAt: '2026-12-06T00:00:00Z',
+  };
+
+  test('createSourcingOrder: الأسطر التالفة تُسقط والإجمالي يُحسب وfx يُختم — بلا اختراع', () => {
+    const db = new QatafoDb(':memory:');
+    (db as unknown as { getPricingRules: () => unknown }).getPricingRules = () => ({ extraRates: { CNY: 0.5 }, fxUpdatedAt: '2026-12-05T09:00:00Z' });
+    const order = createSourcingOrder(db, {
+      requestId: 'req-1', note: 'تحققوا من الألوان',
+      lines: [
+        { offerId: '802567162833', title: 'Thick yoga mat', quantity: 3, unitPriceCny: 2.1, color: '紫色', size: null, variantLabel: '颜色: 紫色', skuId: 'sku-1', variantImage: 'https://img.1688.com/purple.jpg', productUrl: 'https://detail.1688.com/offer/802567162833.html', imageUrl: null, moq: 2, supplier: '东阳市盛佑服饰有限公司' },
+        { offerId: '', quantity: 0 },
+      ],
+      buyerId: 'cust-1', buyerLabel: 'Hédi', buyerEmail: 'hedi@example.tn', buyerPhone: null,
+    });
+    expect(order).not.toBeNull();
+    expect(order!.itemsCount).toBe(1);
+    expect(order!.totalCny).toBe(6.3);
+    expect(order!.fxTndPerCny).toBe(0.5);
+    expect(order!.totalTnd).toBe(3.15);
+    expect(order!.lines[0].skuId).toBe('sku-1');
+    expect(order!.lines[0].lineTotalCny).toBe(6.3);
+    const listed = listSourcingOrders(db, 10);
+    expect(listed).toHaveLength(1);
+    expect(listed[0].buyerId).toBe('cust-1');
+    expect(listed[0].lines[0].quantity).toBe(3);
+    db.close?.();
+  });
+
+  test('createSourcingOrder: بلا أسطر صالحة ⇒ null صادق — لا طلب فارغ في CRM', () => {
+    const db = new QatafoDb(':memory:');
+    expect(createSourcingOrder(db, { requestId: 'r2', note: '', lines: [{ offerId: '', quantity: 0 }], buyerId: 'c', buyerLabel: null, buyerEmail: null, buyerPhone: null })).toBeNull();
+    db.close?.();
+  });
+
+  test('POST /orders: بلا جلسة ⇒ 401 صادق — لا طلبات مجهولة', async () => {
+    mockedResolve.mockReturnValueOnce(null);
+    const db = new QatafoDb(':memory:');
+    const app = express();
+    app.use(express.json());
+    app.use('/api/zsourcing', createZSourcingRouter(db));
+    const res = await request(app).post('/api/zsourcing/orders').send({ requestId: 'r', note: '', lines: [] });
+    expect(res.status).toBe(401);
+    expect(res.body.code).toBe('ZS_AUTH_REQUIRED');
+    db.close?.();
+  });
+
+  test('POST /orders: جلسة صالحة ⇒ الطلب يُخزَّن بأسطره كاملة ويُعاد معرّفه', async () => {
+    mockedResolve.mockReturnValueOnce(identity);
+    const db = new QatafoDb(':memory:');
+    const app = express();
+    app.use(express.json());
+    app.use('/api/zsourcing', createZSourcingRouter(db));
+    const res = await request(app).post('/api/zsourcing/orders').send({
+      requestId: 'req-9', note: 'ok',
+      lines: [{ offerId: '802567162833', title: 'mat', quantity: 2, unitPriceCny: 2.1, color: '紫色', size: 'L', skuId: 'sku-L', variantImage: 'https://img.1688.com/p.jpg', productUrl: 'https://detail.1688.com/offer/802567162833.html' }],
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(res.body.data.itemsCount).toBe(1);
+    const rows = listSourcingOrders(db, 10);
+    expect(rows[0].buyerId).toBe('cust-1');
+    expect(rows[0].lines[0].skuId).toBe('sku-L');
+    expect(rows[0].lines[0].color).toBe('紫色');
+    db.close?.();
+  });
+
+  test('POST /orders: بلا أسطر صالحة ⇒ 400 ZS_ORDER_EMPTY', async () => {
+    mockedResolve.mockReturnValueOnce(identity);
+    const db = new QatafoDb(':memory:');
+    const app = express();
+    app.use(express.json());
+    app.use('/api/zsourcing', createZSourcingRouter(db));
+    const res = await request(app).post('/api/zsourcing/orders').send({ requestId: 'r', note: '', lines: [{ offerId: '', quantity: 0 }] });
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('ZS_ORDER_EMPTY');
+    db.close?.();
+  });
+});
+
+describe('Z Sourcing — skuId في الخيارات (أمر المالك 05/12: SKU للفريق)', () => {
+  test('skuList يحمل skuId ⇒ الخيار يحمله؛ الغائب ⇒ null بصدق', () => {
+    const fixture = {
+      product: {
+        offerId: '802567162833',
+        subject: 'تيشيرت',
+        skuList: [
+          { price: 2.1, skuId: 'sku-777', specAttrs: [{ specName: '尺码', value: 'L' }] },
+          { price: 2.0, specAttrs: [{ specName: '尺码', value: 'XL' }] },
+        ],
+      },
+    };
+    const view = normalizeZsourcingDetail(fixture as Record<string, unknown>, '802567162833');
+    const sizes = view.variants.find((group) => group.name === '尺码');
+    expect(sizes?.options.find((option) => option.label === 'L')?.skuId).toBe('sku-777');
+    expect(sizes?.options.find((option) => option.label === 'XL')?.skuId).toBeNull();
   });
 });

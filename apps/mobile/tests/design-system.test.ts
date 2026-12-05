@@ -231,6 +231,7 @@ describe('Design System — aucune valeur en dur là où un jeton existe', () =>
       'src/design/CartGlyph.tsx', // 15/11 : pastille du nombre d'articles posée SUR l'angle du sac (partout où un panier s'affiche)
       'src/features/lens/LensSearchingView.tsx', // 19/11 : attente Lens — photo recadrée DANS la carte (image décalée sous un masque arrondi)
       'src/features/product/ProductFiche.tsx', // grande fiche : photo FIXE derrière la feuille qui monte, en-tête et barre d'achat posés dessus (planche mockup-sticky)
+      'src/features/zsourcing/ZsImageViewer.tsx', // visionneuse plein écran (05/12) : photo, voile et compteur au-dessus — même motif que LensGalleryViewer
       'src/features/zsourcing/SwipeGallery.tsx', // Z Sourcing (28/11) : compteur n/N et indicateur de chargement posés SUR l'image de la galerie
       'src/features/zsourcing/ZsourcingProductCard.tsx', // Z Sourcing A+ (28/11) : compteur d'images et bouton Panier posés SUR la vignette carrée (même motif que PromotionCard)
       'src/features/zsourcing/ZsourcingItemScreen.tsx', // Z Sourcing A+ (28/11) : bouton « recherche similaire » posé SUR le média de la galerie (même motif que LensProductView) ; v3 (29/11) : barre d'onglets soulignée et barre d'actions fixe en bas (dhead/dbar du prototype approuvé)

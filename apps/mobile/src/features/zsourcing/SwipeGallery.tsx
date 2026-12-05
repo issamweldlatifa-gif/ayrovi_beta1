@@ -12,18 +12,27 @@ import { useTheme } from '@/design/theme';
 import { AppText } from '@/design/ui';
 import { useT, type TranslationKey } from '@/i18n';
 
-export function SwipeGallery({ images, height, label, unavailableKey = 'zs.card.noImage' as TranslationKey }: {
+export function SwipeGallery({ images, height, label, unavailableKey = 'zs.card.noImage' as TranslationKey, index: controlledIndex, onIndexChange }: {
   images: string[];
   height: number;
   /** اسم المنتج — الصورة تحمل ما تبيه، والغائبة تُعلن زخرفية بصدق. */
   label?: string;
   /** رسالة الصورة الغائبة — غائبها غائب، ما ناخترعوش. */
   unavailableKey?: TranslationKey;
+  /** فهرس متحكَّم به (Thumbnails تحت المعرض — أمر المالك 05/12)؛ غائب ⇒ حالة داخلية. */
+  index?: number;
+  /** إشعار تغيّر الفهرس للأب (التزامن مع الصور المصغّرة). */
+  onIndexChange?: (index: number) => void;
 }) {
   const theme = useTheme();
   const t = useT();
   const width = useMemo(() => Dimensions.get('window').width - 32, []);
-  const [index, setIndex] = useState(0);
+  const [internalIndex, setInternalIndex] = useState(0);
+  const index = controlledIndex ?? internalIndex;
+  const setIndex = (next: number) => {
+    if (controlledIndex === undefined) setInternalIndex(next);
+    onIndexChange?.(next);
+  };
 
   if (images.length === 0) {
     return (

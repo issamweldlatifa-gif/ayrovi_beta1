@@ -3,7 +3,7 @@
  * كل ما يُعرض هنا يأتي من بيانات المزوّد الموحّدة — الغائب يُعلَن غائباً
  * («لا تخترع بيانات أو أسعاراً» — قاعدة الأمر 6).
  */
-import type { ZsourcingDetailView, ZsourcingItem, ZsourcingTier } from '@/api/zsourcing';
+import type { ZsourcingDetailView, ZsourcingItem, ZsourcingTier, ZsourcingVariantGroup } from '@/api/zsourcing';
 
 /** المرشّحات الموثّقة رسمياً حصراً (الأمر §4: لا فلاتر وهمية). */
 export type ZsourcingSort = 'relevance' | 'priceAsc' | 'priceDesc' | 'sales';
@@ -70,8 +70,9 @@ export function buildCardVM(item: ZsourcingItem): ZsourcingCardVM {
   const sold = item.salesOrderCount ?? item.salesQuantity;
   const estimated = item.estimatedSalesAmount;
   const zhTitle = item.title ?? null;
-  // العنوان المترجم من المزوّد أولى (أمر المالك: «الترجمة مش موجودة») — والصيني ثانوياً.
-  const title = rawTrans ?? zhTitle ?? item.offerId;
+  // العنوان المترجم من المزوّد أولى (أمر المالك: «الترجمة مش موجودة») — والصيني ثانوياً،
+  // ثم التنظيف (أمر 05/12: قصّ 60–80 حرفاً وحذف الحشو المكرر) — تنظيف عرض لا بيانات.
+  const title = normalizeTitle(rawTrans ?? zhTitle ?? item.offerId);
   const repurchase = typeof raw.repurchaseRate === 'string' && raw.repurchaseRate.trim() ? raw.repurchaseRate.trim() : item.repurchaseRate;
   return {
     offerId: item.offerId,
@@ -93,6 +94,67 @@ export function buildCardVM(item: ZsourcingItem): ZsourcingCardVM {
     shopUrl: item.shopUrl ?? (typeof raw.shopUrl === 'string' ? raw.shopUrl : null),
     repurchaseLabel: repurchase ?? null,
   };
+}
+
+/**
+ * عنوان مقروء (أمر المالك 05/12: «قصّ العناوين الطويلة جداً... وحذف الكلمات التسويقية المكررة»):
+ * الشرائح المتطابقة تُدمج (فاصل ومسافة) ثم يُقصّ على 80 حرفاً على حدود كلمة — عرض فقط،
+ * لا تُعدَّل البيانات (السلة ترسل العنوان المقصوص للعرض وحده).
+ */
+export const TITLE_MAX_CHARS = 80;
+export function normalizeTitle(raw: string, maxChars = TITLE_MAX_CHARS): string {
+  const text = raw.replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+  // تقسيم لشرائح بفواصل التسويق الشائعة، ودمج المتكرر (حالة حساسة-الشكل).
+  const segments = text.split(/[|｜/／,，;；•·]+/).map((piece) => piece.trim()).filter(Boolean);
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const segment of segments) {
+    const key = segment.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(segment);
+  }
+  // داخل الشريحة: كلمات متتالية متكررة تُدمج أيضاً (новый новый новый ⇒ جديد).
+  const deduped = unique
+    .map((segment) => {
+      const words = segment.split(' ');
+      const out: string[] = [];
+      for (const word of words) {
+        if (out.length && out[out.length - 1].toLowerCase() === word.toLowerCase()) continue;
+        out.push(word);
+      }
+      return out.join(' ');
+    })
+    .join(' · ');
+  if (deduped.length <= maxChars) return deduped;
+  const cut = deduped.slice(0, maxChars);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > maxChars * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+/** مجموعة ألوان؟ — خياراتها تحمل صوراً (سواتشات) حكم العرض؛ المقاسات/الأنواع بلا صور. */
+export function isColorGroup(group: ZsourcingVariantGroup): boolean {
+  return group.options.some((option) => option.image);
+}
+
+/** مجموع القطع من عدّادات المقاسات (طلب عدة مقاسات في نفس الطلب — B2B). */
+export function sumPieces(pieces: Record<string, number>): number {
+  return Object.values(pieces).reduce((sum, value) => sum + (Number.isFinite(value) && value > 0 ? value : 0), 0);
+}
+
+/** مجموع القطع عبر الألوان — العدّادات لكل مقاس داخل كل لون (أمر 05/12: B2B). */
+export function sumNestedPieces(counts: Record<string, Record<string, number>>): number {
+  return Object.values(counts).reduce((total, perColor) => total + sumPieces(perColor), 0);
+}
+
+/** تسمية المقاسات المختارة للسلة: «L:2 · XL:3» — الغائب غائب. */
+export function piecesLabel(pieces: Record<string, number>): string {
+  return Object.entries(pieces)
+    .filter(([, value]) => Number.isFinite(value) && value > 0)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([label, value]) => `${label}:${value}`)
+    .join(' · ');
 }
 
 /** سعر الوحدة عند كمية معيّنة من الشرائح الحقيقية — بلا شريحة ⇒ fallback أو null. */
@@ -219,6 +281,35 @@ export function tndApproxLabel(priceCny: number | null, tndPerCny: number | null
   if (priceCny === null || tndPerCny === null || tndPerCny <= 0) return null;
   const value = priceCny * tndPerCny;
   return `≈ ${value.toFixed(1).replace('.', ',')} DT`;
+}
+
+/**
+ * السعر النهائي بالدينار (أمر المالك 05/12: «الحريف يرى السعر النهائي بالدينار
+ * التونسي فقط») — محوّلنا على سعر الصرف المرجعي من الخادم؛ fx غائب ⇒ null
+ * (يُعلَن غياب السعر بصدق، لا سعر يوان معروضاً للحريف).
+ */
+export function tndPriceLabel(priceCny: number | null, tndPerCny: number | null): string | null {
+  if (priceCny === null || tndPerCny === null || tndPerCny <= 0) return null;
+  /* تنسيق يدوي — عقد format-money: toFixed(2) للوحدة النقدية حصراً. */
+  const value = Math.round(priceCny * tndPerCny * 100) / 100;
+  return `${String(value).replace('.', ',')} DT`;
+}
+
+/**
+ * شارة التطابق للبطاقات (أمر المالك 05/12: «إن وجدت») — من حقول المزوّد
+ * المرشّحة حصراً؛ لا حقل ⇒ لا شارة (الغائب غائب). 0–1 نسبة مباشرة، 1–100 مئوية.
+ */
+export function matchBadgeFromRaw(raw: Record<string, unknown> | null | undefined): { exact: boolean; value: number } | null {
+  if (!raw) return null;
+  const candidates = [raw.similarity, raw.matchScore, raw.matchRate, raw.match_rate, raw.similarScore, raw.similarityScore];
+  for (const candidate of candidates) {
+    const num = Number(candidate);
+    if (!Number.isFinite(num) || num <= 0) continue;
+    const fraction = num <= 1 ? num : num / 100;
+    if (fraction > 1) continue;
+    return { exact: fraction >= 0.9, value: fraction };
+  }
+  return null;
 }
 
 /** اختصار المبيعات: 12800 ⇒ «12.8k» (نمط v3) — عرض فقط لا بيانات جديدة. */

@@ -1,11 +1,11 @@
 /**
- * Z Sourcing — اختبارات الواجهة (تصميم A+ المعتمد 28/11 + إصلاحات التجربة الحية):
- *   1. البطاقة المضغوطة: عنوان مترجم أولى + سعر + MOQ + مبيعات + imageUrl للمزوّد؛
- *   2. الفرز يعيد البحث فعلياً بالبارامترات الموثّقة؛
+ * Z Sourcing — اختبارات الواجهة (v4 — أمر المالك 05/12: إعادة هيكلة عرض Nexscope):
+ *   1. البطاقة: صورة مربّعة 1:1 + عنوان نظيف + الدينار بارز فقط (fx غائب ⇒ يُعلَن) + MOQ + شارة إن وُجدت؛
+ *   2. الفرز يعيد البحث فعلياً بالبارامترات الموثّقة + القصّ قبل رفع الصورة؛
  *   3. رحلة الكاميرا: ورقة Album/Historique + ضغط JPEG + بحث الصورة + أنيميشن الانتظار؛
- *   4. التفاصيل بثلاثة تبويبات: شرائح أسعار + مواصفات + وصف بلا HTML خام + بحث مشابه؛
- *   5. دمج أسطر السلة المتطابقة (شكوى المالك: 3 بطاقات متطابقة بدل سطر واحد)؛
- *   6. السلة: إعادة التحقق قبل الطلب + DRAFT ثم PENDING_REVIEW.
+ *   4. التفاصيل v4: Thumbnails + تكبير + دينار حي + عدّادات لكل مقاس + تبويبان (مواصفات/صور تفاصيل) + بلا مصنع للّحريف؛
+ *   5. دمج أسطر السلة المتطابقة + SKU وصورة المتغير مع السطر؛
+ *   6. السلة: إعادة التحقق + DRAFT ثم PENDING_REVIEW ثم الإرسال إلى الفريق (CRM).
  */
 import React from 'react';
 
@@ -16,7 +16,7 @@ import { ThemeProvider } from '../../src/design/theme';
 import { I18nProvider } from '../../src/i18n';
 import { PrefsProvider } from '../../src/state/prefs';
 import {
-  fetchZsourcingItem, searchZsourcing, searchZsourcingImage,
+  fetchZsourcingItem, searchZsourcing, searchZsourcingImage, submitZsourcingOrder,
   type ZsourcingItem, type ZsourcingItemPayload, type ZsourcingSearchPayload,
 } from '../../src/api/zsourcing';
 import { ZsourcingProductCard } from '../../src/features/zsourcing/ZsourcingProductCard';
@@ -24,10 +24,12 @@ import { ZsourcingSearchScreen } from '../../src/features/zsourcing/ZsourcingSea
 import { ZsourcingItemScreen } from '../../src/features/zsourcing/ZsourcingItemScreen';
 import { ZsourcingCartScreen } from '../../src/features/zsourcing/ZsourcingCartScreen';
 import {
-  addZsourcingLine, clearZsourcingCart, readZsourcingCart, readZsourcingRequests,
+  addZsourcingLine, clearZsourcingCart, readZsourcingCart, readZsourcingRequests, ZSOURCING_REQUESTS_KEY,
 } from '../../src/features/zsourcing/sourcingCart';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-  buildCardVM, dedupeImages, mapZsourcingFailure, moqFromView, quantityWarning, stripHtml, unitPriceFor,
+  buildCardVM, dedupeImages, mapZsourcingFailure, matchBadgeFromRaw, moqFromView, normalizeTitle,
+  piecesLabel, quantityWarning, stripHtml, sumNestedPieces, sumPieces, tndPriceLabel, unitPriceFor,
 } from '../../src/features/zsourcing/model';
 
 jest.mock('expo-router', () => ({
@@ -61,6 +63,7 @@ jest.mock('../../src/api/zsourcing', () => {
     searchZsourcingImage: jest.fn(),
     searchZsourcingImageUrl: jest.fn(),
     fetchZsourcingItem: jest.fn(),
+    submitZsourcingOrder: jest.fn(),
   };
 });
 
@@ -115,6 +118,8 @@ const DETAIL_PAYLOAD: ZsourcingItemPayload = {
     title: '瑜伽垫 加厚防滑',
     titleTranslation: 'Thick non-slip yoga mat',
     description: '<p>TPE material</p> <img src="https://img.1688.com/desc.jpg"> épais &amp; antidérapant',
+    descriptionImages: [],
+    shippingEstimate: { cost: null, text: null },
     gallery: ['https://img.1688.com/a.jpg', 'https://img.1688.com/b.jpg'],
     attributes: [{ name: 'Matériau', value: 'TPE' }, { name: 'Lieu d\u2019origine', value: 'Chine' }],
     tiers: [
@@ -122,7 +127,7 @@ const DETAIL_PAYLOAD: ZsourcingItemPayload = {
       { min: 10, max: 49, price: 1.85 },
       { min: 100, max: null, price: 1.6 },
     ],
-    variants: [{ name: '颜色', options: [{ label: '紫色', image: 'https://img.1688.com/purple.jpg', price: 2.15 }, { label: '蓝色', image: null, price: 2.1 }] }],
+    variants: [{ name: '颜色', options: [{ label: '紫色', stock: null, skuId: 'sku-1', image: 'https://img.1688.com/purple.jpg', price: 2.15 }, { label: '蓝色', stock: null, skuId: null, image: null, price: 2.1 }] }],
     supplier: { name: '东阳市盛佑服饰有限公司', location: null, rating: '4.5' },
     soldOut: false,
     tradeScore: '4.5',
@@ -133,6 +138,22 @@ const DETAIL_PAYLOAD: ZsourcingItemPayload = {
     saleInfoRaw: null,
     shippingRaw: null,
   },
+  fx: { tndPerCny: 0.5, source: 'pricing_config', fetchedAt: '2026-12-05T09:00:00Z' },
+};
+
+/* بنية بمقاسات (أمر المالك 05/12): عدّاد لكل مقاس + طلب عدة مقاسات في سلة واحدة. */
+const SIZE_PAYLOAD: ZsourcingItemPayload = {
+  offerId: '802567162833',
+  detail: {},
+  view: {
+    ...DETAIL_PAYLOAD.view,
+    titleTranslation: null,
+    variants: [
+      { name: '颜色', options: [{ label: '紫色', stock: null, skuId: null, image: 'https://img.1688.com/purple.jpg', price: null }, { label: '蓝色', stock: null, skuId: null, image: 'https://img.1688.com/blue.jpg', price: null }] },
+      { name: '尺码', options: [{ label: 'L', stock: 34, skuId: 'sku-L', image: null, price: 2.05 }, { label: 'XL', stock: null, skuId: null, image: null, price: null }] },
+    ],
+  },
+  fx: { tndPerCny: 0.5, source: 'pricing_config', fetchedAt: '2026-12-05T09:00:00Z' },
 };
 
 beforeEach(async () => {
@@ -178,6 +199,35 @@ describe('Z Sourcing — المنطق النقي', () => {
     expect(moqFromView(DETAIL_PAYLOAD.view)).toBe(2);
     expect(quantityWarning(1, 2)).toBe(true);
     expect(quantityWarning(2, 2)).toBe(false);
+  });
+
+  test('عنوان نظيف (أمر 05/12): دمج التكرار التسويقي + قصّ 80 حرفاً على حدود كلمة', () => {
+    expect(normalizeTitle('瑜伽垫 瑜伽垫 瑜伽垫 | 加厚防滑 | 加厚防滑')).toBe('瑜伽垫 · 加厚防滑');
+    const long = normalizeTitle('x'.repeat(30) + ' ' + 'y'.repeat(30) + ' ' + 'z'.repeat(30));
+    expect(long.length).toBeLessThanOrEqual(81); // 80 + علامة القطع
+    expect(long.endsWith('…')).toBe(true);
+    expect(long.endsWith(' '.repeat(1))).toBe(false);
+  });
+
+  test('الدينار النهائي (أمر 05/12): محوّلنا على fx — fx غائب ⇒ null بصدق', () => {
+    expect(tndPriceLabel(1.2, 0.44)).toBe('0,53 DT');
+    expect(tndPriceLabel(6.45, 0.5)).toBe('3,23 DT');
+    expect(tndPriceLabel(1.2, null)).toBeNull();
+    expect(tndPriceLabel(null, 0.44)).toBeNull();
+  });
+
+  test('شارة التطابق من المزوّد حصراً (إن وجدت) — الغائب غائب', () => {
+    expect(matchBadgeFromRaw({ similarity: 0.98 })).toEqual({ exact: true, value: 0.98 });
+    expect(matchBadgeFromRaw({ matchScore: 76 })).toEqual({ exact: false, value: 0.76 });
+    expect(matchBadgeFromRaw({})).toBeNull();
+    expect(matchBadgeFromRaw(null)).toBeNull();
+    expect(matchBadgeFromRaw(undefined)).toBeNull();
+  });
+
+  test('مجاميع القطع: عدّادات لكل مقاس داخل كل لون (B2B)', () => {
+    expect(sumNestedPieces({ '紫色': { L: 2, XL: 3 }, '蓝色': { L: 1 } })).toBe(6);
+    expect(piecesLabel({ L: 2, XL: 3 })).toBe('L:2 · XL:3');
+    expect(sumPieces({ L: 0 })).toBe(0);
   });
 
   test('رسائل الأخطاء الصادقة — كود الخادم يُترجَم بلغة المستخدم', () => {
@@ -243,18 +293,39 @@ describe('Z Sourcing — دمج أسطر السلة المتطابقة', () => {
 
 /* ─── البطاقة المضغوطة (تصميم A+) ─── */
 describe('Z Sourcing — بطاقة النتائج المضغوطة', () => {
-  test('صورة مربعة + سعر عريض + MOQ + مبيعات + زرّان — بلا انكماش للمعلومات المستخرَجة', () => {
+  test('صورة مربعة + الدينار بارز (الحريف لا يرى اليوان — أمر 05/12) + MOQ + مبيعات + زرّان', () => {
+    render(
+      <Providers>
+        <ZsourcingProductCard item={SEARCH_ITEM} tndPerCny={0.44} onOpenDetails={jest.fn()} onAddToCart={jest.fn()} />
+      </Providers>,
+    );
+    expect(screen.getByText('瑜伽垫 加厚防滑')).toBeTruthy();
+    expect(screen.getByText('0,53 DT')).toBeTruthy();
+    expect(screen.queryByText(/¥1\.2/)).toBeNull(); // اليوان لا يُعرض للحريف
+    expect(screen.getByText(/MOQ : 2/)).toBeTruthy();
+    expect(screen.getByText(/8,4k vendus/)).toBeTruthy();
+    expect(screen.getByTestId('zs-details-802567162833')).toBeTruthy();
+    expect(screen.getByTestId('zs-add-802567162833')).toBeTruthy();
+  });
+
+  test('fx غائب ⇒ غياب السعر يُعلَن بصدق — لا يوان ولا رقم مختلَع (أمر 05/12)', () => {
     render(
       <Providers>
         <ZsourcingProductCard item={SEARCH_ITEM} onOpenDetails={jest.fn()} onAddToCart={jest.fn()} />
       </Providers>,
     );
-    expect(screen.getByText('瑜伽垫 加厚防滑')).toBeTruthy();
-    expect(screen.getByText(/¥1\.2/)).toBeTruthy();
-    expect(screen.getByText(/MOQ : 2/)).toBeTruthy();
-    expect(screen.getByText(/8,4k vendus/)).toBeTruthy(); // v3: مبيعات مختصرة (نموذج v3 المعتمد)
-    expect(screen.getByTestId('zs-details-802567162833')).toBeTruthy();
-    expect(screen.getByTestId('zs-add-802567162833')).toBeTruthy();
+    expect(screen.getByText('Prix TND indisponible — taux de change absent.')).toBeTruthy();
+    expect(screen.queryByText(/¥/)).toBeNull();
+  });
+
+  test('شارة التطابق تظهر فقط حين يوفرها المزوّد (أمر المالك: إن وجدت)', () => {
+    render(
+      <Providers>
+        <ZsourcingProductCard item={{ ...SEARCH_ITEM, raw: { ...SEARCH_ITEM.raw, similarity: 0.98 } }} tndPerCny={0.44} onOpenDetails={jest.fn()} onAddToCart={jest.fn()} />
+      </Providers>,
+    );
+    expect(screen.getByTestId('zs-match-802567162833')).toBeTruthy();
+    expect(screen.getByText('Match exact')).toBeTruthy();
   });
 
   test('بلا صورة من المورّد ⇒ البطاقة تُعلن الغياب — لا صورة مختلعة', () => {
@@ -354,28 +425,71 @@ describe('Z Sourcing — صفحة التفاصيل', () => {
     (router.router.push as jest.Mock).mockClear();
   });
 
-  test('تبويب Aperçu: شرائح حقيقية + خيارات تغيّر السعر + تنبيه MOQ + إجمالي محسوب', async () => {
+  test('الدينار الحيّ (أمر 05/12): شرائح بالدينار + اللون يغيّر السعر + الإجمالي يتبع الكمية', async () => {
     mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
     render(<Providers><ZsourcingItemScreen /></Providers>);
-    await waitFor(() => expect(screen.getByTestId('zs-tab-overview')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('zs-line-total')).toBeTruthy());
     expect(screen.getAllByText(/2–9/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/¥2\.1$/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('1,05 DT').length).toBeGreaterThan(0); // 2.1 × 0.5
     fireEvent.press(screen.getByTestId('zs-variant-颜色-紫色'));
-    await waitFor(() => expect(screen.getAllByText(/¥2\.15/).length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.getAllByText('1,08 DT').length).toBeGreaterThan(0)); // 2.15 × 0.5
     fireEvent.press(screen.getByTestId('zs-qty-minus'));
     fireEvent.press(screen.getByTestId('zs-qty-minus'));
     await waitFor(() => expect(screen.getByTestId('zs-moq-warning')).toBeTruthy());
     fireEvent.press(screen.getByTestId('zs-qty-plus'));
     fireEvent.press(screen.getByTestId('zs-qty-plus'));
-    const lineTotal = screen.getByTestId('zs-line-total').props.children; await waitFor(() => expect(String(Array.isArray(lineTotal) ? lineTotal.join('') : lineTotal)).toContain('6.45'));
+    const lineTotal = screen.getByTestId('zs-line-total').props.children;
+    await waitFor(() => expect(String(Array.isArray(lineTotal) ? lineTotal.join('') : lineTotal)).toContain('3,23 DT')); // 6.45 × 0.5
   });
 
-  test('تبويب Détails: جدول مواصفات من المزوّد + وصف نظيف بلا وسوم HTML', async () => {
+  test('fx غائب في التفاصيل ⇒ غياب السعر يُعلَن بصدق (لا يوان للحريف)', async () => {
+    mockedItem.mockResolvedValueOnce({ ...DETAIL_PAYLOAD, fx: undefined });
+    render(<Providers><ZsourcingItemScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-line-total')).toBeTruthy());
+    expect(screen.getAllByText('Prix TND indisponible — taux de change absent.').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/¥2\.1/)).toBeNull();
+  });
+
+  test('Thumbnails + التكبير (أمر 05/12): صف مصغّرات تحت المعرض والعارض يفتح ويُغلق', async () => {
     mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
     render(<Providers><ZsourcingItemScreen /></Providers>);
-    await waitFor(() => expect(screen.getByTestId('zs-tab-details')).toBeTruthy());
-    fireEvent.press(screen.getByTestId('zs-tab-details'));
-    await waitFor(() => expect(screen.getByTestId('zs-spec-table')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('zs-thumbs')).toBeTruthy());
+    expect(screen.getByTestId('zs-thumb-0')).toBeTruthy();
+    expect(screen.getByTestId('zs-thumb-1')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('zs-thumb-1'));
+    fireEvent.press(screen.getByTestId('zs-zoom-open'));
+    await waitFor(() => expect(screen.getByTestId('zs-zoom-close')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-zoom-close'));
+    await waitFor(() => expect(screen.queryByTestId('zs-zoom-close')).toBeNull());
+  });
+
+  test('عدّاد لكل مقاس (أمر 05/12): +/− لكل مقاس بالمخزون وطلب عدة مقاسات بسلة واحدة', async () => {
+    mockedItem.mockResolvedValueOnce(SIZE_PAYLOAD);
+    render(<Providers><ZsourcingItemScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-size-row-L')).toBeTruthy());
+    expect(screen.getByText('Stock : 34')).toBeTruthy(); // المخزون بجانب المقاس — من المزوّد حصراً
+    fireEvent.press(screen.getByTestId('zs-size-plus-L'));
+    fireEvent.press(screen.getByTestId('zs-size-plus-L'));
+    fireEvent.press(screen.getByTestId('zs-size-plus-XL'));
+    await waitFor(() => expect(screen.getByTestId('zs-size-count-L').props.children).toBe(2));
+    expect(screen.getByTestId('zs-size-count-XL').props.children).toBe(1);
+    fireEvent.press(screen.getByTestId('zs-item-add'));
+    await waitFor(async () => {
+      const lines = await readZsourcingCart();
+      expect(lines).toHaveLength(2); // مقاسان ⇒ سطران — B2B بضغطة واحدة
+      expect(lines[0].variantLabel).toBe('颜色: 紫色 · 尺码: L');
+      expect(lines[0].quantity).toBe(2);
+      expect(lines[0].skuId).toBe('sku-L');
+      expect(lines[0].variantImage).toBe('https://img.1688.com/purple.jpg');
+      expect(lines[1].variantLabel).toBe('颜色: 紫色 · 尺码: XL');
+    });
+  });
+
+  test('تبويب المواصفات: جدول من المزوّد + وصف نظيف بلا وسوم HTML — ظاهر افتراضياً', async () => {
+    mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
+    render(<Providers><ZsourcingItemScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-tab-specs')).toBeTruthy());
+    expect(screen.getByTestId('zs-spec-table')).toBeTruthy();
     expect(screen.getByText('Matériau')).toBeTruthy();
     expect(screen.getByText('TPE')).toBeTruthy();
     const description = screen.getByTestId('zs-description');
@@ -386,22 +500,38 @@ describe('Z Sourcing — صفحة التفاصيل', () => {
     expect(text).toContain('& antidérapant'); // الكيان فُكّ
   });
 
-  test('تبويب Autres produits: المورّد بحقوله + إعلان غياب التوصيات بصدق', async () => {
+  test('تبويب صور التفاصيل: الغائب يُعلَن بصدق (أمر 05/12)', async () => {
     mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
     render(<Providers><ZsourcingItemScreen /></Providers>);
-    await waitFor(() => expect(screen.getByTestId('zs-tab-supplier')).toBeTruthy());
-    fireEvent.press(screen.getByTestId('zs-tab-supplier'));
-    await waitFor(() => expect(screen.getByTestId('zs-reco-unavailable')).toBeTruthy());
-    expect(screen.getByText(/东阳市盛佑服饰有限公司/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByTestId('zs-tab-details')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-tab-details'));
+    await waitFor(() => expect(screen.getByText('Images détaillées non communiquées par le fournisseur.')).toBeTruthy());
   });
 
-  test('زر البحث المشابه يفتح بحث الصورة برابط الصورة المعروضة', async () => {
+  test('تبويب صور التفاصيل: صور المصنع تُعرض بمعرض موحّد (max-width 100%)', async () => {
+    mockedItem.mockResolvedValueOnce({ ...DETAIL_PAYLOAD, view: { ...DETAIL_PAYLOAD.view, descriptionImages: ['https://img.1688.com/detail1.jpg'] } });
+    render(<Providers><ZsourcingItemScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-tab-details')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-tab-details'));
+    await waitFor(() => expect(screen.getByTestId('zs-detail-images')).toBeTruthy());
+  });
+
+  test('إخفاء المصنع عن الحريف (أمر 05/12): لا اسم مصنع ولا شريط مورّد في الصفحة', async () => {
+    mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
+    render(<Providers><ZsourcingItemScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-line-total')).toBeTruthy());
+    expect(screen.queryByText(/东阳市盛佑服饰有限公司/)).toBeNull();
+    expect(screen.queryByTestId('zs-reco-unavailable')).toBeNull();
+    expect(screen.queryByTestId('zs-tab-overview')).toBeNull();
+  });
+
+  test('زر البحث المشابه يفتح بحث الصورة برابط الصورة المعروضة (الصورة الرئيسية = لون العرض الافتراضي)', async () => {
     mockedItem.mockResolvedValueOnce(DETAIL_PAYLOAD);
     render(<Providers><ZsourcingItemScreen /></Providers>);
     await waitFor(() => expect(screen.getByTestId('zs-similar')).toBeTruthy());
     fireEvent.press(screen.getByTestId('zs-similar'));
     await waitFor(() => expect(router.router.push).toHaveBeenCalledWith(
-      expect.objectContaining({ pathname: '/zsourcing', params: expect.objectContaining({ similarImage: 'https://img.1688.com/a.jpg' }) }),
+      expect.objectContaining({ pathname: '/zsourcing', params: expect.objectContaining({ similarImage: 'https://img.1688.com/purple.jpg' }) }),
     ));
   });
 
@@ -448,5 +578,74 @@ describe('Z Sourcing — سلة التوريد وطلب التوريد', () => {
     });
     await waitFor(() => expect(screen.getByTestId('zs-cart-back')).toBeTruthy());
     expect(screen.getByText(/Demande conservée sur cet appareil/)).toBeTruthy();
+  });
+
+  test('الإرسال إلى الفريق (أمر 05/12 — تكامل CRM): الأسطر كاملة تصل والطلب يصير SUBMITTED', async () => {
+    const submitMock = submitZsourcingOrder as unknown as jest.Mock;
+    submitMock.mockResolvedValueOnce({ orderId: 'zsord_test1', itemsCount: 1, totalCny: 4.2, totalTnd: 2.1 });
+    /* عزل كامل: الطلبات المخزّنة من اختبارات سابقة تُمسح — طلب واحد محدّد. */
+    await AsyncStorage.removeItem(ZSOURCING_REQUESTS_KEY);
+    await addZsourcingLine({
+      offerId: '802567162833',
+      title: '瑜伽垫 加厚防滑',
+      imageUrl: null,
+      productUrl: 'https://detail.1688.com/offer/802567162833.html',
+      supplier: '东阳市盛佑服饰有限公司',
+      variantLabel: '颜色: 紫色',
+      color: '紫色',
+      size: null,
+      quantity: 2,
+      moq: 2,
+      unitPriceCny: 2.1,
+      skuId: 'sku-1',
+      variantImage: 'https://img.1688.com/purple.jpg',
+    });
+    mockedItem.mockResolvedValue(DETAIL_PAYLOAD);
+    render(<Providers><ZsourcingCartScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-line-802567162833')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-verify'));
+    await waitFor(() => expect(screen.getByTestId('zs-create-request').props.accessibilityState?.disabled).toBe(false));
+    fireEvent.press(screen.getByTestId('zs-create-request'));
+    await waitFor(() => expect(screen.getByTestId(/zs-request-submit-/)).toBeTruthy());
+    fireEvent.press(screen.getByTestId(/zs-request-submit-/));
+    await waitFor(() => expect(screen.getByTestId('zs-submit-note')).toBeTruthy());
+    expect(screen.getByText(/Demande envoyée ✓/)).toBeTruthy();
+    expect(submitMock).toHaveBeenCalledWith(expect.objectContaining({
+      requestId: expect.any(String),
+      lines: [expect.objectContaining({ offerId: '802567162833', skuId: 'sku-1', variantImage: 'https://img.1688.com/purple.jpg', unitPriceCny: 2.1 })],
+    }));
+    const submittedId = String(submitMock.mock.calls[0][0].requestId);
+    const requests = await readZsourcingRequests();
+    expect(requests.find((request) => request.requestId === submittedId)?.status).toBe('SUBMITTED');
+    expect(requests.find((request) => request.requestId === submittedId)?.submittedAt).not.toBeNull();
+    expect(screen.getByText(/Envoyée à l'équipe ✓/)).toBeTruthy();
+  });
+
+  test('بلا جلسة ⇒ رسالة صادقة تحثّ الدخول — لا خداع (أمر 05/12)', async () => {
+    const submitMock = submitZsourcingOrder as unknown as jest.Mock;
+    submitMock.mockRejectedValueOnce({ code: 'ZS_AUTH_REQUIRED' });
+    await AsyncStorage.removeItem(ZSOURCING_REQUESTS_KEY);
+    await addZsourcingLine({
+      offerId: '802567162833',
+      title: '瑜伽垫 加厚防滑',
+      imageUrl: null,
+      productUrl: null,
+      supplier: null,
+      variantLabel: '',
+      color: null,
+      size: null,
+      quantity: 1,
+      moq: null,
+      unitPriceCny: null,
+    });
+    mockedItem.mockResolvedValue(DETAIL_PAYLOAD);
+    render(<Providers><ZsourcingCartScreen /></Providers>);
+    await waitFor(() => expect(screen.getByTestId('zs-line-802567162833')).toBeTruthy());
+    fireEvent.press(screen.getByTestId('zs-verify'));
+    await waitFor(() => expect(screen.getByTestId('zs-create-request').props.accessibilityState?.disabled).toBe(false));
+    fireEvent.press(screen.getByTestId('zs-create-request'));
+    await waitFor(() => expect(screen.getByTestId(/zs-request-submit-/)).toBeTruthy());
+    fireEvent.press(screen.getByTestId(/zs-request-submit-/));
+    await waitFor(() => expect(screen.getByText(/Connecte-toi pour envoyer/)).toBeTruthy());
   });
 });

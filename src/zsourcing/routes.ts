@@ -21,6 +21,8 @@ import { normalizeZsourcingDetail } from './detail';
 import { createNexscopeProvider, nexscopeConfigured, ZSourcingError } from './nexscope';
 import { looksChinese, prepareSearchQuery } from './translation';
 import { recordSourcingOperation } from './operations';
+import { createSourcingOrder } from './orders';
+import { resolveCustomer } from '../customer/auth';
 
 function failure(res: Response, error: unknown): Response {
   const err = error instanceof ZSourcingError
@@ -178,6 +180,41 @@ export function createZSourcingRouter(db: QatafoDatabase): Router {
       });
       return failure(res, error);
     }
+  });
+
+
+  /*
+   * أمر المالك 05/12 — «تكامل السلة والـ CRM»: الحريف المسجَّل يرسل طلبه بأسطره
+   * الكاملة (رابط 1688، SKU وصورة المتغير، الكميات لكل مقاس/لون، السعر باليوان)
+   * فيصل للفريق في كونسول Z Sourcing بدينار مُحسوب من سعر الصرف المُختم هنا.
+   * بلا جلسة ⇒ 401 صادق — لا طلبات مجهولة.
+   */
+  router.post('/orders', (req: Request, res: Response) => {
+    const customer = resolveCustomer(db, req);
+    if (!customer) {
+      return res.status(401).json({ success: false, code: 'ZS_AUTH_REQUIRED', error: 'سجّل الدخول لإرسال الطلب إلى الفريق.' });
+    }
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const requestId = typeof body.requestId === 'string' ? body.requestId.trim() : '';
+    if (!requestId) {
+      return res.status(400).json({ success: false, code: 'ZS_REQUEST_ID_REQUIRED', error: 'معرّف الطلب مطلوب.' });
+    }
+    const note = typeof body.note === 'string' ? body.note.trim().slice(0, 1000) : '';
+    const lines = Array.isArray(body.lines) ? body.lines as unknown[] : [];
+    const order = createSourcingOrder(db, {
+      requestId,
+      note,
+      lines,
+      buyerId: customer.id,
+      buyerLabel: customer.displayName || customer.email || customer.phone || null,
+      buyerEmail: customer.email,
+      buyerPhone: customer.phone,
+    });
+    if (!order) {
+      return res.status(400).json({ success: false, code: 'ZS_ORDER_EMPTY', error: 'لا أسطر صالحة في الطلب — السلة فارغة.' });
+    }
+    console.log(`[ZS] order received id=${order.orderId} buyer=${customer.id} lines=${order.itemsCount} totalCny=${order.totalCny ?? '-'}`);
+    return res.json({ success: true, data: { orderId: order.orderId, itemsCount: order.itemsCount, totalCny: order.totalCny, totalTnd: order.totalTnd } });
   });
 
   return router;

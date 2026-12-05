@@ -1,5 +1,6 @@
 import { registerGovernanceRoutes } from './governance';
 import { listSourcingOperations, summarizeSourcingOperations } from '../zsourcing/operations';
+import { listSourcingOrders } from '../zsourcing/orders';
 import { normalizeTimestamp, normalizePublicationLifecycle } from '../cms/publicationLifecycle';
 import { ZAYROVI_HIGHLIGHTS_KEY } from '../../shared/zayroviHighlights';
 import { pickHighlightReels, readHighlightsSettings, saveHighlightsSettings } from '../services/zayroviHighlights';
@@ -1264,6 +1265,14 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
     const summary = summarizeSourcingOperations(db, typeof req.query.hours === 'string' ? Number(req.query.hours) || 24 : 24);
     const rows = listSourcingOperations(db, typeof req.query.limit === 'string' ? Number(req.query.limit) || 50 : 50);
     res.json({ success: true, data: { summary, rows } });
+  });
+
+  /* طلبات الحريف من Z Sourcing (أمر المالك 05/12 — تكامل السلة والـ CRM):
+   * كل طلب بأسطره الكاملة (رابط 1688 + SKU + صورة المتغير + الكميات + اليوان)
+   * والدينار مُحسوب من سعر الصرف المختم عند الاستلام. نفس حرس العمليات. */
+  router.get('/zsourcing/orders', requireAdmin(db, 'commerce:read'), (req, res) => {
+    const rows = listSourcingOrders(db, typeof req.query.limit === 'string' ? Number(req.query.limit) || 100 : 100);
+    res.json({ success: true, data: { rows } });
   });
 
   router.post('/auth/change-password', requireAdmin(db), (req, res) => {

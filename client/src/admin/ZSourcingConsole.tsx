@@ -135,8 +135,43 @@ const CnyTnd: React.FC<{ cny: unknown; fx: number | null }> = ({ cny, fx }) => {
 
 /* ───── la console ───── */
 
+
+interface SourcingOrderLineRow {
+  offerId: string;
+  title: string;
+  productUrl: string | null;
+  imageUrl: string | null;
+  variantImage: string | null;
+  variantLabel: string;
+  skuId: string | null;
+  color: string | null;
+  size: string | null;
+  quantity: number;
+  moq: number | null;
+  unitPriceCny: number | null;
+  lineTotalCny: number | null;
+  supplier: string | null;
+}
+
+interface SourcingOrderRow {
+  orderId: string;
+  requestId: string;
+  status: string;
+  buyerId: string;
+  buyerLabel: string | null;
+  buyerEmail: string | null;
+  buyerPhone: string | null;
+  note: string | null;
+  lines: SourcingOrderLineRow[];
+  itemsCount: number;
+  totalCny: number | null;
+  fxTndPerCny: number | null;
+  totalTnd: number | null;
+  createdAt: string;
+}
+
 export const ZSourcingConsolePage: React.FC = () => {
-  const [tab, setTab] = useState<'search' | 'image' | 'compare' | 'operations'>('search');
+  const [tab, setTab] = useState<'search' | 'image' | 'compare' | 'operations' | 'orders'>('search');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -167,6 +202,25 @@ export const ZSourcingConsolePage: React.FC = () => {
   const [serverRows, setServerRows] = useState<ServerRow[] | null>(null);
   const [serverSummary, setServerSummary] = useState<ServerSummary | null>(null);
   const [serverError, setServerError] = useState('');
+
+  /* طلبات الحريف (أمر المالك 05/12 — تكامل السلة والـ CRM): تُحمَّل عند فتح التبويب. */
+  const [ordersRows, setOrdersRows] = useState<SourcingOrderRow[] | null>(null);
+  const [ordersError, setOrdersError] = useState('');
+  const [ordersOpen, setOrdersOpen] = useState<string | null>(null);
+
+  const loadOrders = useCallback(async () => {
+    setOrdersError('');
+    try {
+      const data = await adminApi<{ rows: SourcingOrderRow[] }>('/zsourcing/orders?limit=100');
+      setOrdersRows(data.rows);
+    } catch (reason: any) {
+      setOrdersError(reason?.message || 'Demandes indisponibles.');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (tab === 'orders') void loadOrders();
+  }, [tab, loadOrders]);
 
   const loadServerLog = useCallback(async () => {
     setServerError('');
@@ -278,6 +332,7 @@ export const ZSourcingConsolePage: React.FC = () => {
         <Button variant={tab === 'image' ? 'primary' : 'secondary'} onClick={() => setTab('image')}>Recherche par image</Button>
         <Button variant={tab === 'compare' ? 'primary' : 'secondary'} onClick={() => setTab('compare')}><Clipboard size={15} /> Comparaison ({selection.length})</Button>
         <Button variant={tab === 'operations' ? 'primary' : 'secondary'} onClick={() => setTab('operations')}>Journal de session</Button>
+        <Button variant={tab === 'orders' ? 'primary' : 'secondary'} onClick={() => setTab('orders')}>Demandes clients (CRM)</Button>
       </div>
 
       {notice ? <p className="admin-block-small"><CheckCircle2 size={15} /> {notice}</p> : null}
@@ -392,6 +447,74 @@ export const ZSourcingConsolePage: React.FC = () => {
             <p className="admin-block-small">Aucune offre retenue — utilisez « Comparer » sur une ligne de résultats. L'offre garde son identifiant 1688, son lien produit et son fournisseur : la provenance ne se perd pas.</p>
           )}
           <p className="admin-block-small">Cette sélection vit dans la session du navigateur — la liste d'achat réelle naît chez Purchasing (commande fournisseur), jamais ici. Un registre persistant des présélections = table nouvelle = décision du propriétaire (en attente).</p>
+        </section>
+      ) : null}
+
+{tab === 'orders' ? (
+        <section className="admin-card">
+          <h3>Demandes clients — Z Sourcing (config. panier → CRM, ordre du propriétaire 05/12)</h3>
+          <p className="admin-block-small">
+            Chaque demande arrive avec ses lignes complètes : lien 1688 original, SKU (couleur/taille d'origine) + image de
+            variante, quantité par taille/couleur, prix d'origine en CNY — et le total TND calculé côté serveur au taux de
+            référence stampé à la réception.
+          </p>
+          {ordersError ? <p className="admin-error"><AlertCircle size={15} /> {ordersError}</p> : null}
+          {ordersRows?.length ? (
+            ordersRows.map((row) => (
+              <div key={row.orderId} style={{ border: '1px solid var(--line, #ddd)', borderRadius: 8, padding: 12, marginBottom: 10 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'baseline', justifyContent: 'space-between' }}>
+                  <strong>{new Date(row.createdAt).toLocaleString('fr-FR')} · {row.buyerLabel || row.buyerId}</strong>
+                  <span>
+                    {row.itemsCount} ligne(s) · <strong>{row.totalTnd != null ? `${row.totalTnd.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DT` : '—'}</strong>
+                    {row.totalCny != null ? ` (¥${row.totalCny} @ ${row.fxTndPerCny ?? '—'})` : ''}
+                  </span>
+                </div>
+                {row.buyerEmail ? <p className="admin-block-small">{row.buyerEmail}{row.buyerPhone ? ` · ${row.buyerPhone}` : ''}{row.note ? ` · note : ${row.note}` : ''}</p> : null}
+                <button
+                  type="button"
+                  onClick={() => setOrdersOpen((current) => (current === row.orderId ? null : row.orderId))}
+                  style={{ marginTop: 6, cursor: 'pointer' }}
+                >
+                  {ordersOpen === row.orderId ? 'Masquer les lignes' : 'Voir les lignes d\'achat'}
+                </button>
+                {ordersOpen === row.orderId ? (
+                  <table style={{ width: '100%', marginTop: 8, borderCollapse: 'collapse', fontSize: 13 }}>
+                    <thead>
+                      <tr>
+                        <th style={{ textAlign: 'left' }}>Produit</th>
+                        <th style={{ textAlign: 'left' }}>Variantes (SKU)</th>
+                        <th style={{ textAlign: 'left' }}>Qté</th>
+                        <th style={{ textAlign: 'left' }}>Prix CNY</th>
+                        <th style={{ textAlign: 'left' }}>Lien 1688</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {row.lines.map((line, lineIndex) => (
+                        <tr key={`${line.offerId}-${lineIndex}`}>
+                          <td style={{ padding: '6px 4px' }}>
+                            {line.variantImage ? <img src={line.variantImage} alt="" width={36} height={36} style={{ verticalAlign: 'middle', marginRight: 6, objectFit: 'cover' }} /> : null}
+                            {line.title}
+                          </td>
+                          <td style={{ padding: '6px 4px' }}>
+                            {line.variantLabel || '—'}{line.skuId ? ` · SKU ${line.skuId}` : ''}
+                          </td>
+                          <td style={{ padding: '6px 4px' }}>{line.quantity}{line.moq != null ? ` (MOQ ${line.moq})` : ''}</td>
+                          <td style={{ padding: '6px 4px' }}>
+                            {line.unitPriceCny != null ? `¥${line.unitPriceCny}` : '—'}{line.lineTotalCny != null ? ` → ¥${line.lineTotalCny}` : ''}
+                          </td>
+                          <td style={{ padding: '6px 4px' }}>
+                            {line.productUrl ? <a href={line.productUrl} target="_blank" rel="noreferrer">Ouvrir ↗</a> : '—'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : null}
+              </div>
+            ))
+          ) : !ordersError ? (
+            <p className="admin-block-small">Aucune demande client reçue — la liste se remplit dès qu'un client envoie son panier depuis l'application.</p>
+          ) : null}
         </section>
       ) : null}
 

@@ -52,7 +52,7 @@ export interface ZsourcingSearchPayload {
 }
 
 export interface ZsourcingTier { min: number; max: number | null; price: number | null }
-export interface ZsourcingVariantOption { label: string; image: string | null; price: number | null }
+export interface ZsourcingVariantOption { label: string; image: string | null; price: number | null; stock: number | null; skuId: string | null }
 export interface ZsourcingVariantGroup { name: string; options: ZsourcingVariantOption[] }
 export interface ZsourcingDetailView {
   offerId: string;
@@ -61,10 +61,14 @@ export interface ZsourcingDetailView {
   /** وصف نظيف — الخادم قلّع وسوم HTML واستخرج صور الوصف إلى المعرض (28/11). */
   description: string | null;
   gallery: string[];
+  /** صور الوصف الطويلة من المصنع — تبويب مستقل (أمر المالك 05/12). */
+  descriptionImages: string[];
   /** جدول المواصفات من حقول المزوّد (productAttributes) — الغائب غائب. */
   attributes: { name: string; value: string }[];
   tiers: ZsourcingTier[];
   variants: ZsourcingVariantGroup[];
+  /** تقدير الشحن من المزوّد — مفاتيح مرشّحة حصراً؛ الغائب null (لا اختراع). */
+  shippingEstimate: { cost: number | null; text: string | null };
   supplier: { name: string | null; location: string | null; rating: string | null };
   soldOut: boolean | null;
   tradeScore: string | null;
@@ -124,4 +128,38 @@ export async function searchZsourcingImageUrl(imageUrl: string, options?: Reques
 
 export async function fetchZsourcingItem(offerId: string, options?: RequestOptions): Promise<ZsourcingItemPayload> {
   return apiSendData<ZsourcingItemPayload>('POST', '/api/zsourcing/item', { body: { offerId }, ...options });
+}
+
+/** سطر طلب يُرسل إلى الفريق — كل ما يحتاجه الشراء اليدوي من 1688 (أمر المالك 05/12). */
+export interface ZsourcingOrderLinePayload {
+  offerId: string;
+  title: string;
+  productUrl: string | null;
+  imageUrl: string | null;
+  variantImage: string | null;
+  variantLabel: string;
+  skuId: string | null;
+  color: string | null;
+  size: string | null;
+  quantity: number;
+  moq: number | null;
+  unitPriceCny: number | null;
+  lineTotalCny: number | null;
+  supplier: string | null;
+}
+
+export interface ZsourcingOrderResult {
+  orderId: string;
+  itemsCount: number;
+  totalCny: number | null;
+  totalTnd: number | null;
+}
+
+/**
+ * إرسال طلب الحريف إلى الفريق (تكامل السلة والـ CRM — أمر المالك 05/12):
+ * الخادم يختم سعر الصرف المرجعي ويحسب الدينار — لا تسعير عند العميل.
+ */
+export async function submitZsourcingOrder(input: { requestId: string; note: string; lines: ZsourcingOrderLinePayload[] }, options?: RequestOptions): Promise<ZsourcingOrderResult> {
+  const result = await apiSendData<{ success: boolean; data: ZsourcingOrderResult }>('POST', '/api/zsourcing/orders', { body: input, ...options });
+  return result.data;
 }

@@ -11,7 +11,7 @@
  * فاتح/داكن تتبع النظام). لا AI في البحث إطلاقاً — كل الفلاتر بارامترات
  * Nexscope الموثّقة حصراً.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -43,7 +43,7 @@ import { useTheme } from '@/design/theme';
 import { AppText, Button } from '@/design/ui';
 import { AppSheet } from '@/design/sheet/AppSheet';
 
-import { mapZsourcingFailure, masonryBalance, sortToParams, zsLayoutRatio, type ZsourcingSort } from './model';
+import { mapZsourcingFailure, sortToParams, type ZsourcingSort } from './model';
 import { pushZsourcingHistory, readZsourcingHistory } from './searchHistory';
 import { ZsourcingProductCard } from './ZsourcingProductCard';
 import { ZS_METRICS, zsPalette } from './zsTheme';
@@ -233,9 +233,11 @@ function CameraSheet({ visible, onClose, onCaptured, history, onPickHistory }: {
   const capture = async (fromCamera: boolean) => {
     const permission = fromCamera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) return;
+    /* القصّ إلزامي قبل الإرسال (أمر المالك 05/12): الحريف يحدّد المنتج ويتجاهل
+     * الخلفية — قصّ مربّع بسيط موثوق عبر allowsEditing، ويبقى الإلغاء حرّاً. */
     const result = fromCamera
-      ? await ImagePicker.launchCameraAsync({ quality: 0.8 })
-      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, quality: 0.8 });
+      ? await ImagePicker.launchCameraAsync({ quality: 0.8, allowsEditing: true, aspect: [1, 1] })
+      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, quality: 0.8, allowsEditing: true, aspect: [1, 1] });
     const asset = result.assets?.[0];
     if (!asset?.uri) return;
     onClose();
@@ -369,16 +371,11 @@ function ZsSkeleton() {
     loop.start();
     return () => loop.stop();
   }, [pulse]);
-  const skeletonRatios = [0.74, 1, 0.86, 1.1, 0.7, 0.95];
-  const columns = masonryBalance(skeletonRatios, 2, (ratio) => ratio);
+  /* شبكة موحّدة مربّعة (أمر المالك 05/12) — نفس شكل البطاقات فلا قفز عند ظهور النتائج. */
   return (
     <View testID="zs-skeleton" style={styles.gridRow} accessibility-hidden>
-      {columns.map((column, columnIndex) => (
-        <View key={columnIndex} style={styles.gcol}>
-          {column.map((ratio, index) => (
-            <Animated.View key={`${columnIndex}-${index}`} style={[styles.skCard, { backgroundColor: palette.skA, aspectRatio: ratio, opacity: pulse }]} />
-          ))}
-        </View>
+      {Array.from({ length: 6 }, (_, index) => (
+        <Animated.View key={index} style={[styles.skCard, { backgroundColor: palette.skA, opacity: pulse }]} />
       ))}
     </View>
   );
@@ -550,7 +547,6 @@ export function ZsourcingSearchScreen() {
     void runSearch(true, undefined, undefined, next);
   };
 
-  const masonry = useMemo(() => masonryBalance(products, 2, (item) => zsLayoutRatio(item.offerId)), [products]);
 
   // النصان مفكّكان سطراً سطراً — الماسح النصّي يبتلع المفاتيح المتداخلة بنفس السطر.
   let statusText = '';
@@ -673,17 +669,14 @@ export function ZsourcingSearchScreen() {
 
         {products.length > 0 ? (
           <View testID="zs-results" style={styles.gridRow}>
-            {masonry.map((column, columnIndex) => (
-              <View key={columnIndex} style={styles.gcol}>
-                {column.map((item) => (
-                  <ZsourcingProductCard
-                    key={item.offerId}
-                    item={item}
-                    tndPerCny={fxTnd}
-                    onOpenDetails={(offerId) => router.push({ pathname: '/zsourcing/item', params: { offerId } })}
-                    onAddToCart={() => undefined}
-                  />
-                ))}
+            {products.map((item) => (
+              <View key={item.offerId} style={styles.gridCell}>
+                <ZsourcingProductCard
+                  item={item}
+                  tndPerCny={fxTnd}
+                  onOpenDetails={(offerId) => router.push({ pathname: '/zsourcing/item', params: { offerId } })}
+                  onAddToCart={() => undefined}
+                />
               </View>
             ))}
           </View>
@@ -804,9 +797,10 @@ const styles = StyleSheet.create({
   sortRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12, paddingHorizontal: 16 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: RADIUS.full, borderWidth: StyleSheet.hairlineWidth },
   failure: { marginTop: 10, marginHorizontal: 16, padding: 10, borderRadius: RADIUS.md },
-  gridRow: { flexDirection: 'row', gap: ZS_METRICS.cardGap, alignItems: 'flex-start', paddingHorizontal: 16, marginTop: 10 },
+  gridRow: { flexDirection: 'row', flexWrap: 'wrap', gap: ZS_METRICS.cardGap, paddingHorizontal: 16, marginTop: 10 },
   gcol: { flex: 1, gap: ZS_METRICS.cardGap },
-  skCard: { borderRadius: ZS_METRICS.cardRadius },
+  skCard: { width: '48%', aspectRatio: 1, borderRadius: ZS_METRICS.cardRadius },
+  gridCell: { width: '48.2%' },
   loadingRow: { paddingVertical: 24, alignItems: 'center' },
   footer: { marginTop: 8, marginBottom: 8, paddingHorizontal: 16 },
   noMore: { textAlign: 'center', paddingVertical: 12 },

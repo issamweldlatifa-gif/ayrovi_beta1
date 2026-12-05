@@ -8,16 +8,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 
-import { fetchZsourcingItem } from '@/api/zsourcing';
+import { fetchZsourcingItem, submitZsourcingOrder } from '@/api/zsourcing';
 import { AppScreen } from '@/design/layout';
 import { RADIUS } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText, Button } from '@/design/ui';
 import { useT } from '@/i18n';
 
+import { mapZsourcingFailure } from './model';
 import {
   createZsourcingRequest,
   markZsourcingRequestPendingReview,
+  markZsourcingRequestSubmitted,
   readZsourcingCart,
   readZsourcingRequests,
   removeZsourcingLine,
@@ -34,6 +36,8 @@ export function ZsourcingCartScreen() {
   const [requests, setRequests] = useState<ZsourcingRequest[]>([]);
   const [verifying, setVerifying] = useState(false);
   const [verifySummary, setVerifySummary] = useState<{ fresh: number; stale: number } | null>(null);
+  const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [submitNote, setSubmitNote] = useState<string | null>(null);
 
   const reload = useCallback(async () => {
     setLines(await readZsourcingCart());
@@ -81,6 +85,53 @@ export function ZsourcingCartScreen() {
   };
 
   const canCreate = lines.length > 0 && lines.every((line) => line.verification === 'FRESH');
+
+  /**
+   * إرسال الطلب إلى الفريق (أمر المالك 05/12 — تكامل السلة والـ CRM): الأسطر
+   * تصل كاملة (رابط 1688، SKU وصورة المتغير، الكميات لكل مقاس/لون، اليوان)
+   * والدينار يُحسب على الخادم بسعر الصرف المرجعي. بلا جلسة ⇒ رسالة صادقة.
+   */
+  const onSubmit = async (request: ZsourcingRequest) => {
+    if (submittingId) return;
+    setSubmittingId(request.requestId);
+    setSubmitNote(null);
+    try {
+      await submitZsourcingOrder({
+        requestId: request.requestId,
+        note: request.note,
+        lines: request.lines.map((line) => ({
+          offerId: line.offerId,
+          title: line.title,
+          productUrl: line.productUrl,
+          imageUrl: line.imageUrl,
+          variantImage: line.variantImage,
+          variantLabel: line.variantLabel,
+          skuId: line.skuId,
+          color: line.color,
+          size: line.size,
+          quantity: line.quantity,
+          moq: line.moq,
+          unitPriceCny: line.unitPriceCny,
+          lineTotalCny: line.lineTotalCny,
+          supplier: line.supplier,
+        })),
+      });
+      await markZsourcingRequestSubmitted(request.requestId);
+      setRequests(await readZsourcingRequests());
+      setSubmitNote(t('zs.cart.submitted'));
+    } catch (error) {
+      const failure = mapZsourcingFailure(error);
+      /* الجلسة غائبة (401 ZS_AUTH_REQUIRED) ⇒ رسالة صادقة تحثّ الدخول. */
+      const message = failure.kind === 'generic'
+        ? (failure.code === 'ZS_AUTH_REQUIRED' ? t('zs.cart.submitAuth') : failure.message ?? failure.code)
+        : failure.kind === 'rateLimit' ? t('zs.error.rateLimit')
+        : failure.kind === 'notConfigured' ? t('zs.error.notConfigured')
+        : 'ZS_UNKNOWN';
+      setSubmitNote(t('zs.cart.submitError', { message }));
+    } finally {
+      setSubmittingId(null);
+    }
+  };
 
   const onCreate = async () => {
     const { requests: next } = await createZsourcingRequest();
@@ -137,15 +188,22 @@ export function ZsourcingCartScreen() {
           {requests.map((request) => (
             <View key={request.requestId} testID={`zs-request-${request.requestId}`} style={[styles.line, { borderColor: theme.colors.lineControl }]}>
               <AppText variant="caption">
-                {t(request.status === 'PENDING_REVIEW' ? 'zs.cart.statusPENDING_REVIEW' : 'zs.cart.statusDRAFT')} · {t('zs.cart.lines', { count: request.lines.length })}
+                {t(request.status === 'SUBMITTED' ? 'zs.cart.statusSUBMITTED' : request.status === 'PENDING_REVIEW' ? 'zs.cart.statusPENDING_REVIEW' : 'zs.cart.statusDRAFT')} · {t('zs.cart.lines', { count: request.lines.length })}
               </AppText>
               {request.status === 'DRAFT' ? (
                 <Button
                   testID={`zs-request-pending-${request.requestId}`}
                   label={t('zs.cart.statusPENDING_REVIEW')}
-                 
                   tone="quiet"
                   onPress={() => void markZsourcingRequestPendingReview(request.requestId).then(setRequests)}
+                />
+              ) : null}
+              {request.status !== 'SUBMITTED' ? (
+                <Button
+                  testID={`zs-request-submit-${request.requestId}`}
+                  label={t('zs.cart.submit')}
+                  busy={submittingId === request.requestId}
+                  onPress={() => void onSubmit(request)}
                 />
               ) : null}
             </View>
@@ -153,6 +211,7 @@ export function ZsourcingCartScreen() {
         </>
       ) : null}
 
+      {submitNote ? <AppText testID="zs-submit-note" variant="caption" color={theme.colors.muted}>{submitNote}</AppText> : null}
       <AppText variant="caption" color={theme.colors.muted} style={{ marginTop: 16, marginBottom: 32 }}>
         {t('zs.cart.localNotice')}
       </AppText>
