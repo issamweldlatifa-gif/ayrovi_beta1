@@ -25,13 +25,15 @@ it('keeps the Home symbol monochrome in both selection states and themes', () =>
 });
 it('releases the native splash after paint, waits for readiness and completes once even if animation callbacks are lost', () => {
   jest.useFakeTimers();
-  jest.spyOn(Animated, 'sequence').mockReturnValue({ start: jest.fn(), stop: jest.fn(), reset: jest.fn() });
+  const stub = { start: jest.fn(), stop: jest.fn(), reset: jest.fn() };
+  jest.spyOn(Animated, 'sequence').mockReturnValue(stub as never);
+  jest.spyOn(Animated, 'loop').mockReturnValue(stub as never);
   const onDone = jest.fn(), onShown = jest.fn();
   const tree = render(<BrandEntrance ready={false} onShown={onShown} onDone={onDone} />);
   expect(onShown).not.toHaveBeenCalled();
   fireEvent(tree.getByTestId('brand-entrance'), 'layout', { nativeEvent: { layout: { width: 390, height: 800, x: 0, y: 0 } } });
   expect(onShown).toHaveBeenCalledTimes(1);
-  act(() => jest.advanceTimersByTime(1100));
+  act(() => jest.advanceTimersByTime(2000)); // past the 1800 ms safety deadline (pop chain = 1740 ms)
   expect(onDone).not.toHaveBeenCalled();
   tree.rerender(<BrandEntrance ready onShown={onShown} onDone={onDone} />);
   act(() => jest.advanceTimersByTime(300));
@@ -57,7 +59,7 @@ it('settles the splash logo (gentle step back while fading) and does not replay 
   const layout = (width: number, height: number) => fireEvent(tree.getByTestId('brand-entrance'), 'layout', { nativeEvent: { layout: { width, height, x: 0, y: 0 } } });
   layout(390, 780); layout(780, 390);
   expect(onShown).toHaveBeenCalledTimes(1);
-  expect(sequence).toHaveBeenCalledTimes(1);
+  expect(sequence.mock.calls.length).toBeGreaterThanOrEqual(1); // the settle chain (the look loop may add its own)
   const mark = StyleSheet.flatten(tree.getByTestId('brand-splash-mark').props.style);
   expect(mark.opacity).toBe(1);
   expect(mark.transform).toEqual([{ scale: 1 }]);
@@ -65,18 +67,21 @@ it('settles the splash logo (gentle step back while fading) and does not replay 
   expect(SETTLE_SCALE).toBeLessThan(1);
 });
 
-it('starts as an exact redraw of the native splash: same black background, same dark « a. » at the app.json size', () => {
+it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. », pop, the pupil looks (05:22)", () => {
   const tree = render(<BrandEntrance ready={false} onShown={() => {}} onDone={() => {}} />);
   const splash = (appJson.expo.plugins as unknown[]).find((p): p is [string, { backgroundColor: string; imageWidth: number; dark: { backgroundColor: string } }] => Array.isArray(p) && p[0] === 'expo-splash-screen')![1];
   expect(SPLASH_LOGO.imageWidth).toBe(splash.imageWidth);
-  expect(BRAND.black).toBe(splash.backgroundColor);
+  expect(BRAND.yellow).toBe(splash.backgroundColor);
   expect(splash.dark.backgroundColor).toBe(splash.backgroundColor);
   expect(StyleSheet.flatten(tree.getByTestId('brand-splash-cover').props.style).backgroundColor).toBe(splash.backgroundColor);
+  expect(splash.backgroundColor).toBe(BRAND.yellow); // the owner's yellow page — no black anywhere
   const paths = tree.UNSAFE_getAllByType(Path);
   expect(paths.find((p) => p.props.d === BRAND_LOGO.disc)!.props.fill).toBe(BRAND.yellow);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.ring)!.props.fill).toBe(BRAND.white);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.stem)!.props.fill).toBe(BRAND.white);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.pupil)!.props.fill).toBe(BRAND.white);
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.ring)!.props.fill).toBe(BRAND.black);
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.stem)!.props.fill).toBe(BRAND.black);
+  // the ANIMATED pupil overlay exists on top of the mark (it looks around — pop + look, owner's model)
+  const pupilOverlay = tree.getByTestId('brand-splash-pupil');
+  expect(pupilOverlay).toBeTruthy();
   const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.ring).length > 0)!;
   expect(svg.props.height).toBe(SPLASH_LOGO.height);
   expect(svg.props.width).toBeCloseTo(SPLASH_LOGO.width, 1);

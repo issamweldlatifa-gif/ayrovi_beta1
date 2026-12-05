@@ -92,7 +92,7 @@ const iou = (a: Buffer, b: Buffer) => {
 
 describe("v10 « a. » — master, sources and the retired logos", () => {
   test("the owner's ONE master is shared across web, native, boot and documents", () => {
-    expect(master.version).toBe("10.0");
+    expect(master.version).toBe("10.1");
     expect(master.colors).toMatchObject({ yellow: YELLOW, ink: INK, white: WHITE });
     // Every contour of the generated module comes verbatim from the master.
     for (const key of ["disc", "ring", "stem", "pupil", "mono"] as const)
@@ -208,7 +208,7 @@ describe("v10 « a. » — the owner's two loading screens", () => {
     // The standalone loader asset + its consumers follow v10.
     const loader = read("client/public/media/logo-zayrovi-loading.svg");
     expect(loader).toContain(BOOT_MARK_TRANSFORM);
-    expect(read("client/src/design/BrandLoadingIndicator.tsx")).toContain("?v=10.0");
+    expect(read("client/src/design/BrandLoadingIndicator.tsx")).toContain("?v=10.1");
     expect(read("client/src/shop/LoadingView.tsx")).toContain("<BrandLoadingIndicator size={64} />");
   });
 });
@@ -216,17 +216,17 @@ describe("v10 « a. » — the owner's two loading screens", () => {
 describe("v10 « a. » — placements", () => {
   test("site, admin, account, auth, e-mails, invoices and native headers carry the official logo", () => {
     const nav = read("client/src/components/Navbar.tsx");
-    expect(nav).toContain("overHero ? '/media/logo-zayrovi-logo-dark.svg?v=10.0' : '/media/logo-zayrovi-logo-light.svg?v=10.0'");
+    expect(nav).toContain("overHero ? '/media/logo-zayrovi-logo-dark.svg?v=10.1' : '/media/logo-zayrovi-logo-light.svg?v=10.1'");
     expect(nav).toContain('className="h-8 w-auto object-contain"');
-    expect(read("client/src/components/Footer.tsx")).toContain('src="/media/logo-zayrovi-logo-dark.svg?v=10.0"');
-    expect(read("client/src/admin/AdminApp.tsx")).toContain("/media/logo-zayrovi-loading.svg?v=10.0");
-    expect(read("client/src/components/CustomerAccountPage.tsx")).toContain("/media/logo-zayrovi-logo-light.svg?v=10.0");
+    expect(read("client/src/components/Footer.tsx")).toContain('src="/media/logo-zayrovi-logo-dark.svg?v=10.1"');
+    expect(read("client/src/admin/AdminApp.tsx")).toContain("/media/logo-zayrovi-loading.svg?v=10.1");
+    expect(read("client/src/components/CustomerAccountPage.tsx")).toContain("/media/logo-zayrovi-logo-light.svg?v=10.1");
     expect(read("src/services/invoice.ts")).toContain("${BRAND_LOGO_SVG.light}");
     expect(read("src/customer/accountMail.ts")).toContain("BRAND_LOGO_EMAIL.path");
-    expect(BRAND_LOGO_EMAIL.path).toBe(`/media/logo-zayrovi-email-dark.png?v=10.0`);
+    expect(BRAND_LOGO_EMAIL.path).toBe(`/media/logo-zayrovi-email-dark.png?v=10.1`);
     const html = read("client/index.html");
-    expect(html).toContain('<meta property="og:image" content="https://zayrovi.com/media/og-zayrovi.png?v=10.0" />');
-    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=10.0" />');
+    expect(html).toContain('<meta property="og:image" content="https://zayrovi.com/media/og-zayrovi.png?v=10.1" />');
+    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=10.1" />');
     expect(read("apps/mobile/src/features/shell/AppHeader.tsx")).toContain("pathname === '/' ? LOGO_SIZE.home : LOGO_SIZE.header");
     // The approved login screen wears the new mark (the blue raster is retired) — nothing else changed.
     const login = read("client/src/admin/WorkspacesLockLogin.tsx");
@@ -248,11 +248,9 @@ describe("v10 « a. » — shipped pixels", () => {
     ["apps/mobile/assets/images/splash-icon-dark.png", 0.93],
     ["client/public/media/logo-zayrovi-192.png", 0.85],
     ["client/public/media/logo-zayrovi-512.png", 0.93],
-    ["client/public/media/logo-zayrovi-apple-touch.png", 0.93],
     ["client/public/media/og-zayrovi.png", 0.93],
     ["client/public/media/logo-zayrovi-email-dark.png", 0.93],
     ["assets/icon.png", 0.93],
-    ["assets/splash.png", 0.93],
     ["client/public/media/logo-zayrovi.png", 0.93],
     ["apps/mobile/assets/images/favicon.png", 0.93],
   ] as const)("%s draws the actual v10 disc, centred", async (file, threshold) => {
@@ -268,18 +266,34 @@ describe("v10 « a. » — shipped pixels", () => {
     "apps/mobile/assets/images/icon.png",
     "client/public/media/logo-zayrovi-512.png",
     "assets/icon.png",
-    "assets/splash.png",
-  ])("%s has a flat #0A0A0A background around the mark (no gradient)", async (file) => {
+  ])("%s has a TRANSPARENT background around the mark — no tile, no black (owner 05:22)", async (file) => {
     const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const { box } = await mask(file, yellow);
+    // the disc touches the tile edges: the four CORNERS must stay fully transparent
+    for (const [x, y] of [[1, 1], [info.width - 2, 1], [1, info.height - 2], [info.width - 2, info.height - 2]] as const) {
+      const i = (y * info.width + x) * 4;
+      expect(data[i + 3], `${file} corner ${x},${y}`).toBe(0);
+    }
+  });
+
+  test.each(["assets/splash.png", "client/public/media/logo-zayrovi-apple-touch.png"])("%s sits on the owner's YELLOW page (no black)", async (file) => {
+    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    // locate the INK band (the a) — the background itself is yellow, so the yellow mask is useless here
+    let top = info.height, bottom = -1;
+    for (let y = 0; y < info.height; y++)
+      for (let x = 0; x < info.width; x++) {
+        const i = (y * info.width + x) * 4;
+        if (data[i] < 80 && data[i + 1] < 80 && data[i + 2] < 80 && data[i + 3] > 160) { top = Math.min(top, y); bottom = Math.max(bottom, y); }
+      }
+    expect(bottom).toBeGreaterThan(top);
     const pad = Math.ceil(info.width * 0.01);
     let off = 0, total = 0;
     for (let y = 0; y < info.height; y += 2)
       for (let x = 0; x < info.width; x += 2) {
-        if (y >= box.top - pad && y <= box.bottom + pad) continue;
+        if (y >= top - pad && y <= bottom + pad) continue; // the mark's band
         const i = (y * info.width + x) * 4;
         total++;
-        if (data[i] !== 10 || data[i + 1] !== 10 || data[i + 2] !== 10 || data[i + 3] !== 255) off++;
+        const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
+        if (a === 255 && r < 100 && g < 100 && b < 100) off++; // any DARK pixel = the old black page
       }
     expect(total).toBeGreaterThan(1000);
     expect(off).toBe(0);
@@ -322,36 +336,36 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(expo.android.adaptiveIcon).toEqual({
       foregroundImage: "./assets/images/adaptive-icon.png",
       monochromeImage: "./assets/images/adaptive-icon-monochrome.png",
-      backgroundColor: INK,
+      backgroundColor: YELLOW,
     });
     const plugin = (name: string) => expo.plugins.find((p: unknown) => Array.isArray(p) && p[0] === name)?.[1];
     const splash = plugin("expo-splash-screen");
-    expect(splash.backgroundColor).toBe(INK);
-    expect(splash.dark.backgroundColor).toBe(INK);
+    expect(splash.backgroundColor).toBe(YELLOW); // the owner's yellow page (05:22)
+    expect(splash.dark.backgroundColor).toBe(YELLOW);
     expect(splash.imageWidth).toBe(SPLASH_LOGO.imageWidth);
     const entrance = read("apps/mobile/src/design/BrandEntrance.tsx");
-    expect(entrance).toContain("backgroundColor: BRAND.black, alignItems");
-    expect(entrance).toContain('<BrandLogo height={SPLASH_LOGO.height} tone="dark" />');
+    expect(entrance).toContain("backgroundColor: BRAND.yellow, alignItems");
+    expect(entrance).toContain('<BrandLogo height={box} tone="light" />');
+    expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
     expect(plugin("expo-notifications")).toEqual({ icon: "./assets/images/notification-icon.png", color: INK });
     for (const file of [expo.icon, expo.web.favicon, splash.image, splash.dark.image, ...Object.values(expo.android.adaptiveIcon).filter((v) => String(v).startsWith("./")), plugin("expo-notifications").icon])
       expect(fs.existsSync(path.join("apps/mobile", String(file))), String(file)).toBe(true);
   });
 
-  test("official avatars (site + app) = the social icon: black round tile, the dark master at 72 %", () => {
+  test("official avatars (site + app) = the mark ALONE — no tile, no surround (owner 05:22)", () => {
     expect(SOCIAL_ICON.radius).toBe(0.5);
     const avatar = read("client/public/media/logo-zayrovi-avatar.svg");
-    expect(avatar).toContain(`<rect width="512" height="512" rx="${512 * SOCIAL_ICON.radius}" fill="${INK}"/>`);
+    expect(avatar).not.toMatch(/<rect\b/); // no tile — the disc IS the shape
     expect(avatar).toContain(`<path fill="${YELLOW}" d="${BRAND_LOGO.disc}"/>`);
-    expect(avatar).toContain(`<path fill="${WHITE}" fill-rule="evenodd" d="${BRAND_LOGO.ring}"/>`);
-    expect(avatar).toContain(`<path fill="${WHITE}" d="${BRAND_LOGO.pupil}"/>`);
-    const scale = Number(avatar.match(/scale\(([\d.]+)\)/)![1]);
-    expect(SOCIAL_ICON.width * scale).toBeCloseTo(512 * SOCIAL_ICON.content, 1);
+    expect(avatar).toContain(`<path fill="${INK}" fill-rule="evenodd" d="${BRAND_LOGO.ring}"/>`);
+    expect(avatar).toContain(`<path fill="${INK}" d="${BRAND_LOGO.pupil}"/>`);
     for (const file of ["StoryFeed", "ReelsViewer", "FullscreenMediaHeader", "StoryCircles"])
-      expect(read(`client/src/social/components/${file}.tsx`)).toContain('src="/media/logo-zayrovi-avatar.svg?v=10.0"');
-    // The native avatar draws the same tile from the same master.
+      expect(read(`client/src/social/components/${file}.tsx`)).toContain('src="/media/logo-zayrovi-avatar.svg?v=10.1"');
+    // The native avatar draws the same tile-free master.
     const native = read("apps/mobile/src/design/OfficialAvatar.tsx");
     expect(native).toContain("<Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />");
-    expect(native).toContain('<Path d={BRAND_LOGO.ring} fill={BRAND.white} fillRule={"evenodd" as never} />');
+    expect(native).toContain('<Path d={BRAND_LOGO.ring} fill={BRAND.black} fillRule={"evenodd" as never} />');
+    expect(native).not.toContain("backgroundColor");
     expect(read("apps/mobile/src/features/reels/ReelPublisher.tsx")).toContain("<OfficialAvatar size={onMedia ? V.avatar : OFFICIAL_AVATAR.reel}");
   });
 });

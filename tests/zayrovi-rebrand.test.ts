@@ -185,12 +185,12 @@ describe('5. APK de démo', () => {
     expect(workflow).toContain('APK="$RUNNER_TEMP/ZAYROVI-demo-${SHORT}.apk"');
   });
 
-  // Même contrat que apps/mobile/tests/brand-colors.test.ts et tests/brand-logo-v9.test.ts.
-  test('écran d’ouverture (logo « Za. » v9, 18/11) : fond noir plat #0A0A0A et version sombre du logo, dans les deux thèmes', () => {
+  // Même contrat que apps/mobile/tests/brand-colors.test.ts et tests/brand-logo-v10.test.ts.
+  test('écran d’ouverture (logo « a. » v10, 05/12, corrigé 05:22) : PAGE JAUNE #FBB80F et marque encre, dans les deux thèmes', () => {
     const app = JSON.parse(read('apps/mobile/app.json')).expo;
     const splash = app.plugins.find((p: unknown) => Array.isArray(p) && p[0] === 'expo-splash-screen')[1];
-    expect(splash.backgroundColor).toBe('#0A0A0A');
-    expect(splash.dark.backgroundColor).toBe('#0A0A0A');
-    expect(app.android.adaptiveIcon.backgroundColor).toBe('#0A0A0A');
+    expect(splash.backgroundColor).toBe('#FBB80F');
+    expect(splash.dark.backgroundColor).toBe('#FBB80F');
+    expect(app.android.adaptiveIcon.backgroundColor).toBe('#FBB80F');
   });
 });

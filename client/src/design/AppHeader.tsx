@@ -39,7 +39,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 }) => {
   const { tr, direction } = useLocale();
   // Official « Za. » by surface: light master on white headers, dark master (white a) on ink headers.
-  const logoSrc = logoUrl ?? (tone === 'dark' ? '/media/logo-zayrovi-logo-dark.svg?v=10.0' : '/media/logo-zayrovi-logo-light.svg?v=10.0');
+  const logoSrc = logoUrl ?? (tone === 'dark' ? '/media/logo-zayrovi-logo-dark.svg?v=10.1' : '/media/logo-zayrovi-logo-light.svg?v=10.1');
   const action = onBack || onClose;
   const label = actionLabel || (onBack ? tr('Retour', 'رجوع') : tr('Fermer', 'إغلاق'));
   const actionButton = action && (

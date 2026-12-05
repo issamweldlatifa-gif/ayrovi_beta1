@@ -396,15 +396,15 @@ describe('plus d’orange dans l’application', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('app.json : couleur principale encre, ouverture noire (« a. » v10, version sombre), aucune couleur orangée', () => {
+  it('app.json : ouverture PAGE JAUNE du propriétaire (05:22), aucune couleur orangée ni noire autour du logo', () => {
     const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8')).expo;
     expect(config.primaryColor).toBe(BRAND.black);
     expect(config.backgroundColor).toBe(BRAND.white); // la toile de l'app
-    // Logo v10 (05/12) : icône et ouverture NOIRES — la version officielle sur fond noir, dans les deux thèmes.
-    expect(config.android.adaptiveIcon.backgroundColor).toBe(BRAND.black);
+    // Logo v10 (05/12, corrigé 05:22) : icône SANS carreau et ouverture JAUNE — la marque seule.
+    expect(config.android.adaptiveIcon.backgroundColor).toBe(BRAND.yellow);
     const splash = config.plugins.find((plugin: unknown) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen')[1];
-    expect(splash.backgroundColor).toBe(BRAND.black);
-    expect(splash.dark.backgroundColor).toBe(BRAND.black);
+    expect(splash.backgroundColor).toBe(BRAND.yellow);
+    expect(splash.dark.backgroundColor).toBe(BRAND.yellow);
     expect(hexesIn(config).filter(isOrange)).toEqual([]);
   });
 

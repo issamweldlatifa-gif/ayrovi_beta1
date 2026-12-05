@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 const read = (file: string) => readFileSync(file, 'utf8');
 describe('approved navigation reference scope', () => {
-  it('shows official Reel and Story brand avatars as the white zebra Z on a black disc, fitted inside their circle', () => {
+  it('shows official Reel and Story brand avatars as the v10 mark alone (yellow disc, ink a) — no surround', () => {
     expect(read('apps/mobile/src/features/reels/ReelPublisher.tsx')).toContain('<OfficialAvatar size={onMedia ? V.avatar : OFFICIAL_AVATAR.reel} testID="reel-publisher-avatar" />');
     for (const file of ['StoryFeed', 'ReelsViewer', 'FullscreenMediaHeader']) {
       const s = read(`client/src/social/components/${file}.tsx`);
-      expect(s).toContain('official ? <img src="/media/logo-zayrovi-avatar.svg?v=10.0"');
+      expect(s).toContain('official ? <img src="/media/logo-zayrovi-avatar.svg?v=10.1"');
     }
   });
   it('uses the same Clean vector contours and approved local colors on web and native', () => {

@@ -1,13 +1,13 @@
 {
- "version": "10.0",
+ "version": "10.1",
  "name": "a.",
  "updated": "2026-12-05",
- "description": "Nouveau logo officiel « a. » (propriétaire, 05/12/2026, « شعار جديد... يتحذف شعار z و a »): disque jaune #FBB80F, « a » noir = anneau (cercle r55, trait 39.6 -> annulus r74.8/r35.2) + hampe polygonale + point « pupille » r16.7 qui S'ANIME (regarde autour) dans les écrans de chargement. Géométrie EXACTE du code SVG du propriétaire (zayrovi-loading.html / zayrovi-page-loading-focus.html), transposée du viewBox -130..130 vers 0..260.",
+ "description": "Logo officiel « a. » (propriétaire, 05/12/2026, corrégé à 05:22 : « لس هناك حول ايقونه اي سواد »): disque jaune #FBB80F, « a » noir = anneau (cercle r55, trait 39.6 -> annulus r74.8/r35.2) + hampe polygonale + point « pupille » r16.7 qui S'ANIME (regarde autour) dans les écrans de chargement. Géométrie EXACTE du code SVG du propriétaire (zayrovi-loading.html / zayrovi-page-loading-focus.html), transposée du viewBox -130..130 vers 0..260.",
  "rules": {
   "usage": "Le remplace v9 « Za. » PARTOUT (application, site, team) — les marques Z et Za. sont retirées.",
   "ink": "Encre #0A0A0A sur fond clair/jaune, blanc #FFFFFF sur fond sombre (règle du master dark v9 conservée).",
-  "disc": "Toujours jaune #FBB80F (logo) — sauf masques alpha (notification, monochrome Android) : silhouette une couleur.",
-  "pupil": "La pupille est STATIQUE aux petites tailles et aux placements figés ; elle S'ANIME uniquement dans les écrans de chargement (look 2.8s / 3.6s du propriétaire), reduced-motion = statique.",
+  "disc": "Toujours jaune #FBB80F (logo) — AUCUN carreau noir autour : l'icône de l'app, l'avatar et le splash sont la marque SEULE (05:22 : « ليس هناك حول ايقونة أي سواد »). Masques alpha (notification, monochrome) : silhouette une couleur.",
+  "pupil": "La pupille est STATIQUE aux petites tailles ; elle S'ANIME dans les écrans de chargement (look 2.8s/3.6s) — OUVERTURE DE L'APP : page JAUNE pleine #FBB80F, marque encre, pop .7s puis la pupille regarde (modèle zayrovi-loading.html, appliqué AUSSI au natif).",
   "clearSpace": "Autour du disque : au moins le rayon de la pupille (≈ 13 % du diamètre).",
   "minimum": "Symbole ≥ 20 px ; en dessous, même symbole (il reste lisible : un disque + un a)."
  },

@@ -138,13 +138,14 @@ describe("loading and avatar", () => {
     expect(render(<BrandSymbol width={40} />).UNSAFE_getByType(Svg).props.height).toBe(40);
   });
 
-  it("draws the official social avatar: black round tile, the dark master at 72 % (like the web)", () => {
+  it("draws the official social avatar: the mark ALONE — no tile, no surround (owner 05:22)", () => {
     const result = render(<ReelPublisher />);
     const paths = result.UNSAFE_getAllByType(Path);
     expect(paths.map(path => [path.props.d, path.props.fill])).toEqual([
-      [BRAND_LOGO.disc, BRAND.yellow], [BRAND_LOGO.ring, BRAND.white], [BRAND_LOGO.stem, BRAND.white], [BRAND_LOGO.pupil, BRAND.white],
+      [BRAND_LOGO.disc, BRAND.yellow], [BRAND_LOGO.ring, BRAND.black], [BRAND_LOGO.stem, BRAND.black], [BRAND_LOGO.pupil, BRAND.black],
     ]);
     const tile = result.getByTestId("reel-publisher-avatar", { includeHiddenElements: true });
-    expect(tile.props.style).toMatchObject({ width: 28, height: 28, backgroundColor: BRAND.black });
+    expect(tile.props.style).toMatchObject({ width: 28, height: 28 });
+    expect((tile.props.style as { backgroundColor?: string }).backgroundColor).toBeUndefined();
   });
 });

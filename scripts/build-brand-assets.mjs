@@ -59,7 +59,7 @@ const SPLASH_SHARE = 0.86;
 const appJson = JSON.parse(fs.readFileSync('apps/mobile/app.json', 'utf8'));
 const splashPlugin = appJson.expo.plugins.find((p) => Array.isArray(p) && p[0] === 'expo-splash-screen')[1];
 for (const bg of [splashPlugin.backgroundColor, splashPlugin.dark?.backgroundColor, appJson.expo.android.adaptiveIcon.backgroundColor])
-  if (String(bg).toUpperCase() !== INK) throw new Error(`app.json: launch background ${bg} must be ${INK} (BRAND.black, the dark master)`);
+  if (String(bg).toUpperCase() !== YELLOW) throw new Error(`app.json: launch background ${bg} must be ${YELLOW} (the owner's yellow page, 05:22)`);
 const splashWidth = num(splashPlugin.imageWidth * SPLASH_SHARE, 2);
 const SPLASH = { imageWidth: splashPlugin.imageWidth, share: SPLASH_SHARE, width: splashWidth, height: splashWidth };
 
@@ -67,13 +67,8 @@ const SPLASH = { imageWidth: splashPlugin.imageWidth, share: SPLASH_SHARE, width
 const BOOT_MARK_RADIUS = 52;
 const BOOT_TRANSFORM = fitMark(136, BOOT_MARK_RADIUS);
 
-// ---- Social icon (account avatar): black rounded tile, the dark master centred ------------------------------
-const SOCIAL = { content: 0.72, radius: 0.5, width: 260, height: 260 };
-const socialTile = (size) => {
-  const scale = (size * 0.72) / logo.width;
-  const transform = `translate(${num((size - logo.width * scale) / 2)} ${num((size - logo.height * scale) / 2)}) scale(${num(scale, 9)})`;
-  return svg(size, size, rect(size, size, INK, num(size * 0.5, 2)) + markBody('dark', transform), 'a.');
-};
+// ---- Social icon (account avatar): the mark ALONE — no tile, no surround (owner 05:22) ----------------------
+const SOCIAL = { radius: 0.5, width: 260, height: 260 };
 
 // ---- Generated TypeScript (client + native share one file) -------------------------------------------------
 const ts = `/** GENERATED from assets/brand/zayrovi-2026-11/logo.json (v${VERSION}, « a. ») by npm run brand:build — do not edit.
@@ -85,8 +80,8 @@ export const BRAND_LOGO = ${JSON.stringify({ width: logo.width, height: logo.hei
 export const BRAND_MARK = ${JSON.stringify({ width: logo.width, height: logo.height, viewBox: logo.viewBox, disc: logo.disc, ring: logo.ring, stem: logo.stem, pupil: logo.pupil, mono: logo.mono }, null, 2)} as const;
 /** Loading ring (136 box): the mark's disc has radius ${BOOT_MARK_RADIUS}. */
 export const BOOT_MARK_TRANSFORM = '${BOOT_TRANSFORM}';
-/** Social icon (account avatar): black rounded tile, the dark master centred at 72 % of the tile. */
-export const SOCIAL_ICON = ${JSON.stringify({ content: 0.72, radius: 0.5, width: 260, height: 260 })} as const;
+/** Social icon (account avatar): the mark alone — no tile (owner 05:22 « ليس هناك حول ايقونة أي سواد »). */
+export const SOCIAL_ICON = ${JSON.stringify({ radius: 0.5, width: 260, height: 260 })} as const;
 /** Native splash geometry (app.json expo-splash-screen, black background, dark master), in dp. */
 export const SPLASH_LOGO = ${JSON.stringify(SPLASH)} as const;
 `;
@@ -105,8 +100,8 @@ for (const [tone, surface] of [['black', 'light'], ['white', 'dark']]) {
   for (const suffix of ['', '-violet']) fs.writeFileSync(`${media}/logo-zayrovi-lockup-${tone}${suffix}.svg`, logoSvg(surface));
   await writePng(`${media}/logo-zayrovi-lockup-${tone}-violet.png`, logoSvg(surface), 1200, Math.round((1200 / logo.width) * logo.height));
 }
-// Official account avatar = the social icon: black rounded tile, dark master centred.
-fs.writeFileSync(`${media}/logo-zayrovi-avatar.svg`, socialTile(512));
+// Official account avatar = the mark alone (yellow disc + ink a), transparent around — no tile.
+fs.writeFileSync(`${media}/logo-zayrovi-avatar.svg`, markTile(512, { radius: 0.5 }));
 // Browser tab favicon: the mark alone, transparent (the disc fills the tile).
 fs.writeFileSync(`${media}/logo-zayrovi-icon.svg`, markTile(512, { radius: 0.5 }));
 fs.writeFileSync(`${media}/logo-zayrovi-loading.svg`, svg(136, 136,
@@ -114,9 +109,10 @@ fs.writeFileSync(`${media}/logo-zayrovi-loading.svg`, svg(136, 136,
 // Small square symbol (account, assistant, app header fallback): the mark, transparent.
 await writePng(`${media}/logo-zayrovi.png`, markTile(512, { radius: 0.47 }), 512);
 await writePng(`${media}/logo-zayrovi-light.png`, markTile(512, { radius: 0.47 }), 512);
-// PWA + apple-touch: the app icon (black tile, dark master).
-for (const [name, size] of [['192', 192], ['512', 512], ['apple-touch', 180]])
-  await writePng(`${media}/logo-zayrovi-${name}.png`, markTile(size, { radius: 0.38, background: INK, tone: 'dark' }), size);
+// PWA icons: the mark alone, transparent corners. apple-touch: the mark on its own yellow (iOS forbids alpha).
+for (const [name, size] of [['192', 192], ['512', 512]])
+  await writePng(`${media}/logo-zayrovi-${name}.png`, markTile(size, { radius: 0.5 }), size);
+await writePng(`${media}/logo-zayrovi-apple-touch.png`, markTile(180, { radius: 0.5, background: YELLOW }), 180);
 // Social share card (og:image / twitter:image): 1200 × 630, black, dark master centred.
 const og = svg(1200, 630, rect(1200, 630, INK) + markBody('dark', `translate(${num((1200 - 260 * 0.9) / 2)} ${num((630 - 260 * 0.9) / 2)}) scale(${num(0.9, 2)})`), 'ZAYROVI');
 await writePng(`${media}/og-zayrovi.png`, og, 1200, 630);
@@ -140,18 +136,18 @@ export const BRAND_LOGO_EMAIL = ${JSON.stringify({ path: `/media/logo-zayrovi-em
 // ---- Expo (apps/mobile/assets/images) ----------------------------------------------------------------------
 const expo = 'apps/mobile/assets/images';
 for (const [name, size, body] of [
-  ['icon', 1024, markTile(1024, { radius: 0.38, background: INK, tone: 'dark' })],       // iOS / store: black tile
-  ['adaptive-icon', 1024, markTile(1024, { radius: 0.30 })],                              // foreground, transparent (bg #0A0A0A)
+  ['icon', 1024, markTile(1024, { radius: 0.5 })],                                        // the mark alone, transparent corners
+  ['adaptive-icon', 1024, markTile(1024, { radius: 0.30 })],                              // foreground, transparent (bg #FBB80F)
   ['adaptive-icon-monochrome', 1024, markTile(1024, { radius: 0.30, tone: WHITE })],      // Android 13 themed icon (alpha)
   ['notification-icon', 96, markTile(96, { radius: 0.38, tone: WHITE })],                 // status bar: alpha-only, white
   ['favicon', 64, markTile(64, { radius: 0.5 })],
-  ['splash-icon', 1024, markTile(1024, { radius: 0.43, tone: 'dark' })],                  // on #0A0A0A (app.json)
-  ['splash-icon-dark', 1024, markTile(1024, { radius: 0.43, tone: 'dark' })],
+  ['splash-icon', 1024, markTile(1024, { radius: 0.43 })],                                // on #FBB80F (app.json)
+  ['splash-icon-dark', 1024, markTile(1024, { radius: 0.43 })],
 ]) await writePng(`${expo}/${name}.png`, body, size);
 
 // ---- Capacitor inputs (android/ is generated from these by npm run android:assets) -------------------------
-await writePng('assets/icon.png', markTile(1024, { radius: 0.38, background: INK, tone: 'dark' }), 1024);
-for (const name of ['splash', 'splash-dark']) await writePng(`assets/${name}.png`, markTile(2732, { radius: 0.3, background: INK, tone: 'dark' }), 2732);
+await writePng('assets/icon.png', markTile(1024, { radius: 0.5 }), 1024);
+for (const name of ['splash', 'splash-dark']) await writePng(`assets/${name}.png`, markTile(2732, { radius: 0.3, background: YELLOW }), 2732);
 
 // ---- Static boot screens in client/index.html (same master as main.tsx) ------------------------------------
 // Guard only: the boot screens live inline in index.html (owner's splash + focus models, written by hand) and
@@ -159,4 +155,4 @@ for (const name of ['splash', 'splash-dark']) await writePng(`assets/${name}.png
 const htmlPath = 'client/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
 if (!html.includes('data-brand="zayrovi-boot"')) throw new Error('client/index.html: boot splash (data-brand="zayrovi-boot") missing — re-sync with the v10 master.');
-console.log(`zayrovi v${VERSION} « a. »: mark (light/dark), avatar, favicon, loading, PWA + og, Expo icons/splash and Capacitor inputs generated.`);
+console.log(`zayrovi v${VERSION} « a. »: mark (light/dark), avatar (mark alone), favicon, loading, PWA + og, Expo icons/splash (yellow page, ink mark) and Capacitor inputs generated.`);

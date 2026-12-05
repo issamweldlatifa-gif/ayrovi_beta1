@@ -1,4 +1,4 @@
-/** GENERATED from assets/brand/zayrovi-2026-11/logo.json (v10.0, « a. ») by npm run brand:build — do not edit.
+/** GENERATED from assets/brand/zayrovi-2026-11/logo.json (v10.1, « a. ») by npm run brand:build — do not edit.
  * Geometry only: the colours live in the design tokens (ZAYROVI yellow #FBB80F for the mark, ink, white).
  * Owner's master 05/12/2026: disc + ring (evenodd annulus) + stem + pupil (animatable in loading screens).
  * The v9 « Za. » is retired. */
@@ -25,7 +25,7 @@ export const BRAND_MARK = {
 } as const;
 /** Loading ring (136 box): the mark's disc has radius 52. */
 export const BOOT_MARK_TRANSFORM = 'translate(16 16) scale(0.4)';
-/** Social icon (account avatar): black rounded tile, the dark master centred at 72 % of the tile. */
-export const SOCIAL_ICON = {"content":0.72,"radius":0.5,"width":260,"height":260} as const;
+/** Social icon (account avatar): the mark alone — no tile (owner 05:22 « ليس هناك حول ايقونة أي سواد »). */
+export const SOCIAL_ICON = {"radius":0.5,"width":260,"height":260} as const;
 /** Native splash geometry (app.json expo-splash-screen, black background, dark master), in dp. */
 export const SPLASH_LOGO = {"imageWidth":160,"share":0.86,"width":137.6,"height":137.6} as const;

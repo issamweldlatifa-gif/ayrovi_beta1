@@ -184,7 +184,7 @@ export const ZayroviMark: React.FC<{ size: number; style?: React.CSSProperties }
 /** شاشة تحميل الصفحة (عدسة التركيز — كود المالك 05/12 الحرفي): الأنيميشن يعيش في index.html
  * (ay-draw/ay-stem/ay-focus-look/ay-breathe) — reduced-motion = الرمز الكامل ساكناً. */
 export const ZcPageLoad: React.FC = () => (
-  <div className="zc-pageload" style={{ position: 'fixed', inset: 0, zIndex: 2147482000, display: 'grid', placeItems: 'center', background: '#F3F4F6' }}>
+  <div className="zc-pageload ay-load" style={{ position: 'fixed', inset: 0, zIndex: 2147482000, display: 'grid', placeItems: 'center', background: '#F3F4F6' }}>
     <svg className="ay-load-svg" viewBox="-130 -130 260 260" width={132} height={132} aria-hidden="true" focusable="false">
       <circle className="disc" r="130" />
       <circle className="ring" r="55" />
