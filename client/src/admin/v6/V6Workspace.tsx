@@ -97,7 +97,7 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navigate: (s: string) => 
 
   return (
     <div style={{ padding: '0 2px' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, margin: '14px 2px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, flexWrap: 'wrap', margin: '14px 2px' }}>
         <div>
           <div style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: '.1em', color: 'var(--zc-blue)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--zc-blue)' }} />
@@ -111,9 +111,9 @@ const CommandCenterHome: React.FC<{ lang: 'ar' | 'fr'; navigate: (s: string) => 
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 272px', gap: 14, alignItems: 'start' }}>
+      <div className="zc-dash-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 272px', gap: 14, alignItems: 'start' }}>
         <main>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12, marginBottom: 12 }}>
+          <div className="zc-kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12, marginBottom: 12 }}>
             {dashErr ? (
               <div className="zc-card" style={{ gridColumn: '1 / -1', margin: 0, borderRadius: 12, background: 'var(--zc-bad-soft)', border: '1px solid rgba(220,38,38,.25)', padding: '12px 14px', fontSize: 11.5 }}>
                 ✕ <b style={{ color: 'var(--zc-bad)', direction: 'ltr', display: 'inline-block' }}>HTTP {dashErr.http ?? '—'}</b> — {dashErr.message}
@@ -243,7 +243,10 @@ export const V6Workspace: React.FC<{
     loadNotifs();
   };
 
-  const groups = useMemo(() => navigation?.groups ?? [], [navigation]);
+  // الشاشات القديمة المؤشرة «(ancien écran)» تختفي من الشل — قرار عرض فقط، لا مساس بسجل الملاحة
+  const groups = useMemo(() => (navigation?.groups ?? []).map((g) => ({
+    ...g, items: g.items.filter((item) => !/\(ancien/i.test(item.label)),
+  })).filter((g) => g.items.length > 0), [navigation]);
   const allItems = useMemo(() => groups.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))), [groups]);
   const totalCount = allItems.length || navigation?.counts?.visible || 63;
 

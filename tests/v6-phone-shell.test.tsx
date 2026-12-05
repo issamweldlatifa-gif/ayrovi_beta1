@@ -74,3 +74,37 @@ describe('v6 — التجاوب الهاتفي (نموذج 72)', () => {
     expect(tiles).toMatch(/className="zc-phone-hide" style=\{\{ fontSize: 9\.5/);
   });
 });
+
+describe('فحص الجذر — الربط الحقيقي بعد لقطات المالك 05/12 (الشريط المقصوص)', () => {
+  const tiles = readFileSync('client/src/admin/v6/tiles.tsx', 'utf8');
+  const v6 = readFileSync('client/src/admin/v6/V6Workspace.tsx', 'utf8');
+
+  it('عنصر شريط المجموعات يحمل الصنف zc-topnav فعلاً — قاعدة الإخفاء تعمل', () => {
+    // لقطة المالك: الشريط ظهر مقصوصاً — السبب: القاعدة تستهدف صفاً غير موجود
+    expect(tiles).toContain('className="zc-card zc-topnav"');
+    expect(tiles).toContain('.zc-topnav{display:none!important}');
+  });
+
+  it('التوست يرتفع فوق شريط الهاتف — لا تغطية على الملاحة', () => {
+    expect(tiles).toContain('className="zc-toast"');
+    expect(tiles).toContain('.zc-toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}');
+  });
+
+  it('مركز القيادة يتكدس على الهاتف — الشبكة عمود واحد والKPI ثنائية', () => {
+    expect(v6).toContain('className="zc-dash-grid"');
+    expect(v6).toContain('className="zc-kpi-grid"');
+    expect(tiles).toContain('.zc-dash-grid{grid-template-columns:1fr!important}');
+    expect(tiles).toContain('.zc-kpi-grid{grid-template-columns:repeat(2,1fr)!important}');
+  });
+
+  it('الجداول تُمرَّر أفقياً على الهاتف — الوصول للبيانات قبل الإعادة شاشة بشاشة', () => {
+    expect(tiles).toContain('className="zc-card zc-tablewrap"');
+    expect(tiles).toContain('.zc-tablewrap{overflow-x:auto!important');
+    expect(tiles).toContain('.zc-tablewrap table{min-width:560px}');
+  });
+
+  it('الشاشات القديمة المؤشرة (ancien تختفي من الشل — عرض فقط', () => {
+    expect(v6).toContain("/\\(ancien/i.test(item.label)");
+    expect(v6).toContain('قرار عرض فقط، لا مساس بسجل الملاحة');
+  });
+});

@@ -70,6 +70,11 @@ color:var(--zc-ink);font-weight:500;}
   .zc-phone-gap{gap:7px}
   .zc-phone-bar{display:flex!important}
   .zc-topnav{display:none!important}
+  .zc-toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+  .zc-dash-grid{grid-template-columns:1fr!important}
+  .zc-kpi-grid{grid-template-columns:repeat(2,1fr)!important}
+  .zc-tablewrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .zc-tablewrap table{min-width:560px}
 }
 @media (min-width:701px){.zc-phone-bar{display:none!important}}
 `;
@@ -139,7 +144,7 @@ export const ZcTopNav: React.FC<{
   onAll: () => void;
   lang: 'ar' | 'fr';
 }> = ({ tabs, active, onSelect, allCount, onAll, lang }) => (
-  <nav className="zc-card" style={{ display: 'flex', gap: 4, padding: '7px 10px', overflowX: 'auto', scrollbarWidth: 'none' }}>
+  <nav className="zc-card zc-topnav" style={{ display: 'flex', gap: 4, padding: '7px 10px', overflowX: 'auto', scrollbarWidth: 'none' }}>
     {tabs.map((tab) => (
       <button
         key={tab.key}
@@ -370,7 +375,7 @@ export const ZcTable: React.FC<{
   retryLabel?: string;
   footer?: React.ReactNode;
 }> = ({ columns, state, rows, rowActions, emptyText, errorRetry, retryLabel, footer }) => (
-  <div className="zc-card" style={{ overflow: 'hidden' }}>
+  <div className="zc-card zc-tablewrap" style={{ overflow: 'hidden' }}>
     {state.phase === 'loading' ? (
       <div style={{ padding: 14 }}>
         <div className="zc-skel" style={{ height: 12, width: '30%', marginBottom: 10 }} />
@@ -578,7 +583,7 @@ export const ZcToast: React.FC<{ message: string }> = ({ message }) => {
   }, [message]);
   if (!message) return null;
   return (
-    <div style={{
+    <div className="zc-toast" style={{
       position: 'fixed', bottom: 16, insetInlineStart: '50%', transform: visible ? 'translate(50%,0)' : 'translate(50%,14px)',
       background: 'var(--zc-black)', color: '#fff', borderRadius: 12, padding: '9px 16px', fontSize: 11, fontWeight: 700,
       opacity: visible ? 1 : 0, transition: '.25s', zIndex: 99, pointerEvents: 'none',
