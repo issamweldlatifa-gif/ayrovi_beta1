@@ -65,7 +65,7 @@ it('settles the splash logo (gentle step back while fading) and does not replay 
   expect(SETTLE_SCALE).toBeLessThan(1);
 });
 
-it('starts as an exact redraw of the native splash: same black background, same dark « Za. » at the app.json size', () => {
+it('starts as an exact redraw of the native splash: same black background, same dark « a. » at the app.json size', () => {
   const tree = render(<BrandEntrance ready={false} onShown={() => {}} onDone={() => {}} />);
   const splash = (appJson.expo.plugins as unknown[]).find((p): p is [string, { backgroundColor: string; imageWidth: number; dark: { backgroundColor: string } }] => Array.isArray(p) && p[0] === 'expo-splash-screen')![1];
   expect(SPLASH_LOGO.imageWidth).toBe(splash.imageWidth);
@@ -73,10 +73,11 @@ it('starts as an exact redraw of the native splash: same black background, same 
   expect(splash.dark.backgroundColor).toBe(splash.backgroundColor);
   expect(StyleSheet.flatten(tree.getByTestId('brand-splash-cover').props.style).backgroundColor).toBe(splash.backgroundColor);
   const paths = tree.UNSAFE_getAllByType(Path);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.ring)!.props.fill).toBe(BRAND.yellow);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.a)!.props.fill).toBe(BRAND.white);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.dot)!.props.fill).toBe(BRAND.yellow);
-  const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.a).length > 0)!;
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.disc)!.props.fill).toBe(BRAND.yellow);
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.ring)!.props.fill).toBe(BRAND.white);
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.stem)!.props.fill).toBe(BRAND.white);
+  expect(paths.find((p) => p.props.d === BRAND_LOGO.pupil)!.props.fill).toBe(BRAND.white);
+  const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.ring).length > 0)!;
   expect(svg.props.height).toBe(SPLASH_LOGO.height);
   expect(svg.props.width).toBeCloseTo(SPLASH_LOGO.width, 1);
   expect(SPLASH_LOGO.width).toBeCloseTo(splash.imageWidth * SPLASH_LOGO.share, 1);

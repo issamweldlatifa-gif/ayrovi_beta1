@@ -69,8 +69,8 @@ describe('système de boutons', () => {
   it('le CTA d’achat (commerce) est le jaune « Za. », avec un libellé encre lisible', () => {
     render(wrap(<Button label="Ajouter au panier" onPress={() => {}} tone="commerce" />));
     const btn = StyleSheet.flatten(screen.getByRole('button', { name: 'Ajouter au panier' }).props.style);
-    expect(btn.backgroundColor).toBe('#F2AE00');
-    expect(btn.borderColor).toBe('#F2AE00');
+    expect(btn.backgroundColor).toBe('#FBB80F');
+    expect(btn.borderColor).toBe('#FBB80F');
     expect(StyleSheet.flatten(screen.getByText('Ajouter au panier').props.style).color).toBe('#0A0A0A');
   });
 

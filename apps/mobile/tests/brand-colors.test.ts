@@ -1,8 +1,8 @@
 /**
- * Identité couleur officielle de l'application — v5.0.0 « Za. » (maquette v2 approuvée le 18/11/2026).
+ * Identité couleur officielle de l'application — v10 « a. » (logo du propriétaire approuvé le 05/12/2026).
  *
  *   NOIR #0A0A0A (≈ 35 %) · BLANC #FFFFFF (≈ 50 %) · GRIS CLAIR #F2F2F2 (≈ 5 %)
- *   JAUNE #F2AE00 : logo + achat ; les en-têtes AYWEBs utilisent une teinte plus foncée dédiée.
+ *   JAUNE #FBB80F : logo + achat ; les en-têtes AYWEBs utilisent une teinte plus foncée dédiée.
  *
  * Ce fichier verrouille trois choses vérifiables :
  *   1. les valeurs officielles et leur rôle sémantique (fond blanc, texte noir,
@@ -72,13 +72,13 @@ function isOrangeRgb(r: number, g: number, b: number): boolean {
   const { h, s, v } = hsv(r, g, b);
   return s >= 0.5 && v >= 0.35 && h >= 10 && h <= 48;
 }
-/** The ONE warm exception: the yellow of the official « Za. » logo (owner, 18/11/2026), BRAND.yellow — reserved to
+/** The ONE warm exception: the yellow of the official « a. » logo (owner, 05/12/2026), BRAND.yellow — reserved to
  * the logo's circle and dot. Exact hex only in code; in shipped pixels its hue (± anti-aliasing) only. */
-const LOGO_YELLOW = '#F2AE00';
+const LOGO_YELLOW = '#FBB80F';
 const LOGO_YELLOW_HUE = hsv(...channels(LOGO_YELLOW)).h;
 const isLogoYellowRgb = (r: number, g: number, b: number) => Math.abs(hsv(r, g, b).h - LOGO_YELLOW_HUE) <= 3;
 /** Achat (18/11) : le jaune du logo et sa teinte « appuyé » — la même famille, jamais un orange de marque. */
-const BUY_YELLOWS = new Set([LOGO_YELLOW, '#D99A00']);
+const BUY_YELLOWS = new Set([LOGO_YELLOW, '#E2A60E']);
 const isOrange = (hex: string) => !BUY_YELLOWS.has(hex.toUpperCase()) && isOrangeRgb(...channels(hex));
 const hue = (hex: string) => hsv(...channels(hex)).h;
 const upper = (hex: string) => hex.toUpperCase();
@@ -169,7 +169,7 @@ function decodePng(file: string): { width: number; height: number; pixels: Uint8
 
 describe('identité couleur officielle', () => {
   it('les couleurs officielles sont exactement celles de la charte v5.0.0 (plus de bleu)', () => {
-    expect(BRAND).toEqual({ black: '#0A0A0A', white: '#FFFFFF', lightGray: '#F2F2F2', yellow: LOGO_YELLOW, yellowPressed: '#D99A00' });
+    expect(BRAND).toEqual({ black: '#0A0A0A', white: '#FFFFFF', lightGray: '#F2F2F2', yellow: LOGO_YELLOW, yellowPressed: '#E2A60E' });
   });
 
   it('le jaune est un repère de ≤ 4 % (achat + logo), le reste est neutre', () => {
@@ -396,11 +396,11 @@ describe('plus d’orange dans l’application', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('app.json : couleur principale encre, ouverture noire (« Za. » v9, version sombre), aucune couleur orangée', () => {
+  it('app.json : couleur principale encre, ouverture noire (« a. » v10, version sombre), aucune couleur orangée', () => {
     const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8')).expo;
     expect(config.primaryColor).toBe(BRAND.black);
     expect(config.backgroundColor).toBe(BRAND.white); // la toile de l'app
-    // Logo v9 (18/11) : icône et ouverture NOIRES — la version officielle sur fond noir, dans les deux thèmes.
+    // Logo v10 (05/12) : icône et ouverture NOIRES — la version officielle sur fond noir, dans les deux thèmes.
     expect(config.android.adaptiveIcon.backgroundColor).toBe(BRAND.black);
     const splash = config.plugins.find((plugin: unknown) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen')[1];
     expect(splash.backgroundColor).toBe(BRAND.black);
@@ -426,7 +426,7 @@ describe('plus d’orange dans l’application', () => {
         if (r > 240 && g > 240 && b > 240) white += 1;
         if (r < 40 && g < 40 && b < 40) ink += 1;
       }
-      // « Za. » v9: the logo's yellow is present, no other warm hue, no primary-action violet, no retired blue symbol.
+      // « a. » v10: the logo's yellow is present, no other warm hue, no primary-action violet, no retired blue symbol.
       // `ink` = the black tile or the black z (favicon: transparent mark, so no ink is required there).
       if (orange > 0 || violet > 0 || blue > 0 || yellow === 0 || (ink === 0 && name !== 'favicon.png' && name !== 'adaptive-icon.png' && !name.startsWith('splash')))
         report.push(`${name}: orange=${orange} violet=${violet} encre=${ink} bleu=${blue} jaune=${yellow}`);

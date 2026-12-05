@@ -152,6 +152,6 @@ describe('feuille d’ajout AYWEBs', () => {
     expect(screen.getByTestId('aywebs-sheet-wordmark', { includeHiddenElements: true }).props.tintColor).toBe(processColor('#0A0A0A'));
     const cta = StyleSheet.flatten(screen.getByTestId('aywebs-sheet-add').props.style);
     expect(cta.minHeight).toBe(48);
-    expect(cta.backgroundColor).toBe('#F2AE00');
+    expect(cta.backgroundColor).toBe('#FBB80F');
   });
 });

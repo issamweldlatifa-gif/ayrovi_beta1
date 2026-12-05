@@ -239,7 +239,7 @@ describe('écran produit — aucun plantage au montage', () => {
     const view = await mount();
     const button = screen.getByTestId('product-add-to-cart');
     const style = StyleSheet.flatten(typeof button.props.style === 'function' ? button.props.style({ pressed: false }) : button.props.style);
-    expect(String(style.backgroundColor).toUpperCase()).toBe('#F2AE00');
+    expect(String(style.backgroundColor).toUpperCase()).toBe('#FBB80F');
     expect(style.borderRadius).toBe(999);
     expect(style.width).toBe(196);
     const price = screen.getByTestId('product-buy-price');
