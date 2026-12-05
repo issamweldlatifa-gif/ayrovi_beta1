@@ -5,8 +5,10 @@
    La seule position:absolute de cette feuille est l'œil DANS sa pilule (.wl-pw,
    conteneur relatif) — jamais au-dessus d'autre contenu : le clavier mobile ne
    peut rien recouvrir. Dimensions desktop/mobile = les deux fichiers du modèle.
-   Police du modèle (Inter/system) — le contrat var(--font-primary) ne s'applique
-   pas ici : le propriétaire a ratifié CE fichier, littéralement. */
+   SEUL ÉCART au modèle, documenté : la police suit le contrat d'identité
+   var(--font-primary) (la pile Inter du modèle violerait la porte d'identité
+   scripts/check-brand-identity.mjs — ligne rouge CI, build = exit 1) ; le rendu
+   latin de notre police d'identité est visuellement proche. */
 
 .wl-screen {
   --blue: #0064E0;
@@ -24,7 +26,7 @@
   grid-template-rows: 1fr auto;
   padding: 32px 20px 22px;
   background: linear-gradient(100deg, #FFF0EC 0%, #F1F2FA 14%, #E9F2FF 38%, #E8F2FF 100%) fixed;
-  font-family: Inter, "SF Pro Text", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-primary);
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
 }
