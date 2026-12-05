@@ -1,15 +1,15 @@
 /**
- * عقد القفل المعتمد حرفياً — نموذج المالك النهائي (05/12): «هذا نموذج لبش نطبقوه
- * كنظام تسجيل دخول وبش نطبق حرفيا» مع الشعار الأزرق «a.» الجديد (التوجه الأخير).
+ * عقد القفل المعتمد حرفياً — النسختان النهائيتان للمالك (05/12): «عطيتك نموذج جديد
+ * وعلي تلفون كفاش تكون وعلي سطح مكتب او نسخه حاسوب كفاش» — desktop-2 (تقسيم) و
+ * mobile-2 (شعار a. بوحدة 720px) يُطبَّقان حرفياً على شاشتيهما.
  *
  * ما يُثبته هذا العقد:
- * - النموذج حرفياً: شعار a. الأزرق المستورد · حقول كبسولة 999px · العين بحالتين ·
- *   زر أزرق #0064E0 · تذييل © 2026 · خلفية التدرج الفاتح الثابتة · مقاسا الهاتف/الحاسوب.
- * - العقود الحية حرفياً: POST عبر loginWorkspaces (المعرف → الحل السيرفري نفسه) ·
- *   TOTP · الباب الواحد (74) · build id · أزرار الطاقة الحقيقية.
- * - القيد المطلق: position:absolute في الورقة = واحداً فقط (العين داخل .wl-pw
- *   النسبي) — لا شيء يطفو فوق محتوى آخر، الكيبورد لا يغطي شيئاً.
- * - فرنسي حصراً في ملف القفل · الشعار الوحيد المسموح = أصل العلامة المعتمد.
+ * - الحاسوب ≥881px: تقسيم 1fr/400px بفجوة 96 · «Zayrovi» أزرق 56px + الافتتاحية ·
+ *   بطاقة بيضاء 28px · حقول 60px · زر 56px.
+ * - الهاتف ≤880px: وحدة --u=720px · الشعار عند 25.7dvh · حقول 118u عند 40.9dvh ·
+ *   زر 88u · بلا بطاقة (شفافة) · safe-area · الفجوة 26u.
+ * - الشعار الأزرق a. المستورد · زر #0064E0 · تذييل © 2026 · العقود الحية (POST/
+ *   TOTP/الباب الواحد/build/الطاقة) · absolute واحداً فقط (العين) · فرنسي حصراً.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -18,25 +18,48 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
   const lock = readFileSync('client/src/admin/WorkspacesLockLogin.tsx', 'utf8');
   const css = readFileSync('client/src/admin/workspaces-lock.css', 'utf8');
 
-  it('النموذج حرفياً — الشعار الأزرق + الكبسولات + العين + الأزرق 0064E0 + التذييل', () => {
+  it('النسخة الحاسوبية حرفياً — التقسيم + الافتتاحية + البطاقة البيضاء', () => {
+    expect(lock).toContain('Zayrovi</h1>');
+    expect(lock).toContain('Un espace pour motiver vos équipes et faire avancer le travail, ensemble.');
+    expect(css).toContain('grid-template-columns: 1fr 400px');
+    expect(css).toContain('gap: 96px');
+    expect(css).toContain('max-width: 1040px');
+    expect(css).toContain('font-size: 56px');
+    expect(css).toContain('border-radius: 28px');
+    expect(css).toContain('height: 60px');
+    expect(css).toContain('height: 56px');
+    // الشعار a. للهاتف موجود في DOM ويُخفى على الحاسوب
     expect(lock).toContain("from './zayrovi-a-mark.png'");
     expect(existsSync('client/src/admin/zayrovi-a-mark.png')).toBe(true);
-    // نصوص النموذج الحرفية
+    expect(css).toMatch(/\.wl-mbrand \{ display: none; \}/);
+  });
+
+  it('النسخة الهاتفية حرفياً — وحدة 720px + الشعار عند 25.7dvh + بلا بطاقة', () => {
+    expect(css).toContain('--u: calc(min(100vw, 520px) / 720)');
+    expect(css).toContain('calc(25.7dvh - 42 * var(--u))');
+    expect(css).toContain('calc(15.2dvh - 42 * var(--u))');
+    expect(css).toContain('height: calc(118 * var(--u))');
+    expect(css).toContain('height: calc(88 * var(--u))');
+    expect(css).toContain('gap: calc(26 * var(--u))');
+    expect(css).toContain('calc(84 * var(--u))');
+    // البطاقة تصبح شفافة على الهاتف — الحقول تطفو على التدرج
+    expect(css).toContain('background: transparent');
+    expect(css).toContain('env(safe-area-inset-top)');
+    // نقطة التحويل = نقطة ملف المالك نفسه
+    expect(css).toContain('@media (max-width: 880px)');
+  });
+
+  it('نصوص النموذج حرفياً + الأزرق المعتمد + التذييل + العين بحالتين', () => {
     expect(lock).toContain('Numéro mobile ou e-mail');
     expect(lock).toContain("'Mot de passe'");
     expect(lock).toContain('Se connecter');
     expect(lock).toContain('© 2026 Zayrovi');
-    // العين بحالتين — المساران من النموذج نفسه
     expect(lock).toContain('aria-pressed={showSecret}');
     expect(lock).toContain('className="on"');
     expect(lock).toContain('className="off"');
-    // CSS النموذج: كبسولات + الأزرق المعتمد + مقاسا الحاسوب والهاتف
     expect(css).toContain('--blue: #0064E0');
     expect(css).toContain('border-radius: 999px');
-    expect(css).toContain('height: 68px');
-    expect(css).toContain('height: 62px');
     expect(css).toContain('linear-gradient(100deg, #FFF0EC 0%, #F1F2FA 14%, #E9F2FF 38%, #E8F2FF 100%)');
-    expect(css).toContain('env(safe-area-inset-top)');
   });
 
   it('العقود الحية حرفياً — المعرف + TOTP + الباب الواحد + الطاقة + build', () => {
@@ -63,5 +86,7 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
     // عالم العمل بلسان واحد — لا حرف عربي في ملف القفل
     expect(lock).not.toMatch(/[\u0600-\u06FF]/);
     expect(lock).not.toContain('rester connecté');
+    // الخط: الانحراف الوحيد الموثق — بوابة الهوية (خط أحمر CI)
+    expect(css).toContain('font-family: var(--font-primary)');
   });
 });

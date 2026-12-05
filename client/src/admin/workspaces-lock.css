@@ -1,14 +1,16 @@
-/* ═══════════ /admin — SYSTÈME DE CONNEXION RATIFIÉ (modèle final 05/12) ═══════════
-   Application LITTÉRALE du modèle du propriétaire (zayrovi-login.html +
-   variantes desktop/mobile fournies) : fond dégradé clair fixé, logo « a. » bleu,
-   champs pilules, œil afficher/masquer, bouton bleu #0064E0, pied © 2026.
-   La seule position:absolute de cette feuille est l'œil DANS sa pilule (.wl-pw,
-   conteneur relatif) — jamais au-dessus d'autre contenu : le clavier mobile ne
-   peut rien recouvrir. Dimensions desktop/mobile = les deux fichiers du modèle.
-   SEUL ÉCART au modèle, documenté : la police suit le contrat d'identité
-   var(--font-primary) (la pile Inter du modèle violerait la porte d'identité
-   scripts/check-brand-identity.mjs — ligne rouge CI, build = exit 1) ; le rendu
-   latin de notre police d'identité est visuellement proche. */
+/* ═══════════ /admin — CONNEXION RATIFIÉE : LES DEUX VARIANTES DU PROPRIÉTAIRE ═══════════
+   BUREAU (zayrovi-login-desktop-2.html) ≥ 881px : split « intro | carte »
+   (1fr 400px, gap 96px, max 1040) — h1 bleu 56px + accroche, carte blanche
+   rayon 28px, champs 60px, bouton 56px.
+   TÉLÉPHONE (zayrovi-login-mobile-2.html) ≤ 880px : maquette 720px — variable
+   --u = min(100vw,520px)/720 (1u = 1px de la maquette), logo a. centré à
+   ~25,7% de hauteur, champs 118u à ~40,9%, bouton 88u, SANS carte (fond
+   transparent), safe-area.
+   Un seul DOM : l'intro et le logo coexistent — chaque variante montre le sien ;
+   la carte devient transparente sur téléphone. La seule position:absolute de
+   cette feuille est l'œil DANS sa pilule (.wl-pw, conteneur relatif). SEUL ÉCART
+   au modèle, documenté : la police suit var(--font-primary) (porte d'identité
+   scripts/check-brand-identity.mjs — ligne rouge CI). */
 
 .wl-screen {
   --blue: #0064E0;
@@ -24,60 +26,77 @@
   min-height: 100dvh;
   display: grid;
   grid-template-rows: 1fr auto;
-  padding: 32px 20px 22px;
+  padding: 32px 32px 22px;
   background: linear-gradient(100deg, #FFF0EC 0%, #F1F2FA 14%, #E9F2FF 38%, #E8F2FF 100%) fixed;
   font-family: var(--font-primary);
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
 }
 
-.wl-main {
+/* ═════════ BUREAU — la variante desktop du propriétaire (≥ 881px) ═════════ */
+.wl-split {
   width: 100%;
-  max-width: 380px;
+  max-width: 1040px;
   margin: auto;
-  display: flex;
-  flex-direction: column;
+  padding-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
   align-items: center;
+  gap: 96px;
+}
+.wl-intro h1 {
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  color: var(--blue);
+  margin: 0;
+}
+.wl-intro p {
+  margin: 18px 0 0;
+  max-width: 30ch;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--title);
 }
 
-.wl-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 48px;
+/* Carte de connexion — blanche sur bureau */
+.wl-card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(30, 60, 120, .06), 0 18px 48px rgba(30, 60, 120, .12);
 }
-.wl-brand img { height: 76px; width: auto; display: block; }
+.wl-mbrand { display: none; }
 
-.wl-form { width: 100%; display: grid; gap: 16px; }
-
+.wl-form { display: grid; gap: 14px; }
 .wl-field {
-  height: 68px;
+  height: 60px;
   width: 100%;
   border: 1.5px solid var(--line);
   border-radius: 999px;
   background: #fff;
-  padding: 0 24px;
+  padding: 0 22px;
   font: inherit;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--ink);
   outline: none;
   transition: border-color .15s, box-shadow .15s;
-  box-shadow: 0 2px 10px rgba(30, 60, 120, .06);
 }
 .wl-field::placeholder { color: var(--muted); opacity: 1; }
 .wl-field:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 100, 224, .18); }
 .wl-field:disabled { opacity: .6; }
 
 .wl-pw { position: relative; }
-.wl-pw .wl-field { padding-right: 68px; }
+.wl-pw .wl-field { padding-right: 64px; }
 
 .wl-eye {
   position: absolute;
   top: 50%;
-  right: 14px;
+  right: 12px;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -90,8 +109,8 @@
 .wl-eye:hover { background: #EEF2F8; color: var(--ink); }
 .wl-eye:focus-visible { outline: 3px solid rgba(0, 100, 224, .35); }
 .wl-eye svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -105,12 +124,13 @@
 .wl-submit {
   height: 56px;
   width: 100%;
+  margin-top: 4px;
   border: 0;
   border-radius: 999px;
   background: var(--blue);
   color: #fff;
   font: inherit;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   cursor: pointer;
   transition: background .15s, transform .12s;
@@ -120,8 +140,8 @@
 .wl-submit:focus-visible { outline: 3px solid rgba(0, 100, 224, .35); outline-offset: 3px; }
 .wl-submit:disabled { opacity: .6; }
 
-/* Retour d'échec réel (fonctionnel — le modèle est visuel) */
-.wl-hint { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin: 2px 8px 0; }
+/* Retour d'échec réel (fonctionnel) */
+.wl-hint { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin: 0; }
 .wl-hint-error { color: var(--bad); }
 .wl-shake { animation: wl-shake .45s cubic-bezier(.36, .07, .19, .97); }
 @keyframes wl-shake {
@@ -131,23 +151,11 @@
   40%, 60% { transform: translateX(4px); }
 }
 
-.wl-welcome { font-size: 20px; font-weight: 500; color: var(--title); }
+.wl-welcome { font-size: 21px; font-weight: 500; color: var(--title); text-align: center; margin: 8px 0; }
 
-.wl-foot {
-  grid-row: 2;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--foot);
-}
-
-/* ───── Alimentation RÉELLE — en flux sous la carte, discrète ───── */
-.wl-power {
-  grid-row: 2;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  padding: 6px 0 14px;
-}
+/* ───── Bas de page — alimentation RÉELLE + pied, en flux ───── */
+.wl-bottom { display: grid; gap: 4px; justify-items: center; }
+.wl-power { display: flex; justify-content: center; gap: 18px; }
 .wl-power button {
   display: inline-flex;
   align-items: center;
@@ -170,12 +178,8 @@
   border: 1px solid var(--line);
 }
 .wl-power svg { display: block; fill: none; }
-.wl-off {
-  grid-row: 1;
-  display: grid;
-  place-items: center;
-  background: #000;
-}
+.wl-foot { text-align: center; font-size: 12.5px; color: var(--foot); margin: 0; }
+.wl-off { display: grid; place-items: center; min-height: 100dvh; background: #000; margin: -32px -32px -22px; }
 .wl-power-on {
   width: 60px;
   height: 60px;
@@ -189,17 +193,45 @@
 }
 .wl-power-on svg { display: block; fill: none; }
 
-/* ───── Mobile — la variante mobile du modèle (fournie par le propriétaire) ───── */
-@media (max-width: 700px) {
+/* ═════════ TÉLÉPHONE — la variante mobile du propriétaire (≤ 880px) ═════════ */
+@media (max-width: 880px) {
   .wl-screen {
-    padding: max(32px, env(safe-area-inset-top)) 24px max(22px, env(safe-area-inset-bottom));
+    --u: calc(min(100vw, 520px) / 720); /* 1u = 1px sur une maquette de 720px de large */
+    padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
-  .wl-main { max-width: 520px; }
-  .wl-brand { margin-bottom: 56px; }
-  .wl-brand img { height: 84px; }
-  .wl-field { height: 62px; padding: 0 22px; }
-  .wl-submit { height: 54px; }
+  .wl-split {
+    max-width: 520px;
+    padding: 0 calc(32 * var(--u));
+    padding-top: max(calc(env(safe-area-inset-top) + 24px), calc(25.7dvh - 42 * var(--u)));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  /* La marque texte (bureau) cède la place au logo a. centré */
+  .wl-intro { display: none; }
+  .wl-mbrand { display: block; }
+  .wl-mbrand img { height: calc(84 * var(--u)); width: auto; display: block; margin: 0 auto; }
+  /* Le début des champs à ~40,9% de la hauteur */
+  .wl-form { margin-top: max(28px, calc(15.2dvh - 42 * var(--u))); gap: calc(26 * var(--u)); }
+  /* PAS de carte sur téléphone — les champs flottent sur le dégradé */
+  .wl-card { background: transparent; border-radius: 0; padding: 0; box-shadow: none; width: 100%; }
+  .wl-field {
+    height: calc(118 * var(--u));
+    border: max(1px, calc(2 * var(--u))) solid var(--line);
+    padding: 0 calc(32 * var(--u));
+    font-size: max(16px, calc(29 * var(--u)));
+  }
+  .wl-pw .wl-field { padding-right: calc(32 * var(--u) + 56px); }
+  .wl-eye { right: calc(14 * var(--u)); width: 44px; height: 44px; }
+  .wl-eye svg { width: 24px; height: 24px; }
+  .wl-submit { height: calc(88 * var(--u)); font-size: max(16px, calc(30 * var(--u))); }
+  .wl-welcome { font-size: max(17px, calc(30 * var(--u))); }
+  .wl-bottom {
+    padding: calc(24 * var(--u)) 0 max(calc(38 * var(--u)), env(safe-area-inset-bottom));
+  }
+  .wl-foot { font-size: max(12px, calc(24 * var(--u))); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
