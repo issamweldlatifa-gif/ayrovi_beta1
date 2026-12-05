@@ -3,7 +3,7 @@
  * (la coquille Android Capacitor تقرّعت — توحيد المنصات 05/12).
  *
  *   noir #0A0A0A (≈ 35 %) · blanc #FFFFFF (≈ 50 %) · gris clair #F2F2F2 (≈ 5 %) · jaune
- *   « Za. » #F2AE00 (≈ 4 %), RÉSERVÉ au bouton d'achat depuis le 18/11 (maquette v2). Le bleu
+ *   « a. » #FBB80F (≈ 4 %), RÉSERVÉ au bouton d'achat depuis le 18/11 (maquette v2). Le bleu
  *   d'action #0A63F5 est retiré : toutes les autres actions sont à l'encre. L'orange disparaît partout.
  *
  * Ce fichier verrouille quatre choses que les autres tests ne voient pas ensemble :
@@ -31,7 +31,7 @@ const identity = JSON.parse(read('client/src/design/editorial/identity.json'));
 const brand = JSON.parse(read('apps/mobile/src/design/brand.json'));
 
 // 18/11 (maquette v2 approuvée) : plus de bleu. L'action est à l'encre ; le jaune « Za. » est réservé à l'ACHAT.
-const OFFICIAL = { black: '#0A0A0A', white: '#FFFFFF', lightGray: '#F2F2F2', yellow: '#F2AE00', buyPressed: '#D99A00' };
+const OFFICIAL = { black: '#0A0A0A', white: '#FFFFFF', lightGray: '#F2F2F2', yellow: '#FBB80F', buyPressed: '#E2A60E' };
 /** Bleu Z retiré le 18/11 — ne doit plus apparaître dans les logos ni l'écran de chargement. */
 const RETIRED_BLUE = '#0A63F5';
 
@@ -97,7 +97,7 @@ describe('1. une seule palette pour le site et l’application', () => {
     for (const rel of ['client/src/design/editorial/tokens.generated.css', 'client/public/identity.css']) {
       const css = read(rel);
       expect(css).toContain('--ay-e-action: #0A0A0A;');
-      expect(css).toContain('--ay-e-buy: #F2AE00;');
+      expect(css).toContain('--ay-e-buy: #FBB80F;');
       expect(css).toContain('--ay-e-ink: #0A0A0A;');
       expect(css).not.toMatch(RETIRED);
     }
@@ -212,10 +212,9 @@ describe('3. aucun orange retiré dans les sources produit', () => {
     expect(uses.every((line) => /\.bo-nav-state\.is-error|\.bo-tag--warn/.test(line))).toBe(true);
   });
 
-  test('les logos vectoriels sont le « Za. » officiel (v9), sans violet ; les anciens noms « -orange » ont disparu', () => {
-    // Logo officiel v9 du 2026-11-18 : cercle et point jaunes, z évidé ; a encre sur fond clair, blanc sur fond sombre.
-    // Le violet (bleu d'action) reste réservé à l'action principale.
-    for (const [rel, a] of [
+  test('les logos vectoriels sont le « a. » officiel (v10), sans violet ; les anciens noms « -orange » ont disparu', () => {
+    // Logo officiel v10 du 05/12 : disque jaune, « a » encre sur fond clair, blanc sur fond sombre.
+    for (const [rel, ink] of [
       ['logo-zayrovi-logo-light.svg', OFFICIAL.black],
       ['logo-zayrovi-lockup-black-violet.svg', OFFICIAL.black],
       ['logo-zayrovi-lockup-black.svg', OFFICIAL.black],
@@ -224,16 +223,18 @@ describe('3. aucun orange retiré dans les sources produit', () => {
       ['logo-zayrovi-lockup-white.svg', OFFICIAL.white],
     ] as const) {
       const svg = read(`client/public/media/${rel}`);
-      expect(svg, rel).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_LOGO.ring}"`);
-      expect(svg, rel).toContain(`fill="${a}" d="${BRAND_LOGO.a}"`);
+      expect(svg, rel).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_LOGO.disc}"`);
+      expect(svg, rel).toContain(`fill="${ink}" fill-rule="evenodd" d="${BRAND_LOGO.ring}"`);
+      expect(svg, rel).toContain(`fill="${ink}" d="${BRAND_LOGO.stem}"`);
+      expect(svg, rel).toContain(`fill="${ink}" d="${BRAND_LOGO.pupil}"`);
       expect(svg, rel).toContain('aria-label="ZAYROVI"');
       expect(svg.toUpperCase(), rel).not.toContain(RETIRED_BLUE);
     }
-    // onglet du navigateur (16–32 px) : le symbole seul (cercle jaune + z évidé), fond transparent
+    // onglet du navigateur (16-32 px) : le symbole seul (disque jaune + a), fond transparent
     const icon = read('client/public/media/logo-zayrovi-icon.svg');
-    expect(icon).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_MARK.d}"`);
+    expect(icon).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_LOGO.disc}"`);
     expect(icon).not.toMatch(/<rect\b/);
-    expect(read('client/public/media/logo-zayrovi-mark.svg')).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_MARK.d}"`);
+    expect(read('client/public/media/logo-zayrovi-mark.svg')).toContain(`fill="${OFFICIAL.yellow}" d="${BRAND_LOGO.disc}"`);
     for (const gone of ['black', 'white']) {
       for (const ext of ['svg', 'png']) {
         expect(fs.existsSync(path.resolve(ROOT, `client/public/media/logo-zayrovi-lockup-${gone}-orange.${ext}`))).toBe(false);
@@ -246,13 +247,13 @@ describe('3. aucun orange retiré dans les sources produit', () => {
 
   test('les logos retouchés changent d’URL (les fichiers publics sont en cache « immutable » un an)', () => {
     const html = read('client/index.html');
-    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=9.0" />');
-    expect(html).toContain('/media/logo-zayrovi-192.png?v=9.0');
-    expect(html).toContain('/media/og-zayrovi.png?v=9.0');
-    expect(html).toContain('/media/logo-zayrovi-apple-touch.png?v=9.0');
+    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=10.0" />');
+    expect(html).toContain('/media/logo-zayrovi-192.png?v=10.0');
+    expect(html).toContain('/media/og-zayrovi.png?v=10.0');
+    expect(html).toContain('/media/logo-zayrovi-apple-touch.png?v=10.0');
     expect(html).not.toContain('?v=4.1');
     const manifest = JSON.parse(read('client/public/manifest.webmanifest'));
-    expect(manifest.icons.map((icon: { src: string }) => icon.src)).toEqual(['/media/logo-zayrovi-192.png?v=9.0', '/media/logo-zayrovi-512.png?v=9.0']);
+    expect(manifest.icons.map((icon: { src: string }) => icon.src)).toEqual(['/media/logo-zayrovi-192.png?v=10.0', '/media/logo-zayrovi-512.png?v=10.0']);
     expect(manifest.short_name).toBe('ZAYROVI');
     // la barre du navigateur est noire (pas une grande surface violette), plus l'ancien violet #673DE6
     expect(manifest.theme_color.toUpperCase()).toBe(OFFICIAL.black);
@@ -261,29 +262,27 @@ describe('3. aucun orange retiré dans les sources produit', () => {
     // « pas de logo personnalisé », '/media/logo-zayrovi.png', comparée telle quelle et jamais affichée)
     const stale = [...walk('client/src', /\.(tsx?)$/), ...walk('client/public', /\.(html|webmanifest)$/)]
       .flatMap((rel) => [...read(rel).matchAll(/\/media\/logo-zayrovi[a-z0-9-]*\.(?:svg|png)(\?v=[0-9.]+)?/g)]
-        // 18/11 : seul l'avatar social a été redessiné (disque noir, 19/11) → ?v=9.2.
-        .filter((m) => m[1] !== (m[0].startsWith('/media/logo-zayrovi-avatar.svg') ? '?v=9.2' : '?v=9.0') && m[0] !== '/media/logo-zayrovi.png')
+        .filter((m) => m[1] !== '?v=10.0' && m[0] !== '/media/logo-zayrovi.png')
         .map((m) => `${rel}: ${m[0]}`));
     expect(stale).toEqual([]);
   });
 
-  test('écran de chargement du site : le symbole jaune « Za. » dans son anneau, aucun violet (maquette du 2026-10-16)', () => {
+  test('les DEUX écrans de chargement du propriétaire (05/12) : splash jaune pop+regard, focus draw+tige+regard', () => {
     const html = read('client/index.html');
     const main = read('client/src/main.tsx');
-    expect(html).toContain('data-brand="zayrovi-loader"');
-    expect(html).toContain(`d="${BRAND_MARK.d}"`);
-    expect(html).toContain(`transform="${BOOT_MARK_TRANSFORM}"`);
-    expect(html).toMatch(/\.ay-boot \{[^}]*background: #FFFFFF/);
-    expect(html).toMatch(/\.ay-boot-track \{[^}]*stroke: #E5E5E5/);
-    expect(html).toMatch(/\.ay-boot-arc \{[^}]*stroke: #666666[^}]*stroke-linecap: round[^}]*animation: ay-boot-turn/);
-    expect(html).toMatch(/\.ay-boot-symbol \{ fill: #F2AE00; \}/);
-    expect(html).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.ay-boot-arc \{ animation: none; \}/);
-    // même dessin dans le fallback React (classes, cercle, arc et tracé partagés)
-    for (const piece of ['className="ay-boot-svg"', 'data-brand="zayrovi-loader"', '<circle className="ay-boot-track" cx="68" cy="68" r="65" />',
-      '<path className="ay-boot-arc" d="M 68 3 A 65 65 0 0 1 129.08 45.77" />', 'transform={BOOT_MARK_TRANSFORM} d={BRAND_MARK.d}']) {
-      expect(main).toContain(piece);
-    }
-    expect(html).toContain('<path class="ay-boot-arc" d="M 68 3 A 65 65 0 0 1 129.08 45.77" />');
+    // 1. ouverture d'app : page jaune pleine, pop du logo, la pupille regarde, reduced-motion statique.
+    expect(html).toContain('data-brand="zayrovi-boot"');
+    expect(html).toMatch(/\.ay-boot \{ background: #FBB80F; \}/);
+    expect(html).toContain('<circle r="130" fill="#FBB80F"/>');
+    expect(html).toContain('<circle class="pupil" cx="7.9" cy="9.7" r="16.7"/>');
+    expect(html).toContain('@keyframes ay-pop');
+    expect(html).toContain('@keyframes ay-look');
+    expect(html).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    // 2. chargement de page : anneau tracé, tige, pupille, respiration — le fallback React = même écran.
+    expect(html).toContain('@keyframes ay-draw');
+    expect(html).toContain('stroke-dasharray: 345.6');
+    expect(main).toContain('className="ay-load"');
+    expect(read('client/src/admin/v6/V6Workspace.tsx')).toContain('<ZcPageLoad />');
     expect(html.toUpperCase()).not.toContain(RETIRED_BLUE);
   });
 
@@ -302,7 +301,7 @@ describe('3. aucun orange retiré dans les sources produit', () => {
   /* coquille Android Capacitor: ماتت مع الغلاف (توحيد المنصات 05/12 — حكم المالك «APK واحد»). */
 });
 
-describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage (seul le jaune du logo « Za. »)', () => {
+describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage (seul le jaune du logo « a. »)', () => {
   /** Teinte (°) d'un pixel, ou -1 s'il est neutre. */
   const hueOf = (r: number, g: number, b: number) => {
     const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
@@ -310,7 +309,7 @@ describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage
     const h = max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
     return ((h * 60) + 360) % 360;
   };
-  // Seule exception chaude : le jaune officiel du logo (#F2AE00), y compris ses bords lissés. Un bord est un mélange
+  // Seule exception chaude : le jaune officiel du logo (#FBB80F), y compris ses bords lissés. Un bord est un mélange
   // a·jaune + w·blanc + k·noir : b = 255·w, r = 242·a + b, et g doit alors valoir 174·a + b. Tout autre orange
   // (rapport vert / rouge différent) reste interdit.
   const [YR, YG] = [0xF2, 0xAE];
@@ -356,7 +355,7 @@ describe('4. aucun pixel orange dans les logos, icônes et écrans de démarrage
       if (data[i + 2] > 170 && data[i + 2] - data[i + 1] > 90 && data[i] > data[i + 1]) violet += 1;
     }
     expect(orange, `${rel} : pixels orange`).toBe(0);
-    // logo officiel « Za. » (v9) : jaune, noir et blanc — aucun pixel violet
+    // logo officiel « a. » (v10) : jaune, noir et blanc — aucun pixel violet
     expect(violet, `${rel} : pixels violets`).toBe(0);
   }, 20_000);
 });

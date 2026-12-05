@@ -13,6 +13,7 @@
  *  · صفر منطق أعمال — الصلاحيات تقرأ من الأعلى (نفس الحرس الحالي).
  * ════════════════════════════════════════════════════════════════════════════════ */
 import React, { useEffect, useRef, useState } from 'react';
+import { BRAND_LOGO } from '../../design/brandSymbol';
 // اعتماد العرض 10 (04/12): chrome وبلاطات v6 بأيقونات السبرايت الموحد — صفر إيموجي (حارس CI).
 import { ArrowDown, Bell, Check, Eye, LayoutGrid, Loader2, LogOut, Lock, MoreVertical, Package, Pencil, Plus, RefreshCw, Search, Trash2, User, X } from '../../components/QatafoIcons';
 
@@ -106,7 +107,7 @@ export const ZcShell: React.FC<{
 }> = ({ lang, onLang, onOpenAll, onCommand, notifications, showNotifications, onNotifications, user, headerExtra, onUser, children }) => (
   <>
     <header className="zc-card zc-phone-wrap" style={{ position: 'sticky', top: 8, zIndex: 40, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px' }}>
-      <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--zc-black)', color: 'var(--zc-yellow)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 18, flexShrink: 0 }}>Z</button>
+      <button onClick={onOpenAll} title="كل الشاشات" style={{ width: 38, height: 38, borderRadius: 12, display: 'grid', placeItems: 'center', flexShrink: 0, padding: 0 }}><ZayroviMark size={34} /></button>
       <div style={{ minWidth: 0 }}>
         <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '-.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>ZAYROVI Console</div>
         <div className="zc-phone-hide" style={{ fontSize: 9.5, color: 'var(--zc-muted)' }}>Master Workspace v6</div>
@@ -168,6 +169,31 @@ export const ZcTopNav: React.FC<{
 /* ═══ الشريط السفلي الهاتفي (نموذج 72 المعتمد) — يظهر فقط ≤700px. نفس
    الفعاليات الحية للشل (بلا حالة جديدة): المركز · الطلبيات · الكل(الدرج) ·
    الجرس · الحساب — كل مستهلك يمرر فعاليته الحية. ═══ */
+
+/** العلامة الرسمية v10 «a.» — الهندسة من الماستر المولد (brandSymbol) — قرص أصفر #FBB80F
+ * + a سوداء (annulus + hampe) + النقطة ساكنة. الحركة للشاشات الحية فقط (index.html). */
+export const ZayroviMark: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => (
+  <svg viewBox={BRAND_LOGO.viewBox} width={size} height={size} style={style} aria-hidden="true" focusable="false">
+    <path fill="#FBB80F" d={BRAND_LOGO.disc} />
+    <path fill="#0A0A0A" fillRule="evenodd" d={BRAND_LOGO.ring} />
+    <path fill="#0A0A0A" d={BRAND_LOGO.stem} />
+    <path fill="#0A0A0A" d={BRAND_LOGO.pupil} />
+  </svg>
+);
+
+/** شاشة تحميل الصفحة (عدسة التركيز — كود المالك 05/12 الحرفي): الأنيميشن يعيش في index.html
+ * (ay-draw/ay-stem/ay-focus-look/ay-breathe) — reduced-motion = الرمز الكامل ساكناً. */
+export const ZcPageLoad: React.FC = () => (
+  <div className="zc-pageload" style={{ position: 'fixed', inset: 0, zIndex: 2147482000, display: 'grid', placeItems: 'center', background: '#F3F4F6' }}>
+    <svg className="ay-load-svg" viewBox="-130 -130 260 260" width={132} height={132} aria-hidden="true" focusable="false">
+      <circle className="disc" r="130" />
+      <circle className="ring" r="55" />
+      <path className="stem" d="M39.6 -39.6 75 -59.8 75 74.8 39.6 74.8Z" />
+      <circle className="pupil" cx="7.9" cy="9.7" r="16.7" />
+    </svg>
+  </div>
+);
+
 export const ZcPhoneNav: React.FC<{
   lang: 'ar' | 'fr';
   onHome: () => void;

@@ -17,7 +17,7 @@ import { authMailTemplate } from '../src/customer/accountMail';
 describe('ZAYROVI A — enforceable identity', () => {
   test('has only the two approved local families and the official palette', () => {
     expect(BRAND.fonts.map(f => f.family)).toEqual(['Zayrovi Extracted Sans', 'Noto Sans Arabic']);
-    // Palette officielle (18/11) : noir #0A0A0A · blanc · gris clair #F2F2F2 · jaune « Za. » #F2AE00 (achat seulement).
+    // Palette officielle (18/11) : noir #0A0A0A · blanc · gris clair #F2F2F2 · jaune « Za. » #FBB80F (achat seulement).
     // Décision client n° 1 du 17/10/2026 : la SURFACE passe au blanc — plus aucun
     // fond gris, les sections se séparent par un filet (`line`). Le gris clair
     // ne subsiste que dans le rôle `shimmer` (squelette de chargement).
@@ -27,7 +27,7 @@ describe('ZAYROVI A — enforceable identity', () => {
     expect(BRAND.colors.shimmer).toBe('#F2F2F2');
     expect(BRAND.colors.accent).toBe('#0A0A0A'); // 18/11 : orange puis bleu retirés — action à l'encre.
     expect(BRAND.colors.action).toBe('#0A0A0A');
-    expect(BRAND.colors.buy).toBe('#F2AE00'); // le jaune « Za. » est réservé à l'achat
+    expect(BRAND.colors.buy).toBe('#FBB80F'); // le jaune « Za. » est réservé à l'achat
     expect(BRAND.colors.onAction).toBe('#FFFFFF');
     expect(auditBrand()).toEqual([]);
   });

@@ -19,7 +19,7 @@ import { AccountSecurity } from '../back-office/AccountSecurity';
 import { labels, formatDate } from '../back-office/resource-ui';
 import { notificationTarget } from '../back-office/notificationTarget';
 import type { BackOfficeNavItem, ResourceDescriptor } from '../back-office/framework';
-import { ZC_CSS, ZcShell, ZcTopNav, ZcPhoneNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, type ZcCallState, type ZcRow } from './tiles';
+import { ZC_CSS, ZcShell, ZcTopNav, ZcPhoneNav, ZcSidebar, ZcToast, ZcEmpty, ZcPageHeader, ZcTable, ZcPageLoad, type ZcCallState, type ZcRow } from './tiles';
 import { ZcV6ResourceScreen } from './ZcV6ResourceScreen';
 
 type Row = Record<string, unknown>;
@@ -364,11 +364,7 @@ export const V6Workspace: React.FC<{
         onNavigate={(_gk, section) => { setSidebarOpen(false); ctx.navigate(section); toast(`→ ${section}`); }}
       />
 
-      {loading && !navigation ? (
-        <div style={{ position: 'fixed', bottom: 16, insetInlineStart: 16, zIndex: 60 }} className="zc-card" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-          <div className="zc-skel" style={{ height: 10, width: 180 }} />
-        </div>
-      ) : null}
+      {loading && !navigation ? <ZcPageLoad /> : null}
       {error ? (
         <div style={{ position: 'fixed', bottom: 16, insetInlineStart: 16, zIndex: 60 }} className="zc-card" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div style={{ fontSize: 11, color: 'var(--zc-bad)', fontWeight: 800 }}>✕ {t('الملاحة غير متاحة', 'Navigation indisponible')}</div>

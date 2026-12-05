@@ -9,7 +9,6 @@ import { NavigationHistoryProvider } from './navigation/NavigationHistory';
 import { CustomerIdentity } from './design/editorial/CustomerIdentity';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { RouteMeta } from './navigation/RouteMeta';
-import { BOOT_MARK_TRANSFORM, BRAND_MARK } from './design/brandSymbol';
 
 // التطبيق الأصلي: سطر واحد يوحّد المسار — كل طلب نسبي يوجّه إلى أصل الـ API.
 // على الويب: no-op مطلق (same-origin).
@@ -45,12 +44,16 @@ if (isConsolePath) {
  * fallback prend le relais sans page blanche ni saut visuel (les styles vivent dans
  * index.html — couleurs comprises —, le tracé du symbole dans `design/brandSymbol`).
  */
+/** Page loading (focus) — the owner's exact model (zayrovi-page-loading-focus.html):
+ * grey/dark screen, the ring draws itself, the stem grows, the pupil pops out and
+ * looks around, the disc breathes (2.8s loop, styles live in index.html). */
 const loading = (
-  <div className="ay-boot" role="status" aria-live="polite" aria-label="ZAYROVI">
-    <svg className="ay-boot-svg" viewBox="0 0 136 136" aria-hidden="true" focusable="false" data-brand="zayrovi-loader">
-      <circle className="ay-boot-track" cx="68" cy="68" r="65" />
-      <path className="ay-boot-arc" d="M 68 3 A 65 65 0 0 1 129.08 45.77" />
-      <path className="ay-boot-symbol" transform={BOOT_MARK_TRANSFORM} d={BRAND_MARK.d} />
+  <div className="ay-load" role="status" aria-live="polite" aria-label="ZAYROVI">
+    <svg className="ay-load-svg" viewBox="-130 -130 260 260" aria-hidden="true" focusable="false">
+      <circle className="disc" r="130" />
+      <circle className="ring" r="55" />
+      <path className="stem" d="M39.6 -39.6 75 -59.8 75 74.8 39.6 74.8Z" />
+      <circle className="pupil" cx="7.9" cy="9.7" r="16.7" />
     </svg>
   </div>
 );

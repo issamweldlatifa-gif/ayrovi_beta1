@@ -3,21 +3,21 @@
  *
  * Couleurs   : apps/mobile/src/design/brand.json
  *              ZAYROVI App — Official Brand Colors · version 5.0.0
- *              sha256 : f956ea975fd0c644923e6831cd5b3495aae4748daefb94f31335f3511a62edb7
+ *              sha256 : d637615669e751dd49702e173b9d52843f62e07cedc31ac82c05ae63d9778345
  * Structure  : client/src/design/editorial/identity.json
  *              ZAYROVI A — Official Identity · version 5.0.0
- *              sha256 : cba3d6aa5629929275f33723a929e2f2a93c923c9e6abaacf846637bfc44d1ed
+ *              sha256 : 46aea260e004e5ba2e25d7f2e34a2863d592c6e4c0171f02ac6e20d63031e311
  *
  * Régénérer : npm run tokens:build   ·   vérifier : npm run tokens:check
  */
 /** Provenance de ces jetons (couleurs de l’application + structure partagée avec le site). */
 export const IDENTITY = {
   name: "ZAYROVI App — Official Brand Colors",
-  sha256: "f956ea975fd0c644923e6831cd5b3495aae4748daefb94f31335f3511a62edb7",
+  sha256: "d637615669e751dd49702e173b9d52843f62e07cedc31ac82c05ae63d9778345",
   source: "apps/mobile/src/design/brand.json",
   structure: {
     name: "ZAYROVI A — Official Identity",
-    sha256: "cba3d6aa5629929275f33723a929e2f2a93c923c9e6abaacf846637bfc44d1ed",
+    sha256: "46aea260e004e5ba2e25d7f2e34a2863d592c6e4c0171f02ac6e20d63031e311",
     source: "client/src/design/editorial/identity.json",
     version: "5.0.0",
   },
@@ -29,8 +29,8 @@ export const BRAND = {
   black: "#0A0A0A",
   lightGray: "#F2F2F2",
   white: "#FFFFFF",
-  yellow: "#F2AE00",
-  yellowPressed: "#D99A00",
+  yellow: "#FBB80F",
+  yellowPressed: "#E2A60E",
 } as const;
 
 /** Part visuelle visée par couleur (objectif d’ensemble, pas une contrainte par écran). */
@@ -57,9 +57,9 @@ export const COLORS = {
     accentText: "#FFFFFF",
     action: "#FFFFFF",
     actionHover: "#E5E5E5",
-    brandYellow: "#F2AE00",
-    buy: "#F2AE00",
-    buyPressed: "#D99A00",
+    brandYellow: "#FBB80F",
+    buy: "#FBB80F",
+    buyPressed: "#E2A60E",
     canvas: "#0A0A0A",
     danger: "#FFABAB",
     focus: "#FFFFFF",
@@ -86,9 +86,9 @@ export const COLORS = {
     accentText: "#0A0A0A",
     action: "#0A0A0A",
     actionHover: "#333333",
-    brandYellow: "#F2AE00",
-    buy: "#F2AE00",
-    buyPressed: "#D99A00",
+    brandYellow: "#FBB80F",
+    buy: "#FBB80F",
+    buyPressed: "#E2A60E",
     canvas: "#FFFFFF",
     danger: "#D92D20",
     focus: "#0A0A0A",

@@ -32,24 +32,24 @@ const read = (rel: string) => fs.readFileSync(path.resolve(ROOT, rel), 'utf8');
 const OLD = FORMER_BRAND.toUpperCase();
 const Old = FORMER_BRAND[0].toUpperCase() + FORMER_BRAND.slice(1);
 
-describe('1. « Za. » (v9) : un seul tracé partout', () => {
+describe('1. « a. » (v10) : un seul tracé partout', () => {
   test('site, application et écran de chargement statique partagent exactement le même tracé', () => {
     const mobile = read('apps/mobile/src/design/brandSymbol.ts');
-    for (const d of [BRAND_LOGO.ring, BRAND_LOGO.a, BRAND_LOGO.dot]) expect(mobile).toContain(JSON.stringify(d));
+    for (const d of [BRAND_LOGO.disc, BRAND_LOGO.ring, BRAND_LOGO.stem, BRAND_LOGO.pupil]) expect(mobile).toContain(JSON.stringify(d));
     expect(mobile).toContain(JSON.stringify(BRAND_LOGO.viewBox));
-    expect(read('client/index.html')).toContain(`d="${BRAND_MARK.d}"`);
-    // tracé normalisé : une hauteur de 1000 (le diamètre du cercle) ; « Za. » ≈ 1,59 : 1
-    expect(BRAND_LOGO.height).toBe(1000);
-    expect(BRAND_LOGO.width).toBeGreaterThan(1550);
-    expect(BRAND_LOGO.width).toBeLessThan(1620);
-    expect(BRAND_MARK.d.startsWith('M')).toBe(true);
+    expect(read('client/index.html')).toContain('<circle class="pupil" cx="7.9" cy="9.7" r="16.7"/>');
+    // le master v10 est un carré 260 (le disque r130 du propriétaire, transposé 1:1)
+    expect(BRAND_LOGO.height).toBe(260);
+    expect(BRAND_LOGO.width).toBe(260);
+    expect(BRAND_LOGO.disc.startsWith('M')).toBe(true);
   });
 
   test('l’application dessine le logo (BrandLogo) avec les jetons de marque et l’anneau de chargement avec ceux du thème', () => {
     const mark = read('apps/mobile/src/design/BrandMark.tsx');
-    expect(mark).toContain('<Path d={BRAND_LOGO.ring} fill={BRAND.yellow} />');
-    expect(mark).toContain('<Path d={BRAND_LOGO.a} fill={a} />');
-    expect(mark).toContain('<Path d={BRAND_LOGO.dot} fill={BRAND.yellow} />');
+    expect(mark).toContain('<Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />');
+    expect(mark).toContain('<Path d={BRAND_LOGO.ring} fill={a} fillRule={"evenodd" as never} />');
+    expect(mark).toContain('<Path d={BRAND_LOGO.stem} fill={a} />');
+    expect(mark).toContain('<Path d={BRAND_LOGO.pupil} fill={a} />');
     expect(mark).toContain('ZAYROVI');
     const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     expect(code(mark)).not.toMatch(/#[0-9a-f]{3,8}\b/i); // aucune couleur en dur : jetons uniquement

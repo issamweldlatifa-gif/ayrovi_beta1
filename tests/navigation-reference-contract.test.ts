@@ -6,7 +6,7 @@ describe('approved navigation reference scope', () => {
     expect(read('apps/mobile/src/features/reels/ReelPublisher.tsx')).toContain('<OfficialAvatar size={onMedia ? V.avatar : OFFICIAL_AVATAR.reel} testID="reel-publisher-avatar" />');
     for (const file of ['StoryFeed', 'ReelsViewer', 'FullscreenMediaHeader']) {
       const s = read(`client/src/social/components/${file}.tsx`);
-      expect(s).toContain('official ? <img src="/media/logo-zayrovi-avatar.svg?v=9.2"');
+      expect(s).toContain('official ? <img src="/media/logo-zayrovi-avatar.svg?v=10.0"');
     }
   });
   it('uses the same Clean vector contours and approved local colors on web and native', () => {

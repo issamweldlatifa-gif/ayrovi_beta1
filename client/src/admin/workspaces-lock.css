@@ -212,7 +212,7 @@
   /* La marque texte (bureau) cède la place au logo a. centré */
   .wl-intro { display: none; }
   .wl-mbrand { display: block; }
-  .wl-mbrand img { height: calc(84 * var(--u)); width: auto; display: block; margin: 0 auto; }
+  .wl-mbrand svg { height: calc(84 * var(--u)); width: auto; display: block; margin: 0 auto; }
   /* Le début des champs à ~40,9% de la hauteur */
   .wl-form { margin-top: max(28px, calc(15.2dvh - 42 * var(--u))); gap: calc(26 * var(--u)); }
   /* PAS de carte sur téléphone — les champs flottent sur le dégradé */

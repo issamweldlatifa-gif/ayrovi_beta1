@@ -93,7 +93,7 @@ describe('jetons canoniques — la charte tient en six variables', () => {
     expect(declared.has('--zayrovi-orange')).toBe(false);
     // plus aucun jeton ne porte le bleu retiré ; le jaune d'achat a un seul porteur
     expect([...declared.values()].filter((v) => v === '#0a63f5')).toEqual([]);
-    expect([...declared.entries()].filter(([, v]) => v === '#f2ae00').map(([n]) => n)).toEqual(['--zayrovi-buy']);
+    expect([...declared.entries()].filter(([, v]) => v === '#fbb80f').map(([n]) => n)).toEqual(['--zayrovi-buy']);
     // texte sur l'action : blanc
     expect(resolve('--zayrovi-cta-ink')).toBe('#ffffff');
   });

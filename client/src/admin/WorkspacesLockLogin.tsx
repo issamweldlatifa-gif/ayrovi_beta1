@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { ApiError, loginWorkspaces } from './api';
+import { ZayroviMark } from './v6/tiles';
 import type { Permission } from './back-office/resource-ui';
-import brandMark from './zayrovi-a-mark.png';
 import './workspaces-lock.css';
 
 /**
@@ -132,7 +132,7 @@ const WorkspacesLockLogin: React.FC<{ onAuthenticated: (user: WorkspacesUser) =>
             {phase === 'lock' ? (
               <>
                 <div className="wl-mbrand">
-                  <img alt="Zayrovi" src={brandMark} />
+                  <ZayroviMark size={84} style={{ display: 'block' }} />
                 </div>
                 <form className="wl-form" onSubmit={(e) => { e.preventDefault(); void submit(); }} autoComplete="on">
                   <input

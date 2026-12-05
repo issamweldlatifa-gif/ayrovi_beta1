@@ -67,7 +67,7 @@ export interface Theme {
    * tons : `fg` (texte/icône), `soft` (fond de pastille), `border` (liseré).
    *
    * À utiliser pour tout SIGNAL. La marque, elle, reste noir/blanc/gris +
-   * le jaune « Za. » (#F2AE00) réservé au bouton d'achat (v5.0.0, 18/11) :
+   * le jaune « Za. » (#FBB80F) réservé au bouton d'achat (v5.0.0, 18/11) :
    * c'est cette séparation qui garde chaque statut lisible (§2.10).
    */
   status: StatusSet;

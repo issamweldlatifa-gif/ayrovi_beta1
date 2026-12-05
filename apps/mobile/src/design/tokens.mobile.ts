@@ -7,7 +7,7 @@ import { PUBLICATION_SOCIAL_SURFACE, PUBLICATION_LIKE, PUBLICATION_DISLIKE, PUBL
  * `tokens.generated.ts` est GÉNÉRÉ (voir `scripts/gen-tokens.mjs`) :
  *   • ses COULEURS viennent de `src/design/brand.json` — l'identité couleur
  *     officielle de l'application (noir #0A0A0A, blanc #FFFFFF, gris clair
- *     #F2F2F2, jaune « Za. » #F2AE00 réservé à l'achat — v5.0.0, 18/11) ;
+ *     #F2F2F2, jaune « Za. » #FBB80F réservé à l'achat — v5.0.0, 18/11) ;
  *   • sa STRUCTURE (espaces, typo, géométrie, durées) vient de
  *     `client/src/design/editorial/identity.json`, partagé avec le site.
  * L'éditer à la main serait une violation (écrasé au build, `tokens:check`

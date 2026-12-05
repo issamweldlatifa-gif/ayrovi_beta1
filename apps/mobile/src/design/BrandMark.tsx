@@ -38,7 +38,7 @@ export function brandLogoWidth(height: number) {
   return Math.round(((height * BRAND_LOGO.width) / BRAND_LOGO.height) * 10) / 10;
 }
 
-/** The full logo « Za. ». `tone` defaults to the theme (light theme → light rendering). */
+/** The full logo v10 « a. ». `tone` defaults to the theme (light theme → light rendering). */
 export function BrandLogo({
   height = LOGO_SIZE.header,
   tone,
@@ -65,9 +65,10 @@ export function BrandLogo({
         viewBox={BRAND_LOGO.viewBox}
         {...hiddenSvg}
       >
-        <Path d={BRAND_LOGO.ring} fill={BRAND.yellow} />
-        <Path d={BRAND_LOGO.a} fill={a} />
-        <Path d={BRAND_LOGO.dot} fill={BRAND.yellow} />
+        <Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />
+        <Path d={BRAND_LOGO.ring} fill={a} fillRule={"evenodd" as never} />
+        <Path d={BRAND_LOGO.stem} fill={a} />
+        <Path d={BRAND_LOGO.pupil} fill={a} />
       </Svg>
     </View>
   );
@@ -88,11 +89,22 @@ export function brandSymbolWidthForRadius(radius: number) {
   return Math.round(radius * 2 * 10) / 10;
 }
 
-/** The symbol alone: yellow circle + knocked-out z. `color` only for single-colour uses (tab icon, masks). */
+/** The v10 mark « a. »: yellow disc + ink parts (ring annulus, stem, pupil).
+ * `color` only for single-colour uses (tab icon, masks): the one-colour silhouette. */
 export function BrandSymbol({ width, color = BRAND.yellow }: { width: number; color?: string }) {
+  if (color.toLowerCase() !== BRAND.yellow.toLowerCase()) {
+    return (
+      <Svg width={width} height={width} viewBox={BRAND_MARK.viewBox} {...hiddenSvg}>
+        <Path d={BRAND_MARK.mono} fill={color} fillRule="evenodd" />
+      </Svg>
+    );
+  }
   return (
     <Svg width={width} height={width} viewBox={BRAND_MARK.viewBox} {...hiddenSvg}>
-      <Path d={BRAND_MARK.d} fill={color} />
+      <Path d={BRAND_MARK.disc} fill={BRAND.yellow} />
+      <Path d={BRAND_MARK.ring} fill={BRAND.black} fillRule="evenodd" />
+      <Path d={BRAND_MARK.stem} fill={BRAND.black} />
+      <Path d={BRAND_MARK.pupil} fill={BRAND.black} />
     </Svg>
   );
 }

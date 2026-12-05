@@ -337,10 +337,10 @@ describe('accent — une seule source', () => {
       return alias && depth < 4 ? resolve(alias[1], depth + 1) : raw;
     };
     expect(cta![2].trim().toLowerCase()).toBe('var(--zayrovi-color-brand-accent)');
-    // 18/11 (v5.0.0) : l'action est à l'encre ; le jaune « Za. » ne sert qu'au bouton d'achat.
+    // 18/11 (v5.0.0) : l'action est à l'encre ; le jaune « a. » ne sert qu'au bouton d'achat.
     expect(resolve('--zayrovi-cta')).toBe('#0a0a0a');
     expect(resolve('--zayrovi-color-brand-accent')).toBe('#0a0a0a');
-    expect(resolve('--zayrovi-buy')).toBe('#f2ae00');
+    expect(resolve('--zayrovi-buy')).toBe('#fbb80f');
     expect(resolve('--zayrovi-on-buy')).toBe('#0a0a0a');
     // texte posé sur l'action : blanc
     expect(resolve('--zayrovi-cta-ink')).toBe('#ffffff');

@@ -25,9 +25,9 @@ export const BRAND = {
     "shimmer": "#F2F2F2",
     "secondaryAction": "#0A0A0A",
     "onSecondaryAction": "#FFFFFF",
-    "brandYellow": "#F2AE00",
-    "buy": "#F2AE00",
-    "buyPressed": "#D99A00",
+    "brandYellow": "#FBB80F",
+    "buy": "#FBB80F",
+    "buyPressed": "#E2A60E",
     "onBuy": "#0A0A0A"
   },
   "darkColors": {
@@ -54,9 +54,9 @@ export const BRAND = {
     "shimmer": "#171717",
     "secondaryAction": "#FFFFFF",
     "onSecondaryAction": "#0A0A0A",
-    "brandYellow": "#F2AE00",
-    "buy": "#F2AE00",
-    "buyPressed": "#D99A00",
+    "brandYellow": "#FBB80F",
+    "buy": "#FBB80F",
+    "buyPressed": "#E2A60E",
     "onBuy": "#0A0A0A"
   },
   "typography": {

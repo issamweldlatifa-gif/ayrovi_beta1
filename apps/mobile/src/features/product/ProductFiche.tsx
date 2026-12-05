@@ -891,7 +891,7 @@ export function BuyBar({
         </View>
         {/*
           18/11 (maquette v2) — « Ajouter au panier » est le bouton d'ACHAT jaune « Za. »
-          (`Button` ton commerce, taille lg : #F2AE00, 48 dp, rayon plein, libellé noir),
+          (`Button` ton commerce, taille lg : #FBB80F, 48 dp, rayon plein, libellé noir),
           COURT et posé à côté du prix : le jaune reste sous 4 % de l'écran.
         */}
         <Button

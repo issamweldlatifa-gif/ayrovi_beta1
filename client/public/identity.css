@@ -103,9 +103,9 @@
   --ay-e-shimmer: #F2F2F2;
   --ay-e-secondary-action: #0A0A0A;
   --ay-e-on-secondary-action: #FFFFFF;
-  --ay-e-brand-yellow: #F2AE00;
-  --ay-e-buy: #F2AE00;
-  --ay-e-buy-pressed: #D99A00;
+  --ay-e-brand-yellow: #FBB80F;
+  --ay-e-buy: #FBB80F;
+  --ay-e-buy-pressed: #E2A60E;
   --ay-e-on-buy: #0A0A0A;
   --ay-e-cta-radius: 999px;
   --ay-e-control-radius: 12px;
@@ -140,9 +140,9 @@
   --ay-e-shimmer: #171717;
   --ay-e-secondary-action: #FFFFFF;
   --ay-e-on-secondary-action: #0A0A0A;
-  --ay-e-brand-yellow: #F2AE00;
-  --ay-e-buy: #F2AE00;
-  --ay-e-buy-pressed: #D99A00;
+  --ay-e-brand-yellow: #FBB80F;
+  --ay-e-buy: #FBB80F;
+  --ay-e-buy-pressed: #E2A60E;
   --ay-e-on-buy: #0A0A0A;
 }
 html { font-family: var(--ay-font-stack); font-stretch: var(--ay-font-body-width); font-synthesis: none; }

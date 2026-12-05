@@ -14,45 +14,94 @@
     <meta property="og:title" content="ZAYROVI — Votre Shopping International en Dinars Tunisiens" />
     <meta property="og:description" content="Envoyez une photo ou un lien, Zayrovi découvre le produit partout dans le monde et vous donne un prix transparent en dinars tunisiens." />
     <meta property="og:url" content="https://zayrovi.com/" />
-    <meta property="og:image" content="https://zayrovi.com/media/og-zayrovi.png?v=9.0" />
+    <meta property="og:image" content="https://zayrovi.com/media/og-zayrovi.png?v=10.0" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="ZAYROVI — logo Za." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ZAYROVI — Shopping international en TND" />
     <meta name="twitter:description" content="Photo ou lien, découverte mondiale, prix transparent et livraison dans les 24 gouvernorats." />
-    <meta name="twitter:image" content="https://zayrovi.com/media/og-zayrovi.png?v=9.0" />
+    <meta name="twitter:image" content="https://zayrovi.com/media/og-zayrovi.png?v=10.0" />
 
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/media/logo-zayrovi-apple-touch.png?v=9.0" />
+    <link rel="apple-touch-icon" href="/media/logo-zayrovi-apple-touch.png?v=10.0" />
 
-    <link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=9.0" />
-    <link rel="icon" type="image/png" href="/media/logo-zayrovi-192.png?v=9.0" />
+    <link rel="icon" type="image/svg+xml" href="/media/logo-zayrovi-icon.svg?v=10.0" />
+    <link rel="icon" type="image/png" href="/media/logo-zayrovi-192.png?v=10.0" />
       <link rel="preload" href="/fonts/editorial/zayrovi-extracted-sans.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      /* ZAYROVI — écran de chargement : le symbole « Za. » (cercle jaune + z évidé) au centre d'un anneau clair, un arc plus
-         foncé tourne pendant que l'application se charge (maquette du 2026-10-16).
-         Statique et inline : visible dès le HTML analysé, avant tout JavaScript. React
-         remplace ce contenu au premier rendu ; le fallback Suspense (main.tsx) affiche le
-         même écran — aucune page blanche. Couleurs = jetons : fond #FFFFFF (canvas), anneau
-         #E5E5E5 (--zayrovi-border-soft), arc #666666 (--zayrovi-text-secondary), symbole jaune #F2AE00 (BRAND.yellow). */
-      .ay-boot { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #FFFFFF; }
-      .ay-boot-svg { width: 136px; height: 136px; overflow: visible; }
-      .ay-boot-track { fill: none; stroke: #E5E5E5; stroke-width: 4; }
-      .ay-boot-arc { fill: none; stroke: #666666; stroke-width: 6; stroke-linecap: round; transform-box: view-box; transform-origin: 68px 68px; animation: ay-boot-turn 1.1s linear infinite; }
-      .ay-boot-symbol { fill: #F2AE00; }
-      @keyframes ay-boot-turn { to { transform: rotate(360deg); } }
+      /* ZAYROVI v10 « a. » — les DEUX écrans du propriétaire (05/12, ses fichiers HTML exacts) :
+         1. BOOT (data-brand="zayrovi-boot") = « شاشة فتح التطبيق » : plein jaune #FBB80F, pop du logo,
+            la pupille regarde autour (look 3.6s) — jusqu'au premier rendu React.
+         2. .ay-load = « جارٍ التحميل » (focus) : écran gris/noir, l'anneau se trace, la hampe pousse,
+            la pupille sort et regarde, le disque respire (2.8s) — fallback Suspense + chargements.
+         Statique et inline : visible dès le HTML analysé, avant tout JavaScript. Géométrie = master
+         v10 (assets/brand/zayrovi-2026-11/logo.json) ; reduced-motion = logo complet statique. */
+      .ay-boot, .ay-load { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; }
+      .ay-boot { background: #FBB80F; }
+      .ay-load { background: #F3F4F6; }
+      @media (prefers-color-scheme: dark) { .ay-load { background: #000; } }
+      .ay-boot-svg, .ay-load-svg { display: block; overflow: visible; }
+      .ay-boot-svg { width: min(46vw, 180px); transform-origin: center; animation: ay-pop .7s cubic-bezier(.2,.9,.3,1.2) both; }
+      .ay-load-svg { width: 132px; height: 132px; }
+      .ay-boot .pupil, .ay-load .pupil, .zc-mark .pupil { fill: #000; transform-box: fill-box; transform-origin: 50% 50%; }
+      .ay-boot .ring { fill: none; stroke: #000; stroke-width: 39.6; }
+      .ay-boot .stem, .ay-load .stem { fill: #000; transform-box: fill-box; transform-origin: 50% 100%; }
+      .ay-boot .pupil { animation: ay-look 3.6s ease-in-out infinite; }
+      .ay-load .ring { fill: none; stroke: #000; stroke-width: 39.6; stroke-dasharray: 345.6; stroke-dashoffset: 0; transform: rotate(-90deg); }
+      .ay-load .disc { fill: #FBB80F; transform-box: view-box; transform-origin: center; }
+      @media (prefers-reduced-motion: no-preference) {
+        .ay-load .ring { animation: ay-draw 2.8s cubic-bezier(.6,0,.3,1) infinite; }
+        .ay-load .stem { animation: ay-stem 2.8s ease infinite; }
+        .ay-load .pupil { animation: ay-focus-look 2.8s ease-in-out infinite; }
+        .ay-load .disc { animation: ay-breathe 2.8s ease-in-out infinite; }
+      }
+      @keyframes ay-look {
+        0%,12% { transform: translate(0,0); }
+        18%,30% { transform: translate(-13.9px,-14.7px); }
+        36%,48% { transform: translate(.1px,-15.7px); }
+        54%,66% { transform: translate(-7.9px,.3px); }
+        72%,84% { transform: translate(-15.9px,-3.7px); }
+        92%,100% { transform: translate(0,0); }
+      }
+      @keyframes ay-draw {
+        0% { stroke-dashoffset: 345.6; }
+        36%,78% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -345.6; }
+      }
+      @keyframes ay-stem {
+        0%,32% { transform: scaleY(0); opacity: 0; }
+        44%,84% { transform: scaleY(1); opacity: 1; }
+        96%,100% { transform: scaleY(0); opacity: 0; }
+      }
+      @keyframes ay-focus-look {
+        0%,36% { transform: scale(0); }
+        44% { transform: scale(1.2); }
+        50% { transform: translate(0,0) scale(1); }
+        58% { transform: translate(-13.9px,-14.7px) scale(1); }
+        66% { transform: translate(.1px,-15.7px) scale(1); }
+        74% { transform: translate(-15.9px,-3.7px) scale(1); }
+        82% { transform: translate(0,0) scale(1); }
+        94%,100% { transform: scale(0); }
+      }
+      @keyframes ay-breathe { 0%,100% { transform: scale(.94); } 45% { transform: scale(1); } }
+      @keyframes ay-pop { from { transform: scale(.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
-        .ay-boot-arc { animation: none; }
+        .ay-boot-svg, .ay-boot .pupil, .ay-load .ring, .ay-load .stem, .ay-load .pupil, .ay-load .disc { animation: none; }
       }
     </style>
   </head>
   <body class="min-h-screen overflow-x-clip bg-white text-ink antialiased selection:bg-brand selection:text-white">
     <div id="root">
-      <div class="ay-boot" role="status" aria-label="ZAYROVI">
-        <svg class="ay-boot-svg" viewBox="0 0 136 136" aria-hidden="true" focusable="false" data-brand="zayrovi-loader"><circle class="ay-boot-track" cx="68" cy="68" r="65" /><path class="ay-boot-arc" d="M 68 3 A 65 65 0 0 1 129.08 45.77" /><path class="ay-boot-symbol" transform="translate(16 16) scale(0.104)" d="M985.8 618.4A500 500 0 1 0 944.7 728.5L336.7 728.5 L336.7 646.6 L602.1 376.8 L355.2 376.8 L355.2 265.4 L812.1 265.4 L812.1 358.0 L555.9 618.4Z" /></svg>
+      <div class="ay-boot" data-brand="zayrovi-boot" role="status" aria-live="polite" aria-label="ZAYROVI">
+        <svg class="ay-boot-svg" viewBox="-130 -130 260 260" aria-hidden="true" focusable="false">
+          <circle r="130" fill="#FBB80F"/>
+          <circle class="ring" r="55"/>
+          <path class="stem" d="M39.6 -39.6 75 -59.8 75 74.8 39.6 74.8Z"/>
+          <circle class="pupil" cx="7.9" cy="9.7" r="16.7"/>
+        </svg>
       </div>
-    </div>
+</div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -275,7 +275,7 @@ export interface ButtonProps {
   /**
    * `main`     : CTA principal ENCRE (`action`, noir — blanc en mode sombre) :
    *              se connecter, valider un formulaire, continuer. Plus de bleu (18/11).
-   * `commerce` : CTA d'ACHAT jaune « Za. » #F2AE00, libellé noir — ajouter au
+   * `commerce` : CTA d'ACHAT jaune « Za. » #FBB80F, libellé noir — ajouter au
    *              panier, Commander, payer, confirmer la commande. Toujours COURT
    *              (voir `PurchaseBar`) : le jaune reste ≤ 4 % de l'écran.
    * `solid`    : bouton plein encre (défaut).
@@ -309,7 +309,7 @@ export const BUTTON_OUTLINE_WIDTH = 2;
 /**
  * Rôles (maquette v2 approuvée le 18/11/2026 — plus aucun bleu) :
  *   • `main`     : ENCRE pleine (`action`), CTA principal hors achat : se connecter, valider.
- *   • `commerce` : JAUNE #F2AE00, libellé noir — UNIQUEMENT l'achat (panier, Commander, payer).
+ *   • `commerce` : JAUNE #FBB80F, libellé noir — UNIQUEMENT l'achat (panier, Commander, payer).
  *   • `solid`    : défaut — fond encre (`ink`), libellé `canvas` (noir/blanc,
  *                  inversés en mode sombre), `secondary` quand on appuie.
  *   • `quiet`    : bouton secondaire — fond `canvas`, contour et libellé `ink`.

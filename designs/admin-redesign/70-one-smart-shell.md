@@ -208,3 +208,23 @@
 - **الاختبارات المرفقة أعيدت بأمانة**: android-shell حُذف · dependency-compatibility (بقيت عقد mailparser/qs) · aywebs-native-reader-routing أعيد للعقد الحي (RN + السكربت المخدوم) · webview-capture (describe القشرة حُذف) · brand-logo-v9 (mipmap/ic_launcher خرجوا) · brand-colors-web (بالغة الويب فقط) · zayrovi-rebrand (بدون android) · aywebs-ui-remarks (§5/§9/§10 أعيدت للعقد الويبي).
 - **الديون السابقة المكتشفة اليوم (موثقة، لا من شغل اليوم — بتواريخها)**: brand-colors «bouton-bascule» (ZSourcingConsole toggles من `f7c89fa`) · zayrovi-rebrand «الاسم القديم» (docs مرجعية من `8f637b1`/`fe6aa25`) · brand-logo-v9 ×2 (اللوغو خرج من AdminApp في `e0cd6c0` + هندسة الصورة الاجتماعية) = **4 ديون جديدة في القائمة** → المجموع الموثق: 5 design-tokens + 6 admin-console-upgrade + 1 two-factor + 4 = **16**. صفر فشل جديد من توحيد المنصات (184/188 في المجموعات المفحوصة).
 - **الواقع النهائي**: **APK واحد لكل عالم** (زبون: RN الرسمي · عمل: إطار /admin) · **EXE واحد** · **مدخل ويب واحد /admin مقسم بالصلاحيات** + المتجر.
+
+---
+
+## الهوية v10 «a.» — الشعار الجديد يعمم شامل (05/12 فجر — أمر المالك: «عنا تحديث بش مس مشروع كامل... شعار جديد... حتي في zayrovi team وشعار z و a يتحذف»)
+
+**الماستر الجديد**: `assets/brand/zayrovi-2026-11/logo.json` v10.0 — الهندسة الحرفية من كود المالك نفسه (zayrovi-loading.html، viewBox −130..130 منقول إلى 260×260): قرص أصفر **#FBB80F** r130 + حلقة annulus (r55، stroke 39.6 → نصفا قطر 74.8/35.2، مسار evenodd) + ساق polygon (169.6،70.2→205،204.8) + نقطة pupil r16.7 عند (7.9،9.7) من المركز. الخط أصفر النظامي انتقل #F2AE00→**#FBB80F** (والضغط #D99A00→#E2A60E) عبر identity.json + brand.json → المولدات (brand.generated + tokens.generated css/ts) + الملفات الحية (identityPolicy · tokens.css · admin-console · zalando-ui · theme/ui/ProductFiche).
+
+**التنفيذ (نظام مولد واحد — صفر ترقيع يدوي)**:
+1. `scripts/build-brand-assets.mjs` أعيد: logoBody/markBody ترسم القرص+a (بلا z مفرّغ) · mono silhouette بقounters مفرّغة للأقنعة (notification/monochrome) · socialTile أسود مستدير بالماستر الداكن 72% · boot guard على `data-brand="zayrovi-boot"` · الأيقونات كلها صادرة (Expo 1024/adaptive r0.30/monochrome/notification alpha r0.38 · Capacitor assets · og · email).
+2. **شاشتا المالك الحرفيتان** في `client/index.html` (ساكنة داخلية — تظهران قبل أي JS): **شاشة فتح التطبيق** (صفحة صفراء كاملة + pop .7s + النقطة تنظر 5 مواضع 3.6s) و**تحميل صفحة** (خلفية #F3F4F6/أسود · حلقة ترسم dashoffset 345.6 على 2.8s + ساق تنمو 44–84% + pupil pop وتنظر + القرص يتنفس .94↔1) — reduced-motion = الرمز الكامل ساكناً. الـSuspense fallback في main.tsx + `ZcPageLoad` في الشل يرسمان **نفس الشاشة** بنفس الأصناف.
+3. العلامة الحية `ZayroviMark` (tiles.tsx، من brandSymbol المولد): ترويسة الشل (زر Z الميت مات) + **الدخول المعتمد** (الأزرق `zayrovi-a-mark.png` تحذف — الملف حذف — وباقي الاعتماد حرفياً لم يُلمس).
+4. موبايل: BrandLogo/BrandSymbol/OfficialAvatar ترسم الماستر v10 (الأفاتار الرسمي = قرص أسود + ماستر داكن 72% — نفس SVG الاجتماعي للويب حرفياً).
+5. تحديث الأصول المتعثرة: terms.html (آخر ?v=9.0) + manifest/nav/footer/account/interface-studio/social مع ?v=10.0.
+
+**العقود**: `brand-logo-v10.test.ts` (30 اختباراً — الماستر الواحد، الهندسة مشتقة stroke→annulus، الرندرات light/dark، تحذف الشعارات الميتة ببصماتها الكاملة (v9 ring/a/dot داخلها)، شاشتا المالك، الاعتمادات، بكسلات الأيقونات IoU>0.93 على القرص المسحوب، الأقنعة alpha، المناطق الآمنة) · brand-colors-web + zayrovi-rebrand + aurora + navigation + interface-config + design-tokens + design-zalando + shop-v2 + editorial-icon-routing حدّثت تثبيتاتها (v9→v10) بعد إثبات كل فشل جديد على الخط الأساسي.
+
+**الأرقام النهائية (مقارنة صارمة بنفس المحدد مع CI — 369 ملفاً، .arena/refs استُبعد لأنه مرجع محلي غير مرفوع)**:
+- الخط الأساسي 4df50af: 43 فاشلاً | 4047 ناجحاً (من 4217).
+- بعد v10: **41 فاشلاً | 4050 ناجحاً** (من 4218) — **صفر فشل جديد، و2 أُغلقما** (عقدا v9 استبدلا بالأخضر v10). الـ41 كلها ديون موثقة سابقة (5 design-tokens + 6 admin-console-upgrade + 1 two-factor + brand-colors bascule + rebrand docs + slate + أصول الأنظمة المستقلة...) ثبتت حرفياً على worktree 4df50af.
+- tsc نظيف (عدا ملف foundations السابق بالغياب نفسه) · identity:check exit 0 · build:client exit 0 · build:surface:workspaces exit 0.

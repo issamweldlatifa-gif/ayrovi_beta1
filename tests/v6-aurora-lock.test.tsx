@@ -28,9 +28,10 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
     expect(css).toContain('border-radius: 28px');
     expect(css).toContain('height: 60px');
     expect(css).toContain('height: 56px');
-    // الشعار a. للهاتف موجود في DOM ويُخفى على الحاسوب
-    expect(lock).toContain("from './zayrovi-a-mark.png'");
-    expect(existsSync('client/src/admin/zayrovi-a-mark.png')).toBe(true);
+    // الشعار الرسمي v10 «a.» في DOM (العلامة المولدة من الماستر — الأزرق تحذف بأمر المالك 05/12)
+    expect(lock).toContain("import { ZayroviMark } from './v6/tiles';");
+    expect(lock).toContain('<ZayroviMark size={84}');
+    expect(existsSync('client/src/admin/zayrovi-a-mark.png')).toBe(false);
     expect(css).toMatch(/\.wl-mbrand \{ display: none; \}/);
   });
 
@@ -84,9 +85,8 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
     const abs = (css.match(/position: absolute/g) ?? []).length;
     expect(abs).toBe(1);
     expect(css).toMatch(/\.wl-pw \{ position: relative; \}/);
-    // الخلفية أصل واحد معتمد — لا صور أخرى
-    expect(lock).toMatch(/import brandMark/);
-    expect(lock).not.toMatch(/\.webp|\.jpg/);
+    // الخلفية أصل واحد معتمد — لا صور أخرى (الشعار SVG مولد، بلا أصول نقطية)
+    expect(lock).not.toMatch(/import brandMark|\.png|\.webp|\.jpg/);
     // عالم العمل بلسان واحد — لا حرف عربي في ملف القفل
     expect(lock).not.toMatch(/[\u0600-\u06FF]/);
     expect(lock).not.toContain('rester connecté');

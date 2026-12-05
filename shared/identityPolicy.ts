@@ -6,7 +6,7 @@ const record = (value: unknown): Record<string, unknown> =>
 /** Oranges de marque des chartes retirées : #FF6900 (« Zalando », P4/T1), #FF7900 (ZAYROVI A v3),
  * #FE7003 et #FF7A00 (avant P4/T1). Ils restent écrits dans des réglages CMS déjà persistés et dans
  * les graines de la base ; ils ne sont plus l'identité depuis la palette officielle du 2026-11-06
- * (noir #0A0A0A · blanc #FFFFFF · gris clair #F2F2F2 · jaune « Za. » #F2AE00 réservé à l'achat, v5.0.0 du 18/11). */
+ * (noir #0A0A0A · blanc #FFFFFF · gris clair #F2F2F2 · jaune « Za. » #FBB80F réservé à l'achat, v5.0.0 du 18/11). */
 const LEGACY_BRAND_ORANGES = new Set(['#ff6900', '#ff7900', '#fe7003', '#ff7a00']);
 
 /** Retired brand palette only; never applied to merchandise colour options or photographs.

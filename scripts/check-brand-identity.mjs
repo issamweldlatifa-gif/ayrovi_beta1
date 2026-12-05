@@ -84,13 +84,13 @@ export function auditBrand(root=process.cwd()) {
   if (identity.typography.stack !== "'Zayrovi Extracted Sans', 'Noto Sans Arabic', sans-serif") errors.push('official stack changed');
   if (identity.fonts.length!==2 || identity.fonts.map(f=>f.family).join('|')!=='Zayrovi Extracted Sans|Noto Sans Arabic') errors.push('official family allowlist changed');
   // Palette officielle v5.0.0 (« Za. », décision du propriétaire 18/11/2026, maquette v2 approuvée) :
-  // noir #0A0A0A · blanc #FFFFFF · gris clair #F2F2F2 · jaune #F2AE00.
+  // noir #0A0A0A · blanc #FFFFFF · gris clair #F2F2F2 · jaune #FBB80F.
   // Plus AUCUN bleu : toute action, lien, focus, interrupteur ou case est ENCRE (blanc en mode sombre).
   // Le jaune est réservé au logo et aux actions d'ACHAT (barre d'achat, « + » produit, Commander),
   // libellé noir (blanc sur jaune ≈ 2:1), et reste ≤ 4 % d'un écran.
-  const official={canvas:'#FFFFFF',ink:'#0A0A0A',surface:'#FFFFFF',shimmer:'#F2F2F2',action:'#0A0A0A',accent:'#0A0A0A',onAction:'#FFFFFF',accentSoft:'#F2F2F2',onAccentSoft:'#0A0A0A',secondaryAction:'#0A0A0A',onSecondaryAction:'#FFFFFF',focus:'#0A0A0A',brandYellow:'#F2AE00',buy:'#F2AE00',onBuy:'#0A0A0A'};
+  const official={canvas:'#FFFFFF',ink:'#0A0A0A',surface:'#FFFFFF',shimmer:'#F2F2F2',action:'#0A0A0A',accent:'#0A0A0A',onAction:'#FFFFFF',accentSoft:'#F2F2F2',onAccentSoft:'#0A0A0A',secondaryAction:'#0A0A0A',onSecondaryAction:'#FFFFFF',focus:'#0A0A0A',brandYellow:'#FBB80F',buy:'#FBB80F',onBuy:'#0A0A0A'};
   for(const [role,value] of Object.entries(official)) if(identity.colors[role]!==value) errors.push(`official palette changed: ${role}`);
-  const officialDark={canvas:'#0A0A0A',ink:'#FFFFFF',action:'#FFFFFF',accent:'#FFFFFF',onAction:'#0A0A0A',focus:'#FFFFFF',brandYellow:'#F2AE00',buy:'#F2AE00',onBuy:'#0A0A0A'};
+  const officialDark={canvas:'#0A0A0A',ink:'#FFFFFF',action:'#FFFFFF',accent:'#FFFFFF',onAction:'#0A0A0A',focus:'#FFFFFF',brandYellow:'#FBB80F',buy:'#FBB80F',onBuy:'#0A0A0A'};
   for(const [role,value] of Object.entries(officialDark)) if(identity.darkColors[role]!==value) errors.push(`official palette changed: dark ${role}`);
   const BLUE=/^#(?:0A63F5|0A53CB|0B57CF|DCE8FE|78A9FA)$/i;
   for(const mode of ['colors','darkColors']) for(const [role,value] of Object.entries(identity[mode])) if(BLUE.test(String(value))) errors.push(`blue is retired: ${mode}.${role}`);

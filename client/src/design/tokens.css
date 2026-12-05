@@ -3,7 +3,7 @@
    in editorial/identity.json and injected by customerTheme.ts. The legacy aliases
    below must not override that customer-scoped identity.
    Charte v5.0.0 (« Za. », maquette v2 approuvée le 18/11/2026) — noir #0A0A0A, blanc #FFFFFF,
-   gris clair #F2F2F2, jaune #F2AE00. PLUS AUCUN BLEU (app, site, pied de page, AYWEBs).
+   gris clair #F2F2F2, jaune #FBB80F. PLUS AUCUN BLEU (app, site, pied de page, AYWEBs).
 
    1. UNE SEULE ÉCHELLE NEUTRE (P0 de P4/T2, exécuté) :
       #FFFFFF canvas · #F8F9FA surface · #EAEAEA filet · #111111 encre ·
@@ -142,8 +142,8 @@ html[data-theme='dark'] {
     --zayrovi-color-brand-accent: #0a0a0a;   /* v5.0.0 (18/11) : l'action est ENCRE — plus aucun bleu */
     --zayrovi-color-brand-accent-soft: #f2f2f2; /* Gris clair : fond d'une option choisie, jamais une grande surface */
     /* — ACHAT : le jaune « Za. », réservé aux boutons d'achat (panier, Commander, payer), ≤ 4 % d'un écran — */
-    --zayrovi-buy: #f2ae00;
-    --zayrovi-buy-hover: #d99a00;
+    --zayrovi-buy: #fbb80f;
+    --zayrovi-buy-hover: #e2a60e;
     --zayrovi-cart-badge: #d92d20;           /* 18/11 : pastille du panier ROUGE, chiffres blancs (4,9:1) */
     --zayrovi-on-buy: #0a0a0a;               /* texte NOIR sur jaune (le blanc n'y fait que ≈ 2:1) */
 
