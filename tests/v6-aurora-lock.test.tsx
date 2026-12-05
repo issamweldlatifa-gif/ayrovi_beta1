@@ -55,9 +55,10 @@ describe('v6 — القفل المعتمد حرفياً (نموذج المالك
     expect(lock).not.toContain('Numéro mobile');
     expect(lock).toContain("'Mot de passe'");
     expect(lock).toContain('Se connecter');
-    // سطر build ميت — «نحيها متورهاش»: لا BUILD_INFO في القفل إطلاقاً
+    // سطر build ميت — «نحيها متورهاش»: لا BUILD_INFO في القفل، والتذييل التذييل النهائي فقط
     expect(lock).not.toContain('BUILD_INFO');
-    expect(lock).not.toContain('build ');
+    expect(lock).not.toMatch(/build \{/);
+    expect(lock).toContain('<p className="wl-foot">© 2026 Zayrovi</p>');
     expect(lock).toContain('aria-pressed={showSecret}');
     expect(lock).toContain('className="on"');
     expect(lock).toContain('className="off"');
