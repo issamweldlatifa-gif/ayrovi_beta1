@@ -345,8 +345,12 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(splash.imageWidth).toBe(SPLASH_LOGO.imageWidth);
     const entrance = read("apps/mobile/src/design/BrandEntrance.tsx");
     expect(entrance).toContain("backgroundColor: BRAND.yellow, alignItems");
-    expect(entrance).toContain('<BrandLogo height={box} tone="light" />');
+    expect(entrance).toContain('<Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />');
     expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
+    // the splash waits for the interface's FIRST data (owner 05/12 « الواجهة أول متحضر بينات »)
+    expect(entrance).toContain('MIN_VISIBLE_MS = 2_400');
+    expect(entrance).toContain('SPLASH_MAX_MS = 12_000'); // and never traps anyone
+
     expect(plugin("expo-notifications")).toEqual({ icon: "./assets/images/notification-icon.png", color: INK });
     for (const file of [expo.icon, expo.web.favicon, splash.image, splash.dark.image, ...Object.values(expo.android.adaptiveIcon).filter((v) => String(v).startsWith("./")), plugin("expo-notifications").icon])
       expect(fs.existsSync(path.join("apps/mobile", String(file))), String(file)).toBe(true);

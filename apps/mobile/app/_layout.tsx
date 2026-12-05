@@ -26,6 +26,7 @@ import { PlaybackWifiProvider, PrefsProvider, usePrefs } from '@/state/prefs';
 import { LoyaltyDemoProvider } from '@/features/loyalty/LoyaltyDemoProvider';
 import { SessionProvider, useSession } from '@/state/session';
 import { useDeepLinkRouting } from '@/features/links/useDeepLinkRouting';
+import { useHeroSlides } from '@/api/hooks';
 import { usePushNotifications } from '@/features/notifications/usePush';
 import { useSessionId } from '@/session/session';
 import { BrandEntrance } from '@/design/BrandEntrance';
@@ -73,6 +74,11 @@ function Navigation() {
   // une raison de rester sur l'écran de démarrage — on rend avec la police
   // système plutôt que de bloquer l'utilisateur sur un écran figé.
   const readyToPaint = ready && (fontsLoaded || Boolean(fontError));
+  // الانتظار الحقيقي (حكم المالك 05/12: «الواجهة أول متحضر بينات — حتى ولو قليلا»): الشاشة
+  // الأولى للحريف = الحوم، وأول ما يراه = الـHero. الاستعلام نفسه للشاشة (React Query يُدمج)
+  // — يبدأ تحت السبلاش ويكشف الواجهة فقط حين يكون له محتوى (أو فشل بحجته: شاشة الخطأ ليست جموداً).
+  const heroSlides = useHeroSlides();
+  const firstDataReady = heroSlides.isSuccess || heroSlides.isError;
 
   // Purge le cache disque d'images si l'empreinte de build de l'APK a changé.
   useImageCacheGuard();
@@ -123,7 +129,7 @@ function Navigation() {
     </View>
     </PlaybackWifiProvider>
   ) : null;
-  return <View style={{ flex: 1 }}>{content}{!bootDone ? <BrandEntrance ready={readyToPaint}
+  return <View style={{ flex: 1 }}>{content}{!bootDone ? <BrandEntrance ready={readyToPaint && firstDataReady}
     onShown={() => { SplashScreen.hideAsync().catch(() => {}); }} onDone={() => setBootDone(true)} /> : null}</View>;
 }
 
