@@ -246,6 +246,7 @@ describe("v10 « a. » — shipped pixels", () => {
     ["apps/mobile/assets/images/adaptive-icon.png", 0.93],
     ["apps/mobile/assets/images/splash-icon.png", 0.93],
     ["apps/mobile/assets/images/splash-icon-dark.png", 0.93],
+    ["apps/mobile/assets/images/splash-icon-mark.png", 0.93],
     ["client/public/media/logo-zayrovi-192.png", 0.85],
     ["client/public/media/logo-zayrovi-512.png", 0.93],
     ["client/public/media/og-zayrovi.png", 0.93],
@@ -347,7 +348,8 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(entrance).toContain("backgroundColor: BRAND.yellow, alignItems");
     expect(entrance).toContain("Math.round(SPLASH_LOGO.height)"); // درس الجهاز: حجم صحيح — لا إسقاط مسارات
     expect(entrance).not.toContain("preventAutoHideAsync"); // السبلاش النظام يُحرَّر عند أول إطار — بلا شريط
-    expect(entrance).toContain('<Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />');
+    expect(entrance).toContain("splash-icon-mark.png"); // v10.4: العلامة الثابتة صورة مولّدة من الماستر (الجهاز يُسقط Svg العلامة)
+    expect(entrance).toContain('BRAND_LOGO.pupil'); // العين المتحركة تبقى Svg فوق الصورة
     expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
     // the splash waits for the interface's FIRST data (owner 05/12 « الواجهة أول متحضر بينات »)
     expect(entrance).toContain('MIN_VISIBLE_MS = 2_400');

@@ -16,9 +16,18 @@
  * background is the owner's YELLOW from the first frame and the native splash is released
  * at the first frame (both layers share the same yellow + mark, so the handoff is
  * seamless — no band, no white flash). The behavior contract (pop/look/floor/cap) is
- * unchanged. */
+ * unchanged.
+ *
+ * v10.4 — the owner's screenshots (14:14): the OS splash shows the FULL mark, then the
+ * in-app wait still shows the dot alone — the mark's Svg (ring+stem) drops on the device
+ * while the SAME paths render in the header logo. Verdict: the static mark is now a
+ * GENERATED IMAGE from the master (`splash-icon-mark.png`, no eye baked in — images
+ * render everywhere, the hero and the app icon are the proof), and the animated pupil
+ * stays the only Svg overlay (it rendered on the device). One master, same geometry:
+ * the image's disc fills its box exactly like the inline Svg did, so the overlay math
+ * (master units → dp) is unchanged. */
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { BRAND_LOGO, SPLASH_LOGO } from './brandSymbol';
 import { useReduceMotion } from './motion';
@@ -133,12 +142,13 @@ export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onSh
     <Animated.View testID="brand-splash-cover" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: cover }]}>
       <Animated.View testID="brand-splash-mark" style={[markStyle, settleStyle]}>
         <View style={{ width: box, height: box }}>
-          {/* the mark WITHOUT its static pupil: the moving one below is the only eye */}
-          <Svg width={box} height={box} viewBox={BRAND_LOGO.viewBox}>
-            <Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />
-            <Path d={BRAND_LOGO.ring} fill={BRAND.black} fillRule={"evenodd" as never} />
-            <Path d={BRAND_LOGO.stem} fill={BRAND.black} />
-          </Svg>
+          {/* v10.4: the STATIC mark is a generated IMAGE (no eye baked in) — the device drops
+           * the mark's Svg; images render everywhere. The moving pupil below is the ONLY eye. */}
+          <Image
+            source={require('../../assets/images/splash-icon-mark.png')}
+            style={{ width: box, height: box }}
+            resizeMode="contain"
+          />
           <Animated.View
             testID="brand-splash-pupil"
             pointerEvents="none"

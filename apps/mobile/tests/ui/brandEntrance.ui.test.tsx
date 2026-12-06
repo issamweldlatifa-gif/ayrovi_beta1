@@ -1,5 +1,5 @@
 import { act, render, fireEvent } from '@testing-library/react-native';
-import { Animated, StyleSheet } from 'react-native';
+import { Animated, Image, StyleSheet } from 'react-native';
 import Svg from 'react-native-svg';
 import { BrandEntrance, SETTLE_SCALE } from '@/design/BrandEntrance';
 import { Path } from 'react-native-svg';
@@ -97,17 +97,19 @@ it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. �
   expect(BRAND.yellow).toBe(splash.backgroundColor);
   expect(splash.dark.backgroundColor).toBe(splash.backgroundColor);
   expect(StyleSheet.flatten(tree.getByTestId('brand-entrance').props.style).backgroundColor).toBe(BRAND.yellow); // الجذر نفسه أصفر — لا أبيض تحت الغطاء
-  expect(StyleSheet.flatten(tree.getByTestId('brand-splash-cover').props.style).backgroundColor).toBe(splash.backgroundColor);
-  expect(splash.backgroundColor).toBe(BRAND.yellow); // the owner's yellow page — no black anywhere
+  // v10.4 (device shots 14:14): the STATIC mark is the generated IMAGE from the master
+  // (the device drops the mark's Svg; images render everywhere - hero and app icon prove it),
+  // and the moving pupil stays the only Svg above it.
+  const markImage = tree.UNSAFE_getByType(Image);
+  expect(JSON.stringify(markImage.props.source)).toContain('splash-icon-mark');
   const paths = tree.UNSAFE_getAllByType(Path);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.disc)!.props.fill).toBe(BRAND.yellow);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.ring)!.props.fill).toBe(BRAND.black);
-  expect(paths.find((p) => p.props.d === BRAND_LOGO.stem)!.props.fill).toBe(BRAND.black);
-  // the MOVING pupil overlay is the ONLY eye (no static pupil underneath — « نحب عين تتحرك »)
+  expect(paths).toHaveLength(1);
+  expect(paths[0].props.d).toBe(BRAND_LOGO.pupil); // the moving pupil is the ONLY eye
+  expect(paths[0].props.fill).toBe(BRAND.black);
   const pupilOverlay = tree.getByTestId('brand-splash-pupil');
   expect(pupilOverlay).toBeTruthy();
-  expect(paths.filter((p) => p.props.d === BRAND_LOGO.pupil)).toHaveLength(1);
-  const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.ring).length > 0)!;
+  // درس الجهاز (لقطات 00:48): الحجم العشري يُسقط المسارات على الجهاز — الصندوق بكسل كامل حصراً (الآن للعين)
+  const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.pupil).length > 0)!;
   // درس الجهاز (لقطات 00:48): الحجم العشري يُسقط الحلقة والساق على الجهاز — الصندوق بكسل كامل حصراً
   expect(svg.props.height).toBe(Math.round(SPLASH_LOGO.height));
   expect(Number.isInteger(svg.props.width)).toBe(true);

@@ -412,7 +412,7 @@ describe('plus d’orange dans l’application', () => {
 
   it('icône, icône adaptative, favicon et écrans de démarrage : zéro pixel orange, zéro violet, zéro bleu — seul le jaune du logo', () => {
     const report: string[] = [];
-    for (const name of ['icon.png', 'adaptive-icon.png', 'favicon.png', 'splash-icon.png', 'splash-icon-dark.png']) {
+    for (const name of ['icon.png', 'adaptive-icon.png', 'favicon.png', 'splash-icon.png', 'splash-icon-dark.png', 'splash-icon-mark.png']) {
       const { pixels } = decodePng(path.join(ROOT, 'assets/images', name));
       let orange = 0;
       let violet = 0;

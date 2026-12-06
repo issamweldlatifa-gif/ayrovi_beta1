@@ -27,7 +27,8 @@ const num = (n, digits = 4) => Number(n.toFixed(digits));
 const fitMark = (box, radius) => `translate(${num(box / 2 - radius)} ${num(box / 2 - radius)}) scale(${num(radius / (logo.width / 2), 9)})`;
 
 /** The mark body. tone: 'light' (ink parts) | 'dark' (white parts) | a colour string (one-colour silhouette). */
-const markBody = (tone = 'light', transform = '') => {
+/** withPupil=false: the mark WITHOUT its eye — the RN brand entrance overlays the ANIMATED pupil on it (v10.4: the device drops the mark's Svg, the image renders always). */
+const markBody = (tone = 'light', transform = '', withPupil = true) => {
   if (tone !== 'light' && tone !== 'dark') {
     return `<g${transform ? ` transform="${transform}"` : ''}><path fill="${tone}" fill-rule="evenodd" d="${logo.mono}"/></g>`;
   }
@@ -36,15 +37,16 @@ const markBody = (tone = 'light', transform = '') => {
     + `<path fill="${YELLOW}" d="${logo.disc}"/>`
     + `<path fill="${ink}" fill-rule="evenodd" d="${logo.ring}"/>`
     + `<path fill="${ink}" d="${logo.stem}"/>`
-    + `<path fill="${ink}" d="${logo.pupil}"/></g>`;
+    + (withPupil ? `<path fill="${ink}" d="${logo.pupil}"/>` : '')
+    + `</g>`;
 };
 const logoBody = markBody; // v10: the full logo IS the mark (single round symbol)
 
 const svg = (w, h, body, title = 'ZAYROVI') => `<svg xmlns="http://www.w3.org/2000/svg" width="${num(w, 2)}" height="${num(h, 2)}" viewBox="0 0 ${num(w, 2)} ${num(h, 2)}" role="img" aria-label="ZAYROVI"><title>${title}</title>${body}</svg>\n`;
 const rect = (w, h, color, rx = 0) => (color ? `<rect width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''} fill="${color}"/>` : '');
 /** Square tile with the mark: the disc has radius `radius` × size; `tone` per markBody. */
-const markTile = (size, { radius, background = null, tone = 'light', round = false, rx = 0 }) =>
-  svg(size, size, (round ? `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${background}"/>` : rect(size, size, background, rx)) + markBody(tone, fitMark(size, radius * size)), 'a.');
+const markTile = (size, { radius, background = null, tone = 'light', round = false, rx = 0, pupil = true }) =>
+  svg(size, size, (round ? `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${background}"/>` : rect(size, size, background, rx)) + markBody(tone, fitMark(size, radius * size), pupil), 'a.');
 
 const writePng = async (file, input, width, height = width) => {
   fs.mkdirSync(file.substring(0, file.lastIndexOf('/')), { recursive: true });
@@ -143,6 +145,7 @@ for (const [name, size, body] of [
   ['favicon', 64, markTile(64, { radius: 0.5 })],
   ['splash-icon', 1024, markTile(1024, { radius: 0.43 })],                                // on #FBB80F (app.json)
   ['splash-icon-dark', 1024, markTile(1024, { radius: 0.43 })],
+  ['splash-icon-mark', 1024, markTile(1024, { radius: 0.5, pupil: false })],              // v10.4: the RN splash's STATIC mark (no eye, disc fills the tile like the inline Svg did) — BrandEntrance overlays the moving pupil on the image (the Svg mark dropped on the owner's device)             // v10.4: the RN splash's STATIC mark (no eye) — BrandEntrance overlays the moving pupil on the image (the Svg mark dropped on the owner's device)
 ]) await writePng(`${expo}/${name}.png`, body, size);
 
 // ---- Capacitor inputs (android/ is generated from these by npm run android:assets) -------------------------
