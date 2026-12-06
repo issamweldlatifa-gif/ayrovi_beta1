@@ -332,7 +332,7 @@ describe("v10 « a. » — shipped pixels", () => {
   test("Expo + Android config: black launch surfaces (dark master), themed monochrome, notification icon", () => {
     const expo = JSON.parse(read("apps/mobile/app.json")).expo;
     expect(expo.icon).toBe("./assets/images/icon.png");
-    expect(expo.backgroundColor).toBe(WHITE);
+    expect(expo.backgroundColor).toBe(YELLOW); // خلفية النافذة من أول إطار = صفحة المالك الصفراء (لقطات 00/48: بلا وميض أبيض)
     expect(expo.android.adaptiveIcon).toEqual({
       foregroundImage: "./assets/images/adaptive-icon.png",
       monochromeImage: "./assets/images/adaptive-icon-monochrome.png",
@@ -345,6 +345,8 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(splash.imageWidth).toBe(SPLASH_LOGO.imageWidth);
     const entrance = read("apps/mobile/src/design/BrandEntrance.tsx");
     expect(entrance).toContain("backgroundColor: BRAND.yellow, alignItems");
+    expect(entrance).toContain("Math.round(SPLASH_LOGO.height)"); // درس الجهاز: حجم صحيح — لا إسقاط مسارات
+    expect(entrance).not.toContain("preventAutoHideAsync"); // السبلاش النظام يُحرَّر عند أول إطار — بلا شريط
     expect(entrance).toContain('<Path d={BRAND_LOGO.disc} fill={BRAND.yellow} />');
     expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
     // the splash waits for the interface's FIRST data (owner 05/12 « الواجهة أول متحضر بينات »)

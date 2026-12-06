@@ -7,7 +7,16 @@
  *    the first thing a customer sees) — the customer never lands on a frozen/empty interface;
  *  • a safety cap still reveals the app if the data never lands (never trap anyone).
  * Sequence: pop (.7 s) → the eye looks around while the data loads → reveal (settle 0.86 +
- * cover dissolve) as soon as the first paint has its data. No black anywhere, no surround. */
+ * cover dissolve) as soon as the first paint has its data. No black anywhere, no surround.
+ *
+ * v10.3 — the owner's device screenshots (00:48): on cold start the wait showed the DOT
+ * ALONE (the ring/stem dropped) and the OS splash banded over the app. Two real causes,
+ * two fixes: (1) the mark's Svg box was FRACTIONAL (137.6 dp) — the same paths render
+ * fine at integer sizes in the header logo, so the box is rounded now; (2) the window
+ * background is the owner's YELLOW from the first frame and the native splash is released
+ * at the first frame (both layers share the same yellow + mark, so the handoff is
+ * seamless — no band, no white flash). The behavior contract (pop/look/floor/cap) is
+ * unchanged. */
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -108,7 +117,9 @@ export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onSh
     return () => { live = false; clearTimeout(deadline); sequence.stop(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [measured, ready, minElapsed, capped, reduce, settle, cover]);
-  const box = SPLASH_LOGO.height;
+  /* درس الجهاز (لقطات المالك 00:48): حجم عشري يُسقط مسارات العلامة على بعض الأجهزة —
+   * الصحيح الطبيعي هو حجمها المعتمد مقرّباً إلى بكسل كامل (الهيدر والأفاتار أعداد صحيحة وترندر). */
+  const box = Math.round(SPLASH_LOGO.height);
   const scale = box / BRAND_LOGO.width; // master units -> dp
   const markStyle = {
     opacity: pop.interpolate({ inputRange: [0, 1], outputRange: [0, 1] }),
@@ -118,7 +129,7 @@ export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onSh
     opacity: settle.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
     transform: [{ scale: settle.interpolate({ inputRange: [0, 1], outputRange: [1, SETTLE_SCALE] }) }],
   };
-  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, backgroundColor: BRAND.white, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
+  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
     <Animated.View testID="brand-splash-cover" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: cover }]}>
       <Animated.View testID="brand-splash-mark" style={[markStyle, settleStyle]}>
         <View style={{ width: box, height: box }}>

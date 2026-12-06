@@ -92,9 +92,11 @@ it('settles the splash logo at the reveal (gentle step back while fading) and ne
 it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. », pop, the pupil looks (05:22)", () => {
   const tree = render(<BrandEntrance ready={false} onShown={() => {}} onDone={() => {}} />);
   const splash = (appJson.expo.plugins as unknown[]).find((p): p is [string, { backgroundColor: string; imageWidth: number; dark: { backgroundColor: string } }] => Array.isArray(p) && p[0] === 'expo-splash-screen')![1];
+  expect(appJson.expo.backgroundColor).toBe(BRAND.yellow); // أول إطار أصفر — بلا وميض أبيض (لقطات المالك 00:48)
   expect(SPLASH_LOGO.imageWidth).toBe(splash.imageWidth);
   expect(BRAND.yellow).toBe(splash.backgroundColor);
   expect(splash.dark.backgroundColor).toBe(splash.backgroundColor);
+  expect(StyleSheet.flatten(tree.getByTestId('brand-entrance').props.style).backgroundColor).toBe(BRAND.yellow); // الجذر نفسه أصفر — لا أبيض تحت الغطاء
   expect(StyleSheet.flatten(tree.getByTestId('brand-splash-cover').props.style).backgroundColor).toBe(splash.backgroundColor);
   expect(splash.backgroundColor).toBe(BRAND.yellow); // the owner's yellow page — no black anywhere
   const paths = tree.UNSAFE_getAllByType(Path);
@@ -106,7 +108,8 @@ it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. �
   expect(pupilOverlay).toBeTruthy();
   expect(paths.filter((p) => p.props.d === BRAND_LOGO.pupil)).toHaveLength(1);
   const svg = tree.UNSAFE_getAllByType(Svg).find((s) => s.findAll((n) => n.type === Path && n.props.d === BRAND_LOGO.ring).length > 0)!;
-  expect(svg.props.height).toBe(SPLASH_LOGO.height);
-  expect(svg.props.width).toBeCloseTo(SPLASH_LOGO.width, 1);
+  // درس الجهاز (لقطات 00:48): الحجم العشري يُسقط الحلقة والساق على الجهاز — الصندوق بكسل كامل حصراً
+  expect(svg.props.height).toBe(Math.round(SPLASH_LOGO.height));
+  expect(Number.isInteger(svg.props.width)).toBe(true);
   expect(SPLASH_LOGO.width).toBeCloseTo(splash.imageWidth * SPLASH_LOGO.share, 1);
 });

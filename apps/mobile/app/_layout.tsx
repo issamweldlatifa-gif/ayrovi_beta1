@@ -36,9 +36,14 @@ import { useImageCacheGuard } from '@/design/appImage';
 import { useReduceMotion } from '@/design/motion';
 import { stackMotion } from '@/design/navigationMotion';
 
-SplashScreen.preventAutoHideAsync().catch(() => {
-  // Déjà masqué (rechargement à chaud) : sans effet, ne bloque pas le rendu.
-});
+/*
+ * Le splash natif n'est PLUS retenu : l'entrée de marque (BrandEntrance) peint la même
+ * page jaune + la marque dès la première trame, et le splash système se retire lui-même
+ * à cette trame — les deux couches partagent le même fond (#FBB80F), la transition est
+ * invisible. Retenir le splash natif faisait BANDER l'écran système au-dessus de l'app
+ * (littéralement : captures du propriétaire 00:48) pendant tout le montage des providers.
+ * hideAsync au onShown reste un filet sans effet si rien n'est retenu.
+ */
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -399,7 +399,9 @@ describe('plus d’orange dans l’application', () => {
   it('app.json : ouverture PAGE JAUNE du propriétaire (05:22), aucune couleur orangée ni noire autour du logo', () => {
     const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8')).expo;
     expect(config.primaryColor).toBe(BRAND.black);
-    expect(config.backgroundColor).toBe(BRAND.white); // la toile de l'app
+    // 05/12 (captures 00:48) : le fond de fenêtre PARTAGE la page jaune du lancement —
+    // aucun flash blanc entre le splash système et la première trame de BrandEntrance.
+    expect(config.backgroundColor).toBe(BRAND.yellow);
     // Logo v10 (05/12, corrigé 05:22) : icône SANS carreau et ouverture JAUNE — la marque seule.
     expect(config.android.adaptiveIcon.backgroundColor).toBe(BRAND.yellow);
     const splash = config.plugins.find((plugin: unknown) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen')[1];

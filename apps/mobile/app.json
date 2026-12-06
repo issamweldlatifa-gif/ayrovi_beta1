@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#FFFFFF",
+    "backgroundColor": "#FBB80F",
     "primaryColor": "#0A0A0A",
     "android": {
       "package": "app.zayrovi.mobile",
