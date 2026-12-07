@@ -357,7 +357,14 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(layout).toContain('readyToPaint && revealed');
     expect(layout).toContain('!revealed ? <BrandEntrance');
     expect(layout).not.toContain('bootDone');
-    // the splash waits for the interface's FIRST data (owner 05/12 « الواجهة أول متحضر بينات »)
+    // v10.7 (أمر المالك بعد RedotPay): الصفحة الصفراء تسلّم على جاهزية الرسم حصراً —
+    // انتظار البيانات انتقل للواجهة الهيكلية الرمادية بالعين في الوسط (HomeSkeletonScreen).
+    expect(layout).toContain('ready={readyToPaint}');
+    expect(layout).not.toContain('firstDataReady');
+    const home = read("apps/mobile/src/features/home/HomeSkeletonScreen.tsx");
+    expect(home).toContain('BrandEyeLoader'); // العين تتحرك في وسط الفراغات (أمر المالك)
+    expect(home).toContain('theme.colors.skeleton'); // الفراغات الرمادية الرسمية — لا ألوان مخترعة
+    expect(read("apps/mobile/app/(tabs)/index.tsx")).toContain('HomeSkeletonScreen');
     expect(entrance).toContain('MIN_VISIBLE_MS = 2_400');
     expect(entrance).toContain('SPLASH_MAX_MS = 12_000'); // and never traps anyone
 

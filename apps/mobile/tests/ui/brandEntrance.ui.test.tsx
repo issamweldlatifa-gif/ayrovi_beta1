@@ -1,7 +1,7 @@
 import { act, render, fireEvent } from '@testing-library/react-native';
 import { Animated, Image, StyleSheet } from 'react-native';
 import Svg from 'react-native-svg';
-import { BrandEntrance, SETTLE_SCALE } from '@/design/BrandEntrance';
+import { BrandEntrance, BrandEyeLoader, SETTLE_SCALE } from '@/design/BrandEntrance';
 import { Path } from 'react-native-svg';
 import { BRAND_LOGO, SPLASH_LOGO } from '@/design/brandSymbol';
 import appJson from '../../app.json';
@@ -87,6 +87,17 @@ it('settles the splash logo at the reveal (gentle step back while fading) and ne
   expect(loop).toHaveBeenCalledTimes(1); // the eye loop, started once
   expect(SETTLE_SCALE).toBeGreaterThan(0.8);
   expect(SETTLE_SCALE).toBeLessThan(1);
+});
+
+it("BrandEyeLoader (v10.7): the standalone eye for the gray skeleton interface — same master, one moving pupil", () => {
+  const tree = render(<BrandEyeLoader size={76} />);
+  const paths = tree.UNSAFE_getAllByType(Path);
+  expect(paths).toHaveLength(1); // العين المتحركة هي العين الوحيدة (الصورة بلا عين مدمجة)
+  expect(paths[0].props.d).toBe(BRAND_LOGO.pupil);
+  expect(paths[0].props.fill).toBe(BRAND.black);
+  const eye = tree.UNSAFE_getByProps({ testID: 'brand-eye-loader' });
+  expect(eye.props.style.width).toBe(76);
+  expect(Number.isInteger(eye.props.style.height)).toBe(true);
 });
 
 it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. », pop, the pupil looks (05:22)", () => {

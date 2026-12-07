@@ -37,6 +37,7 @@ import { HeroCarousel, type HeroTint } from '@/features/home/HeroCarousel';
 import { DailyOfferCard } from '@/features/home/DailyOfferCard';
 import { useHomeDailyOffer } from '@/api/zayroviNews';
 import { HomeTabs } from '@/features/home/HomeTabs';
+import { HomeSkeletonScreen } from '@/features/home/HomeSkeletonScreen';
 import { HomeCover } from '@/features/home/HomeCover';
 import { StoriesSection } from '@/features/home/StoriesSection';
 import { BlackFridaySection } from '@/features/home/BlackFridaySection';
@@ -118,6 +119,14 @@ export default function HomeScreen() {
     ]).finally(() => setRefreshing(false));
   }, [heroSlides, heroCarouselSettings, stories, storiesShowcase, blackFriday, dailyOffer, client]);
 
+  /*
+   * v10.7 (أمر المالك: «واجهة فراغات رمادية قاعدة تعبّي والعين في الوسط»): أول تحميل
+   * يعرض الواجهة الهيكلية الرمادية الكاملة (بنية الشاشة نفسها + العين الناظرة في الوسط)
+   * ثم تملأ الأقسام بوصول بياناتها كل على حدة — الحريف «ينبظ» أن الواجهة قاعدة تتحمل.
+   * isPending حصراً: إعادة الجلب لاحقاً تحتفظ بالمحتوى (لا رجوع للفراغات).
+   */
+  const homePending = heroSlides.isPending || heroCarouselSettings.isPending;
+
   return (
     <AppScreen
       // شفاف · ثابت · والصفحة تمرّ من تحتو — الـ`absolute` الوحيد المسموح (§3)
@@ -136,6 +145,8 @@ export default function HomeScreen() {
       scrollRef={scrollRef}
       testID="home"
     >
+      {homePending ? <HomeSkeletonScreen /> : (
+      <>
       {/* الهيرو الوحيد والديناميكي : يُدار كله من Admin → Hero (بطاقات + إعدادات). */}
       <View testID="home-hero-tabs">
         <HeroCarousel
@@ -179,6 +190,8 @@ export default function HomeScreen() {
       <FullBleed>
         <Footer />
       </FullBleed>
+      </>
+      )}
     </AppScreen>
   );
 }
