@@ -103,7 +103,26 @@ jobs:
         run: npm test
 
       - name: Tests composants (écrans réels, données pauvres incluses)
-        run: npm run test:ui
+        # DIAGNOSTIC TEMPORAIRE (07/12/2026) : le service de logs GitHub renvoie
+        # EOF (results-receiver + blob storage) et le rerun est refusé (« workflow
+        # file may be broken ») — la sortie de jest est donc écrite dans un
+        # fichier et publiée en artifact, seul canal de téléchargement resté
+        # fiable, pour voir le test qui échoue en CI. Le code de sortie de jest
+        # reste la vérité de la porte (exit $status). À retirer dès que le
+        # diagnostic est terminé.
+        run: |
+          npx jest --config jest.config.js --forceExit > /tmp/tests-composants.log 2>&1
+          status=$?
+          tail -n 4000 /tmp/tests-composants.log > tests-composants.log
+          exit $status
+
+      - name: Publier la sortie de jest (diagnostic temporaire)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-composants
+          path: apps/mobile/tests-composants.log
+          if-no-files-found: error
 
   apk:
     name: APK démo (release, signé debug)
