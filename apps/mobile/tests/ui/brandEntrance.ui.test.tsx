@@ -96,7 +96,11 @@ it("starts as the YELLOW page of the owner: same #FBB80F background, ink « a. �
   expect(SPLASH_LOGO.imageWidth).toBe(splash.imageWidth);
   expect(BRAND.yellow).toBe(splash.backgroundColor);
   expect(splash.dark.backgroundColor).toBe(splash.backgroundColor);
-  expect(StyleSheet.flatten(tree.getByTestId('brand-entrance').props.style).backgroundColor).toBe(BRAND.yellow); // الجذر نفسه أصفر — لا أبيض تحت الغطاء
+  // v10.5 (لقطات 14:06): الطبقة الغالقة شفافة بنفسها والصفحة الصفراء = الغطاء، وترتفع بـelevation
+  // فوق كل الأسطح المرتفعة — على أندرويد zIndex وحده كان يُظهر الواجهة «شطر بشطر».
+  const entranceStyle = StyleSheet.flatten(tree.getByTestId('brand-entrance').props.style);
+  expect(entranceStyle.backgroundColor).toBeUndefined(); // شفافة — التلاشي النهائي كاشف للواجهة المركّبة
+  expect(entranceStyle.elevation).toBe(24); // أعلى من ظل الهيدر وبطاقة الهيرو والتبويبات العائمة
   // v10.4 (device shots 14:14): the STATIC mark is the generated IMAGE from the master
   // (the device drops the mark's Svg; images render everywhere - hero and app icon prove it),
   // and the moving pupil stays the only Svg above it.

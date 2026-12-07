@@ -351,6 +351,7 @@ describe("v10 « a. » — shipped pixels", () => {
     expect(entrance).toContain("splash-icon-mark.png"); // v10.4: العلامة الثابتة صورة مولّدة من الماستر (الجهاز يُسقط Svg العلامة)
     expect(entrance).toContain('BRAND_LOGO.pupil'); // العين المتحركة تبقى Svg فوق الصورة
     expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
+    expect(entrance).toContain('elevation: 24'); // v10.5 (لقطات 14:06): الغلاف فوق كل الأسطح المرتفعة — لا «شطر بشطر» على أندرويد
     // the splash waits for the interface's FIRST data (owner 05/12 « الواجهة أول متحضر بينات »)
     expect(entrance).toContain('MIN_VISIBLE_MS = 2_400');
     expect(entrance).toContain('SPLASH_MAX_MS = 12_000'); // and never traps anyone

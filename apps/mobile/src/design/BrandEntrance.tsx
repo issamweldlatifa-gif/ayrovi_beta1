@@ -25,7 +25,16 @@
  * render everywhere, the hero and the app icon are the proof), and the animated pupil
  * stays the only Svg overlay (it rendered on the device). One master, same geometry:
  * the image's disc fills its box exactly like the inline Svg did, so the overlay math
- * (master units → dp) is unchanged. */
+ * (master units → dp) is unchanged.
+ *
+ * v10.5 — the owner's screenshots (14:06): the wait itself was FULL and moving, but the
+ * reveal showed the screen SPLIT — the app's elevated surfaces (header shadow, hero card,
+ * floating tab bar) composited ABOVE the overlay on Android, where `zIndex` alone does
+ * not lift a sibling over another subtree's elevation. Structural fix, not a patch:
+ *  • the overlay carries `elevation` higher than any app surface — one FULL page until
+ *    the exit completes, nothing of the app composites above it;
+ *  • the overlay itself is TRANSPARENT and the yellow page is its cover layer — so the
+ *    exit is ONE clean crossfade to the composed interface (no hard cut, no two halves). */
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -138,7 +147,10 @@ export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onSh
     opacity: settle.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
     transform: [{ scale: settle.interpolate({ inputRange: [0, 1], outputRange: [1, SETTLE_SCALE] }) }],
   };
-  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
+  /* الطبقة الغالفة: شفافة بنفسها (الصفحة الصفراء = طبقة الغطاء تحتها) + elevation أعلى من
+   * كل أسطح التطبيق — درس لقطات 14:06: على أندرويد zIndex وحده لا يرفع الغطاء فوق العناصر
+   * المرتفعة (ظل الهيدر، بطاقة الهيرو، التبويبات العائمة) فتظهر الواجهة «شطر بشطر». */
+  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, elevation: 24, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
     <Animated.View testID="brand-splash-cover" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: cover }]}>
       <Animated.View testID="brand-splash-mark" style={[markStyle, settleStyle]}>
         <View style={{ width: box, height: box }}>
