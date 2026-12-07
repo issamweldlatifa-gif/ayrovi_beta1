@@ -67,7 +67,16 @@ function Navigation() {
   const theme = useTheme();
   const reduceMotion = useReduceMotion();
   const motion = stackMotion(theme.isRTL, reduceMotion);
-  const [bootDone, setBootDone] = useState(false);
+  /*
+   * التركيب الحصري (v10.6 — لقطات المالك 16:53): السبلاش والتطبيق لا يعيشان معاً في نفس
+   * الإطار أبداً. كل محاولة تركيب التطبيق تحت طبقة الغطاء فشلت على الجهاز (zIndex ثم
+   * elevation): الأسطح المرتفعة (ظل الهيدر، بطاقة الهيرو، شريط التبويبات العائم) تركّبت
+   * فوق السبلاش «شطر بشطر». البنيوي: قبل الكشف لا شيء في الشجرة سوى سبلاش العلامة — لا
+   * يمكن لأي عنصر أن يركّب فوقه؛ عند الكشف تبدّل حالة واحدة في نفس الإطار: السبلاش يُفكّ
+   * والتطبيق يُركّب. الاستعلامات (الهيرو وما حوله) تشتغل تحت السبلاش كالمعتاد لأن الهوكس
+   * في جسم Navigation لا تعتمد على الشرط — البيانات جاهزة عند لحظة الكشف.
+   */
+  const [revealed, setRevealed] = useState(false);
   const { ready, locale } = usePrefs();
   const sessionId = useSessionId();
   const [fontsLoaded, fontError] = useFonts(FONT_SOURCES);
@@ -96,7 +105,7 @@ function Navigation() {
   // passée plus tard puisse être annoncée.
   usePushNotifications(sessionId, locale);
 
-  const content = readyToPaint ? (
+  const content = readyToPaint && revealed ? (
     <PlaybackWifiProvider connected={network.type === NetworkStateType.WIFI && network.isConnected === true}>
     <View style={{ flex: 1, backgroundColor: theme.colors.canvas }}>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
@@ -134,8 +143,8 @@ function Navigation() {
     </View>
     </PlaybackWifiProvider>
   ) : null;
-  return <View style={{ flex: 1 }}>{content}{!bootDone ? <BrandEntrance ready={readyToPaint && firstDataReady}
-    onShown={() => { SplashScreen.hideAsync().catch(() => {}); }} onDone={() => setBootDone(true)} /> : null}</View>;
+  return <View style={{ flex: 1 }}>{content}{!revealed ? <BrandEntrance ready={readyToPaint && firstDataReady}
+    onShown={() => { SplashScreen.hideAsync().catch(() => {}); }} onDone={() => setRevealed(true)} /> : null}</View>;
 }
 
 function AccountLoyaltyScope({ children }: { children: ReactNode }) {

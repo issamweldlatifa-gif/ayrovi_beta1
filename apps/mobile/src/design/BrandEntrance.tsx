@@ -147,10 +147,11 @@ export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onSh
     opacity: settle.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
     transform: [{ scale: settle.interpolate({ inputRange: [0, 1], outputRange: [1, SETTLE_SCALE] }) }],
   };
-  /* الطبقة الغالفة: شفافة بنفسها (الصفحة الصفراء = طبقة الغطاء تحتها) + elevation أعلى من
-   * كل أسطح التطبيق — درس لقطات 14:06: على أندرويد zIndex وحده لا يرفع الغطاء فوق العناصر
-   * المرتفعة (ظل الهيدر، بطاقة الهيرو، التبويبات العائمة) فتظهر الواجهة «شطر بشطر». */
-  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, elevation: 24, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
+  /* v10.6 (لقطات المالك 16:53): التركيب حصري — قبل الكشف لا شيء في الشجرة غير السبلاش
+   * (app/_layout.tsx)، فلا توجد أصلاً أسطح مرتفعة قد تركّب فوقه. الجذر عاد للصفحة الصفراء
+   * الكاملة الخالصة: محاولتا zIndex (v10.3) وelevation (v10.5) فشلتا على الجهاز لأن المعركة
+   * نفسها خاطئة — الحل أن يكون السبلاش هو الوحيد المركَّب، لا أن يُرفع فوق آخر. */
+  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
     <Animated.View testID="brand-splash-cover" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: cover }]}>
       <Animated.View testID="brand-splash-mark" style={[markStyle, settleStyle]}>
         <View style={{ width: box, height: box }}>
