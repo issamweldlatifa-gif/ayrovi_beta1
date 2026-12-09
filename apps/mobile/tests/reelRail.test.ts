@@ -36,7 +36,9 @@ describe('fullscreen Reel reference geometry', () => {
     expect(tray).toMatch(/actions:.*= rail \? \[/);
     expect(tray).toContain("{hasProducts ? <Pressable testID={`reel-tray-toggle-${reel.id}`} ");
     expect(tray).toContain('!overlay && reelTrayDefaultOpen(reel)');
-    expect(tray).not.toContain('key: \'comment\'');
+    // v10.9 (أمر المالك 09/12، مرجع دوين: «أزرار التفاعل عمودية على الجنب»):
+    // التعليق عاد للسكة بعدّاده — كانت محذوفة بقرار 14/11، الأمر الجديد يقرّها.
+    expect(tray).toContain("key: 'comment'");
     for (const key of ['options', 'share', 'sound']) expect(tray).toContain(`key: '${key}'`);
   });
 
@@ -60,7 +62,10 @@ describe('fullscreen Reel reference geometry', () => {
     expect(tray).not.toContain('enterFullscreen');
     const sheet = src('src/features/social/ReelCommentsModal.tsx');
     expect(sheet).not.toContain('Ionicons');
-    for (const name of ['sort', 'close', 'reply', 'flag', 'like', 'dislike', 'back', 'send']) expect(sheet).toContain(`name="${name}"`);
+    for (const name of ['sort', 'close', 'reply', 'flag', 'like', 'dislike', 'back']) expect(sheet).toContain(`name="${name}"`);
+    // v10.9 (مرجع المالك): الإرسال حبة زرقاء بلا نقش دوّار — «发送» مالئة بالأزرق الرسمي.
+    expect(sheet).toContain('styles.sendPill');
+    expect(sheet).toContain('theme.colors.commentLike');
     expect(sheet).toContain('<VerifiedBadge');
   });
 });

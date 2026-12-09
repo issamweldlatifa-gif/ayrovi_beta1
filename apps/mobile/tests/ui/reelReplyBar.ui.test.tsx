@@ -2,7 +2,7 @@
  * Feuille des commentaires d'un Reel — barre « En réponse à … » (référence
  * 10/11, 20–24 s) et menu de tri, rendus réels.
  */
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -64,4 +64,19 @@ it('le tri par défaut est « populaires » (le plus aimé en tête)', async () 
   const texts = screen.getAllByText(/^(yeah|nice|agreed)$/).map((node) => node.props.children);
   expect(texts[0]).toBe('yeah');
   expect(screen.getByTestId('comment-sort-button')).toBeTruthy();
+});
+
+it('v10.9 (أمر المالك، مرجع دوين): الورقة بيضاء والحقل رمادي الهوية والإرسال حبة زرقاء', async () => {
+  await mount();
+  // الحبر على الورقة = الحبر الرسمي (الورقة بيضاء ثابتة، ما تتبعش الثيم).
+  const title = screen.getByText(/Commentaires|تعليقات/);
+  expect(StyleSheet.flatten(title.props.style).color).toBe('#0A0A0A');
+  // حقل الإدخال على الرمادي الرسمي (#F2F2F2) — بلا حبر مقلوب.
+  const field = screen.getByPlaceholderText(/Partager|شارك/);
+  expect(StyleSheet.flatten(field.props.style).backgroundColor).toBe('#F2F2F2');
+  // الإرسال: فارغ = حبة رمادية معطلة؛ نصّان فأكثر = حبة زرقاء مالئة (أزرق Z-Reactions).
+  const send = screen.getByRole('button', { name: /^(Envoyer|إرسال)$/ });
+  expect(StyleSheet.flatten(send.props.style).backgroundColor).toBe('#F2F2F2');
+  fireEvent.changeText(field, 'صحة ومرحبا');
+  expect(StyleSheet.flatten(send.props.style).backgroundColor).toBe('#0866D8');
 });

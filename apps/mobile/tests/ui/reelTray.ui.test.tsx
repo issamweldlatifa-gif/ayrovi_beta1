@@ -6,7 +6,9 @@ import { Animated, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
-import { REEL_FOLLOW_SURFACE } from '../../src/design/tokens.mobile';
+import { REEL_FOLLOW_SURFACE, REACTION_COLORS } from '../../src/design/tokens.mobile';
+/** أزرق Z-Reactions — نفس الأزرق لحبة Follow (v10.9: عائلة زرقاء واحدة). */
+const REACTION_BLUE = REACTION_COLORS.like;
 import { ThemeProvider } from '../../src/design/theme';
 import { I18nProvider } from '../../src/i18n';
 import { PrefsProvider } from '../../src/state/prefs';
@@ -245,6 +247,36 @@ describe('Reel — tiroir des articles', () => {
     expect(screen.getByText('Commentaires')).toBeTruthy();
   });
 
+  it("v10.9 — سكة المالك العمودية (مرجع دوين): الإعجاب في القمة ثم التعليق ثم المشاركة، كل زر بعدّاده، والتلوّن عند الضغط", () => {
+    const sessionSpy = jest.spyOn(session, 'useSession').mockReturnValue({ status: 'signedIn', account: { id: 'buyer' } } as ReturnType<typeof session.useSession>);
+    try {
+      const onOpenComments = jest.fn();
+      render(wrap(
+        <ReelCard reel={reel({ product: null, products: [] })} active fill={{ width: 390, height: 844 }}
+          counts={{ likes: 2230, loves: 0, comments: 212, views: 0, shares: 256 }}
+          onOpenComments={onOpenComments} />,
+      ));
+      // السكة عمودية واحدة على الحرف الأخير: أدوات الوسط أسفل، ثم المشاركة،
+      // فالتعليق، فالإعجاب في القمة (مرجع المالك: القلوب فوق).
+      const bottoms = ['reel-rail-options-r1', 'reel-rail-sound-r1', 'reel-rail-share-r1', 'reel-rail-comment-r1', 'reel-rail-reaction-r1']
+        .map((id) => StyleSheet.flatten(screen.getByTestId(id).props.style).bottom);
+      expect(bottoms).toEqual([...bottoms].sort((a, b) => (a as number) - (b as number)));
+      // عدّاد تحت كل نقش: «212» تحت التعليق و«256» تحت المشاركة (formatRailCount).
+      expect(screen.getByTestId('reel-rail-comment-r1').props.accessibilityValue).toMatchObject({ text: '212' });
+      expect(screen.getByTestId('reel-rail-share-r1').props.accessibilityValue).toMatchObject({ text: '256' });
+      // التعليق يفتح ورقة التعليقات.
+      fireEvent.press(screen.getByTestId('reel-rail-comment-r1'));
+      expect(onOpenComments).toHaveBeenCalledTimes(1);
+      // الإعجاب يتلوّن عند الضغط: selected يصير true (أزرق J'aime / أحمر J'adore).
+      const reaction = () => screen.getByTestId('reel-reaction-r1');
+      expect(reaction().props.accessibilityState).toMatchObject({ selected: false });
+      fireEvent.press(reaction());
+      expect(reaction().props.accessibilityState).toMatchObject({ selected: true });
+    } finally {
+      sessionSpy.mockRestore();
+    }
+  });
+
   it('sans produit : aucun bouton, aucun tiroir', () => {
     renderCard({ product: null, products: [] });
     expect(screen.queryByTestId('reel-tray-toggle-r1')).toBeNull();
@@ -282,15 +314,18 @@ it('does not re-render a stable player when only equal parent objects change', (
   expect((useVideoPlayer as jest.Mock).mock.calls.length).toBeGreaterThan(renders);
 });
 
-it('confirme le suivi en bas seulement après une écriture serveur acceptée', async () => {
+it('confirme le suivi en bas seulement après une écriture serveur acceptée (v10.9 : pilule bleue)', async () => {
   const sessionSpy = jest.spyOn(session, 'useSession').mockReturnValue({ status: 'signedIn', account: { id: 'buyer' } } as ReturnType<typeof session.useSession>);
   jest.mocked(fetchPublisherFollow).mockResolvedValue({ following: false });
   jest.mocked(followPublisher).mockRejectedValueOnce(new Error('Offline')).mockResolvedValueOnce({ following: true });
   try {
     renderCard({ channelId: 'real-publisher' }, { width: 390, height: 844 });
     const follow = await screen.findByRole('button', { name: 'Suivre' });
-    expect(StyleSheet.flatten(follow.props.style).borderWidth ?? 0).toBe(0);
-    expect(screen.getByText('· Suivre')).toBeTruthy();
+    // v10.9 (أمر المالك، مرجع دوين: «زر Follow ولّي أزرق»): غير تابع = حبة مالئة
+    // بالأزرق الرسمي (أزرق Z-Reactions)، بلا إطار.
+    const followStyle = StyleSheet.flatten(follow.props.style);
+    expect(followStyle.backgroundColor).toBe(REACTION_BLUE);
+    expect(screen.getByText('Suivre')).toBeTruthy();
     fireEvent.press(screen.getByTestId('reel-follow'));
     await screen.findByRole('alert');
     expect(screen.queryByTestId('reel-follow-confirmation')).toBeNull();
@@ -299,7 +334,11 @@ it('confirme le suivi en bas seulement après une écriture serveur acceptée', 
     expect(StyleSheet.flatten(banner.props.style)).toMatchObject({ bottom: 0, start: 0, end: 0, backgroundColor: REEL_FOLLOW_SURFACE.background });
     expect(screen.getByText('Vous suivez cette marque ! Retrouvez ses nouveautés dans ses publications et ses Reels.')).toBeTruthy();
     expect(followPublisher).toHaveBeenLastCalledWith('real-publisher', true);
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Suivi' })).toBeTruthy());
+    const followed = await waitFor(() => screen.getByRole('button', { name: 'Suivi' }));
+    // تابع = حبة شفافة بإطار أبيض فوق الفيديو (مرجع المالك).
+    const followedStyle = StyleSheet.flatten(followed.props.style);
+    expect(followedStyle.backgroundColor).toBeUndefined();
+    expect(followedStyle.borderColor).toBeTruthy();
   } finally {
     sessionSpy.mockRestore();
   }

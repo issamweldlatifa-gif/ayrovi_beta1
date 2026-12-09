@@ -142,6 +142,13 @@ export const REACTION_COLORS = {
 export const REEL_FOLLOW_SURFACE = { background: '#008759', ink: BRAND.white } as const;
 
 /**
+ * v10.9 (أمر المالك 09/12/2026، مرجع دوين: «زر Follow ولّي أزرق») — حبة Follow
+ * فوق الفيديو: زر مالئ أزرق ومرجعه غير التابع، واللون هو أزرق Z-Reactions نفسه
+ * (#0866D8 — عائلة زرقاء واحدة في التطبيق: الإعجاب، إعجاب التعليق، والمتابعة).
+ */
+export const REEL_FOLLOW_PILL = REACTION_COLORS.like;
+
+/**
  * Rouge des prix soldés : le MÊME rouge que `STATUS.danger.light.fg` (5,57:1
  * sur blanc). Une seule teinte rouge dans l'application, et c'est une couleur
  * FONCTIONNELLE (une baisse de prix), pas une couleur de marque.
@@ -737,13 +744,9 @@ export function derivedColors(colors: DerivablePalette) {
     /**
      * ═══ Référence vidéo du 10/11 — rail Reels & feuille de commentaires ═══
      * Teintes FIXES, identiques dans les deux modes : elles ne vivent que sur
-     * le média plein écran et sur la feuille, toujours sombre (#121212 mesuré).
+     * le média plein écran et sur la feuille (v10.9 : la feuille est BLANCHE,
+     * commande du propriétaire 09/12 — l'encre remplace le blanc de jadis).
      */
-    /**
-     * Accent de la feuille sombre (envoi actif, barre de défilement). Ex-orange
-     * Accent des surfaces Reel, toujours sombres : BLANC (18/11, plus de bleu).
-     */
-    reelAccent: BRAND.white,
     /**
      * ═══ Z-Reactions (11/11) — famille OFFICIELLE d'interaction ═══
      * Un seul bouton partout (Reel, vidéo, publication, story) : J'aime ·
@@ -756,24 +759,30 @@ export function derivedColors(colors: DerivablePalette) {
     reactionDislike: REACTION_COLORS.dislike,
     /** Pouce « j'aime » du RAIL, posé — le Bleu Z (ex-vert #29B057, refonte 14/11). */
     reelLike: REACTION_COLORS.likeOnMedia,
-    /** Pouce « j'aime » d'un commentaire, posé — le Bleu Z (ex-#3080E8, refonte 14/11). */
-    commentLike: REACTION_COLORS.likeOnMedia,
-    /** Pouce « je n'aime pas » — commentaire ET rail (rouge mesuré #F15243 ≈ même teinte). */
+    /** إعجاب تعليق «بالمِقحف» — أزرق Z-Reactions على الورقة البيضاء (v10.9، مرجع المالك). */
+    commentLike: REACTION_COLORS.like,
+    /** إعجاب تعليق السلبي — أحمر مقيس، واضح على الأبيض. */
     commentDislike: '#F05040',
-    /** Surface de la feuille de commentaires — sombre quel que soit le thème. */
-    reelSheet: '#121212',
-    /** Encre sur cette feuille (texte, icônes inactives). */
-    reelSheetInk: BRAND.white,
-    /** Texte secondaire sur la feuille (dates, compteurs à zéro). */
-    reelSheetMuted: alpha(BRAND.white, 0.6),
+    /**
+     * v10.9 (أمر المالك 09/12، مرجع دوين: «نتاع تعليق تولي بل ابيض كيف تتحل») —
+     * ورقة التعليقات بيضاء ثابتة (ما تتبعش الثيم: عائلة الورقة تقلبت كلها،
+     * الحبر هو الحبر الرسمي والرمادي درجات الحبر على الأبيض).
+     */
+    reelSheet: BRAND.white,
+    /** الحبر على الورقة (نصوص، أيقونات ساكنة). */
+    reelSheetInk: BRAND.black,
+    /** النص الثانوي (تواريخ، عدّادات صفر) — رمادي الهوية المميّق على الأبيض. */
+    reelSheetMuted: alpha(BRAND.black, 0.5),
     /** Filets et séparateurs de la feuille. */
-    reelSheetLine: alpha(BRAND.white, 0.14),
-    /** Fond du champ de saisie (pilule « Partager votre avis »). */
-    reelSheetField: alpha(BRAND.white, 0.08),
-    /** Carte du menu de tri (« populaires / récents ») — #0D0D0D mesuré, plus sombre que la feuille. */
-    reelSheetMenu: '#0D0D0D',
-    /** Pied de la feuille quand une réponse est ciblée (« En réponse à … ») — noir pur mesuré. */
-    reelReplyBar: BRAND.black,
+    reelSheetLine: alpha(BRAND.black, 0.12),
+    /** Fond du champ de saisie — الرمادي الرسمي #F2F2F2 على الورقة البيضاء. */
+    reelSheetField: BRAND.lightGray,
+    /** Carte du menu de tri (« populaires / récents ») — رمادي أفتح درجة على الأبيض. */
+    reelSheetMenu: '#F7F7F7',
+    /** Pied de la feuille quand une réponse est ciblée — الرمادي الرسمي يبرز الحقل. */
+    reelReplyBar: BRAND.lightGray,
+    /** Barre de défilement — أصفر العلامة، نقطة هوية صغيرة على الأبيض (≤4%). */
+    reelAccent: BRAND.yellow,
   } as const;
 }
 

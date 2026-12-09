@@ -20,8 +20,19 @@ import { REEL_VIEWER as V, reelViewerAnchors, reelViewerCardSize } from './reelV
 interface ReelTrayRail {
   muted: boolean;
   onToggleMute: () => void;
-  onShare: () => void;
   onOptions: () => void;
+  /**
+   * v10.9 (أمر المالك 09/12/2026، مرجع دوين: «أزرار التفاعل تولي عمودية على
+   * الجنب، كل زر بعدّاده وتولى بالألوان كيف نضغطو علي») — السكة الواحدة على
+   * الحرف الأخير: الإعجاب في القمة (عقدة ReactionButton يمرّرها الشاشة)، ثم
+   * التعليق، ثم المشاركة — وعدّاد تحت كل نقش. أدوات الوسط (الصوت، الخيارات)
+   * تهبط لأسفل السكة.
+   */
+  reaction?: React.ReactNode;
+  commentCount?: string;
+  onComment?: () => void;
+  shareCount?: string;
+  onShare?: () => void;
 }
 
 interface ReelTrayFavourites {
@@ -89,10 +100,11 @@ export function ReelShopTray({ reel, mode, surface, rail, favourites, viewportWi
     </View>;
   }
 
-  const actions: Array<{ key: 'options' | 'sound' | 'share'; glyph: ViewerGlyph; label: string; onPress: () => void }> = rail ? [
+  const actions: Array<{ key: string; glyph: ViewerGlyph; label: string; onPress: () => void; count?: string }> = rail ? [
     { key: 'options', glyph: 'options', label: t('reel.viewerOptions'), onPress: rail.onOptions },
     { key: 'sound', glyph: rail.muted ? 'muted' : 'sound', label: rail.muted ? t('social.unmute') : t('social.mute'), onPress: rail.onToggleMute },
-    { key: 'share', glyph: 'share', label: t('social.share'), onPress: rail.onShare },
+    ...(rail.onShare ? [{ key: 'share', glyph: 'share' as const, label: t('social.share'), onPress: rail.onShare, count: rail.shareCount }] : []),
+    ...(rail.onComment ? [{ key: 'comment', glyph: 'comment' as const, label: t('social.comments'), onPress: rail.onComment, count: rail.commentCount }] : []),
   ] : [];
   const pillInk = expanded ? V.paper : V.ink;
   return <>
@@ -118,11 +130,19 @@ export function ReelShopTray({ reel, mode, surface, rail, favourites, viewportWi
         <ReelViewerGlyph name={expanded ? 'up' : 'down'} color={pillInk} size={V.pillGlyph} />
       </Pressable> : null}
       {actions.map((action, index) => <Pressable key={action.key} testID={`reel-rail-${action.key}-${reel.id}`} accessibilityRole="button" accessibilityLabel={action.label}
+        accessibilityValue={action.count ? { text: action.count } : undefined}
         onPress={action.onPress} style={({ pressed }) => [styles.railButton, rtl ? styles.railLeft : styles.railRight, {
           bottom: closed.railBottom + index * V.railStep, opacity: pressed ? theme.opacity.dimmed : 1,
         }]}>
         <ReelViewerGlyph name={action.glyph} size={V.railGlyph} color={V.paper} />
+        {/* v10.9: العدّاد تحت النقش — «2230» كيف المرجع، أبيض بظل الفيديو. */}
+        {action.count ? <AppText variant="caption" style={[styles.railCount, { color: V.paper }]}>{action.count}</AppText> : null}
       </Pressable>)}
+      {rail?.reaction ? <View testID={`reel-rail-reaction-${reel.id}`} style={[styles.railButton, styles.railColumn, rtl ? styles.railLeft : styles.railRight, {
+        bottom: closed.railBottom + actions.length * V.railStep,
+      }]}>
+        {rail.reaction}
+      </View> : null}
     </Animated.View>
   </>;
 }
@@ -138,6 +158,10 @@ const styles = StyleSheet.create({
   scrim: { position: 'absolute', top: '40%', start: 0, end: 0, bottom: 0 },
   tray: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   row: { gap: V.cardGap, paddingHorizontal: V.inset, paddingBottom: V.cardBottom, alignItems: 'flex-end' },
-  railButton: { position: 'absolute', width: V.railTarget, height: V.railTarget, alignItems: 'center', justifyContent: 'center' },
+  // v10.9: زر السكة عمودي (نقش + عدّاد) — الارتفاع حرّ (≥44 هدف لمسة) والعمود
+  // يظل بعرض الهدف نفسه فيتمركز على حافة المرساة نفسها.
+  railButton: { position: 'absolute', width: V.railTarget, minHeight: V.railTarget, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  railColumn: { justifyContent: 'flex-start' },
+  railCount: { textShadowColor: veil(0.88), textShadowRadius: 5, textShadowOffset: { width: 0, height: 1 } },
   railLeft: { left: railEdge }, railRight: { right: railEdge },
 });

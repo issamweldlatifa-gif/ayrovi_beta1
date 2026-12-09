@@ -329,14 +329,15 @@ export function ReelCommentsModal({ reel, onClose }: { reel: Reel; onClose: () =
                 accessibilityState={{ disabled: !canSend || send.isPending }}
                 disabled={!canSend || send.isPending}
                 onPress={() => send.mutate()}
-                style={styles.iconTarget}
+                style={[styles.sendPill, {
+                  // v10.9 (مرجع المالك): «发送» حبة زرقاء مالئة — أزرق Z-Reactions نفسه؛
+                  // معطلة = الرمادي الرسمي بلا نقش.
+                  backgroundColor: canSend ? theme.colors.commentLike : theme.colors.reelSheetField,
+                }]}
               >
-                <ReelGlyph
-                  name="send"
-                  mirrored={ar}
-                  size={theme.iconSize.sm}
-                  color={canSend ? theme.colors.reelAccent : theme.colors.reelSheetMuted}
-                />
+                <AppText variant="label" color={canSend ? theme.colors.reelSheet : theme.colors.reelSheetMuted}>
+                  {t('social.send')}
+                </AppText>
               </Pressable>
             </View>
           </View>
@@ -484,6 +485,8 @@ const styles = StyleSheet.create({
   retry: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   empty: { textAlign: 'center', paddingVertical: 32 },
   composer: { gap: 6, paddingTop: 8 },
+  /** v10.9 (مرجع المالك): حبة الإرسال الأزرق بجوار الحقل. */
+  sendPill: { minHeight: 44, paddingHorizontal: 16, borderRadius: RADIUS.full, alignItems: 'center', justifyContent: 'center' },
   // Référence : « 0/500 » au-dessus de la pilule, côté FIN (droite en LTR).
   charCount: {},
   replyBar: { alignItems: 'center', gap: 8, minHeight: 44 },

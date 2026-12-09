@@ -8,7 +8,7 @@ import { REEL_TYPE, REEL_VIEWER as V } from './reelViewerStyle';
 
 const hidden = Platform.OS === 'web' ? { 'aria-hidden': true as const } : { accessibilityElementsHidden: true };
 
-export type ViewerGlyph = 'back' | 'info' | 'play' | 'share' | 'sound' | 'muted' | 'options' | 'down' | 'up' | 'heart';
+export type ViewerGlyph = 'back' | 'info' | 'play' | 'share' | 'sound' | 'muted' | 'options' | 'down' | 'up' | 'heart' | 'comment';
 
 /** Optical siblings exclusive to the viewer; other screens keep their icons. */
 export function ReelViewerGlyph({ name, size, color, rtl = false, selected = false }: {
@@ -25,6 +25,8 @@ export function ReelViewerGlyph({ name, size, color, rtl = false, selected = fal
     {name === 'options' ? [5, 12, 19].map(cx => <Circle key={cx} cx={cx} cy="12" r="1.75" fill={color} />) : null}
     {name === 'up' || name === 'down' ? <Path d={name === 'up' ? 'M3 15.5 12 7l9 8.5' : 'M3 8.5 12 17l9-8.5'} fill="none" {...line} /> : null}
     {name === 'heart' ? <Path d="M12 22C10 20 2 14 1.5 8.1 1 2.1 8.7.1 12 5c3.3-4.9 11-2.9 10.5 3.1C22 14 14 20 12 22Z" fill={selected ? color : 'none'} {...line} /> : null}
+    {/* v10.9 (أمر المالك، سكة دوين): فقاعة التعليق — نفس رسم ReelIcons بأسلوب الخط الموحّد للعائلة. */}
+    {name === 'comment' ? <Path d="M6.1 4.4 H17.9 Q20.6 4.4 20.6 7.1 V13.7 Q20.6 16.4 17.9 16.4 H11.2 L7.4 19.5 Q6.3 20.3 6.3 19 V16.4 Q3.4 16.2 3.4 13.5 V7.1 Q3.4 4.4 6.1 4.4 Z" fill="none" {...line} /> : null}
   </Svg>;
 }
 

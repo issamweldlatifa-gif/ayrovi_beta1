@@ -350,8 +350,28 @@ export const ReelCard = memo(function ReelCard({
           rail={{
             muted: !soundOn,
             onToggleMute: () => setSoundOn(!soundOn),
-            onShare: shareWithFeedback,
             onOptions: () => setOptions(true),
+            // v10.9 (أمر المالك، مرجع دوين): سكة التفاعل العمودية — الإعجاب في
+            // القمة (بألوانه عند الضغط: أزرق J'aime، أحمر J'adore)، التعليق ثم
+            // المشاركة بعدّادَيهما تحت النقش.
+            reaction: (
+              <ReactionButton
+                testID={`reel-reaction-${reel.id}`}
+                variant="rail"
+                surface="media"
+                reaction={reaction.reaction}
+                count={formatRailCount(reaction.count)}
+                accessibilityCount={String(reaction.count)}
+                onTap={reaction.tap}
+                onPick={reaction.pick}
+                guest={!signedIn}
+                ink={theme.colors.onMedia}
+              />
+            ),
+            onComment: () => onOpenComments(reel),
+            commentCount: formatRailCount(counts?.comments ?? 0),
+            onShare: shareWithFeedback,
+            shareCount: formatRailCount(counts?.shares ?? 0),
           }}
           favourites={
             signedIn
