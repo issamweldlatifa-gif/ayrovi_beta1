@@ -42,6 +42,8 @@ import {
   availablePaymentChoices, checkoutRefusalText, fetchCommercePolicy, initiateCardPayment, paymentChoices,
   refuseCheckout, resolvePaymentMethod, submitCheckout, type CheckoutResult,
 } from '@/api/checkout';
+import { DEMO_PAYMENTS } from '@/config/flags';
+import { D17PaymentSheet } from '@/features/checkout/D17PaymentSheet';
 import { useSessionId } from '@/session/session';
 import { useSession } from '@/state/session';
 import { formatMoney } from '@/format/money';
@@ -92,6 +94,19 @@ function CheckoutForViewer({ session }: { session: ReturnType<typeof useSession>
   const [method, setMethod] = useState('');
   const [note, setNote] = useState('');
   const [result, setResult] = useState<CheckoutResult | null>(null);
+  /*
+   * v11.0 (أمر المالك: «كومندات وهم عن طريق دفع D17 — تتعدي كانها حقيقية»): في
+   * APK العرض، اختيار D17 يفتح ورقة الدفع المحاكاة (المبلغ → معالجة بالعلامة →
+   * نجاح) قبل إرسال الطلبية. الصدق محفوظ: الطلبية تُرسَل كما تُرسَل كل الطلبيات —
+   * الخادم يسجلها بـ`PENDING_SELECTION` (الوسيلة لم تُثبت لديه) فالفريق يراها
+   * بصدق، ولا يُدّعى خصم حقيقي في أي بيانات. الإنتاج والويب: D17 مغلقة.
+   */
+  const [d17Open, setD17Open] = useState(false);
+  const demoD17 = DEMO_PAYMENTS && method === 'D17';
+  const confirmOrder = () => {
+    if (demoD17) { setD17Open(true); return; }
+    submit.mutate();
+  };
 
   /* ── مسلك الطلب: المرحلة تُقرا من **التمرير**، موش من عدّاد ────────────── */
   const scrollRef = useRef<ScrollView | null>(null);
@@ -426,11 +441,19 @@ function CheckoutForViewer({ session }: { session: ReturnType<typeof useSession>
           amount={cart ? formatMoney(cart.totalTND) : null}
           caption={t('checkout.total')}
           label={t('checkout.submit')}
-          onPress={() => submit.mutate()}
+          onPress={confirmOrder}
           busy={submit.isPending}
           disabled={!canSubmit || submit.isPending}
           testID="checkout-submit"
         />
+        {demoD17 ? (
+          <D17PaymentSheet
+            open={d17Open}
+            amountLabel={cart ? formatMoney(cart.totalTND) : ''}
+            onClose={() => setD17Open(false)}
+            onPaid={() => { setD17Open(false); submit.mutate(); }}
+          />
+        ) : null}
         <AppText variant="caption" color={theme.colors.muted}>{t('checkout.submitHint')}</AppText>
       </Card>
     </SubScreen>

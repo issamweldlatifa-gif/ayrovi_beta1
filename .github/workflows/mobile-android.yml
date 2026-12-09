@@ -119,6 +119,12 @@ jobs:
       actions: write
     env:
       EXPO_PUBLIC_SHARE_WEB_ORIGIN: ${{ inputs.share_web_origin }}
+      # v11.0 (أمر المالك: «كومندات وهم عن طريق دفع D17 للفيديوهات الإشهارية») :
+      # le mode de paiement DÉMO (feuille D17 simulée) est compilé dans l'APK de
+      # démonstration EXCLUSIVEMENT. L'app production et le site restent sans D17
+      # tant qu'aucune passerelle réelle n'est connectée — et la commande créée
+      # depuis l'APK démo reste honnête côté serveur (PENDING_SELECTION).
+      EXPO_PUBLIC_DEMO_PAYMENTS: '1'
     defaults:
       run:
         working-directory: apps/mobile

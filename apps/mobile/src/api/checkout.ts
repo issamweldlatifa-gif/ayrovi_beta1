@@ -16,6 +16,7 @@
  */
 import { ApiError } from './errors';
 import { apiGetData, apiSendData, apiSendEnvelope, type RequestOptions } from './client';
+import { DEMO_PAYMENTS } from '../config/flags';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -110,14 +111,18 @@ interface PaymentDefinition {
  *  • `COD` يبقى في قراءة الطلبات القديمة، ما عادش وسيلة للطلب الجديد.
  *  • `CARD` كان البوابة مركّبة فعلاً في الخادم.
  *  • `BANK_TRANSFER` كان RIB منشور، و`POSTE` كان حساب بريدي منشور.
- *  • `FLOUCI` / `D17` **ما يتاحوش** بلا بوابة: رقم وحدو ما يصنعش خلاصاً.
+ *  • `FLOUCI` **ما يتاحش** بلا بوابة: رقم وحدو ما يصنعش خلاصاً.
+ *  • `D17` تتاح **في وضع العرض حصراً** (v11.0 — أمر المالك: فيديوهات إشهارية
+ *    بكومندات تعدي كانها حقيقية): APK الديمو يعرضها ويصنع الطلبية — والصدق
+ *    محفوظ سيرفرياً (الطلبية بـ`PENDING_SELECTION`، الخصم لم يثبت). الويب
+ *    والإنتاج يبقيانها مغلقة حتى تتصل بوابة D17 الحقيقية.
  */
 export const PAYMENT_DEFINITIONS: PaymentDefinition[] = [
   { id: 'CARD', labelKey: 'pay.CARD', hintKey: 'pay.CARD.hint', blockedKey: 'pay.CARD.blocked', available: (policy) => policy.cardGateway },
   { id: 'BANK_TRANSFER', labelKey: 'pay.BANK_TRANSFER', hintKey: 'pay.BANK_TRANSFER.hint', blockedKey: 'pay.BANK_TRANSFER.blocked', available: (policy) => Boolean(policy.deposit.bankRib.trim()) },
   { id: 'POSTE', labelKey: 'pay.POSTE', hintKey: 'pay.POSTE.hint', blockedKey: 'pay.POSTE.blocked', available: (policy) => Boolean(policy.deposit.posteAccount.trim()) },
   { id: 'FLOUCI', labelKey: 'pay.FLOUCI', hintKey: 'pay.FLOUCI.hint', blockedKey: 'pay.FLOUCI.blocked', available: () => false },
-  { id: 'D17', labelKey: 'pay.D17', hintKey: 'pay.D17.hint', blockedKey: 'pay.D17.blocked', available: () => false },
+  { id: 'D17', labelKey: 'pay.D17', hintKey: 'pay.D17.hint', blockedKey: 'pay.D17.blocked', available: () => DEMO_PAYMENTS },
 ];
 
 export interface PaymentChoice {

@@ -912,6 +912,12 @@ export const ar = {
   'pay.D17': 'D17',
   'pay.D17.hint': 'الدفع عبر تطبيق D17',
   'pay.D17.blocked': 'بوابة D17 غير مفعّلة حالياً',
+  'd17.sheet.title': 'الدفع عبر D17',
+  'd17.sheet.hint': 'خلاص مأمون عبر تطبيق D17',
+  'd17.sheet.amount': 'المبلغ الخلاص',
+  'd17.sheet.pay': 'تأكيد الدفع',
+  'd17.sheet.processing': 'جارٍ معالجة الدفع…',
+  'd17.sheet.success': 'تم الدفع',
 
   'cart.title': 'سلّة التسوّق',
   'cart.unitsA11y': '{count} منتج',
