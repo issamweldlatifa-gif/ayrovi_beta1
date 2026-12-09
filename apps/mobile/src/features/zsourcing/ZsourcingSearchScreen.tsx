@@ -14,7 +14,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
-  ActivityIndicator,
   Animated,
   AppState,
   Modal,
@@ -36,7 +35,9 @@ import {
   type ZsourcingItem, type ZsourcingSearchPayload,
 } from '@/api/zsourcing';
 import { AppImage } from '@/design/appImage';
+import { BrandEyeLoader } from '@/design/BrandEntrance';
 import { AppScreen } from '@/design/layout';
+import { Skeleton } from '@/design/skeleton';
 import { BRAND } from '@/design/tokens.generated';
 import { RADIUS, veil } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
@@ -610,7 +611,9 @@ export function ZsourcingSearchScreen() {
             </Pressable>
             <Pressable testID="zs-search" accessibilityRole="button" accessibilityLabel={zsT('zs.search.action')} onPress={() => void runSearch(true)} style={{ backgroundColor: palette.seal, borderRadius: RADIUS.md, paddingHorizontal: 16, paddingVertical: 12 }}>
               {loading ? (
-                <ActivityIndicator size="small" color={BRAND.white} />
+                /* v10.8 (أمر المالك): اللوغو المتحرك في بلاصة الدائرة — العين تتحرك
+                 * طول البحث على ختم الوضع الحبري. */
+                <BrandEyeLoader size={22} />
               ) : (
                 <AppText variant="bodyStrong" style={{ color: BRAND.white }}>{zsT('zs.search.action')}</AppText>
               )}
@@ -683,7 +686,8 @@ export function ZsourcingSearchScreen() {
         ) : null}
 
         {loading && products.length > 0 ? (
-          <View style={styles.loadingRow}><ActivityIndicator size="small" color={palette.muted} /></View>
+          /* v10.8 (أمر المالك): فراغ رسمي يقطع لين تطلع النتايج الجاية — لا دائرة. */
+          <View style={styles.loadingRow}><Skeleton width="38%" height={14} radius={7} color={palette.muted} /></View>
         ) : null}
 
         {products.length > 0 && !loading && !noMore && (!info || info.mode === 'text') ? (

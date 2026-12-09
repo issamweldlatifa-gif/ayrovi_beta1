@@ -10,7 +10,7 @@ import { shouldRetryQuery, queryRetryDelay } from '@/api/queryRetry';
  * AVANT la navigation : au premier rendu, l'application sait déjà si elle
  * parle en tant que visiteur ou en tant que client connecté.
  */
-import { useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { NetworkStateType, useNetworkState } from 'expo-network';
@@ -28,7 +28,6 @@ import { SessionProvider, useSession } from '@/state/session';
 import { useDeepLinkRouting } from '@/features/links/useDeepLinkRouting';
 import { usePushNotifications } from '@/features/notifications/usePush';
 import { useSessionId } from '@/session/session';
-import { BrandEntrance } from '@/design/BrandEntrance';
 import { NetworkBanner } from '@/design/NetworkBanner';
 import { AppErrorBoundary, RouteErrorBoundary } from '@/design/AppErrorBoundary';
 import { useImageCacheGuard } from '@/design/appImage';
@@ -36,12 +35,13 @@ import { useReduceMotion } from '@/design/motion';
 import { stackMotion } from '@/design/navigationMotion';
 
 /*
- * Le splash natif n'est PLUS retenu : l'entrée de marque (BrandEntrance) peint la même
- * page jaune + la marque dès la première trame, et le splash système se retire lui-même
- * à cette trame — les deux couches partagent le même fond (#FBB80F), la transition est
- * invisible. Retenir le splash natif faisait BANDER l'écran système au-dessus de l'app
- * (littéralement : captures du propriétaire 00:48) pendant tout le montage des providers.
- * hideAsync au onShown reste un filet sans effet si rien n'est retenu.
+ * v10.8 (09/12/2026) : le splash natif n'est PLUS retenu et la page jaune a vécu —
+ * le splash système peint le CANVAS de l'identité (gris clair / encre + la marque,
+ * app.json) et se libère à la première trame de contenu (`SplashScreen.hideAsync`
+ * sur la jauge `readyToPaint`). L'attente intérieure est faite de FRAGMENTS
+ * officiels (Skeleton shimmer) et de l'œil (BrandEyeLoader) — plus aucun écran
+ * de démarrage maison. Retenir le splash natif faisait BANDER l'écran système
+ * au-dessus de l'app (captures du propriétaire 00:48) pendant le montage.
  */
 
 const queryClient = new QueryClient({
@@ -75,7 +75,6 @@ function Navigation() {
    * والتطبيق يُركّب. الاستعلامات (الهيرو وما حوله) تشتغل تحت السبلاش كالمعتاد لأن الهوكس
    * في جسم Navigation لا تعتمد على الشرط — البيانات جاهزة عند لحظة الكشف.
    */
-  const [revealed, setRevealed] = useState(false);
   const { ready, locale } = usePrefs();
   const sessionId = useSessionId();
   const [fontsLoaded, fontError] = useFonts(FONT_SOURCES);
@@ -87,10 +86,17 @@ function Navigation() {
   // une raison de rester sur l'écran de démarrage — on rend avec la police
   // système plutôt que de bloquer l'utilisateur sur un écran figé.
   const readyToPaint = ready && (fontsLoaded || Boolean(fontError));
-  // v10.7 (أمر المالك بعد RedotPay: «فراغات رمادية قاعدة تعبّي والعين في الوسط»): الصفحة
-  // الصفراء تُسلّم عند جاهزية الرسم (الخطوط والتفضيلات) — انتظار البيانات انتقل للواجهة
-  // الهيكلية الرمادية نفسها (HomeSkeletonScreen بالعين في الوسط) فالحريف يرى «واجهة قاعدة
-  // تتحمل» لا صفحة مسطحة. اللاصق للأرضية والسقف باقٍ (BrandEntrance).
+  /*
+   * v10.8 (أمر المالك 09/12/2026: «نحيلقو الاصفر لبان هذا — Skeleton كيما فيسبوك/يوتيوب»):
+   * لا صفحة صفراء داخل التطبيق — افتتاح الهوية هو سبلاش النظام نفسه (قماش رمادي فاتح/حبري
+   * + العلامة الكاملة بعينها، app.json) ويُحرَّر عند أول إطار واجهة حقيقية. الانتظار داخل
+   * الواجهة كله فراغات رسمية (Skeleton بالشيمر) والعين المستقلة (BrandEyeLoader) في
+   * مواضعها — درس v10.6 صامد بلا طبقات أصلاً: المحتوى إما مركَّب وحده أو غير موجود،
+   * لا شيء يُركَّب فوق شيء.
+   */
+  useEffect(() => {
+    if (readyToPaint) SplashScreen.hideAsync().catch(() => {});
+  }, [readyToPaint]);
 
   // Purge le cache disque d'images si l'empreinte de build de l'APK a changé.
   useImageCacheGuard();
@@ -103,7 +109,7 @@ function Navigation() {
   // passée plus tard puisse être annoncée.
   usePushNotifications(sessionId, locale);
 
-  const content = readyToPaint && revealed ? (
+  const content = readyToPaint ? (
     <PlaybackWifiProvider connected={network.type === NetworkStateType.WIFI && network.isConnected === true}>
     <View style={{ flex: 1, backgroundColor: theme.colors.canvas }}>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
@@ -141,8 +147,7 @@ function Navigation() {
     </View>
     </PlaybackWifiProvider>
   ) : null;
-  return <View style={{ flex: 1 }}>{content}{!revealed ? <BrandEntrance ready={readyToPaint}
-    onShown={() => { SplashScreen.hideAsync().catch(() => {}); }} onDone={() => setRevealed(true)} /> : null}</View>;
+  return <View style={{ flex: 1 }}>{content}</View>;
 }
 
 function AccountLoyaltyScope({ children }: { children: ReactNode }) {

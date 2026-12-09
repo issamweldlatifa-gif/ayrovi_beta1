@@ -4,10 +4,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useZayroviHighlights } from '@/api/zayroviHighlights';
 import { BackButton } from '@/design/BackButton';
-import { BrandLoadingIndicator } from '@/design/LoadingScreen';
 import { rowDirectionFor } from '@/design/layoutLogic';
 import { goBack } from '@/design/navigation';
-import { ErrorBlock } from '@/design/states';
+import { ErrorBlock, LoadingBlock } from '@/design/states';
 import { BRAND } from '@/design/tokens.generated';
 import { useTheme } from '@/design/theme';
 import { AppText } from '@/design/ui';
@@ -35,7 +34,7 @@ export default function WatchShopScreen() {
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: safe.bottom, paddingLeft: safe.left, paddingRight: safe.right }}
       refreshControl={<RefreshControl refreshing={query.isRefetching} onRefresh={refresh} tintColor={BRAND.white} />}>
       {reels.length ? <WatchShopGrid reels={reels} edgeToEdge /> : <View style={styles.state}>
-        {query.isPending ? <BrandLoadingIndicator size={60} /> : query.isError ? <ErrorBlock error={query.error} onRetry={refresh} />
+        {query.isPending ? <LoadingBlock /> : query.isError ? <ErrorBlock error={query.error} onRetry={refresh} />
           : <AppText color={BRAND.white} align="center">{t('highlights.empty')}</AppText>}
       </View>}
     </ScrollView>

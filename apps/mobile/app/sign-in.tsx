@@ -51,7 +51,7 @@ import { AppleLogo } from '@/design/AppleLogo';
 import { AuthField } from '@/features/auth/AuthField';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { RADIUS } from '@/design/tokens.mobile';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { BrandEyeLoader } from '@/design/BrandEntrance';
 import { useSession } from '@/state/session';
 import { signInWithGoogleNative, googleFailureCode, googleFailureDetail } from '@/features/auth/googleNative';
 
@@ -856,7 +856,8 @@ function RememberedAccountButton({ account, label, busy, disabled, onPress }: {
           <AppText variant="caption" color={theme.colors.canvas}>{account.email}</AppText>
         </View>
       </View>
-      {busy ? <LoadingSpinner size="sm" color={theme.colors.canvas} testID="auth-remembered-busy" /> : null}
+      {/* v10.8 (أمر المالك): العين المتحركة في بلاصة الدائرة. */}
+      {busy ? <BrandEyeLoader size={22} testID="auth-remembered-busy" /> : null}
     </Pressable>
   );
 }

@@ -330,43 +330,43 @@ describe("v10 « a. » — shipped pixels", () => {
     await mask(file, white);
   });
 
-  test("Expo + Android config: black launch surfaces (dark master), themed monochrome, notification icon", () => {
+  test("Expo + Android config: canvas launch surfaces (v10.8 — the yellow page retired), themed monochrome, notification icon", () => {
     const expo = JSON.parse(read("apps/mobile/app.json")).expo;
     expect(expo.icon).toBe("./assets/images/icon.png");
-    expect(expo.backgroundColor).toBe(YELLOW); // خلفية النافذة من أول إطار = صفحة المالك الصفراء (لقطات 00/48: بلا وميض أبيض)
+    expect(expo.backgroundColor).toBe("#F2F2F2"); // v10.8 (09/12, « نحيلقو الاصفر لبان هذا »): la fenêtre partage le canvas clair
     expect(expo.android.adaptiveIcon).toEqual({
       foregroundImage: "./assets/images/adaptive-icon.png",
       monochromeImage: "./assets/images/adaptive-icon-monochrome.png",
-      backgroundColor: YELLOW,
+      backgroundColor: YELLOW, // l'icône garde son disque jaune (la marque seule)
     });
     const plugin = (name: string) => expo.plugins.find((p: unknown) => Array.isArray(p) && p[0] === name)?.[1];
     const splash = plugin("expo-splash-screen");
-    expect(splash.backgroundColor).toBe(YELLOW); // the owner's yellow page (05:22)
-    expect(splash.dark.backgroundColor).toBe(YELLOW);
+    expect(splash.backgroundColor).toBe("#F2F2F2"); // v10.8: canvas clair — le jaune ne survit que DANS le disque de la marque
+    expect(splash.dark.backgroundColor).toBe("#0A0A0A"); // canvas sombre (l'encre)
     expect(splash.imageWidth).toBe(SPLASH_LOGO.imageWidth);
     const entrance = read("apps/mobile/src/design/BrandEntrance.tsx");
-    expect(entrance).toContain("backgroundColor: BRAND.yellow, alignItems");
-    expect(entrance).toContain("Math.round(SPLASH_LOGO.height)"); // درس الجهاز: حجم صحيح — لا إسقاط مسارات
-    expect(entrance).not.toContain("preventAutoHideAsync"); // السبلاش النظام يُحرَّر عند أول إطار — بلا شريط
-    expect(entrance).toContain("splash-icon-mark.png"); // v10.4: العلامة الثابتة صورة مولّدة من الماستر (الجهاز يُسقط Svg العلامة)
-    expect(entrance).toContain('BRAND_LOGO.pupil'); // العين المتحركة تبقى Svg فوق الصورة
-    expect(entrance).toContain('testID="brand-splash-pupil"'); // the pupil looks around (owner's model)
-    // v10.6 (لقطات 16:53): التركيب الحصري — التطبيق لا يُركَّب تحت السبلاش أصلاً؛
-    // نفس بدّل الحالة يفكّ السبلاش ويركّب الواجهة في إطار واحد (لا «شطر بشطر» بنيوياً).
+    expect(entrance).not.toContain("export function BrandEntrance"); // la page jaune (v10.2–v10.7) est retirée
+    expect(entrance).toContain("export function BrandEyeLoader"); // l'œil autonome reste (« اللي نحبوه »)
+    expect(entrance).toContain("splash-icon-mark.png"); // l'image maître générée (leçon du device v10.4)
+    expect(entrance).toContain("BRAND_LOGO.pupil"); // la pupille animée reste la seule œil
+    expect(entrance).toContain("Math.round(size)"); // leçon du device : boîte en pixel plein
     const layout = read("apps/mobile/app/_layout.tsx");
-    expect(layout).toContain('readyToPaint && revealed');
-    expect(layout).toContain('!revealed ? <BrandEntrance');
-    expect(layout).not.toContain('bootDone');
-    // v10.7 (أمر المالك بعد RedotPay): الصفحة الصفراء تسلّم على جاهزية الرسم حصراً —
-    // انتظار البيانات انتقل للواجهة الهيكلية الرمادية بالعين في الوسط (HomeSkeletonScreen).
-    expect(layout).toContain('ready={readyToPaint}');
-    expect(layout).not.toContain('firstDataReady');
+    expect(layout).toContain("SplashScreen.hideAsync"); // le splash natif se libère à la première trame de contenu
+    expect(layout).not.toContain("BrandEntrance"); // plus de page jaune dans la racine — le contenu existe ou n'existe pas
+    expect(layout).not.toContain("bootDone");
+    expect(layout).not.toContain("firstDataReady");
+    const skeleton = read("apps/mobile/src/design/skeleton.tsx");
+    expect(skeleton).toContain("LinearGradient"); // v10.8: le shimmer — UN faisceau de lumière balaie le gris (faisceau officiel `frost`)
+    expect(skeleton).toContain("frost(");
+    expect(skeleton).toContain("theme.colors.skeleton");
     const home = read("apps/mobile/src/features/home/HomeSkeletonScreen.tsx");
     expect(home).toContain('BrandEyeLoader'); // العين تتحرك في وسط الفراغات (أمر المالك)
     expect(home).toContain('theme.colors.skeleton'); // الفراغات الرمادية الرسمية — لا ألوان مخترعة
     expect(read("apps/mobile/app/(tabs)/index.tsx")).toContain('HomeSkeletonScreen');
-    expect(entrance).toContain('MIN_VISIBLE_MS = 2_400');
-    expect(entrance).toContain('SPLASH_MAX_MS = 12_000'); // and never traps anyone
+    const ui = read("apps/mobile/src/design/ui.tsx");
+    expect(ui).toContain("BrandEyeLoader size={22}"); // le bouton occupé = l'œil (Custom Branded Loader) — plus aucun cercle
+    expect(fs.existsSync("apps/mobile/src/design/LoadingScreen.tsx")).toBe(false); // l'anneau à arc v9 est retiré
+    expect(fs.existsSync("apps/mobile/src/design/LoadingSpinner.tsx")).toBe(false); // le cercle en pointillés est retiré
 
     expect(plugin("expo-notifications")).toEqual({ icon: "./assets/images/notification-icon.png", color: INK });
     for (const file of [expo.icon, expo.web.favicon, splash.image, splash.dark.image, ...Object.values(expo.android.adaptiveIcon).filter((v) => String(v).startsWith("./")), plugin("expo-notifications").icon])

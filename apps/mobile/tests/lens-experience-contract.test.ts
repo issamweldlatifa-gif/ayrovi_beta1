@@ -83,7 +83,8 @@ describe('chargement et résultats Lens', () => {
     expect(skeleton).toContain('columnGap: PRODUCT_TILE.columnGap');
     expect(skeleton).toContain('width: tile.cardWidth, height: tile.height');
     expect(skeleton).not.toContain("width: '49.3%'");
-    expect(skeleton).toContain('minOpacity={0.48}');
+    // v10.8 (commande du propriétaire) : l'attente scintille — le shimmer remplace la pulsation.
+    expect(skeleton).toContain('Skeleton color={LENS_COLORS.skeleton}');
     expect(skeleton).toContain("t('common.cancel')");
     expect(skeleton).not.toContain('ActivityIndicator');
   });
@@ -120,7 +121,7 @@ describe('chargement et résultats Lens', () => {
     expect(nativeTokens).toContain('skeleton: BRAND.lightGray');
     expect(contrastWithWhite('#CF1322')).toBeGreaterThanOrEqual(4.5);
     expect(contrastWithWhite('#0A0A0A')).toBeGreaterThanOrEqual(4.5);
-    // Plus aucun dégradé d'attente : l'attente est le cercle en pointillés (LoadingSpinner).
+    // v10.8 : l'attente est le shimmer du Skeleton — aucun cercle qui tourne.
     expect(nativeTokens).not.toContain('ACTION_GRADIENT');
     expect(nativeTokens).not.toContain('WAITING_GRADIENTS');
     expect(card).toContain('color={LENS_COLORS.star}');

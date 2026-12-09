@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, webDirection, type TextRole } from './theme';
 import { actionDirectionFor, responsiveMetricsFor, rowDirectionFor } from './layoutLogic';
 import { COMMERCE, RHYTHM, veil } from './tokens.mobile';
-import { LoadingSpinner } from './LoadingSpinner';
+import { BrandEyeLoader } from './BrandEntrance';
 import { useT } from '@/i18n';
 
 /* ── Texte ─────────────────────────────────────────────────────────────────── */
@@ -333,10 +333,11 @@ export function Button({ label, onPress, busy = false, disabled = false, tone = 
   const commercePressed = COMMERCE.actionPressed;
   const dangerInk = theme.status.danger.fg;
   const labelColor = commerce ? COMMERCE.onAction : danger ? dangerInk : quiet ? theme.colors.ink : main ? theme.colors.onAction : theme.colors.canvas;
-  // Attente visible DANS le bouton : le cercle en pointillés remplace le
-  // pictogramme de tête (ex. le logo Google), jamais posé à côté du libellé.
+  // Attente visible DANS le bouton (v10.8, commande du propriétaire : « Animated Logo
+  // Loader — الديناميكي للعلامة وقت عملية كبيرة كيما الدفع ») : l'œil qui regarde
+  // remplace le pictogramme de tête — plus aucun cercle qui tourne dans l'app.
   const lead = busy
-    ? <LoadingSpinner size="sm" color={labelColor} testID={testID ? `${testID}-busy` : undefined} />
+    ? <BrandEyeLoader size={22} testID={testID ? `${testID}-busy` : undefined} />
     : leading;
   return (
     <Pressable

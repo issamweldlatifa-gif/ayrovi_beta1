@@ -31,7 +31,8 @@ import { productTileArrivalPhoto } from '@/design/productTile';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { EmptyBlock, ErrorBlock, LoadingBlock } from '@/design/states';
+import { EmptyBlock, ErrorBlock } from '@/design/states';
+import { ProductSkeleton } from '@/features/product/ProductSkeleton';
 import { SubScreen } from '@/design/subScreen';
 import { goBack } from '@/design/navigation';
 import { useTheme } from '@/design/theme';
@@ -256,7 +257,7 @@ export default function ProductScreen() {
   if (!product && products.isPending && byId.isPending) {
     return (
       <SubScreen title={t('catalog.title')}>
-        <LoadingBlock />
+        <ProductSkeleton />
       </SubScreen>
     );
   }

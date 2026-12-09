@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#FBB80F",
+    "backgroundColor": "#F2F2F2",
     "primaryColor": "#0A0A0A",
     "android": {
       "package": "app.zayrovi.mobile",
@@ -62,11 +62,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FBB80F",
+          "backgroundColor": "#F2F2F2",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#FBB80F",
+            "backgroundColor": "#0A0A0A",
             "image": "./assets/images/splash-icon-dark.png"
           }
         }

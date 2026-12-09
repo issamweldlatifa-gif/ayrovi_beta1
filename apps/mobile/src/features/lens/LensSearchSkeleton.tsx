@@ -29,12 +29,12 @@ export function ProductSkeleton({ index, metrics }: { index: number; metrics?: P
   const tile = metrics ?? fallback;
   const bar = (key: string, line: number, height: number, width: `${number}%`) => (
     <View key={key} style={[styles.line, { height: line }]}>
-      <Skeleton color={LENS_COLORS.skeleton} minOpacity={0.48} height={height} width={width} />
+      <Skeleton color={LENS_COLORS.skeleton} height={height} width={width} />
     </View>
   );
   return (
     <View testID={`lens-skeleton-card-${index}`} style={[styles.card, { width: tile.cardWidth, height: tile.height }]}>
-      <Skeleton color={LENS_COLORS.skeleton} minOpacity={0.48} height={tile.mediaHeight} radius={0} />
+      <Skeleton color={LENS_COLORS.skeleton} height={tile.mediaHeight} radius={0} />
       <View style={[styles.copy, { height: tile.textHeight, paddingHorizontal: tile.inset }]}>
         {bar('brand', tile.lines.brand, 12, '45%')}
         {bar('name', tile.lines.name, 10, '88%')}

@@ -53,11 +53,16 @@ describe('1. « a. » (v10) : un seul tracé partout', () => {
     expect(mark).toContain('ZAYROVI');
     const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     expect(code(mark)).not.toMatch(/#[0-9a-f]{3,8}\b/i); // aucune couleur en dur : jetons uniquement
-    const loading = read('apps/mobile/src/design/LoadingScreen.tsx');
-    for (const token of ['theme.colors.canvas', 'theme.colors.line', 'theme.colors.muted']) expect(loading).toContain(token);
-    expect(loading).toContain('strokeLinecap="round"');
-    expect(loading).toContain('useReduceMotion');
-    expect(code(loading)).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    // v10.8 (09/12) : l'anneau de chargement (v9) est retiré — l'attente est le
+    // Skeleton (shimmer) et l'œil (BrandEyeLoader) ; le gris reste un JETON.
+    const skeleton = read('apps/mobile/src/design/skeleton.tsx');
+    for (const token of ['theme.colors.skeleton', 'theme.radius.sm']) expect(skeleton).toContain(token);
+    expect(skeleton).toContain('useReduceMotion');
+    expect(code(skeleton)).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    const eye = read('apps/mobile/src/design/BrandEntrance.tsx');
+    expect(eye).toContain('useReduceMotion');
+    expect(eye).toContain('BRAND.black'); // la pupille : le jeton de marque, jamais un littéral
+    expect(code(eye)).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 });
 
@@ -186,11 +191,11 @@ describe('5. APK de démo', () => {
   });
 
   // Même contrat que apps/mobile/tests/brand-colors.test.ts et tests/brand-logo-v10.test.ts.
-  test('écran d’ouverture (logo « a. » v10, 05/12, corrigé 05:22) : PAGE JAUNE #FBB80F et marque encre, dans les deux thèmes', () => {
+  test('écran d’ouverture (v10.8, 09/12 : « نحيلقو الاصفر ») : CANVAS clair/encre et disque jaune dans l’icône', () => {
     const app = JSON.parse(read('apps/mobile/app.json')).expo;
     const splash = app.plugins.find((p: unknown) => Array.isArray(p) && p[0] === 'expo-splash-screen')[1];
-    expect(splash.backgroundColor).toBe('#FBB80F');
-    expect(splash.dark.backgroundColor).toBe('#FBB80F');
-    expect(app.android.adaptiveIcon.backgroundColor).toBe('#FBB80F');
+    expect(splash.backgroundColor).toBe('#F2F2F2'); // le canvas clair — la page jaune a vécu
+    expect(splash.dark.backgroundColor).toBe('#0A0A0A'); // l'encre
+    expect(app.android.adaptiveIcon.backgroundColor).toBe('#FBB80F'); // l'icône garde son disque jaune
   });
 });

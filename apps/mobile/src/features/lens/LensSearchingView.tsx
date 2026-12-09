@@ -16,7 +16,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppImage } from '@/design/appImage';
 import { AppText } from '@/design/ui';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { Skeleton } from '@/design/skeleton';
 import { useT } from '@/i18n';
 import { RADIUS, frost, veil } from '@/design/tokens.mobile';
 import type { LensBox } from '@/api/lens';
@@ -65,7 +65,8 @@ export function LensSearchingView({
       </View>
 
       <View style={styles.status} accessibilityRole="progressbar" accessibilityLiveRegion="polite" accessibilityLabel={label} testID="lens-searching-status">
-        <LoadingSpinner size="sm" color={LENS_COLORS.white} testID="lens-search-bar-loading" />
+        {/* v10.8 (أمر المالك): نقطة رسمية نابضة في شريط العدسة — لا دائرة. */}
+        <Skeleton width={18} height={18} radius={9} color={LENS_COLORS.white} testID="lens-search-bar-loading" />
         <AppText variant="body" color={LENS_COLORS.white} numberOfLines={1} style={styles.statusLabel} testID="lens-search-bar-label">{label}</AppText>
       </View>
 

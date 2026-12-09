@@ -4,8 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useZayroviHighlights } from '@/api/zayroviHighlights';
 import { goBack } from '@/design/navigation';
-import { ErrorBlock } from '@/design/states';
-import { BrandLoadingIndicator } from '@/design/LoadingScreen';
+import { ErrorBlock, LoadingBlock } from '@/design/states';
 import { BRAND } from '@/design/tokens.generated';
 import { AppText } from '@/design/ui';
 import { useT } from '@/i18n';
@@ -30,7 +29,7 @@ export default function HighlightViewerScreen() {
         <HighlightOverlayButton icon="close" label={t('common.close')} onPress={() => goBack(WATCH_SHOP_PATH)} testID="highlight-close" />
       </View>
       <View style={styles.state}>
-        {query.isPending ? <BrandLoadingIndicator size={60} /> : query.isError ? <ErrorBlock error={query.error} onRetry={() => void query.refetch()} />
+        {query.isPending ? <LoadingBlock /> : query.isError ? <ErrorBlock error={query.error} onRetry={() => void query.refetch()} />
           : <AppText color={BRAND.white} align="center">{t('highlights.unavailable')}</AppText>}
       </View>
     </>}

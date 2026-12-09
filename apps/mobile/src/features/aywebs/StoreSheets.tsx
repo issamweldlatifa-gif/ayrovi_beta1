@@ -12,8 +12,10 @@
  */
 import { RADIUS } from '@/design/tokens.mobile';
 import { useMemo, useState, type ComponentProps } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { BrandEyeLoader } from '@/design/BrandEntrance';
 import { NavigationIcon as Ionicons } from '@/design/NavigationIcon';
+import { Skeleton } from '@/design/skeleton';
 import { router } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -175,7 +177,13 @@ export function StoreCartSheet({ visible, onClose, sessionId, storeId }: StoreCa
               })}
             </View>
 
-            {active.isLoading ? <ActivityIndicator color={theme.colors.ink} /> : null}
+            {/* v10.8 (أمر المالك): فراغات رسمية لين تطلع معطيات المتجر — لا دائرة. */}
+            {active.isLoading ? (
+              <View style={{ gap: 8, paddingVertical: 8 }}>
+                <Skeleton width="76%" height={12} radius={6} />
+                <Skeleton width="52%" height={12} radius={6} />
+              </View>
+            ) : null}
             {active.isError ? (
               <AppText accessibilityRole="alert" variant="label" color={theme.status.danger.fg}>
                 {addErrorMessage(active.error, locale, t)}
@@ -234,7 +242,7 @@ function SheetRow({ label, icon, onPress, disabled = false, busy = false, active
     >
       <AppText variant="bodyStrong" style={styles.rowLabel}>{label}</AppText>
       {busy ? (
-        <ActivityIndicator color={theme.colors.action} />
+        <BrandEyeLoader size={22} />
       ) : (
         <Ionicons
           name={icon}

@@ -1,17 +1,13 @@
-import { Animated } from "react-native";
 import { render } from "@testing-library/react-native";
 import Svg, { Path } from "react-native-svg";
 import type { ReactTestInstance } from "react-test-renderer";
 import {
   BrandLogo,
   BrandMark,
-  BrandSymbol,
   LOGO_SIZE,
   brandLogoWidth,
-  brandSymbolWidthForRadius,
   brandToneForInk,
 } from "../../src/design/BrandMark";
-import { BrandLoadingIndicator, RING } from "../../src/design/LoadingScreen";
 import { BRAND_LOGO, BRAND_MARK } from "../../src/design/brandSymbol";
 import { BRAND } from "../../src/design/tokens.generated";
 import { ReelPublisher } from "../../src/features/reels/ReelPublisher";
@@ -111,32 +107,10 @@ describe("official « a. » logo (v10)", () => {
 });
 
 describe("loading and avatar", () => {
-  it("shows the stationary yellow symbol while the arc turns, and stops on unmount", () => {
-    const animation = { start: jest.fn(), stop: jest.fn(), reset: jest.fn() };
-    const loop = jest.spyOn(Animated, "loop").mockReturnValue(animation);
-    const result = render(<BrandLoadingIndicator size={64} />);
-    expect(result.UNSAFE_getAllByType(Path).find((p) => p.props.d === BRAND_MARK.disc)?.props.fill).toBe(BRAND.yellow);
-    expect(loop).toHaveBeenCalledTimes(1);
-    expect(animation.start).toHaveBeenCalledTimes(1);
-    result.unmount();
-    expect(animation.stop).toHaveBeenCalledTimes(1);
-  });
-
-  it("keeps the symbol visible without animating under reduced motion", () => {
-    mockReduceMotion.mockReturnValue(true);
-    const loop = jest.spyOn(Animated, "loop");
-    const result = render(<BrandLoadingIndicator size={64} />);
-    expect(result.UNSAFE_getAllByType(Path).some((p) => p.props.d === BRAND_MARK.disc)).toBe(true);
-    expect(loop).not.toHaveBeenCalled();
-  });
-
-  it("keeps the symbol's circle clear of the loading arc", () => {
-    const result = render(<BrandLoadingIndicator />);
-    const width = svgDrawing(result, BRAND_MARK.disc).props.width as number;
-    expect(width).toBe(brandSymbolWidthForRadius(RING.symbolRadius));
-    expect(width / 2).toBeLessThanOrEqual(RING.size / 2 - RING.arc - 6);
-    expect(render(<BrandSymbol width={40} />).UNSAFE_getByType(Svg).props.height).toBe(40);
-  });
+  // v10.8 (commande du propriétaire, 09/12) : l'anneau à arc (v9) et le cercle en
+  // pointillés sont RETIRÉS — l'attente est le shimmer du Skeleton et l'œil
+  // (BrandEyeLoader), contractés dans loadingStates.ui.test.tsx et
+  // brandEntrance.ui.test.tsx.
 
   it("draws the official social avatar: the mark ALONE — no tile, no surround (owner 05:22)", () => {
     const result = render(<ReelPublisher />);

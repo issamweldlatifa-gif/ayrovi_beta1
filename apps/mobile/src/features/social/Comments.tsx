@@ -17,7 +17,8 @@ import {
 } from '@/features/publications/publicationDesign';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AppText as BrandText, useFieldChrome } from '@/design/ui';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { BrandEyeLoader } from '@/design/BrandEntrance';
+import { ListSkeleton } from '@/design/skeleton';
 import { useTheme } from '@/design/theme';
 import { useI18n, useT } from '@/i18n';
 import {
@@ -200,11 +201,11 @@ export function Comments({
   const feedback = (
     <>
       {comments.isPending ? (
-        <LoadingSpinner
-          size="sm"
-          color={publication ? SP.icon : undefined}
-          testID="comments-loading-spinner"
-        />
+        /* v10.8 (أمر المالك: «التعليقات والميساجات... قاعدين يطلعو»): صفوف فراغات
+         * رسمية (صورة رفراف + سطرين) بالشيمر لين يطلعو التعليقات — لا دائرة. */
+        <View testID="comments-loading-skeleton">
+          <ListSkeleton count={2} />
+        </View>
       ) : null}
       {comments.isError ? (
         <Pressable
@@ -439,10 +440,8 @@ export function Comments({
             }}
           >
             {post.isPending ? (
-              <LoadingSpinner
-                size="sm"
-                color={publication ? SP.paper : undefined}
-              />
+              /* v10.8: انتظار النشر داخل زر الإرسال = العين المتحركة (لا دائرة). */
+              <BrandEyeLoader size={22} />
             ) : (
               <Ionicons
                 name="send-outline"

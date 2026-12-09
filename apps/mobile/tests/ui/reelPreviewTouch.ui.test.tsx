@@ -44,7 +44,6 @@ it('fills fullscreen video without stretching and preserves contain for embedded
   expect(screen.UNSAFE_getByType(VideoView).props.contentFit).toBe('contain');
 });
 
-jest.mock('../../src/design/LoadingScreen', () => ({ BrandLoadingIndicator: () => null }));
 it('keeps loading until the native first-frame callback, not just readyToPlay', () => {
   const original = AppState.currentState;
   AppState.currentState = 'active';

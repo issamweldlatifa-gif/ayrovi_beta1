@@ -16,7 +16,7 @@ import SignInScreen from '../../app/sign-in';
 import { ThemeProvider, useTheme } from '../../src/design/theme';
 import { I18nProvider } from '../../src/i18n';
 import { PrefsProvider } from '../../src/state/prefs';
-import { LoadingSpinner } from '../../src/design/LoadingSpinner';
+import { BrandEyeLoader } from '../../src/design/BrandEntrance';
 
 // Premier rendu à froid (chargement de l'arbre et des modules natifs simulés) : marge large.
 jest.setTimeout(20000);
@@ -461,7 +461,7 @@ describe('Compte mémorisé et attente dans le bouton', () => {
     await act(async () => { fireEvent.press(googleButton()); });
     // Le cercle d'attente est DANS le bouton Google (à la place du logo), et lui seul attend.
     expect(googleButton().props.accessibilityState.busy).toBe(true);
-    expect(within(googleButton()).UNSAFE_getByType(LoadingSpinner)).toBeTruthy();
+    expect(within(googleButton()).UNSAFE_getByType(BrandEyeLoader)).toBeTruthy();
     expect(within(googleButton()).getByTestId('auth-provider-google-busy', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.getByTestId('auth-email-continue').props.accessibilityState.busy).toBeFalsy();
   });

@@ -17,7 +17,7 @@
  * respire, au bleu d'action. Le tiroir n'arrive qu'avec les premiers résultats.
  */
 import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppImage } from '@/design/appImage';
@@ -26,6 +26,7 @@ import { useTheme } from '@/design/theme';
 import { useT } from '@/i18n';
 import { RADIUS, frost, veil } from '@/design/tokens.mobile';
 import { LENS_COLORS } from './lensPalette';
+import { Skeleton } from '@/design/skeleton';
 
 const THUMB = 30;
 /** Anneau de chargement autour de la vignette (vignette + 3 dp de chaque côté). */
@@ -91,8 +92,9 @@ export function LensSearchBar({
             <AppImage uri={uri} contentFit="cover" style={StyleSheet.absoluteFill} decorative />
           </View>
           {loading ? (
+            /* v10.8 (أمر المالك): نقطة رسمية نابضة على الصورة الملتقطة — لا دائرة دوّارة. */
             <View pointerEvents="none" style={styles.spinner}>
-              <ActivityIndicator size="large" color={LENS_COLORS.active} accessibilityElementsHidden />
+              <Skeleton width={16} height={16} radius={8} color={LENS_COLORS.active} />
             </View>
           ) : null}
         </View>

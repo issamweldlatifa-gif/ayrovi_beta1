@@ -20,7 +20,8 @@ import { AppText, Button, PurchaseBar } from '@/design/ui';
 import { CloseButton } from '@/design/CloseButton';
 import { rowDirectionFor } from '@/design/layoutLogic';
 import { AppImage } from '@/design/appImage';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { Skeleton } from '@/design/skeleton';
+import { LensShimmer } from './LensShimmer';
 import { RADIUS, frost, veil } from '@/design/tokens.mobile';
 import { SPACE } from '@/design/tokens.generated';
 import { useTheme } from '@/design/theme';
@@ -1032,11 +1033,11 @@ export function LensProductView({
             ))}
           </ScrollView>
           <View style={styles.heroFade} pointerEvents="none" />
-          {/* Attente HONNÊTE (17/10/2026) : le cercle en pointillés occupe le cadre
-              de la photo jusqu'à ce qu'elle existe — jamais un rectangle vide. */}
+          {/* Attente HONNÊTE (v10.8, commande du propriétaire : le shimmer remplace le
+              cercle) : le cadre entier scintille jusqu'à ce que la photo existe. */}
           {heroReady ? null : (
-            <View style={[styles.heroWaiting, { backgroundColor: theme.colors.surface }]} testID="lens-hero-waiting">
-              <LoadingSpinner size="md" testID="lens-hero-spinner" />
+            <View style={styles.heroWaiting} testID="lens-hero-waiting">
+              <LensShimmer width="100%" style={{ height: '100%' }} radius={0} />
             </View>
           )}
           {/* Brouillard : la photo perd ses détails sous la fiche qui l'avale. */}
@@ -1196,7 +1197,8 @@ export function LensProductView({
 
           {enriching ? (
             <View style={[styles.enrichingRow, { flexDirection: theme.isRTL ? 'row-reverse' : 'row' }]}>
-              <LoadingSpinner size="sm" />
+              {/* v10.8 (أمر المالك): فراغ رسمي لين تطلع التفاصيل — لا دائرة. */}
+              <Skeleton width={72} height={12} radius={6} />
               <AppText variant="caption" color={theme.colors.muted}>{t('lens.product.enriching')}</AppText>
             </View>
           ) : null}

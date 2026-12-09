@@ -30,8 +30,7 @@ import { useTheme } from "@/design/theme";
 import { rowDirectionFor } from "@/design/layoutLogic";
 import { useT } from "@/i18n";
 import { AppText } from "@/design/ui";
-import { ErrorBlock } from "@/design/states";
-import { BrandLoadingIndicator } from "@/design/LoadingScreen";
+import { ErrorBlock, LoadingBlock } from "@/design/states";
 import { ReelCard } from "@/features/social/ReelCard";
 import { ReelCommentsModal } from "@/features/social/ReelCommentsModal";
 import { VIDEO_BACKDROP, veil } from "@/design/tokens.mobile";
@@ -168,7 +167,7 @@ export default function ReelsViewerScreen() {
 
       {reels.isPending || reels.isPlaceholderData || (!sharedMissing && rows.length === 0 && reels.hasNextPage && !reels.isFetchNextPageError) ? (
         <View testID="reels-viewer-loading" style={styles.feedback}>
-          <BrandLoadingIndicator />
+          <LoadingBlock />
         </View>
       ) : null}
       {reels.isError && rows.length === 0 && !reels.isFetchNextPageError ? (

@@ -11,7 +11,6 @@ import { TEXT_FRAME } from '@/design/tokens.mobile';
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import {
-  ActivityIndicator,
   Keyboard,
   StatusBar,
   Pressable,
@@ -38,6 +37,7 @@ import {
 } from '@/api/assistant';
 import { TabSonimIcon, ReferenceNavigationGlyph } from '@/design/TabNavIcons';
 import { AppImage } from '@/design/appImage';
+import { Skeleton } from '@/design/skeleton';
 import { useResponsive } from '@/design/layout';
 import { rowDirectionFor } from '@/design/layoutLogic';
 import { useTheme } from '@/design/theme';
@@ -670,7 +670,8 @@ export function SonimScreen() {
 
                     {isLastAssistant && isStreaming && streamingState ? (
                       <View style={[styles.statusRow, { flexDirection: rowDir }]} testID="sonim-streaming-state">
-                        <ActivityIndicator size="small" color={theme.colors.muted} />
+                        {/* v10.8 (أمر المالك): نقطة رسمية نابضة بلا دائرة دوّارة. */}
+                        <Skeleton width={12} height={12} radius={6} color={theme.colors.muted} />
                         <AppText variant="caption" color={theme.colors.muted}>
                           {t(sonimStateTranslationKey(streamingState))}
                         </AppText>

@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { AppText, Button } from "./ui";
-import { BrandLoadingIndicator } from "./LoadingScreen";
+import { Skeleton } from "./skeleton";
 import { RHYTHM } from "./rhythm";
 import { useTheme } from "./theme";
 import { useI18n, useT, type TranslationKey } from "@/i18n";
@@ -21,12 +21,18 @@ import { isApiError, userMessage } from "@/api/errors";
 export const isOfflineError = (error: unknown): boolean =>
   isApiError(error) && error.isOffline;
 
+/**
+ * v10.8 (أمر المالك 09/12: «في بلاصة الـ Spinner العادي نعملو Skeleton كيما فيسبوك»):
+ * صف انتظار رسمي — ثلاثة فراغات رمادية بالشيمر تملأ شكل القادم، لا دائرة دوّارة
+ * ولا شعار حلقي. العنوان الاختياري يبقى صادقًا («السيرفر يجيب…»).
+ */
 export function LoadingBlock({ labelKey }: { labelKey?: TranslationKey }) {
   const theme = useTheme();
   const t = useT();
   return (
     <View
       accessibilityRole="progressbar"
+      testID="loading-skeleton"
       style={[
         styles.block,
         {
@@ -35,7 +41,9 @@ export function LoadingBlock({ labelKey }: { labelKey?: TranslationKey }) {
         },
       ]}
     >
-      <BrandLoadingIndicator size={64} testID="loading-spinner" />
+      <Skeleton width="38%" height={16} radius={8} />
+      <Skeleton height={12} width="88%" />
+      <Skeleton height={12} width="64%" />
       {labelKey ? (
         <AppText variant="caption" color={theme.colors.muted}>
           {t(labelKey)}

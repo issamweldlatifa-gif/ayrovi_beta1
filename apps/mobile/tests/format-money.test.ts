@@ -46,11 +46,9 @@ function sources(dir: string): string[] {
 
 describe('Aucun écran ne reformate un montant lui-même', () => {
   it('plus aucun `toFixed(2)` hors du module de format', () => {
-    /**
-     * Seule exception : `LoadingScreen` calcule un chemin SVG (`A rx ry …`).
-     * Ce n'est pas un montant — c'est de la géométrie, et elle est justifiée ici.
-     */
-    const ALLOWED = new Set(['src/format/money.ts', 'src/design/LoadingScreen.tsx']);
+    // v10.8 : `LoadingScreen` (l'anneau à arc, seule exception géométrique) est retiré —
+    // plus aucune exception : aucun `.toFixed(2)` hors du module de format.
+    const ALLOWED = new Set(['src/format/money.ts']);
     const offenders: string[] = [];
     for (const rel of [...sources('app'), ...sources('src')]) {
       if (ALLOWED.has(rel)) continue;

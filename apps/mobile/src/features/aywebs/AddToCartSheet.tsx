@@ -25,7 +25,7 @@ import { useTheme } from '@/design/theme';
 import { AYWEBS_WORDMARK_TINT, RADIUS, RHYTHM, veil } from '@/design/tokens.mobile';
 import { rowDirectionFor } from '@/design/layoutLogic';
 import { AppImage } from '@/design/appImage';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { Skeleton } from '@/design/skeleton';
 import { AppSheet } from '@/design/sheet/AppSheet';
 import { SalePrice } from '@/design/SalePrice';
 import { saleSummary } from '@/design/saleLogic';
@@ -1211,7 +1211,8 @@ export function AddToCartSheet({
         </>
       ) : quoting ? (
         <View style={[styles.pendingRow, { flexDirection: row }]}>
-          <LoadingSpinner size="sm" color={theme.colors.muted} testID="aywebs-sheet-price-pending" />
+          {/* v10.8 (أمر المالك): فراغ رسمي بعرض السوم لين يطلع — لا دائرة. */}
+          <Skeleton width={64} height={14} radius={7} testID="aywebs-sheet-price-pending" />
           <AppText variant="caption" color={theme.colors.muted}>{t('aywebs.pricePending')}</AppText>
         </View>
       ) : (
@@ -1229,7 +1230,7 @@ export function AddToCartSheet({
         <AppText variant="bodyStrong" color={theme.status.danger.fg}>{availabilityLabel('OUT_OF_STOCK')}</AppText>
       ) : quoting && !priceTicketAmount ? (
         <View style={[styles.pendingRow, { flexDirection: row }]}>
-          <LoadingSpinner size="sm" color={theme.colors.muted} testID="aywebs-sheet-price-pending" />
+          <Skeleton width={64} height={14} radius={7} testID="aywebs-sheet-price-pending" />
           <AppText variant="body" color={theme.colors.muted}>{t('aywebs.pricePending')}</AppText>
         </View>
       ) : priceTicketAmount ? (

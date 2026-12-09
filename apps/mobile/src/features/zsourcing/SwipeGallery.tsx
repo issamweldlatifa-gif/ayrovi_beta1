@@ -3,10 +3,11 @@
  * الصور + معالجة الصور غير المتاحة + عدم تكرار الصور).
  */
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Dimensions, ScrollView, StyleSheet, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { AppImage } from '@/design/appImage';
+import { Skeleton } from '@/design/skeleton';
 import { RADIUS, veil } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
 import { AppText } from '@/design/ui';
@@ -58,13 +59,15 @@ export function SwipeGallery({ images, height, label, unavailableKey = 'zs.card.
       >
         {images.map((uri, position) => (
           <View key={`${uri}-${position}`} style={{ width, height }}>
+            {/* v10.8 (أمر المالك): الفراغ الرسمي تحت الصورة — ي shimmer لين تطلع الصورة
+                وتغطيه، لا دائرة دوّارة فوقها. */}
+            <Skeleton width="100%" style={{ height: '100%' }} radius={0} />
             <AppImage
               uri={uri}
               style={{ width, height }}
               recyclingKey={`zs-${uri.slice(-24)}-${position}`}
               {...(label ? { accessibilityLabel: label } : { decorative: true })}
             />
-            <ActivityIndicator style={styles.loader} size="small" color={theme.colors.muted} />
           </View>
         ))}
       </ScrollView>
@@ -81,7 +84,7 @@ export function SwipeGallery({ images, height, label, unavailableKey = 'zs.card.
 
 const styles = StyleSheet.create({
   placeholder: { alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: RADIUS.md },
-  loader: { position: 'absolute', top: 6, right: 10 },
+
   badge: {
     position: 'absolute', bottom: 8, right: 8, paddingHorizontal: 8, paddingVertical: 4,
     borderRadius: RADIUS.sm, backgroundColor: veil(0.55),

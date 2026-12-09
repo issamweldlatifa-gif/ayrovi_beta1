@@ -1,58 +1,26 @@
-/** One startup presentation only. Never delays the app behind an unbounded animation callback.
+/**
+ * v10.8 (أمر المالك 09/12/2026: «نحيلقو الاصفر لبان هذا — Skeleton كيما فيسبوك/يوتيوب،
+ * واللوغو المتحرك في وسط الشاشة لين تتحمل الصفحة») — الصفحة الصفراء (BrandEntrance
+ * v10.2–v10.7) أُحيلت للتقاعد: افتتاح التطبيق هو سبلاش النظام على قماش الهوية
+ * (رمادي فاتح/حبري + العلامة، app.json) ويُحرَّر عند أول إطار واجهة، والانتظار
+ * داخل الواجهة كله فراغات رسمية (Skeleton بالشيمر) — وهنا تسكن العين الناظرة.
  *
- * v10.2 — the owner's verdict (05/12, « دعنا نبدا بل مرحله »): the app-open splash is the
- * owner's zayrovi-loading.html APPLIED TO THE WAIT:
- *  • the pupil MOVES the whole time (his look cycle, 3.6 s loop) — a static page « يبعث جمود »;
- *  • the yellow page STAYS until the interface's FIRST data is ready (even a little: the hero,
- *    the first thing a customer sees) — the customer never lands on a frozen/empty interface;
- *  • a safety cap still reveals the app if the data never lands (never trap anyone).
- * Sequence: pop (.7 s) → the eye looks around while the data loads → reveal (settle 0.86 +
- * cover dissolve) as soon as the first paint has its data. No black anywhere, no surround.
- *
- * v10.3 — the owner's device screenshots (00:48): on cold start the wait showed the DOT
- * ALONE (the ring/stem dropped) and the OS splash banded over the app. Two real causes,
- * two fixes: (1) the mark's Svg box was FRACTIONAL (137.6 dp) — the same paths render
- * fine at integer sizes in the header logo, so the box is rounded now; (2) the window
- * background is the owner's YELLOW from the first frame and the native splash is released
- * at the first frame (both layers share the same yellow + mark, so the handoff is
- * seamless — no band, no white flash). The behavior contract (pop/look/floor/cap) is
- * unchanged.
- *
- * v10.4 — the owner's screenshots (14:14): the OS splash shows the FULL mark, then the
- * in-app wait still shows the dot alone — the mark's Svg (ring+stem) drops on the device
- * while the SAME paths render in the header logo. Verdict: the static mark is now a
- * GENERATED IMAGE from the master (`splash-icon-mark.png`, no eye baked in — images
- * render everywhere, the hero and the app icon are the proof), and the animated pupil
- * stays the only Svg overlay (it rendered on the device). One master, same geometry:
- * the image's disc fills its box exactly like the inline Svg did, so the overlay math
- * (master units → dp) is unchanged.
- *
- * v10.5 — the owner's screenshots (14:06): the wait itself was FULL and moving, but the
- * reveal showed the screen SPLIT — the app's elevated surfaces (header shadow, hero card,
- * floating tab bar) composited ABOVE the overlay on Android, where `zIndex` alone does
- * not lift a sibling over another subtree's elevation. Structural fix, not a patch:
- *  • the overlay carries `elevation` higher than any app surface — one FULL page until
- *    the exit completes, nothing of the app composites above it;
- *  • the overlay itself is TRANSPARENT and the yellow page is its cover layer — so the
- *    exit is ONE clean crossfade to the composed interface (no hard cut, no two halves). */
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+ * BrandEyeLoader: العين المستقلة «اللي يحبها المالك» — نفس الماستر (صورة مولّدة
+ * بلا عين مدمجة، درس الجهاز v10.4) والعين المتحركة Svg وحيدة فوقها (نظرة 3.6s بخمس
+ * وضعيات، بلا سقف لأنها ليست حاجزًا بل زخرفة انتظار). تُركَّب في وسط الواجهات
+ * الهيكلية وفي الأزرار المشغولة (v10.8: Custom Branded Loader في بلاصة الدائرة).
+ */
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, Image, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { BRAND_LOGO, SPLASH_LOGO } from './brandSymbol';
+import { BRAND_LOGO } from './brandSymbol';
 import { useReduceMotion } from './motion';
 import { BRAND } from './tokens.generated';
 
-/** Final scale of the splash logo as it fades (a gentle step back, not a zoom). */
-export const SETTLE_SCALE = 0.86;
-/** The owner's pop: 700 ms, from 55 % (cubic-bezier(.2,.9,.3,1.2)). */
+/** The owner's pop: 700 ms, from the fade-in of the standalone eye. */
 export const POP_MS = 700;
-export const POP_FROM = 0.55;
 /** The owner's look cycle: the pupil visits five poses in 3.6 s (zayrovi-loading.html, verbatim). */
 export const LOOK_MS = 3600;
-/** The owner's reveal moment (his model: 2.4 s) — the splash never leaves EARLIER than this. */
-export const MIN_VISIBLE_MS = 2_400;
-/** Safety: the data never landed → reveal anyway. A blocked customer is worse than a loading one. */
-export const SPLASH_MAX_MS = 12_000;
 /** Pupil poses in MASTER units (the pupil's centre sits at the owner's 7.9, 9.7 offset from the disc centre). */
 export const PUPIL_POSES = [
   [0, 0],
@@ -127,98 +95,4 @@ export function BrandEyeLoader({ size = 72, testID = 'brand-eye-loader' }: { siz
       </Animated.View>
     </Animated.View>
   );
-}
-
-export function BrandEntrance({ ready, onShown, onDone }: { ready: boolean; onShown: () => void; onDone: () => void }) {
-  const reduce = useReduceMotion();
-  const pop = useRef(new Animated.Value(reduce ? 1 : 0)).current;
-  const settle = useRef(new Animated.Value(0)).current;
-  const cover = useRef(new Animated.Value(1)).current;
-  const fade = useRef(new Animated.Value(1)).current;
-  const look = useLookAnimation(reduce);
-  const callbacks = useRef({ onShown, onDone }); callbacks.current = { onShown, onDone };
-  const [measured, setMeasured] = useState(false);
-  const [minElapsed, setMinElapsed] = useState(false);
-  const [capped, setCapped] = useState(false);
-  const revealed = useRef(false);
-  const shown = useRef(false);
-  const onLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
-    if (layout.width <= 0 || layout.height <= 0) return;
-    setMeasured(true);
-    if (!shown.current) { shown.current = true; callbacks.current.onShown(); }
-  };
-  // The pop plays once on paint; the eye loop runs underneath it and keeps running during the wait.
-  useEffect(() => {
-    if (reduce || measured) return;
-    Animated.timing(pop, { toValue: 1, duration: POP_MS, easing: Easing.bezier(0.2, 0.9, 0.3, 1.2), useNativeDriver: true }).start();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [measured, reduce]);
-  useEffect(() => {
-    if (!measured) return;
-    const min = setTimeout(() => setMinElapsed(true), Math.max(0, MIN_VISIBLE_MS - POP_MS));
-    const cap = setTimeout(() => setCapped(true), SPLASH_MAX_MS);
-    return () => { clearTimeout(min); clearTimeout(cap); };
-  }, [measured]);
-  // The reveal: data ready (and never before the owner's 2.4 s) — or the safety cap.
-  useEffect(() => {
-    if (!measured || revealed.current) return;
-    if (!((ready && (minElapsed || reduce)) || capped)) return;
-    revealed.current = true;
-    let live = true;
-    const complete = () => { if (live) callbacks.current.onDone(); };
-    if (reduce) { cover.setValue(0); complete(); return; }
-    const sequence = Animated.sequence([
-      Animated.timing(settle, { toValue: 1, duration: 420, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(cover, { toValue: 0, duration: 240, easing: Easing.out(Easing.quad), useNativeDriver: true }),
-    ]);
-    const deadline = setTimeout(complete, 900);
-    sequence.start(complete);
-    return () => { live = false; clearTimeout(deadline); sequence.stop(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [measured, ready, minElapsed, capped, reduce, settle, cover]);
-  /* درس الجهاز (لقطات المالك 00:48): حجم عشري يُسقط مسارات العلامة على بعض الأجهزة —
-   * الصحيح الطبيعي هو حجمها المعتمد مقرّباً إلى بكسل كامل (الهيدر والأفاتار أعداد صحيحة وترندر). */
-  const box = Math.round(SPLASH_LOGO.height);
-  const scale = box / BRAND_LOGO.width; // master units -> dp
-  const markStyle = {
-    opacity: pop.interpolate({ inputRange: [0, 1], outputRange: [0, 1] }),
-    transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [POP_FROM, 1] }) }],
-  };
-  const settleStyle = {
-    opacity: settle.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
-    transform: [{ scale: settle.interpolate({ inputRange: [0, 1], outputRange: [1, SETTLE_SCALE] }) }],
-  };
-  /* v10.6 (لقطات المالك 16:53): التركيب حصري — قبل الكشف لا شيء في الشجرة غير السبلاش
-   * (app/_layout.tsx)، فلا توجد أصلاً أسطح مرتفعة قد تركّب فوقه. الجذر عاد للصفحة الصفراء
-   * الكاملة الخالصة: محاولتا zIndex (v10.3) وelevation (v10.5) فشلتا على الجهاز لأن المعركة
-   * نفسها خاطئة — الحل أن يكون السبلاش هو الوحيد المركَّب، لا أن يُرفع فوق آخر. */
-  return <Animated.View onLayout={onLayout} testID="brand-entrance" accessibilityRole="progressbar" style={[StyleSheet.absoluteFill, { zIndex: 1000, backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: fade }]}>
-    <Animated.View testID="brand-splash-cover" pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: BRAND.yellow, alignItems: 'center', justifyContent: 'center', opacity: cover }]}>
-      <Animated.View testID="brand-splash-mark" style={[markStyle, settleStyle]}>
-        <View style={{ width: box, height: box }}>
-          {/* v10.4: the STATIC mark is a generated IMAGE (no eye baked in) — the device drops
-           * the mark's Svg; images render everywhere. The moving pupil below is the ONLY eye. */}
-          <Image
-            source={require('../../assets/images/splash-icon-mark.png')}
-            style={{ width: box, height: box }}
-            resizeMode="contain"
-          />
-          <Animated.View
-            testID="brand-splash-pupil"
-            pointerEvents="none"
-            style={[StyleSheet.absoluteFill, {
-              transform: [
-                { translateX: look.x.interpolate({ inputRange: [-20, 1], outputRange: [-20 * scale, scale] }) },
-                { translateY: look.y.interpolate({ inputRange: [-20, 1], outputRange: [-20 * scale, scale] }) },
-              ],
-            }]}
-          >
-            <Svg width={box} height={box} viewBox={BRAND_LOGO.viewBox}>
-              <Path d={BRAND_LOGO.pupil} fill={BRAND.black} />
-            </Svg>
-          </Animated.View>
-        </View>
-      </Animated.View>
-    </Animated.View>
-  </Animated.View>;
 }

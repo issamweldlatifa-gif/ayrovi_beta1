@@ -38,7 +38,7 @@ import { useI18n, useT } from '@/i18n';
 import { RADIUS } from '@/design/tokens.mobile';
 import { AppSheet } from '@/design/sheet/AppSheet';
 import { playInteractionSound } from '@/design/feedback/interactionSounds';
-import { LoadingSpinner } from '@/design/LoadingSpinner';
+import { ListSkeleton } from '@/design/skeleton';
 import { PublicationAuthSheet } from '@/features/publications/PublicationAuthSheet';
 import { fetchComments, sendInteraction, type Reel, type SocialComment } from '@/api/social';
 import { isApiError, userMessage } from '@/api/errors';
@@ -342,7 +342,8 @@ export function ReelCommentsModal({ reel, onClose }: { reel: Reel; onClose: () =
           </View>
         }
       >
-        {comments.isPending ? <LoadingSpinner size="sm" color={theme.colors.reelSheetMuted} /> : null}
+        {/* v10.8 (أمر المالك): صفوف فراغات رسمية لين يطلعو التعليقات — لا دائرة. */}
+        {comments.isPending ? <ListSkeleton count={2} /> : null}
         {comments.isError ? (
           <Pressable accessibilityRole="button" onPress={() => void comments.refetch()} style={styles.retry}>
             <AppText variant="caption" color={theme.colors.reelSheetInk}>{t('social.retry')}</AppText>
