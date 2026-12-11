@@ -44,20 +44,26 @@ export function buildCardPayload(db: QatafoDatabase, cardId: string, destination
     WHERE c.id=?`, cardId);
   if (!card) return null;
   const lines = db.all<any>(`
-    SELECT id, title, source_url, image_url, sku_id, variant_label, color, size,
-           quantity_ordered, quantity_purchased, unit_price_original, currency, line_status
-    FROM purchase_card_lines WHERE card_id=? ORDER BY created_at, id`, cardId);
+    SELECT pcl.id, pcl.title, pcl.source_url, pcl.image_url, pcl.sku_id, pcl.variant_label, pcl.color, pcl.size,
+           pcl.quantity_ordered, pcl.quantity_purchased, pcl.unit_price_original, pcl.currency, pcl.line_status,
+           oi.source_platform
+    FROM purchase_card_lines pcl LEFT JOIN order_items oi ON oi.id=pcl.order_item_id
+    WHERE pcl.card_id=? ORDER BY pcl.created_at, pcl.id`, cardId);
   const parcels = db.all<any>(`
     SELECT p.parcel_code, p.carrier, p.tracking_number, p.tracking_url, p.status, p.shipped_at,
            w.code warehouse_code
     FROM order_parcels p LEFT JOIN warehouses w ON w.id=p.warehouse_id
     WHERE p.purchase_card_id=? ORDER BY p.created_at`, cardId);
-  const sourceName = String(card.order_source || '').trim().toUpperCase();
-  const sourceLane = sourceName === '1688' || sourceName === 'Z_SOURCING' ? 'Z_SOURCING'
-    : sourceName === 'AYWEBS' || sourceName === 'Z_AYWEBS' ? 'Z_AYWEBS'
-    : sourceName === 'LENS' || sourceName === 'Z_LENS' ? 'Z_LENS'
-    : sourceName === 'MANUAL' || sourceName === 'MANUAL_SUPPLIER_LINK' ? 'MANUAL_SUPPLIER_LINK'
-    : 'UNRESOLVED';
+  const laneForSource = (source: unknown): string => {
+    const value = String(source || '').trim().toUpperCase().replace(/[ -]+/g, '_');
+    if (value === 'Z_SOURCING' || value === '1688') return 'Z_SOURCING';
+    if (value === 'AYWEBS' || value === 'Z_AYWEBS') return 'Z_AYWEBS';
+    if (value === 'LENS' || value === 'Z_LENS') return 'Z_LENS';
+    if (value === 'MANUAL' || value === 'MANUAL_SUPPLIER_LINK') return 'MANUAL_SUPPLIER_LINK';
+    return 'UNRESOLVED';
+  };
+  const sourceLanes = [...new Set(lines.map((line) => laneForSource(line.source_platform)))];
+  const sourceLane = sourceLanes.length === 1 ? sourceLanes[0] : 'UNRESOLVED';
   const inferredWarehouse = destinationWarehouseCode || parcels.find((p) => p.warehouse_code)?.warehouse_code || 'WHS-FR';
   return {
     purchaseCardId: String(card.id),

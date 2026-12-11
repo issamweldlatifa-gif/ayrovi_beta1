@@ -299,7 +299,7 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
     expect(payload.customerReference).toBe(customerA);
     expect(payload.masterOrderReference).toMatch(/^CMD-/);
     expect(payload.destinationWarehouseCode).toBe('WHS-FR');
-    expect(payload.sourceLane).toBe('UNRESOLVED');
+    expect(payload.sourceLane).toBe('Z_SOURCING');
     expect(payload.lines[0].productReference).toContain('1688');
     expect(payload).not.toHaveProperty('pricing');
     expect(payload).not.toHaveProperty('customerName');
