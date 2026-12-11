@@ -503,7 +503,7 @@ ZAYROVI يختار الوجهة التجارية ويحتفظ بالمرجع؛ W
 | §18 | إضافة سجل F-07..F-09 وE-04 وR-05..R-06؛ تحديث الأدلة/الحالة. |
 | §20 | توسيع acceptance gates لduplicate goods وExpectedArrival وisolation وغياب Purchase Cards receiver. |
 | §21 | الإبقاء على سجل v0.3 مقابل v0.2 وإضافة سجل التصحيحات السبعة لـv0.3.1. |
-| §22–27 | تحديث حالة الاعتماد وإضافة Correction Summary، section change map، المسائل غير المحسومة، Correction Log v0.3.2، وتأكيد الحفاظ على المحتوى. |
+| §§22–30 | تحديث حالة الاعتماد؛ إضافة Correction Summary وChange Map والمسائل غير المحسومة؛ توثيق Correction Log v0.3.2 في §26 وتأكيد الحفاظ على المحتوى في §27؛ إضافة Correction Log v0.3.3 في §28، وتقرير تحقق Markdown للجداول وcode fences في §29، وتأكيد الحفاظ على محتوى v0.3.2 في §30. |
 
 ## 25. نقاط بقيت غير محسومة (DECISION REQUIRED / EVIDENCE PENDING)
 
