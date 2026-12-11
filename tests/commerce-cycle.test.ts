@@ -295,11 +295,14 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
 
   it('WP05/WP09 — الإرسال بلا تهيئة يرفض 409 صادقاً، والحِمل يحمل الهويات كاملة', async () => {
     const payload = buildCardPayload(db, cardA)!;
-    expect(payload.purchase_card.card_number).toMatch(/^PC-/);
-    expect(payload.purchase_card.customer.id).toBe(customerA);
-    expect(payload.purchase_card.order.reference).toMatch(/^CMD-/);
-    expect(payload.purchase_card.parcels.length).toBe(2);
-    expect(payload.purchase_card.lines[0].source_url).toContain('1688');
+    expect(payload.purchaseCardId).toBe(cardA);
+    expect(payload.customerReference).toBe(customerA);
+    expect(payload.masterOrderReference).toMatch(/^CMD-/);
+    expect(payload.destinationWarehouseCode).toBe('WHS-FR');
+    expect(payload.sourceLane).toBe('UNRESOLVED');
+    expect(payload.lines[0].productReference).toContain('1688');
+    expect(payload).not.toHaveProperty('pricing');
+    expect(payload).not.toHaveProperty('customerName');
     const neverCall = (async () => { throw new Error('network-must-not-be-called'); }) as unknown as typeof fetch;
     const status = await sendCardToWarehouse(db, cardA, ADMIN, neverCall);
     expect(status.ok).toBe(false);

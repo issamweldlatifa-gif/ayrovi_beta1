@@ -32,11 +32,11 @@ export function getDispatch(db: QatafoDatabase, cardId: string) {
 }
 
 /** بناء حِمل البطاقة الكامل: هويات الدورة كاملة (WP02) بلا أي بيانات شخصية زائدة. */
-export function buildCardPayload(db: QatafoDatabase, cardId: string) {
+export function buildCardPayload(db: QatafoDatabase, cardId: string, destinationWarehouseCode?: string) {
   const card = db.get<any>(`
     SELECT c.id, c.card_number, c.status, c.supplier_name, c.supplier_country,
            c.merchant_order_ref, c.merchant_transaction_ref, c.currency, c.exchange_rate,
-           c.actual_cost_tnd, o.order_number,
+           c.actual_cost_tnd, o.order_number, o.source order_source,
            cu.id customer_id, cu.name customer_name
     FROM purchase_cards c
     LEFT JOIN orders o ON o.id=c.order_id
@@ -52,40 +52,31 @@ export function buildCardPayload(db: QatafoDatabase, cardId: string) {
            w.code warehouse_code
     FROM order_parcels p LEFT JOIN warehouses w ON w.id=p.warehouse_id
     WHERE p.purchase_card_id=? ORDER BY p.created_at`, cardId);
+  const sourceName = String(card.order_source || '').trim().toUpperCase();
+  const sourceLane = sourceName === '1688' || sourceName === 'Z_SOURCING' ? 'Z_SOURCING'
+    : sourceName === 'AYWEBS' || sourceName === 'Z_AYWEBS' ? 'Z_AYWEBS'
+    : sourceName === 'LENS' || sourceName === 'Z_LENS' ? 'Z_LENS'
+    : sourceName === 'MANUAL' || sourceName === 'MANUAL_SUPPLIER_LINK' ? 'MANUAL_SUPPLIER_LINK'
+    : 'UNRESOLVED';
+  const inferredWarehouse = destinationWarehouseCode || parcels.find((p) => p.warehouse_code)?.warehouse_code || 'WHS-FR';
   return {
-    event: 'purchase_card.updated' as const,
-    purchase_card: {
-      id: `card_${card.id}`,
-      card_number: card.card_number,
-      status: card.status,
-      customer: { id: card.customer_id, name: card.customer_name || null },
-      order: { id: card.order_id || null, reference: card.order_number || null },
-      supplier: { name: card.supplier_name || null, country: card.supplier_country || null },
-      merchant: { order_ref: card.merchant_order_ref || null, transaction_ref: card.merchant_transaction_ref || null },
-      pricing: { currency: card.currency || null, exchange_rate: card.exchange_rate ?? null, actual_cost_tnd: card.actual_cost_tnd ?? null },
-      lines: lines.map((l) => ({
-        id: l.id,
-        title: l.title,
-        source_url: l.source_url || null,
-        image_url: l.image_url || null,
-        sku_id: l.sku_id || null,
-        variant: { label: l.variant_label || null, color: l.color || null, size: l.size || null },
-        quantity_ordered: Number(l.quantity_ordered),
-        quantity_purchased: Number(l.quantity_purchased),
-        unit_price_original: l.unit_price_original ?? null,
-        currency: l.currency || null,
-        line_status: l.line_status,
-      })),
-      parcels: parcels.map((p) => ({
-        parcel_code: p.parcel_code,
-        carrier: p.carrier || null,
-        tracking_number: p.tracking_number || null,
-        tracking_url: p.tracking_url || null,
-        status: p.status,
-        shipped_at: p.shipped_at ?? null,
-        warehouse_code: p.warehouse_code || null,
-      })),
-    },
+    purchaseCardId: String(card.id),
+    masterOrderReference: String(card.order_number || card.card_number),
+    customerReference: String(card.customer_id),
+    destinationWarehouseCode: inferredWarehouse,
+    sourceLane,
+    supplierName: card.supplier_name || null,
+    supplierUrl: null,
+    lines: lines.map((line) => ({
+      lineReference: String(line.id),
+      productName: String(line.title || line.sku_id || line.id),
+      sku: line.sku_id || null,
+      productReference: line.source_url || null,
+      variant: line.variant_label || null,
+      color: line.color || null,
+      size: line.size || null,
+      orderedQuantity: Number(line.quantity_ordered),
+    })),
   };
 }
 
@@ -117,7 +108,7 @@ async function sendTo(
   actor: CommerceCycleActor,
   request: typeof fetch,
 ): Promise<DispatchOutcome> {
-  const payload = buildCardPayload(db, cardId);
+  const payload = buildCardPayload(db, cardId, String(warehouse.code));
   if (!payload) return { ok: false, code: COMMERCE_CYCLE_ERRORS.CARD_NOT_FOUND, message: 'البطاقة غير موجودة.' };
   const key = warehouseKey(db, String(warehouse.id));
   if (!warehouse.api_url || !key) {
@@ -127,7 +118,7 @@ async function sendTo(
   const dispatch = getDispatch(db, cardId);
   const dispatchId = dispatch?.id ?? `disp_${randomUUID()}`;
   const attempts = Number(dispatch?.attempts ?? 0) + 1;
-  const summary = `${payload.purchase_card.card_number}: ${payload.purchase_card.lines.length} سطر، ${payload.purchase_card.parcels.length} طرد`;
+  const summary = `${payload.masterOrderReference}: ${payload.lines.length} سطر · ${payload.sourceLane}`;
 
   db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, payload_summary, created_at, updated_at)
     VALUES (?, ?, ?, 'SENDING', ?, ?, ?, ?, ?)
