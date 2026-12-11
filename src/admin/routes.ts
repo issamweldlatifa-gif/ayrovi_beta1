@@ -85,6 +85,7 @@ import { requireErpPermission } from '../erp-core/permissions';
 import { createCatalogueRouter } from '../catalogue/routes';
 import { createInventoryRouter } from '../inventory/routes';
 import { createPurchasingRouter } from '../purchasing/routes';
+import { createCommerceCycleRouter } from '../commerce-cycle/routes';
 import { createCrmRouter } from '../crm/routes';
 import { canOfferDhlTracking, registerDhlTrackingRoute } from '../shipping/dhlRoutes';
 import { normalizeTracking } from '../shipping/tracking';
@@ -595,6 +596,12 @@ export function createAdminRouter(
   // `purchasing:*`. Le lien avec `arrival-ingestion` se fait par mes propres colonnes
   // (`purchase_orders.arrival_id`, `goods_receipts.arrival_id`) : aucune table du CRM n'est modifiée.
   router.use('/purchasing', createPurchasingRouter(db));
+  // Commerce Cycle (WP01–WP11, أمر المالك 09/12/2026): بطاقات الشراء، الطرود
+  // والتتبع، المستودعات، أحداث WHS، وطلبات خدمة الحرفاء — سطح إضافي
+  // `/api/admin/commerce-cycle/*` بguard `commerce-cycle:*`. لا نظام قائم
+  // يُمسّ: orders/payments/deliveries تُقرأ فقط، وdeliveries بقيدها الفريد
+  // تبقى كما هي (مصدر تتبع التسليم التونسي) — التتبع الموحد في order_parcels.
+  router.use('/commerce-cycle', createCommerceCycleRouter(db));
   // AYWEBs (§31) : section du back-office existant, jamais une seconde console.
   router.use('/aywebs', createAyWebsAdminRouter(db));
   // CRM 360 (E1/E2) : fiches relationnelles, contacts, relations, activités, tâches &

@@ -1,6 +1,17 @@
 import { syncStoryAlerts } from '../services/storyAlerts';
 import { availableProductParams, availableProductSql } from '../catalogue/contentProducts';
 import { createHmac, createSign, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
+import { nextSequenceNumber } from '../erp-core/sequences';
+import { customerParcelsView } from '../commerce-cycle/customerView';
+import { SERVICE_REQUEST_KINDS } from '../commerce-cycle/types';
+
+/** هوية الحريف المرجعية (customers.id) من حساب الجلسة — قناة واحدة معتمدة (WP02). */
+function referenceCustomerIdForAccount(db: QatafoDatabase, accountId: string): string | null {
+  const row = db.get<{ id: string }>(`SELECT c.id FROM customers c
+    JOIN customer_accounts a ON (a.phone = c.phone OR (a.phone != '' AND c.normalized_phone != '' AND a.phone = c.normalized_phone))
+    WHERE a.id=? LIMIT 1`, accountId);
+  return row?.id ?? null;
+}
 import path from 'node:path';
 import fs from 'node:fs';
 import multer from 'multer';
@@ -1579,6 +1590,61 @@ function linkGoogleProfile(db: QatafoDatabase, profile: any, linkToAccountId?: s
       FROM orders o LEFT JOIN order_items preview ON preview.id=(
         SELECT id FROM order_items WHERE order_id=o.id ORDER BY created_at,id LIMIT 1
       ) WHERE o.account_id=? ORDER BY o.created_at DESC,o.id DESC`, account.id);
+    return res.json({ success: true, data: rows });
+  });
+
+  /*
+   * Commerce Cycle (WP07, أمر المالك 09/12/2026): «Mes colis en France» — كل
+   * طرود الحريف بصورة موحدة عبر طبقة CRM (order_parcels) — WHS لا يتصل بالتطبيق
+   * مباشرة، والحالة تخرج من هنا فقط. العزل عبر account_id الخاص بالطلبية.
+   */
+  router.get('/account/parcels', requireCustomer(db), (req, res) => {
+    const account = customerFromRequest(req);
+    return res.json({ success: true, data: { orders: customerParcelsView(db, account.id) } });
+  });
+
+  /*
+   * Commerce Cycle (WP08): طلبات خدمة الحريف (صور إضافية، مراجعة، فحص، إرجاع،
+   * إعادة تغليف، تجميع طرود) — تمر عبر CRM ثم إلى WHS عند الحاجة. لا أسعار:
+   * أي خدمة مدفوعة تحتاج إعدادات تجارية معتمدة — الغائب غائب.
+   */
+  router.post('/account/service-requests', requireCustomer(db), (req, res) => {
+    const account = customerFromRequest(req);
+    const kind = String(req.body?.kind || '');
+    if (!(SERVICE_REQUEST_KINDS as readonly string[]).includes(kind)) {
+      return res.status(400).json({ success: false, code: 'SERVICE_REQUEST_KIND', error: 'نوع طلب غير معروف.' });
+    }
+    const orderId = typeof req.body?.orderId === 'string' && req.body.orderId ? req.body.orderId : null;
+    if (orderId) {
+      const order = db.get<any>('SELECT id FROM orders WHERE id=? AND account_id=?', orderId, account.id);
+      if (!order) return res.status(404).json({ success: false, error: 'الطلبية لا تنتمي إلى حسابك.' });
+    }
+    const parcelId = typeof req.body?.parcelId === 'string' && req.body.parcelId ? req.body.parcelId : null;
+    if (parcelId) {
+      const parcel = db.get<any>(`SELECT p.id FROM order_parcels p JOIN orders o ON o.id=p.order_id
+        WHERE p.id=? AND o.account_id=?`, parcelId, account.id);
+      if (!parcel) return res.status(404).json({ success: false, error: 'الطرد لا ينتمي إلى حسابك.' });
+    }
+    const customer = referenceCustomerIdForAccount(db, account.id);
+    if (!customer) {
+      return res.status(409).json({ success: false, code: 'CUSTOMER_IDENTITY_MISSING', error: 'لا هوية حريف مرجعية مرتبطة بهذا الحساب بعد — الوصول عند اكتمال الربط.' });
+    }
+    const stamp = new Date().toISOString();
+    const id = `srvreq_${randomUUID()}`;
+    const requestNumber = nextSequenceNumber(db, 'service_request_number');
+    db.run(`INSERT INTO customer_service_requests (id, request_number, customer_id, order_id, parcel_id, kind, note, status, created_at, updated_at)
+      VALUES (?,?,?,?,?,?,?, 'SUBMITTED', ?, ?)`,
+    id, requestNumber, customer, orderId, parcelId, kind,
+    String(req.body?.note || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 1000), stamp, stamp);
+    return res.status(201).json({ success: true, data: db.get<any>('SELECT id, request_number, kind, status, created_at FROM customer_service_requests WHERE id=?', id) });
+  });
+
+  router.get('/account/service-requests', requireCustomer(db), (req, res) => {
+    const account = customerFromRequest(req);
+    const customer = referenceCustomerIdForAccount(db, account.id);
+    if (!customer) return res.json({ success: true, data: [] });
+    const rows = db.all<any>(`SELECT id, request_number, kind, status, decision_note, created_at, updated_at
+      FROM customer_service_requests WHERE customer_id=? ORDER BY created_at DESC LIMIT 100`, customer);
     return res.json({ success: true, data: rows });
   });
 

@@ -40,6 +40,7 @@ import { createAyWebsRouter } from './aywebs/routes';
 import { createSbaseRouter } from './sbase/routes';
 import { createSbaseBudgetGuard, readSbaseBudgetCapUsd } from './sbase/budget';
 import { createZSourcingRouter } from './zsourcing/routes';
+import { createWhsInboundRouter } from './commerce-cycle/routes';
 import { createZsourcingMcpRouter } from './zsourcing/mcp';
 import { ensureAyWebsSchema } from './aywebs/schema';
 import { ERP_MODULES } from './erp-core/modules';
@@ -285,6 +286,10 @@ app.use('/api/sbase/sources', sbaseSourcesRateLimit);
 /* Z Sourcing (أمر المالك 28/11): مسار مستقل للمزوّد الجديد Nexscope —
    بلا مفتاح على الخادم يرفض 503 صادقاً، ولا يلمس sbase/AYWEBS/Z Lens. */
 app.use('/api/zsourcing', zsourcingRateLimit);
+/* Commerce Cycle (WP05/WP06, أمر المالك 09/12/2026): بوابة أحداث WHS الواردة —
+   مسار الدخل الوحيد للنظام (Customer App ⇄ CRM ⇄ WHS). التوقيع HMAC على الجسم
+   الخام + Idempotency + Audit + سجل مزامنة؛ حد صارم لأنه نقطة تقاطع خارجية. */
+app.use('/api/v1/integrations/whs', rateLimit('whs-inbound', process.env.NODE_ENV === 'test' ? 1_000 : 60, 5 * 60_000));
 // Z Lens mobile : la détection seule (cadre de sélection + Live) a son PROPRE
 // compteur. Live interroge la caméra quand le téléphone se stabilise : sur le
 // compteur général (12 / 10 min, partagé avec les recherches), quelques visées
@@ -632,6 +637,8 @@ app.use('/api/sbase', createSbaseRouter({
 app.use('/api', createApiRouter(db, scraper, visionExtractor));
 
 app.use('/api/zsourcing', createZSourcingRouter(db));
+// بوابة أحداث WHS الواردة (WP06) — توقيع HMAC عبر rawBody الملتقط في المحلل العام.
+app.use('/api/v1/integrations/whs', createWhsInboundRouter(db));
 /* المرحلة 9 من أمر Z Sourcing: أدوات MCP لCLEAN فوق خدماتنا — JSON-RPC 2.0
    على /api/zsourcing/mcp، والمفتاح يبقى على الخادم، والمزوّد قابل للتبديل. */
 app.use('/api/zsourcing/mcp', createZsourcingMcpRouter());
