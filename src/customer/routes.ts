@@ -4,6 +4,7 @@ import { createHmac, createSign, randomBytes, randomInt, randomUUID, timingSafeE
 import { nextSequenceNumber } from '../erp-core/sequences';
 import { customerParcelsView } from '../commerce-cycle/customerView';
 import { SERVICE_REQUEST_KINDS } from '../commerce-cycle/types';
+import { createAndDispatchSourcingCard } from '../commerce-cycle/autoProcurement';
 
 /** هوية الحريف المرجعية (customers.id) من حساب الجلسة — قناة واحدة معتمدة (WP02). */
 function referenceCustomerIdForAccount(db: QatafoDatabase, accountId: string): string | null {
@@ -444,6 +445,18 @@ export function createCustomerRouter(db: QatafoDatabase): Router {
   // Stripe Checkout — la passerelle envoie un event signé. ZAYROVI refait toujours
   // une vérification server-to-server (montant, devise, identité commande).
   // GET /payments/konnect/webhook conservé pour compatibilité (query payment_ref).
+  const handoffConfirmedSourcingOrder = async (orderId: string) => {
+    try {
+      const result = await createAndDispatchSourcingCard(db, orderId);
+      if (result.eligible && result.dispatch && !result.dispatch.ok) {
+        console.warn(`[commerce-cycle] WHS handoff pending order=${orderId} card=${result.cardId || '-'} code=${result.dispatch.code || '-'}`);
+      }
+    } catch (error) {
+      // Payment is authoritative and already committed. Handoff failure is retained for retry; never reverse payment.
+      console.error('[commerce-cycle] sourcing handoff failed', error instanceof Error ? error.message : error);
+    }
+  };
+
   const handleStripeWebhookByRef = async (paymentRef: string) => {
     if (!/^[A-Za-z0-9_\-]{8,200}$/.test(paymentRef)) throw new Error('CARD_REFERENCE_INVALID');
     const transaction = db.get<any>(`SELECT t.*,o.order_number FROM payment_transactions t
@@ -456,7 +469,10 @@ export function createCustomerRouter(db: QatafoDatabase): Router {
       expectedOrderNumber: String(transaction.order_number),
       expectedTransactionNumber: String(transaction.transaction_number),
     });
-    if (verification.state === 'PAID') db.confirmCardTransaction(transaction.id, verification.auditPayload);
+    if (verification.state === 'PAID') {
+      db.confirmCardTransaction(transaction.id, verification.auditPayload);
+      await handoffConfirmedSourcingOrder(String(transaction.order_id));
+    }
     else if (verification.state === 'FAILED') db.markCardTransactionFailed(transaction.id, 'Paiement refusé ou expiré par la passerelle.', verification.auditPayload);
     return { already: false, state: verification.state };
   };
@@ -1773,7 +1789,10 @@ function linkGoogleProfile(db: QatafoDatabase, profile: any, linkToAccountId?: s
         expectedOrderNumber: String(transaction.order_number),
         expectedTransactionNumber: String(transaction.transaction_number),
       });
-      if (verification.state === 'PAID') db.confirmCardTransaction(transaction.id, verification.auditPayload);
+      if (verification.state === 'PAID') {
+        db.confirmCardTransaction(transaction.id, verification.auditPayload);
+        await handoffConfirmedSourcingOrder(String(transaction.order_id));
+      }
       else if (verification.state === 'FAILED') db.markCardTransactionFailed(transaction.id, 'Paiement carte refusé ou expiré.', verification.auditPayload);
       return res.json({ success: true, data: { status: verification.state, transactionNumber } });
     } catch (error) {

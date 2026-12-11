@@ -32,6 +32,7 @@ import {
 import { createParcel, getParcel, parcelTrackingHistory, transitionParcel, updateParcelTracking } from '../src/commerce-cycle/parcels';
 import { receiveWhsEvent } from '../src/commerce-cycle/inbound';
 import { buildCardPayload, sendCardToWarehouse } from '../src/commerce-cycle/whsDispatch';
+import { createAndDispatchSourcingCard } from '../src/commerce-cycle/autoProcurement';
 import { customerParcelsView } from '../src/commerce-cycle/customerView';
 import { nextSequenceNumber } from '../src/erp-core/sequences';
 import { ensureSourcingOrdersTable } from '../src/zsourcing/orders';
@@ -330,7 +331,7 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
           { status: 201, headers: { 'content-type': 'application/json' } });
       }) as unknown as typeof fetch;
       const accepted = await sendCardToWarehouse(db, cardA, ADMIN, validAck);
-      expect(accepted).toMatchObject({ ok: true, httpStatus: 201, attempts: 2 });
+      expect(accepted).toMatchObject({ ok: true, httpStatus: 201, attempts: 3 });
       const sent = JSON.parse(String(calls[1].init.body));
       expect(calls[1].url).toBe('https://whs.contract.test/api/v1/integrations/purchase-cards');
       expect(sent).toMatchObject({ purchaseCardId: cardA, masterOrderReference: expect.stringMatching(/^CMD-/),
@@ -343,6 +344,16 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
       else process.env.WHS_FRANCE_API_KEY = originalEnv;
       db.run('UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?', warehouse.api_url, warehouse.key_ref, warehouse.id);
     }
+  });
+
+  it('WP02/WP05 — sourcing eligibility auto-creates one card after deposit and records unconfigured dispatch for retry', async () => {
+    const orderId = insertTestOrder(db, customerA, null, `CMD-AUTO-${short}`);
+    const first = await createAndDispatchSourcingCard(db, orderId, (async () => { throw new Error('must not call network without config'); }) as unknown as typeof fetch);
+    expect(first).toMatchObject({ eligible: true, created: true, dispatch: { ok: false, code: 'COMMERCE_CYCLE_WAREHOUSE_UNCONFIGURED', attempts: 1 } });
+    expect(db.get<any>('SELECT id FROM purchase_cards WHERE order_id=?', orderId)).toBeTruthy();
+    const second = await createAndDispatchSourcingCard(db, orderId, (async () => { throw new Error('must not call network without config'); }) as unknown as typeof fetch);
+    expect(second).toMatchObject({ eligible: true, created: false, dispatch: { ok: false, attempts: 2 } });
+    expect(db.get<any>('SELECT attempts,status FROM whs_outbound_dispatches WHERE card_id=?', second.cardId)).toMatchObject({ attempts: 2, status: 'SEND_FAILED' });
   });
 
   it('WP08 — طلب خدمة حريف عبر المسار العام: بلا أسعار، هوية مرجعية، وعزل صادق', async () => {

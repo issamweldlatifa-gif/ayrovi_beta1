@@ -126,14 +126,21 @@ async function sendTo(
   const payload = buildCardPayload(db, cardId, String(warehouse.code));
   if (!payload) return { ok: false, code: COMMERCE_CYCLE_ERRORS.CARD_NOT_FOUND, message: 'البطاقة غير موجودة.' };
   const key = warehouseKey(db, String(warehouse.id));
-  if (!warehouse.api_url || !key) {
-    return { ok: false, code: COMMERCE_CYCLE_ERRORS.WAREHOUSE_UNCONFIGURED, message: `المستودع ${warehouse.code} غير مهيأ (api_url أو المفتاح ناقص).` };
-  }
   const stamp = now();
   const dispatch = getDispatch(db, cardId);
   const dispatchId = dispatch?.id ?? `disp_${randomUUID()}`;
   const attempts = Number(dispatch?.attempts ?? 0) + 1;
   const summary = `${payload.masterOrderReference}: ${payload.lines.length} سطر · ${payload.sourceLane}`;
+  if (!warehouse.api_url || !key) {
+    const message = `المستودع ${warehouse.code} غير مهيأ (api_url أو المفتاح ناقص).`;
+    db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, error_code, error_message, payload_summary, created_at, updated_at)
+      VALUES (?, ?, ?, 'SEND_FAILED', ?, ?, 'WAREHOUSE_UNCONFIGURED', ?, ?, ?, ?)
+      ON CONFLICT(card_id) DO UPDATE SET status='SEND_FAILED', warehouse_id=?, attempts=?, error_code='WAREHOUSE_UNCONFIGURED', error_message=?, payload_summary=?, updated_at=?`,
+    dispatchId, cardId, warehouse.id, `card_${cardId}`, attempts, message, summary, stamp, stamp,
+    warehouse.id, attempts, message, summary, stamp);
+    auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `${warehouse.code}: CONFIG_MISSING` } });
+    return { ok: false, code: COMMERCE_CYCLE_ERRORS.WAREHOUSE_UNCONFIGURED, message, attempts };
+  }
 
   db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, payload_summary, created_at, updated_at)
     VALUES (?, ?, ?, 'SENDING', ?, ?, ?, ?, ?)

@@ -86,6 +86,7 @@ import { createCatalogueRouter } from '../catalogue/routes';
 import { createInventoryRouter } from '../inventory/routes';
 import { createPurchasingRouter } from '../purchasing/routes';
 import { createCommerceCycleRouter } from '../commerce-cycle/routes';
+import { createAndDispatchSourcingCard } from '../commerce-cycle/autoProcurement';
 import { createCrmRouter } from '../crm/routes';
 import { canOfferDhlTracking, registerDhlTrackingRoute } from '../shipping/dhlRoutes';
 import { normalizeTracking } from '../shipping/tracking';
@@ -2169,7 +2170,7 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
   });
 
   // Admin validates/rejects manual transfers only. Card confirmation is gateway-only.
-  router.post('/orders/:id/deposit/review', requireAdmin(db, 'payments:write'), (req, res) => {
+  router.post('/orders/:id/deposit/review', requireAdmin(db, 'payments:write'), async (req, res) => {
     const decision = String(req.body?.decision || '').trim().toLowerCase();
     const note = String(req.body?.note || '').trim().slice(0, 500);
     if (!['approve', 'reject'].includes(decision)) return res.status(400).json({ success: false, error: 'Décision invalide (approve/reject).' });
@@ -2182,6 +2183,16 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
         : db.rejectOrderDeposit(req.params.id, admin(req).id, note);
       audit(db, req, decision === 'approve' ? 'DEPOSIT_APPROVED' : 'DEPOSIT_REJECTED', 'PAYMENT_PROOFS', order.id,
         { payment_status: before.payment_status }, { payment_status: order.payment_status, note });
+      if (decision === 'approve') {
+        try {
+          const handoff = await createAndDispatchSourcingCard(db, String(order.id));
+          if (handoff.eligible && handoff.dispatch && !handoff.dispatch.ok) {
+            console.warn(`[commerce-cycle] WHS handoff pending order=${order.id} card=${handoff.cardId || '-'} code=${handoff.dispatch.code || '-'}`);
+          }
+        } catch (error) {
+          console.error('[commerce-cycle] sourcing handoff failed', error instanceof Error ? error.message : error);
+        }
+      }
       return res.json({ success: true, data: { paymentStatus: order.payment_status, orderStatus: order.status } });
     } catch (error: any) {
       if (error?.message === 'REJECTION_REASON_REQUIRED') return res.status(400).json({ success: false, error: 'Le motif du refus est obligatoire.' });
