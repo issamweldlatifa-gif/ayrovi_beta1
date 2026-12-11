@@ -1646,6 +1646,8 @@ export const ar = {
   'zs.cart.verified': 'أُعيد التحقق: {fresh} سطر محدَّث · {stale} للمراجعة',
   'zs.cart.verifyBlocked': 'أعد التحقق قبل إنشاء الطلب (الأسعار والتوفر).',
   'zs.cart.create': 'إنشاء طلب التوريد',
+  'zs.cart.addToCommerce': 'إضافة إلى سلة الشراء الموحدة',
+  'zs.cart.addedToCommerce': 'أُضيف المنتج إلى سلة الشراء الموحدة.',
   'zs.cart.localNotice': 'الطلب محفوظ على هذا الجهاز — التخزين الخادمي (جدول جديد) قرار المالك.',
   'zs.cart.requests': 'طلبات التوريد',
   'zs.cart.statusDRAFT': 'مسودة',

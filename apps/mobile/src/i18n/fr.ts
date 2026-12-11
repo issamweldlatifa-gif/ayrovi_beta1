@@ -1647,6 +1647,8 @@ export const fr = {
   'zs.cart.verified': 'Re-vérifié : {fresh} ligne(s) à jour · {stale} à revoir',
   'zs.cart.verifyBlocked': 'Revérifiez avant de créer la demande (prix & disponibilité).',
   'zs.cart.create': 'Créer la demande de sourcing',
+  'zs.cart.addToCommerce': 'Ajouter au panier d’achat central',
+  'zs.cart.addedToCommerce': 'Produit ajouté au panier d’achat central.',
   'zs.cart.localNotice': 'Demande conservée sur cet appareil — le stockage serveur (nouvelle table) reste une décision du propriétaire.',
   'zs.cart.requests': 'Demandes de sourcing',
   'zs.cart.statusDRAFT': 'Brouillon',

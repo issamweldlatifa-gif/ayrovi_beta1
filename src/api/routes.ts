@@ -3,6 +3,7 @@ import { addCatalogueLine, CartCatalogueError } from '../catalogue/cartAdd';
 import { addPublishedLook } from '../social-commerce/cart';
 import { Router, Request, Response, NextFunction } from 'express';
 import multer from 'multer';
+import { createHash } from 'node:crypto';
 import { SmartLinkScraper } from '../scraper/scraper';
 import { QatafoDatabase as ZayroviDatabase, PAYMENT_METHOD_CODES, resolvePrepaidCheckoutMethods } from '../db/database';
 import type { PaymentMethodCode } from '../db/database';
@@ -36,6 +37,11 @@ export function createApiRouter(
   visionExtractor: VisualProductExtractor
 ): Router {
   const router = Router();
+  db.run(`CREATE TABLE IF NOT EXISTS cart_idempotency (
+    owner_id TEXT NOT NULL, idempotency_key TEXT NOT NULL, request_hash TEXT NOT NULL,
+    cart_item_id TEXT NOT NULL, created_at TEXT NOT NULL,
+    PRIMARY KEY(owner_id,idempotency_key)
+  )`);
   // The shared ZAYROVI checkout performs a conditional guard only for cart lines
   // that came through AYWEBs; all other cart flows keep their existing contract.
   const ayWebsContext = createAyWebsContext(db, scraper);
@@ -316,7 +322,40 @@ export function createApiRouter(
             && candidate.requestedColor === (normalizedItem.requestedColor || '')
             && candidate.customerNote === (normalizedItem.customerNote || '')) || null
         : null;
-      const cartItem = db.addItem(sessionId, normalizedItem, accountId);
+      const rawIdempotencyKey = req.header('idempotency-key')?.trim() ?? '';
+      if (rawIdempotencyKey && !/^[A-Za-z0-9._:-]{8,160}$/.test(rawIdempotencyKey)) {
+        return res.status(400).json({ success: false, code: 'INVALID_IDEMPOTENCY_KEY', error: 'Clé de répétition invalide.' });
+      }
+      const requestHash = createHash('sha256').update(JSON.stringify(normalizedItem)).digest('hex');
+      let cartItem: ReturnType<typeof db.addItem>;
+      let replay = false;
+      if (rawIdempotencyKey) {
+        cartItem = db.transaction(() => {
+          // Scope retry identity to the persistent client session. Account attachment
+          // during sign-in must not turn a replay into a fresh quantity increment.
+          const ownerId = sessionId;
+          const prior = db.get<{ request_hash: string; cart_item_id: string }>(
+            'SELECT request_hash,cart_item_id FROM cart_idempotency WHERE owner_id=? AND idempotency_key=?', ownerId, rawIdempotencyKey,
+          );
+          if (prior) {
+            if (prior.request_hash !== requestHash) throw new Error('IDEMPOTENCY_KEY_REUSED');
+            const existing = db.getItems(sessionId, accountId).find((candidate) => candidate.id === prior.cart_item_id);
+            if (!existing) throw new Error('IDEMPOTENCY_ITEM_REMOVED');
+            replay = true;
+            return existing;
+          }
+          const added = db.addItem(sessionId, normalizedItem, accountId);
+          db.run('INSERT INTO cart_idempotency(owner_id,idempotency_key,request_hash,cart_item_id,created_at) VALUES(?,?,?,?,?)',
+            ownerId, rawIdempotencyKey, requestHash, added.id, new Date().toISOString());
+          return added;
+        });
+      } else {
+        cartItem = db.addItem(sessionId, normalizedItem, accountId);
+      }
+      if (replay) return res.status(200).json({ success: true, cartItem, duplicate: true, replay: true,
+        message: 'La requête a déjà été appliquée.', quoteExpiresAt, serverNow: new Date().toISOString(),
+        totalItemsCount: cartSummary()(db.getItems(sessionId, accountId)).items.reduce((sum, current) => sum + current.quantity, 0),
+        totalTND: cartSummary()(db.getItems(sessionId, accountId)).totalTND, deliveryTND: cartSummary()(db.getItems(sessionId, accountId)).deliveryTND });
       // Le haut de l'entonnoir : jusqu'ici, un panier rempli puis abandonné ne laissait
       // aucune trace exploitable, donc le taux de conversion n'avait pas de dénominateur.
       recordFunnelEvent(db, 'cart_item_added', { locale: null, visitorKey: funnelVisitorKey(sessionId) });
@@ -333,6 +372,8 @@ export function createApiRouter(
         deliveryTND: summary.deliveryTND,
       });
     } catch (err: any) {
+      if (err?.message === 'IDEMPOTENCY_KEY_REUSED') return res.status(409).json({ success: false, code: 'IDEMPOTENCY_KEY_REUSED', error: 'Cette clé a déjà été utilisée pour une autre demande.' });
+      if (err?.message === 'IDEMPOTENCY_ITEM_REMOVED') return res.status(409).json({ success: false, code: 'IDEMPOTENCY_ITEM_REMOVED', error: 'L’article associé à cette demande a été retiré du panier.' });
       if (err instanceof CatalogueSaleError) return res.status(409).json({ success: false, code: err.code, error: err.message });
       if (err instanceof RangeError && err.message === 'CART_QUANTITY_LIMIT') {
         return res.status(400).json({ success: false, error: 'La quantité maximale par article est de 99.' });

@@ -85,6 +85,31 @@ describe('the product quote is exactly the cart line and checkout pricing source
     }
   });
 
+  it('replays a cart add idempotently without incrementing quantity and rejects key reuse with changed content', async () => {
+    const idemSession = `${session}-idem`;
+    const headers = { 'x-session-id': idemSession, 'idempotency-key': 'zsourcing-line-0001' };
+    const item = {
+      store: '1688', externalId: 'ZS-OFFER-900001', url: 'https://detail.1688.com/offer/900001.html',
+      title: 'Sourcing test item', imageUrl: '', sourcePrice: 18, sourceCurrency: 'EUR',
+      quantity: 2, customerNote: 'blue / size M',
+    };
+    try {
+      const first = await request(app).post('/api/cart/items').set(headers).send(item);
+      const replay = await request(app).post('/api/cart/items').set(headers).send(item);
+      expect(first.status).toBe(201);
+      expect(replay.status).toBe(200);
+      expect(replay.body.replay).toBe(true);
+      const cart = await request(app).get('/api/cart/items').set({ 'x-session-id': idemSession });
+      expect(cart.body.items).toHaveLength(1);
+      expect(cart.body.items[0].quantity).toBe(2);
+      const conflict = await request(app).post('/api/cart/items').set(headers).send({ ...item, quantity: 3 });
+      expect(conflict.status).toBe(409);
+      expect(conflict.body.code).toBe('IDEMPOTENCY_KEY_REUSED');
+    } finally {
+      db.clearCart(idemSession);
+    }
+  });
+
   it('updates an existing product/variant line and reports the duplicate instead of creating another row', async () => {
     const duplicateSession = `${session}-duplicate`;
     const headers = { 'x-session-id': duplicateSession };

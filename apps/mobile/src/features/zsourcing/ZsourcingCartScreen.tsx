@@ -9,6 +9,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { fetchZsourcingItem, submitZsourcingOrder } from '@/api/zsourcing';
+import { addSbaseToCart } from '@/api/cart';
+import { useSessionId } from '@/session/session';
 import { AppScreen } from '@/design/layout';
 import { RADIUS } from '@/design/tokens.mobile';
 import { useTheme } from '@/design/theme';
@@ -37,7 +39,9 @@ export function ZsourcingCartScreen() {
   const [verifying, setVerifying] = useState(false);
   const [verifySummary, setVerifySummary] = useState<{ fresh: number; stale: number } | null>(null);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [cartImportId, setCartImportId] = useState<string | null>(null);
   const [submitNote, setSubmitNote] = useState<string | null>(null);
+  const sessionId = useSessionId();
 
   const reload = useCallback(async () => {
     setLines(await readZsourcingCart());
@@ -85,6 +89,40 @@ export function ZsourcingCartScreen() {
   };
 
   const canCreate = lines.length > 0 && lines.every((line) => line.verification === 'FRESH');
+
+  /** Import into the one Commerce cart; the stable line key makes retries safe. */
+  const onAddToCommerceCart = async (line: ZsourcingCartLine) => {
+    if (cartImportId || line.verification !== 'FRESH' || line.unitPriceCny === null || !line.productUrl) return;
+    setCartImportId(line.lineId);
+    setSubmitNote(null);
+    try {
+      await addSbaseToCart({
+        sessionId,
+        idempotencyKey: `zsourcing-${line.lineId}`,
+        payload: {
+          store: '1688',
+          externalId: line.offerId,
+          url: line.productUrl,
+          referenceUrl: line.productUrl,
+          title: line.title,
+          imageUrl: line.variantImage || line.imageUrl || '',
+          sourcePrice: line.unitPriceCny,
+          sourceCurrency: 'CNY',
+          variant: line.variantLabel || null,
+          requestedSize: line.size,
+          requestedColor: line.color,
+          customerNote: `Supplier: ${line.supplier || '—'}; SKU: ${line.skuId || '—'}`,
+          quantity: line.quantity,
+        },
+      });
+      setSubmitNote(t('zs.cart.addedToCommerce'));
+    } catch (error) {
+      const failure = mapZsourcingFailure(error);
+      setSubmitNote(t('zs.cart.submitError', { message: failure.kind === 'generic' ? failure.message ?? failure.code : failure.code }));
+    } finally {
+      setCartImportId(null);
+    }
+  };
 
   /**
    * إرسال الطلب إلى الفريق (أمر المالك 05/12 — تكامل السلة والـ CRM): الأسطر
@@ -165,6 +203,13 @@ export function ZsourcingCartScreen() {
             <Button testID={`zs-line-minus-${line.offerId}`} label="−" tone="quiet" onPress={() => void updateZsourcingLine(line.lineId, { quantity: line.quantity - 1 }).then(setLines)} />
             <Button testID={`zs-line-plus-${line.offerId}`} label="+" tone="quiet" onPress={() => void updateZsourcingLine(line.lineId, { quantity: line.quantity + 1 }).then(setLines)} />
             <Button testID={`zs-line-remove-${line.offerId}`} label={t('zs.cart.remove')} tone="quiet" onPress={() => void removeZsourcingLine(line.lineId).then(setLines)} />
+            <Button
+              testID={`zs-line-commerce-${line.offerId}`}
+              label={t('zs.cart.addToCommerce')}
+              busy={cartImportId === line.lineId}
+              disabled={line.verification !== 'FRESH' || line.unitPriceCny === null || !line.productUrl || Boolean(cartImportId)}
+              onPress={() => void onAddToCommerceCart(line)}
+            />
           </View>
         </View>
       ))}

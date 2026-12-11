@@ -310,12 +310,12 @@ export interface SbaseCartPayload {
  * ما لقاش قواعد للعملة/الفئة — والكود يُعرض على البطاقة كما هو.
  */
 export async function addSbaseToCart(
-  input: { payload: SbaseCartPayload; sessionId: string },
+  input: { payload: SbaseCartPayload; sessionId: string; idempotencyKey?: string },
   options: RequestOptions = {},
 ): Promise<ExternalCartResult> {
   const data = await apiSendEnvelope<Record<string, unknown>>('POST', '/api/cart/items', {
     ...options,
-    headers: { 'x-session-id': input.sessionId, ...(options.headers ?? {}) },
+    headers: { 'x-session-id': input.sessionId, ...(input.idempotencyKey ? { 'idempotency-key': input.idempotencyKey } : {}), ...(options.headers ?? {}) },
     body: input.payload,
   });
   if (!isRecord(data) || data.success !== true) {
