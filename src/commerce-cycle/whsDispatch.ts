@@ -18,6 +18,18 @@ import { COMMERCE_CYCLE_ERRORS } from './types';
 
 const now = () => new Date().toISOString();
 const CARDS_PATH = '/api/v1/integrations/purchase-cards';
+const MAX_OUTBOUND_ATTEMPTS = 8;
+const INITIAL_RETRY_DELAY_MS = 30_000;
+const MAX_RETRY_DELAY_MS = 60 * 60_000;
+let retrySweepRunning = false;
+
+function retryFields(attempt: number, code: string, httpStatus: number | undefined, stamp: string) {
+  if (code === 'WAREHOUSE_UNCONFIGURED') return { nextAttemptAt: null, deadLetterAt: null };
+  const retryable = code === 'NETWORK' || httpStatus === 408 || httpStatus === 429 || (httpStatus !== undefined && httpStatus >= 500);
+  if (!retryable || attempt >= MAX_OUTBOUND_ATTEMPTS) return { nextAttemptAt: null, deadLetterAt: stamp };
+  const delay = Math.min(MAX_RETRY_DELAY_MS, INITIAL_RETRY_DELAY_MS * (2 ** Math.max(0, attempt - 1)));
+  return { nextAttemptAt: new Date(Date.parse(stamp) + delay).toISOString(), deadLetterAt: null };
+}
 
 export interface DispatchOutcome {
   ok: boolean;
@@ -25,6 +37,9 @@ export interface DispatchOutcome {
   code?: string;
   message?: string;
   attempts?: number;
+  warehouseProjectionId?: string;
+  expectedArrivalId?: string;
+  expectedArrivalCode?: string;
 }
 
 export function getDispatch(db: QatafoDatabase, cardId: string) {
@@ -34,9 +49,9 @@ export function getDispatch(db: QatafoDatabase, cardId: string) {
 /** بناء حِمل البطاقة الكامل: هويات الدورة كاملة (WP02) بلا أي بيانات شخصية زائدة. */
 export function buildCardPayload(db: QatafoDatabase, cardId: string, destinationWarehouseCode?: string) {
   const card = db.get<any>(`
-    SELECT c.id, c.card_number, c.status, c.supplier_name, c.supplier_country,
+    SELECT c.id, c.card_number, c.status, c.supplier_name, c.supplier_country, c.created_at card_created_at,
            c.merchant_order_ref, c.merchant_transaction_ref, c.currency, c.exchange_rate,
-           c.actual_cost_tnd, o.order_number, o.source order_source,
+           c.actual_cost_tnd, o.id order_id, o.order_number, o.source order_source,
            cu.id customer_id, cu.name customer_name
     FROM purchase_cards c
     LEFT JOIN orders o ON o.id=c.order_id
@@ -66,6 +81,11 @@ export function buildCardPayload(db: QatafoDatabase, cardId: string, destination
   const sourceLane = sourceLanes.length === 1 ? sourceLanes[0] : 'UNRESOLVED';
   const inferredWarehouse = destinationWarehouseCode || parcels.find((p) => p.warehouse_code)?.warehouse_code || 'WHS-FR';
   return {
+    contractVersion: '1.0',
+    eventId: `purchase-card:${String(card.id)}:v1`,
+    correlationId: `order:${String(card.order_id || card.id)}`,
+    sourceSystem: 'ZAYROVI_CRM',
+    occurredAt: new Date(String(card.card_created_at)).toISOString(),
     purchaseCardId: String(card.id),
     masterOrderReference: String(card.order_number || card.card_number),
     customerReference: String(card.customer_id),
@@ -133,19 +153,20 @@ async function sendTo(
   const summary = `${payload.masterOrderReference}: ${payload.lines.length} سطر · ${payload.sourceLane}`;
   if (!warehouse.api_url || !key) {
     const message = `المستودع ${warehouse.code} غير مهيأ (api_url أو المفتاح ناقص).`;
-    db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, error_code, error_message, payload_summary, created_at, updated_at)
-      VALUES (?, ?, ?, 'SEND_FAILED', ?, ?, 'WAREHOUSE_UNCONFIGURED', ?, ?, ?, ?)
-      ON CONFLICT(card_id) DO UPDATE SET status='SEND_FAILED', warehouse_id=?, attempts=?, error_code='WAREHOUSE_UNCONFIGURED', error_message=?, payload_summary=?, updated_at=?`,
-    dispatchId, cardId, warehouse.id, `card_${cardId}`, attempts, message, summary, stamp, stamp,
-    warehouse.id, attempts, message, summary, stamp);
+    db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, error_code, error_message, payload_summary, event_id, correlation_id, contract_version, next_attempt_at, dead_letter_at, last_error_code, created_at, updated_at)
+      VALUES (?, ?, ?, 'SEND_FAILED', ?, ?, 'WAREHOUSE_UNCONFIGURED', ?, ?, ?, ?, '1.0', NULL, NULL, 'WAREHOUSE_UNCONFIGURED', ?, ?)
+      ON CONFLICT(card_id) DO UPDATE SET status='SEND_FAILED', warehouse_id=?, attempts=?, error_code='WAREHOUSE_UNCONFIGURED', error_message=?, payload_summary=?, event_id=?, correlation_id=?, contract_version='1.0', next_attempt_at=NULL, last_error_code='WAREHOUSE_UNCONFIGURED', updated_at=?`,
+    dispatchId, cardId, warehouse.id, `card_${cardId}`, attempts, message, summary, payload.eventId, payload.correlationId, stamp, stamp,
+    warehouse.id, attempts, message, summary, payload.eventId, payload.correlationId, stamp);
     auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `${warehouse.code}: CONFIG_MISSING` } });
     return { ok: false, code: COMMERCE_CYCLE_ERRORS.WAREHOUSE_UNCONFIGURED, message, attempts };
   }
 
-  db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, payload_summary, created_at, updated_at)
-    VALUES (?, ?, ?, 'SENDING', ?, ?, ?, ?, ?)
-    ON CONFLICT(card_id) DO UPDATE SET status='SENDING', warehouse_id=?, attempts=?, updated_at=?`,
-  dispatchId, cardId, warehouse.id, `card_${cardId}`, attempts, summary, stamp, stamp, warehouse.id, attempts, stamp);
+  db.run(`INSERT INTO whs_outbound_dispatches (id, card_id, warehouse_id, status, idempotency_key, attempts, payload_summary, event_id, correlation_id, contract_version, next_attempt_at, dead_letter_at, last_error_code, created_at, updated_at)
+    VALUES (?, ?, ?, 'SENDING', ?, ?, ?, ?, ?, '1.0', NULL, NULL, NULL, ?, ?)
+    ON CONFLICT(card_id) DO UPDATE SET status='SENDING', warehouse_id=?, attempts=?, event_id=?, correlation_id=?, contract_version='1.0', next_attempt_at=NULL, dead_letter_at=NULL, last_error_code=NULL, updated_at=?`,
+  dispatchId, cardId, warehouse.id, `card_${cardId}`, attempts, summary, payload.eventId, payload.correlationId, stamp, stamp,
+  warehouse.id, attempts, payload.eventId, payload.correlationId, stamp);
 
   try {
     const controller = new AbortController();
@@ -160,6 +181,9 @@ async function sendTo(
           'Content-Type': 'application/json',
           'x-api-key': key,
           'Idempotency-Key': `card_${cardId}`,
+          'X-Contract-Version': '1.0',
+          'X-Event-ID': `purchase-card:${cardId}:v1`,
+          'X-Correlation-ID': String(payload.correlationId),
         },
         body: JSON.stringify(payload),
       });
@@ -169,23 +193,60 @@ async function sendTo(
     const responsePayload = await response.json().catch(() => null) as Record<string, unknown> | null;
     const businessAck = responsePayload?.businessAck === 'ACCEPTED'
       && responsePayload?.purchaseCardId === payload.purchaseCardId
-      && (responsePayload?.outcome === 'CREATED' || responsePayload?.outcome === 'REPLAY');
+      && (responsePayload?.outcome === 'CREATED' || responsePayload?.outcome === 'REPLAY')
+      && typeof responsePayload?.warehouseProjectionId === 'string' && responsePayload.warehouseProjectionId.length > 0
+      && typeof responsePayload?.expectedArrivalId === 'string' && responsePayload.expectedArrivalId.length > 0
+      && typeof responsePayload?.expectedArrivalCode === 'string' && responsePayload.expectedArrivalCode.length > 0;
     const ok = response.ok && businessAck;
     const failureCode = response.ok && !businessAck ? 'INVALID_BUSINESS_ACK' : 'WAREHOUSE_REJECTED';
     const failureMessage = response.ok && !businessAck
       ? 'المستودع أعاد HTTP ناجحاً دون Business ACK مطابق لبطاقة الشراء.'
       : 'رفض المستودع الحِمل أو كان الرد خطأ.';
-    db.run(`UPDATE whs_outbound_dispatches SET status=?, warehouse_ref=?, http_status=?, error_code=?, error_message=?, attempts=?, sent_at=?, payload_summary=?, updated_at=? WHERE card_id=?`,
-    ok ? 'SENT' : 'SEND_FAILED', ok ? String(responsePayload!.warehouseProjectionId || payload.purchaseCardId) : '', response.status,
-    ok ? null : failureCode, ok ? null : failureMessage, attempts, ok ? stamp : dispatch?.sent_at ?? null, summary, stamp, cardId);
+    const retry = ok ? { nextAttemptAt: null, deadLetterAt: null } : retryFields(attempts, failureCode, response.status, stamp);
+    db.run(`UPDATE whs_outbound_dispatches SET status=?, warehouse_ref=?, expected_arrival_id=?, expected_arrival_code=?, http_status=?, error_code=?, error_message=?, attempts=?, sent_at=?, payload_summary=?, next_attempt_at=?, dead_letter_at=?, last_error_code=?, updated_at=? WHERE card_id=?`,
+    ok ? 'SENT' : 'SEND_FAILED', ok ? String(responsePayload!.warehouseProjectionId) : '',
+    ok ? String(responsePayload!.expectedArrivalId) : null, ok ? String(responsePayload!.expectedArrivalCode) : null, response.status,
+    ok ? null : failureCode, ok ? null : failureMessage, attempts, ok ? stamp : dispatch?.sent_at ?? null, summary,
+    retry.nextAttemptAt, retry.deadLetterAt, ok ? null : failureCode, stamp, cardId);
     auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `${warehouse.code}: HTTP ${response.status}, ACK=${businessAck ? 'ACCEPTED' : 'MISSING'}` } });
-    return ok ? { ok: true, httpStatus: response.status, attempts } : { ok: false, httpStatus: response.status, code: failureCode, message: failureMessage, attempts };
+    return ok ? { ok: true, httpStatus: response.status, attempts,
+      warehouseProjectionId: String(responsePayload!.warehouseProjectionId),
+      expectedArrivalId: String(responsePayload!.expectedArrivalId), expectedArrivalCode: String(responsePayload!.expectedArrivalCode) }
+      : { ok: false, httpStatus: response.status, code: failureCode, message: failureMessage, attempts };
   } catch (error: any) {
     const message = String(error?.name === 'AbortError' ? 'انقطاع اتصال (مهلة 10s) — أعد الإرسال.' : error?.message || 'فشل الشبكة');
-    db.run(`UPDATE whs_outbound_dispatches SET status='SEND_FAILED', error_code='NETWORK', error_message=?, attempts=?, updated_at=? WHERE card_id=?`,
-    message, attempts, stamp, cardId);
+    const retry = retryFields(attempts, 'NETWORK', undefined, stamp);
+    db.run(`UPDATE whs_outbound_dispatches SET status='SEND_FAILED', error_code='NETWORK', error_message=?, attempts=?, next_attempt_at=?, dead_letter_at=?, last_error_code='NETWORK', updated_at=? WHERE card_id=?`,
+    message, attempts, retry.nextAttemptAt, retry.deadLetterAt, stamp, cardId);
     auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `FAIL ${message.slice(0, 120)}` } });
     return { ok: false, code: 'NETWORK', message, attempts };
+  }
+}
+
+/** Bounded background retry for due, retryable deliveries. Receiver idempotency makes a replay safe. */
+export async function retryDueWarehouseDispatches(
+  db: QatafoDatabase,
+  request: typeof fetch = fetch,
+  limit = 10,
+): Promise<{ considered: number; sent: number; failed: number }> {
+  if (retrySweepRunning) return { considered: 0, sent: 0, failed: 0 };
+  retrySweepRunning = true;
+  try {
+    const stamp = now();
+    const due = db.all<{ card_id: string }>(`SELECT card_id FROM whs_outbound_dispatches
+      WHERE status='SEND_FAILED' AND next_attempt_at IS NOT NULL AND next_attempt_at<=? AND dead_letter_at IS NULL
+      ORDER BY next_attempt_at, updated_at LIMIT ?`, stamp, Math.max(1, Math.min(50, Math.trunc(limit))));
+    let sent = 0;
+    let failed = 0;
+    for (const row of due) {
+      const outcome = await sendCardToWarehouse(db, row.card_id,
+        { id: 'SYSTEM_WHS_RETRY', name: 'WHS Retry Worker' }, request);
+      if (outcome.ok) sent += 1;
+      else failed += 1;
+    }
+    return { considered: due.length, sent, failed };
+  } finally {
+    retrySweepRunning = false;
   }
 }
 

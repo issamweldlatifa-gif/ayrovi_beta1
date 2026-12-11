@@ -211,6 +211,10 @@ export function createCommerceCycleRouter(db: QatafoDatabase): Router {
     const status = typeof req.body?.status === 'string' && ['ACTIVE', 'INACTIVE'].includes(req.body.status) ? req.body.status : warehouse.status;
     const stamp = new Date().toISOString();
     db.run('UPDATE warehouses SET api_url=?, key_ref=?, status=?, updated_at=? WHERE id=?', apiUrl, keyRef, status, stamp, req.params.id);
+    if (apiUrl && keyRef && status === 'ACTIVE') {
+      db.run(`UPDATE whs_outbound_dispatches SET next_attempt_at=?, dead_letter_at=NULL, updated_at=?
+        WHERE warehouse_id=? AND status='SEND_FAILED' AND error_code='WAREHOUSE_UNCONFIGURED'`, stamp, stamp, req.params.id);
+    }
     auditCommerceCycle(db, {
       actor: commerceCycleActorFromRequest(req), action: 'UPDATE', resourceType: 'warehouse', resourceId: req.params.id,
       before: { api_url: warehouse.api_url, key_ref: warehouse.key_ref, status: warehouse.status },

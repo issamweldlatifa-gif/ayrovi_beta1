@@ -41,6 +41,7 @@ import { createSbaseRouter } from './sbase/routes';
 import { createSbaseBudgetGuard, readSbaseBudgetCapUsd } from './sbase/budget';
 import { createZSourcingRouter } from './zsourcing/routes';
 import { createWhsInboundRouter } from './commerce-cycle/routes';
+import { retryDueWarehouseDispatches } from './commerce-cycle/whsDispatch';
 import { createZsourcingMcpRouter } from './zsourcing/mcp';
 import { ensureAyWebsSchema } from './aywebs/schema';
 import { ERP_MODULES } from './erp-core/modules';
@@ -412,6 +413,16 @@ const pushDispatcher = setInterval(() => {
   });
 }, 20_000);
 pushDispatcher.unref?.();
+
+// Durable, bounded Purchase Card outbox retry. The receiver's idempotency key
+// makes timeout-after-commit and process restarts safe to replay.
+const whsOutboxRetryTimer = setInterval(() => {
+  if (!runBackgroundJobs || process.env.NODE_ENV === 'test') return;
+  void retryDueWarehouseDispatches(db).then((result) => {
+    if (result.considered) console.info(`[WHS Outbox] considered=${result.considered} accepted=${result.sent} failed=${result.failed}`);
+  }).catch((error: any) => console.warn('[WHS Outbox] retry sweep failed:', error?.message || 'unknown'));
+}, 30_000);
+whsOutboxRetryTimer.unref?.();
 
 const lensCacheCleanupTimer = setInterval(() => {
   if (!runBackgroundJobs) return;

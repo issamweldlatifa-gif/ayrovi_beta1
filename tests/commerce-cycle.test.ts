@@ -31,7 +31,7 @@ import {
 } from '../src/commerce-cycle/cards';
 import { createParcel, getParcel, parcelTrackingHistory, transitionParcel, updateParcelTracking } from '../src/commerce-cycle/parcels';
 import { receiveWhsEvent } from '../src/commerce-cycle/inbound';
-import { buildCardPayload, sendCardToWarehouse } from '../src/commerce-cycle/whsDispatch';
+import { buildCardPayload, dispatchStatus, retryDueWarehouseDispatches, sendCardToWarehouse } from '../src/commerce-cycle/whsDispatch';
 import { createAndDispatchSourcingCard } from '../src/commerce-cycle/autoProcurement';
 import { customerParcelsView } from '../src/commerce-cycle/customerView';
 import { nextSequenceNumber } from '../src/erp-core/sequences';
@@ -327,18 +327,71 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
       const validAck = (async (url: any, init: any) => {
         calls.push({ url: String(url), init });
         const sent = JSON.parse(String(init.body));
-        return new Response(JSON.stringify({ businessAck: 'ACCEPTED', outcome: 'CREATED', purchaseCardId: sent.purchaseCardId, warehouseProjectionId: 'projection-1' }),
+        return new Response(JSON.stringify({ businessAck: 'ACCEPTED', outcome: 'CREATED', purchaseCardId: sent.purchaseCardId,
+          warehouseProjectionId: 'projection-1', expectedArrivalId: 'arrival-1', expectedArrivalCode: 'WAR-00000001' }),
           { status: 201, headers: { 'content-type': 'application/json' } });
       }) as unknown as typeof fetch;
       const accepted = await sendCardToWarehouse(db, cardA, ADMIN, validAck);
       expect(accepted).toMatchObject({ ok: true, httpStatus: 201, attempts: 3 });
       const sent = JSON.parse(String(calls[1].init.body));
       expect(calls[1].url).toBe('https://whs.contract.test/api/v1/integrations/purchase-cards');
-      expect(sent).toMatchObject({ purchaseCardId: cardA, masterOrderReference: expect.stringMatching(/^CMD-/),
+      expect(sent).toMatchObject({ contractVersion: '1.0', eventId: `purchase-card:${cardA}:v1`,
+        correlationId: expect.stringMatching(/^order:/), sourceSystem: 'ZAYROVI_CRM', occurredAt: expect.any(String),
+        purchaseCardId: cardA, masterOrderReference: expect.stringMatching(/^CMD-/),
         customerReference: customerA, destinationWarehouseCode: 'WHS-FR', sourceLane: 'Z_SOURCING', lines: [expect.objectContaining({ orderedQuantity: 2 })], parcels: expect.arrayContaining([expect.objectContaining({ carrier: 'DHL Express' })]) });
       expect(sent).not.toHaveProperty('customerName');
       expect(sent).not.toHaveProperty('pricing');
       expect((calls[1].init.headers as Record<string, string>)['Idempotency-Key']).toBe(`card_${cardA}`);
+      expect((calls[1].init.headers as Record<string, string>)['X-Contract-Version']).toBe('1.0');
+      expect((calls[1].init.headers as Record<string, string>)['X-Event-ID']).toBe(sent.eventId);
+      expect((calls[1].init.headers as Record<string, string>)['X-Correlation-ID']).toBe(sent.correlationId);
+    } finally {
+      if (originalEnv === undefined) delete process.env.WHS_FRANCE_API_KEY;
+      else process.env.WHS_FRANCE_API_KEY = originalEnv;
+      db.run('UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?', warehouse.api_url, warehouse.key_ref, warehouse.id);
+    }
+  });
+
+  it('WP05 — durable outbox schedules transient retry and records a matching accepted replay', async () => {
+    const warehouse = db.get<any>("SELECT * FROM warehouses WHERE code='WHS-FR'")!;
+    const originalEnv = process.env.WHS_FRANCE_API_KEY;
+    try {
+      db.run("UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?", 'https://whs.contract.test', 'WHS_FRANCE_API_KEY', warehouse.id);
+      process.env.WHS_FRANCE_API_KEY = 'local-contract-test-key';
+      const failed = await sendCardToWarehouse(db, cardA, ADMIN, (async () => { throw new Error('socket reset'); }) as unknown as typeof fetch);
+      expect(failed).toMatchObject({ ok: false, code: 'NETWORK' });
+      const scheduled = dispatchStatus(db, cardA)!;
+      expect(scheduled).toMatchObject({ status: 'SEND_FAILED', last_error_code: 'NETWORK', dead_letter_at: null });
+      expect(Date.parse(scheduled.next_attempt_at)).toBeGreaterThan(Date.now());
+      db.run('UPDATE whs_outbound_dispatches SET next_attempt_at=? WHERE card_id=?', new Date(Date.now() - 1_000).toISOString(), cardA);
+      const retried = await retryDueWarehouseDispatches(db, (async (_url: any, init: any) => {
+        const sent = JSON.parse(String(init.body));
+        return new Response(JSON.stringify({ businessAck: 'ACCEPTED', outcome: 'REPLAY', purchaseCardId: sent.purchaseCardId,
+          warehouseProjectionId: 'projection-existing', expectedArrivalId: 'arrival-existing', expectedArrivalCode: 'WAR-EXISTING' }),
+        { status: 201, headers: { 'content-type': 'application/json' } });
+      }) as unknown as typeof fetch);
+      expect(retried).toMatchObject({ considered: 1, sent: 1, failed: 0 });
+      expect(dispatchStatus(db, cardA)).toMatchObject({ status: 'SENT', next_attempt_at: null, dead_letter_at: null, last_error_code: null,
+        event_id: `purchase-card:${cardA}:v1`, contract_version: '1.0', expected_arrival_id: 'arrival-existing', expected_arrival_code: 'WAR-EXISTING' });
+    } finally {
+      if (originalEnv === undefined) delete process.env.WHS_FRANCE_API_KEY;
+      else process.env.WHS_FRANCE_API_KEY = originalEnv;
+      db.run('UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?', warehouse.api_url, warehouse.key_ref, warehouse.id);
+    }
+  });
+
+  it('WP05 — permanent HTTP rejection is dead-lettered rather than retried forever', async () => {
+    const orderBCard = db.get<{ id: string }>('SELECT id FROM purchase_cards WHERE order_id=?', orderB)!;
+    const warehouse = db.get<any>("SELECT * FROM warehouses WHERE code='WHS-FR'")!;
+    const originalEnv = process.env.WHS_FRANCE_API_KEY;
+    try {
+      db.run("UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?", 'https://whs.contract.test', 'WHS_FRANCE_API_KEY', warehouse.id);
+      process.env.WHS_FRANCE_API_KEY = 'local-contract-test-key';
+      const permanentReject = (async () => new Response(JSON.stringify({ code: 'INVALID_REQUEST' }),
+        { status: 422, headers: { 'content-type': 'application/json' } })) as unknown as typeof fetch;
+      const rejected = await sendCardToWarehouse(db, orderBCard.id, ADMIN, permanentReject);
+      expect(rejected).toMatchObject({ ok: false, httpStatus: 422 });
+      expect(dispatchStatus(db, orderBCard.id)).toMatchObject({ status: 'SEND_FAILED', next_attempt_at: null, dead_letter_at: expect.any(String) });
     } finally {
       if (originalEnv === undefined) delete process.env.WHS_FRANCE_API_KEY;
       else process.env.WHS_FRANCE_API_KEY = originalEnv;

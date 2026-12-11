@@ -233,6 +233,8 @@ CREATE TABLE IF NOT EXISTS whs_outbound_dispatches (
   warehouse_id TEXT REFERENCES warehouses(id) ON DELETE SET NULL,
   status TEXT NOT NULL CHECK (status IN ('READY_TO_SEND','SENDING','SENT','SEND_FAILED')),
   warehouse_ref TEXT NOT NULL DEFAULT '',
+  expected_arrival_id TEXT,
+  expected_arrival_code TEXT,
   http_status INTEGER,
   error_code TEXT,
   error_message TEXT,
@@ -241,6 +243,12 @@ CREATE TABLE IF NOT EXISTS whs_outbound_dispatches (
   sent_by TEXT,
   attempts INTEGER NOT NULL DEFAULT 0,
   payload_summary TEXT,
+  contract_version TEXT NOT NULL DEFAULT '1.0',
+  event_id TEXT,
+  correlation_id TEXT,
+  next_attempt_at TEXT,
+  dead_letter_at TEXT,
+  last_error_code TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -276,6 +284,17 @@ export interface CommerceCycleBootReport {
 
 export function ensureCommerceCycleSchema(db: QatafoDatabase): void {
   db.runSchema(COMMERCE_CYCLE_SCHEMA_SQL);
+  // Additive, idempotent extension for databases that already have the original dispatch table.
+  const dispatchColumns = new Set(db.all<{ name: string }>('PRAGMA table_info(whs_outbound_dispatches)').map((column) => column.name));
+  const additions: Array<[string, string]> = [
+    ['contract_version', "TEXT NOT NULL DEFAULT '1.0'"], ['event_id', 'TEXT'], ['correlation_id', 'TEXT'],
+    ['next_attempt_at', 'TEXT'], ['dead_letter_at', 'TEXT'], ['last_error_code', 'TEXT'],
+    ['expected_arrival_id', 'TEXT'], ['expected_arrival_code', 'TEXT'],
+  ];
+  for (const [column, definition] of additions) {
+    if (!dispatchColumns.has(column)) db.runSchema(`ALTER TABLE whs_outbound_dispatches ADD COLUMN ${column} ${definition}`);
+  }
+  db.runSchema('CREATE INDEX IF NOT EXISTS idx_whs_outbound_retry ON whs_outbound_dispatches(status,next_attempt_at,dead_letter_at)');
   ensureSequencesSchema(db);
   const now = new Date().toISOString();
   for (const sequence of COMMERCE_CYCLE_SEQUENCES) {
