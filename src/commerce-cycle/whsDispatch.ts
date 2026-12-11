@@ -150,13 +150,20 @@ async function sendTo(
     } finally {
       clearTimeout(timeout);
     }
-    void response.body?.cancel().catch(() => undefined);
-    const ok = response.ok;
+    const responsePayload = await response.json().catch(() => null) as Record<string, unknown> | null;
+    const businessAck = responsePayload?.businessAck === 'ACCEPTED'
+      && responsePayload?.purchaseCardId === payload.purchaseCardId
+      && (responsePayload?.outcome === 'CREATED' || responsePayload?.outcome === 'REPLAY');
+    const ok = response.ok && businessAck;
+    const failureCode = response.ok && !businessAck ? 'INVALID_BUSINESS_ACK' : 'WAREHOUSE_REJECTED';
+    const failureMessage = response.ok && !businessAck
+      ? 'المستودع أعاد HTTP ناجحاً دون Business ACK مطابق لبطاقة الشراء.'
+      : 'رفض المستودع الحِمل أو كان الرد خطأ.';
     db.run(`UPDATE whs_outbound_dispatches SET status=?, warehouse_ref=?, http_status=?, error_code=?, error_message=?, attempts=?, sent_at=?, payload_summary=?, updated_at=? WHERE card_id=?`,
-    ok ? 'SENT' : 'SEND_FAILED', ok ? `card_${cardId}` : '', response.status,
-    ok ? null : 'WAREHOUSE_REJECTED', ok ? null : 'رفض المستودع الحِمل أو كان الرد خطأ.', attempts, ok ? stamp : dispatch?.sent_at ?? null, summary, stamp, cardId);
-    auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `${warehouse.code}: HTTP ${response.status}` } });
-    return ok ? { ok: true, httpStatus: response.status, attempts } : { ok: false, httpStatus: response.status, code: 'WAREHOUSE_REJECTED', attempts };
+    ok ? 'SENT' : 'SEND_FAILED', ok ? String(responsePayload!.warehouseProjectionId || payload.purchaseCardId) : '', response.status,
+    ok ? null : failureCode, ok ? null : failureMessage, attempts, ok ? stamp : dispatch?.sent_at ?? null, summary, stamp, cardId);
+    auditCommerceCycle(db, { actor, action: 'UPDATE', resourceType: 'purchase_card', resourceId: cardId, note: { transition: 'SEND_WHS', outcome: `${warehouse.code}: HTTP ${response.status}, ACK=${businessAck ? 'ACCEPTED' : 'MISSING'}` } });
+    return ok ? { ok: true, httpStatus: response.status, attempts } : { ok: false, httpStatus: response.status, code: failureCode, message: failureMessage, attempts };
   } catch (error: any) {
     const message = String(error?.name === 'AbortError' ? 'انقطاع اتصال (مهلة 10s) — أعد الإرسال.' : error?.message || 'فشل الشبكة');
     db.run(`UPDATE whs_outbound_dispatches SET status='SEND_FAILED', error_code='NETWORK', error_message=?, attempts=?, updated_at=? WHERE card_id=?`,

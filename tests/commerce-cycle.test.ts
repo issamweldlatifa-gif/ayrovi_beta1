@@ -309,6 +309,41 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
     expect(status.code).toBe('COMMERCE_CYCLE_WAREHOUSE_UNCONFIGURED');
   });
 
+  it('WP05/WP10 — الإرسال يشترط Business ACK مطابقاً ويستخدم عقد Purchase Card المسطح', async () => {
+    const warehouse = db.get<any>("SELECT * FROM warehouses WHERE code='WHS-FR'")!;
+    const originalEnv = process.env.WHS_FRANCE_API_KEY;
+    try {
+      db.run("UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?", 'https://whs.contract.test', 'WHS_FRANCE_API_KEY', warehouse.id);
+      process.env.WHS_FRANCE_API_KEY = 'local-contract-test-key';
+      const calls: Array<{ url: string; init: RequestInit }> = [];
+      const invalidAck = (async (url: any, init: any) => {
+        calls.push({ url: String(url), init });
+        return new Response(JSON.stringify({ success: true }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }) as unknown as typeof fetch;
+      const rejected = await sendCardToWarehouse(db, cardA, ADMIN, invalidAck);
+      expect(rejected).toMatchObject({ ok: false, code: 'INVALID_BUSINESS_ACK' });
+      const validAck = (async (url: any, init: any) => {
+        calls.push({ url: String(url), init });
+        const sent = JSON.parse(String(init.body));
+        return new Response(JSON.stringify({ businessAck: 'ACCEPTED', outcome: 'CREATED', purchaseCardId: sent.purchaseCardId, warehouseProjectionId: 'projection-1' }),
+          { status: 201, headers: { 'content-type': 'application/json' } });
+      }) as unknown as typeof fetch;
+      const accepted = await sendCardToWarehouse(db, cardA, ADMIN, validAck);
+      expect(accepted).toMatchObject({ ok: true, httpStatus: 201, attempts: 2 });
+      const sent = JSON.parse(String(calls[1].init.body));
+      expect(calls[1].url).toBe('https://whs.contract.test/api/v1/integrations/purchase-cards');
+      expect(sent).toMatchObject({ purchaseCardId: cardA, masterOrderReference: expect.stringMatching(/^CMD-/),
+        customerReference: customerA, destinationWarehouseCode: 'WHS-FR', sourceLane: 'Z_SOURCING', lines: [expect.objectContaining({ orderedQuantity: 2 })] });
+      expect(sent).not.toHaveProperty('customerName');
+      expect(sent).not.toHaveProperty('pricing');
+      expect((calls[1].init.headers as Record<string, string>)['Idempotency-Key']).toBe(`card_${cardA}`);
+    } finally {
+      if (originalEnv === undefined) delete process.env.WHS_FRANCE_API_KEY;
+      else process.env.WHS_FRANCE_API_KEY = originalEnv;
+      db.run('UPDATE warehouses SET api_url=?,key_ref=? WHERE id=?', warehouse.api_url, warehouse.key_ref, warehouse.id);
+    }
+  });
+
   it('WP08 — طلب خدمة حريف عبر المسار العام: بلا أسعار، هوية مرجعية، وعزل صادق', async () => {
     const anonymous = await request(app).post('/api/customer/account/service-requests').send({ kind: 'REPACK' });
     expect(anonymous.status).toBe(401);
