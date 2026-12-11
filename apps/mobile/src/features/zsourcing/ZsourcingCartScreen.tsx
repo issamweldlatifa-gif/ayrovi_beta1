@@ -40,6 +40,7 @@ export function ZsourcingCartScreen() {
   const [verifySummary, setVerifySummary] = useState<{ fresh: number; stale: number } | null>(null);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [cartImportId, setCartImportId] = useState<string | null>(null);
+  const [commerceCartReady, setCommerceCartReady] = useState(false);
   const [submitNote, setSubmitNote] = useState<string | null>(null);
   const sessionId = useSessionId();
 
@@ -115,6 +116,7 @@ export function ZsourcingCartScreen() {
           quantity: line.quantity,
         },
       });
+      setCommerceCartReady(true);
       setSubmitNote(t('zs.cart.addedToCommerce'));
     } catch (error) {
       const failure = mapZsourcingFailure(error);
@@ -257,6 +259,9 @@ export function ZsourcingCartScreen() {
       ) : null}
 
       {submitNote ? <AppText testID="zs-submit-note" variant="caption" color={theme.colors.muted}>{submitNote}</AppText> : null}
+      {commerceCartReady ? (
+        <Button testID="zs-open-commerce-cart" label={t('zs.cart.openCommerceCart')} block onPress={() => router.push('/(tabs)/cart')} />
+      ) : null}
       <AppText variant="caption" color={theme.colors.muted} style={{ marginTop: 16, marginBottom: 32 }}>
         {t('zs.cart.localNotice')}
       </AppText>

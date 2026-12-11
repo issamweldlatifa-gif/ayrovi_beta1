@@ -1649,6 +1649,7 @@ export const fr = {
   'zs.cart.create': 'Créer la demande de sourcing',
   'zs.cart.addToCommerce': 'Ajouter au panier d’achat central',
   'zs.cart.addedToCommerce': 'Produit ajouté au panier d’achat central.',
+  'zs.cart.openCommerceCart': 'Vérifier le panier d’achat central',
   'zs.cart.localNotice': 'Demande conservée sur cet appareil — le stockage serveur (nouvelle table) reste une décision du propriétaire.',
   'zs.cart.requests': 'Demandes de sourcing',
   'zs.cart.statusDRAFT': 'Brouillon',
