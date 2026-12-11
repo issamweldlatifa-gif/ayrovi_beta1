@@ -358,4 +358,12 @@ describe('WP10 — الخطوط الحمراء البنيوية', () => {
     expect(outcome.httpStatus).toBe(409);
     db.run("UPDATE warehouses SET key_ref='WHS_TUNISIA_API_KEY' WHERE code='WHS-TN'");
   });
+
+  it('Commerce Core — تأكيد العربون يسمح بإنشاء بطاقة مع بقاء جزء من الإجمالي مستحقًا', () => {
+    const depositOnlyOrder = insertTestOrder(db, customerB, null, `CMD-${short}-DEPOSIT`);
+    db.run("UPDATE orders SET total_tnd=100, deposit_amount_tnd=20, status='CONFIRMED', payment_status='PAID', deposit_status='PAID' WHERE id=?", depositOnlyOrder);
+    const result = createCardFromOrder(db, depositOnlyOrder, ADMIN);
+    expect(result.ok).toBe(true);
+    expect(result.value?.status).toBe('PURCHASE_REQUESTED');
+  });
 });
