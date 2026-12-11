@@ -5,6 +5,7 @@ import { nextSequenceNumber } from '../erp-core/sequences';
 import { customerParcelsView } from '../commerce-cycle/customerView';
 import { SERVICE_REQUEST_KINDS } from '../commerce-cycle/types';
 import { createAndDispatchSourcingCard } from '../commerce-cycle/autoProcurement';
+import { ensureFulfillmentGroupsSchema, listFulfillmentGroups } from '../commerce-cycle/fulfillmentGroups';
 
 /** هوية الحريف المرجعية (customers.id) من حساب الجلسة — قناة واحدة معتمدة (WP02). */
 function referenceCustomerIdForAccount(db: QatafoDatabase, accountId: string): string | null {
@@ -435,6 +436,7 @@ function validateAddress(body: any) {
 }
 
 export function createCustomerRouter(db: QatafoDatabase): Router {
+  ensureFulfillmentGroupsSchema(db);
   const router = Router();
   router.use(createPasswordRecoveryRouter(db));
   router.use(createAccountSettingsRouter(db, publicAccount));
@@ -1686,6 +1688,7 @@ function linkGoogleProfile(db: QatafoDatabase, profile: any, linkToAccountId?: s
       paid_amount_tnd: paidAmount,
       remainder_tnd: Math.max(0, Math.round((Number(order.total_tnd) - paidAmount) * 1000) / 1000),
       items: db.all<any>('SELECT * FROM order_items WHERE order_id=? ORDER BY created_at', order.id),
+      fulfillmentGroups: listFulfillmentGroups(db, order.id),
       history: db.all<any>('SELECT * FROM order_status_history WHERE order_id=? ORDER BY created_at', order.id),
       payment,
       transactions: db.all<any>(`SELECT id,transaction_number,provider,provider_reference,amount_tnd,currency,status,failure_reason,confirmed_at,created_at

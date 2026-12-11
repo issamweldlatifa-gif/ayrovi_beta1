@@ -23,6 +23,7 @@ import { app, db } from '../src/server';
 import { createCustomerSession } from '../src/customer/auth';
 import { createZayrovixPriceToken } from '../src/zayrovix/priceQuote';
 import { recordVariantContract } from '../src/zayrovix/services/variantAvailability';
+import { snapshotFulfillmentGroups } from '../src/commerce-cycle/fulfillmentGroups';
 
 const created: string[] = [];
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -55,6 +56,8 @@ function makeCatalogProduct(finalPrice: number): string {
     'https://shein.example/p/e2e', 'SHEIN',
     20, 'EUR', 67, 10, 8, 5, finalPrice, 0, 'AVAILABLE', 'ACTIVE', now, now,
   );
+  db.run(`INSERT INTO inventory_stock_items (id,product_id,variant_id,location,quantity,reorder_point,status,created_at,updated_at)
+    VALUES (?,?,NULL,'MAIN',5,0,'ACTIVE',?,?)`, `stock-e2e-${uid()}`, id, now, now);
   created.push(id);
   return id;
 }
@@ -85,6 +88,8 @@ afterAll(() => {
   }
   for (const productId of created) {
     try {
+      db.run('DELETE FROM inventory_stock_movements WHERE product_id=?', productId);
+      db.run('DELETE FROM inventory_stock_items WHERE product_id=?', productId);
       db.run('DELETE FROM products WHERE id=?', productId);
       db.run('DELETE FROM cart_items WHERE external_id LIKE ?', `%${productId}%`);
     } catch { /* best-effort */ }
@@ -184,10 +189,19 @@ describe('E2E — سلّة موحّدة بثلاثة مداخل ثم checkout و
     expect(String(sbaseAdd.body.cartItem.requestedColor)).toBe('أسود');
     expect(Number(sbaseAdd.body.cartItem.quantity)).toBe(3);
 
-    // ── السلّة الموحّدة: ثلاثة أسطر في نفس الجلسة/الجدول ──
+    // مصدر عالمي غير معروف صراحةً: يمر عبر HTTP إلى checkout ويظل UNRESOLVED.
+    const unknownUrl = 'https://unknown-marketplace.example/product/unresolved-e2e';
+    const unknownAdd = await request(app).post('/api/cart/items').set(sessionHeaders).send({
+      store: 'mystery-market', externalId: 'unknown-e2e-1', url: unknownUrl,
+      referenceUrl: unknownUrl, title: 'Unknown source e2e', imageUrl: '',
+      sourcePrice: 14.25, sourceCurrency: 'USD', quantity: 1,
+    });
+    expect(unknownAdd.status).toBe(201);
+
+    // ── السلّة الموحّدة: أربعة أسطر في نفس الجلسة/الجدول ──
     const cart = await request(app).get('/api/cart/items').set(sessionHeaders);
     expect(cart.status).toBe(200);
-    expect(cart.body.items).toHaveLength(3);
+    expect(cart.body.items).toHaveLength(4);
 
     // ── الـCheckout الموحّد الوحيد ──
     /* طريقة الدفع: checkout الحالي يستقبل PENDING_SELECTION حصراً (COD يُرفض
@@ -218,11 +232,31 @@ describe('E2E — سلّة موحّدة بثلاثة مداخل ثم checkout و
     expect(orders).toHaveLength(1);
     const order = orders[0];
     expect(order.id).toBe(orderId);
+    expect(checkout.body.fulfillmentGroups.map((group: any) => group.groupType).sort()).toEqual(['PROCUREMENT', 'STOCK', 'UNRESOLVED']);
+    expect(checkout.body.fulfillmentGroups.reduce((sum: number, group: any) => sum + group.lineCount, 0)).toBe(4);
+    const customerOrder = await request(app).get(`/api/customer/account/orders/${orderId}`).set(authHeaders);
+    expect(customerOrder.status).toBe(200);
+    expect(customerOrder.body.data.fulfillmentGroups.map((group: any) => group.group_type).sort()).toEqual(['PROCUREMENT', 'STOCK', 'UNRESOLVED']);
 
     const items = db.all<Record<string, unknown>>(
       'SELECT * FROM order_items WHERE order_id=?', order.id,
     );
-    expect(items).toHaveLength(3);
+    expect(items).toHaveLength(4);
+    const fulfillmentGroups = db.all<any>(`SELECT g.id,g.group_type,g.status,COUNT(l.id) line_count
+      FROM fulfillment_groups g LEFT JOIN fulfillment_group_lines l ON l.group_id=g.id
+      WHERE g.order_id=? GROUP BY g.id ORDER BY g.group_type`, order.id);
+    expect(fulfillmentGroups.map((group) => group.group_type)).toEqual(['PROCUREMENT', 'STOCK', 'UNRESOLVED']);
+    expect(fulfillmentGroups.reduce((sum, group) => sum + Number(group.line_count), 0)).toBe(4);
+    expect(fulfillmentGroups.every((group) => group.status === 'PENDING')).toBe(true);
+    const procurementSnapshot = db.get<any>("SELECT source_snapshot FROM fulfillment_groups WHERE order_id=? AND group_type='PROCUREMENT'", order.id);
+    expect(JSON.parse(procurementSnapshot.source_snapshot).lines).toHaveLength(2);
+    expect(db.get<any>('SELECT COUNT(*) n FROM fulfillment_group_lines WHERE order_item_id IN (SELECT id FROM order_items WHERE order_id=?)', order.id)?.n).toBe(4);
+    const retrySnapshot = snapshotFulfillmentGroups(db, order.id, new Date().toISOString());
+    expect(retrySnapshot.map((group) => group.id).sort()).toEqual(fulfillmentGroups.map((group) => group.id).sort());
+    expect(db.get<any>('SELECT COUNT(*) n FROM fulfillment_groups WHERE order_id=?', order.id)?.n).toBe(3);
+    const unresolvedLine = db.get<any>(`SELECT g.group_type FROM fulfillment_group_lines l JOIN fulfillment_groups g ON g.id=l.group_id
+      JOIN order_items i ON i.id=l.order_item_id WHERE i.source_platform='MYSTERY-MARKET' AND i.order_id=?`, order.id);
+    expect(unresolvedLine?.group_type).toBe('UNRESOLVED');
 
     const byStatus = (status: string) => items.filter((item) => item.price_verification_status === status);
     // الصيني: خام ⇒ PENDING_MANUAL مع اختيارات الزبون كاملة (سلسلة CRM)

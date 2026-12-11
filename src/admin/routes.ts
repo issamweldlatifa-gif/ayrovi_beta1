@@ -87,6 +87,7 @@ import { createInventoryRouter } from '../inventory/routes';
 import { createPurchasingRouter } from '../purchasing/routes';
 import { createCommerceCycleRouter } from '../commerce-cycle/routes';
 import { createAndDispatchSourcingCard } from '../commerce-cycle/autoProcurement';
+import { listFulfillmentGroups } from '../commerce-cycle/fulfillmentGroups';
 import { createCrmRouter } from '../crm/routes';
 import { canOfferDhlTracking, registerDhlTrackingRoute } from '../shipping/dhlRoutes';
 import { normalizeTracking } from '../shipping/tracking';
@@ -2036,6 +2037,7 @@ router.get('/lens-hero', requireAdmin(db, 'content:read'), (_req, res) => {
       ...Object.fromEntries(Object.entries(order).filter(([key]) => key !== 'invoice_path' && key !== 'deposit_proof_path')),
       pricing_snapshot: JSON.parse(order.pricing_snapshot),
       items: db.all<any>('SELECT * FROM order_items WHERE order_id=? ORDER BY created_at', order.id).map((item) => ({ ...item, pricing_snapshot: JSON.parse(item.pricing_snapshot) })),
+      fulfillmentGroups: listFulfillmentGroups(db, order.id),
       history: db.all<any>('SELECT * FROM order_status_history WHERE order_id=? ORDER BY created_at DESC', order.id),
       payment: db.get<any>('SELECT id,payment_number,method,status,amount_tnd,currency,confirmed_at FROM payments WHERE order_id=?', order.id),
       transactions: db.all<any>('SELECT id,transaction_number,provider,status,amount_tnd,currency,created_at,confirmed_at FROM payment_transactions WHERE order_id=? ORDER BY created_at DESC,id DESC LIMIT 100', order.id),

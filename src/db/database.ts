@@ -35,6 +35,7 @@ import { ensurePurchasingSchema } from '../purchasing/bootstrap';
 import { ensureConnectionsSchema } from '../connections/schema';
 import { ensureCrmSchema } from '../crm/bootstrap';
 import { relaxCustomerFavoritesSourceUnique } from './customerFavoritesMigration';
+import { ensureFulfillmentGroupsSchema, snapshotFulfillmentGroups } from '../commerce-cycle/fulfillmentGroups';
 
 /**
  * MOYENS DE PAIEMENT — SOURCE UNIQUE DES CODES.
@@ -3721,6 +3722,7 @@ export class QatafoDatabase {
   }
 
   public createOrderFromCart(sessionId: string, input: CheckoutInput, accountId: string) {
+    ensureFulfillmentGroupsSchema(this);
     const items = this.getItems(sessionId, accountId);
     if (items.length === 0) throw new Error('EMPTY_CART');
     const rules = this.getPricingRules();
@@ -3826,6 +3828,10 @@ export class QatafoDatabase {
         price.discountTND, price.totalTND, JSON.stringify(price), now);
       }
 
+      // A single master order owns immutable execution snapshots; classification is
+      // based on persisted source evidence and actual stock-reservation movements.
+      const fulfillmentGroups = snapshotFulfillmentGroups(this, orderId, now);
+
       this.run(`INSERT INTO order_status_history (id,order_id,from_status,to_status,note,changed_by,created_at)
         VALUES (?,?,NULL,'AWAITING_DEPOSIT',?,NULL,?)`, `history_${randomUUID()}`, orderId,
         `Commande créée — en attente du paiement de l'acompte (${depositPercent}%).`, now);
@@ -3848,6 +3854,7 @@ export class QatafoDatabase {
       return {
         orderId,
         orderNumber,
+        fulfillmentGroups,
         totalTND: Math.round(totals.total * 1000) / 1000,
         itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
         customer: {
