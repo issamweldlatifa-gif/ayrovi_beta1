@@ -57,8 +57,14 @@ export function createCardFromOrder(
   actor: CommerceCycleActor,
   options: { zsourcingOrderId?: string | null; supplierName?: string; supplierCountry?: string } = {},
 ): CommerceCycleResult<Record<string, unknown>> {
-  const order = db.get<any>('SELECT id, order_number, customer_id, status FROM orders WHERE id=?', orderId);
+  const order = db.get<any>('SELECT id, order_number, customer_id, status, payment_status, deposit_status FROM orders WHERE id=?', orderId);
   if (!order) return fail(COMMERCE_CYCLE_ERRORS.ORDER_NOT_FOUND, 'الطلبية غير موجودة — بطاقة بلا طلبية تُخترع لا تُنشأ.');
+  // A Purchase Card is an execution handoff, not a payment request. The regular
+  // checkout creates orders before the deposit is verified; require the
+  // Commerce Core's authoritative confirmation fields before enabling buying.
+  if (order.status !== 'CONFIRMED' || order.payment_status !== 'PAID' || order.deposit_status !== 'PAID') {
+    return fail(COMMERCE_CYCLE_ERRORS.VALIDATION, 'بطاقة الشراء تتطلب طلبية مؤكدة وعربوناً مدفوعاً ومتحققاً منه.');
+  }
   const existing = db.get<{ id: string; card_number: string }>('SELECT id, card_number FROM purchase_cards WHERE order_id=?', orderId);
   if (existing) {
     return fail(COMMERCE_CYCLE_ERRORS.DUPLICATE_CARD, `بطاقة الشراء ${existing.card_number} موجودة أصلاً لهذه الطلبية.`);

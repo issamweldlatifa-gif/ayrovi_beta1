@@ -126,6 +126,18 @@ export function createSourcingOrder(db: QatafoDatabase, input: CreateSourcingOrd
     .map(sanitizeLine)
     .filter((line): line is SourcingOrderLine => line !== null);
   if (lines.length === 0) return null;
+
+  // The mobile client retries the same locally-persisted requestId after a
+  // timeout. Return the already accepted server order for that buyer instead
+  // of inserting a second NEW row (never let one customer's key resolve
+  // another customer's order).
+  const requestId = input.requestId.slice(0, 64);
+  const existing = db.get<Record<string, unknown>>(
+    `SELECT * FROM ${TABLE} WHERE buyer_id=? AND request_id=? ORDER BY created_at ASC LIMIT 1`,
+    input.buyerId, requestId,
+  );
+  if (existing) return parseRow(existing);
+
   const priced = lines.filter((line) => line.lineTotalCny !== null);
   const totalCny = priced.length
     ? Math.round(priced.reduce((sum, line) => sum + (line.lineTotalCny ?? 0), 0) * 100) / 100

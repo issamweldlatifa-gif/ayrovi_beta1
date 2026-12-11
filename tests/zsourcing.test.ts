@@ -538,6 +538,26 @@ describe('Z Sourcing — طلبات الحريف إلى الفريق (تكامل
     db.close?.();
   });
 
+  test('createSourcingOrder: إعادة المحاولة بنفس requestId للمشتري نفسه تعيد الطلب الأصلي بلا صف NEW مكرر', () => {
+    const db = new QatafoDb(':memory:');
+    (db as unknown as { getPricingRules: () => unknown }).getPricingRules = () => ({ extraRates: { CNY: 0.5 }, fxUpdatedAt: '2026-12-05T09:00:00Z' });
+    const base = {
+      requestId: 'retry-safe-1', note: 'first',
+      lines: [{ offerId: '802567162833', title: 'Original', quantity: 1, unitPriceCny: 5 }],
+      buyerId: 'cust-1', buyerLabel: 'Hédi', buyerEmail: null, buyerPhone: null,
+    };
+    const first = createSourcingOrder(db, base);
+    const retry = createSourcingOrder(db, { ...base, note: 'retry with changed client body', lines: [{ offerId: 'other', quantity: 3 }] });
+    expect(first).not.toBeNull();
+    expect(retry?.orderId).toBe(first?.orderId);
+    expect(retry?.lines[0].offerId).toBe('802567162833');
+    expect(listSourcingOrders(db, 10)).toHaveLength(1);
+    const otherBuyer = createSourcingOrder(db, { ...base, buyerId: 'cust-2' });
+    expect(otherBuyer?.orderId).not.toBe(first?.orderId);
+    expect(listSourcingOrders(db, 10)).toHaveLength(2);
+    db.close?.();
+  });
+
   test('createSourcingOrder: بلا أسطر صالحة ⇒ null صادق — لا طلب فارغ في CRM', () => {
     const db = new QatafoDb(':memory:');
     expect(createSourcingOrder(db, { requestId: 'r2', note: '', lines: [{ offerId: '', quantity: 0 }], buyerId: 'c', buyerLabel: null, buyerEmail: null, buyerPhone: null })).toBeNull();

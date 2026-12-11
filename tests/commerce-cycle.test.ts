@@ -58,9 +58,9 @@ function columnsOf(handle: QatafoDatabase, table: string): string[] {
 function insertTestOrder(dbh: QatafoDatabase, customerId: string, accountId: string | null, orderNumber: string): string {
   const orderId = `order_${crypto.randomUUID()}`;
   const now = new Date().toISOString();
-  dbh.run(`INSERT INTO orders (id, order_number, customer_id, account_id, source, status, payment_status,
+  dbh.run(`INSERT INTO orders (id, order_number, customer_id, account_id, source, status, payment_status, deposit_status,
       payment_method, subtotal_tnd, total_tnd, pricing_snapshot, governorate, address, phone, created_at, updated_at)
-    VALUES (?, ?, ?, ?, 'OTHER', 'CONFIRMED', 'PAID', 'D17', 100, 100, '{}', 'Tunis', '10 Rue Test', '+21690000000', ?, ?)`,
+    VALUES (?, ?, ?, ?, 'OTHER', 'CONFIRMED', 'PAID', 'PAID', 'D17', 100, 100, '{}', 'Tunis', '10 Rue Test', '+21690000000', ?, ?)`,
   orderId, orderNumber, customerId, accountId, now, now);
   dbh.run(`INSERT INTO order_items (id, order_id, product_name, source_platform, source_url, image_url,
       variant, requested_size, requested_color, quantity, original_price, currency, exchange_rate,
@@ -132,6 +132,15 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
     linkedCsrf = accountA.csrf;
     orderA = insertTestOrder(db, customerA, accountA.id, `CMD-${short}-A`);
     orderB = insertTestOrder(db, customerB, accountB.id, `CMD-${short}-B`);
+  });
+
+  it('WP03 — يمنع إنشاء بطاقة شراء قبل تأكيد الطلب والتحقق من العربون', () => {
+    db.run("UPDATE orders SET status='AWAITING_DEPOSIT', payment_status='PENDING', deposit_status='PENDING' WHERE id=?", orderA);
+    const pending = createCardFromOrder(db, orderA, ADMIN);
+    expect(pending.ok).toBe(false);
+    expect(pending.code).toBe('COMMERCE_CYCLE_VALIDATION');
+    expect(db.get('SELECT id FROM purchase_cards WHERE order_id=?', orderA)).toBeUndefined();
+    db.run("UPDATE orders SET status='CONFIRMED', payment_status='PAID', deposit_status='PAID' WHERE id=?", orderA);
   });
 
   it('WP03 — بطاقة شراء من الطلبية: الهويات والأسطر بصورها وروابطها وسعر الصرف المختوم', () => {
