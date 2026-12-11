@@ -301,6 +301,7 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
     expect(payload.destinationWarehouseCode).toBe('WHS-FR');
     expect(payload.sourceLane).toBe('Z_SOURCING');
     expect(payload.lines[0].productReference).toContain('1688');
+    expect(payload.parcels).toHaveLength(2);
     expect(payload).not.toHaveProperty('pricing');
     expect(payload).not.toHaveProperty('customerName');
     const neverCall = (async () => { throw new Error('network-must-not-be-called'); }) as unknown as typeof fetch;
@@ -333,7 +334,7 @@ describe('ZAYROVI Commerce Cycle (WP01–WP11)', () => {
       const sent = JSON.parse(String(calls[1].init.body));
       expect(calls[1].url).toBe('https://whs.contract.test/api/v1/integrations/purchase-cards');
       expect(sent).toMatchObject({ purchaseCardId: cardA, masterOrderReference: expect.stringMatching(/^CMD-/),
-        customerReference: customerA, destinationWarehouseCode: 'WHS-FR', sourceLane: 'Z_SOURCING', lines: [expect.objectContaining({ orderedQuantity: 2 })] });
+        customerReference: customerA, destinationWarehouseCode: 'WHS-FR', sourceLane: 'Z_SOURCING', lines: [expect.objectContaining({ orderedQuantity: 2 })], parcels: expect.arrayContaining([expect.objectContaining({ carrier: 'DHL Express' })]) });
       expect(sent).not.toHaveProperty('customerName');
       expect(sent).not.toHaveProperty('pricing');
       expect((calls[1].init.headers as Record<string, string>)['Idempotency-Key']).toBe(`card_${cardA}`);

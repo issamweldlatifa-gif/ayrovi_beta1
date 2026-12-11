@@ -83,6 +83,15 @@ export function buildCardPayload(db: QatafoDatabase, cardId: string, destination
       size: line.size || null,
       orderedQuantity: Number(line.quantity_ordered),
     })),
+    parcels: parcels.map((parcel) => ({
+      parcelCode: String(parcel.parcel_code),
+      carrier: parcel.carrier || null,
+      trackingNumber: parcel.tracking_number || null,
+      trackingUrl: parcel.tracking_url || null,
+      status: parcel.status || null,
+      warehouseCode: parcel.warehouse_code || null,
+      shippedAt: parcel.shipped_at || null,
+    })),
   };
 }
 
